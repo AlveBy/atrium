@@ -27,10 +27,29 @@ return [
         'content' => 'Texto',
         'layout' => 'Seções e blocos',
         'updated_at' => 'Alterada',
+        'preview' => 'Na busca e ao compartilhar',
+        'old_addresses' => 'Endereços antigos',
+        'menu_places' => 'Posição nos menus',
+    ],
+    'tabs' => [
+        'menus' => 'Menus',
     ],
     'hints' => [
         'code' => 'A última parte do endereço da página. Páginas sob o mesmo pai precisam de endereços diferentes.',
         'layout' => 'Uma página com seções é exibida a partir delas, e não do texto. Exclua todas as seções para exibir o texto novamente.',
+        'old_addresses' => 'Visitantes e buscadores são enviados destes endereços para esta página. Quando uma página publicada ganha um novo endereço, o antigo é adicionado aqui automaticamente.',
+        'menu_places' => 'Onde os visitantes encontram um link para esta página. Salvo junto com a página.',
+    ],
+    'addresses' => [
+        'errors' => [
+            'source' => 'Digite o endereço antigo, por exemplo /pagina-antiga.',
+            'status' => 'Escolha como redirecionar: 301, 302, 307 ou 308.',
+            'home' => 'A página inicial não pode ser redirecionada daqui.',
+            'own' => ':source é o endereço desta página.',
+            'page' => 'Em :source abre outra página.',
+            'taken' => ':source já redireciona para :target. Altere em SEO → Redirecionamentos.',
+            'loop' => 'O redirecionamento entraria em ciclo: :chain.',
+        ],
     ],
     'templates' => [
         'default' => 'Página',

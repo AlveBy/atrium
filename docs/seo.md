@@ -92,6 +92,10 @@ The SEO tab of every record gets a **Search engines** select:
 
 A page kept out of the index has no hreflang links. It is left out of `sitemap.xml` and IndexNow.
 
+The tab also gets a **Canonical address** field, a full address or a path of the site (`/page`): the page names it as its main address instead of its own, in every language.
+
+A page's form shows on the same tab how it will look [in search results and when shared](site-builder.md#in-search-results-and-when-shared), with the templates below filled in. Any module adds that preview with `SeoPreviewField` ([modules](modules.md#fields)).
+
 **Pictures for sharing** (`og:image`) are taken in this order:
 
 1. the SEO tab;
@@ -332,6 +336,8 @@ Validator::extend(['ExerciseGym' => ['parents' => ['SportsActivityLocation'], 'r
 
 307 and 308 are also there, for forms that must keep their method.
 
+A page's own form lists the redirects that lead to it under [Old addresses](site-builder.md#old-addresses), and a published page that gets a new address leaves a 301 behind by itself.
+
 - **Letter case and trailing slashes do not matter**: `/Old-Page/` matches `/old-page`.
 - **Query parameters**: `/old` also matches `/old?utm_source=mail`, and the visitor's `?utm_source=mail` goes along to the new address. A source with a query (`/list?page=2`) matches only that query, in any order of parameters.
 - **Chains are walked in one hop.** With `/a → /b → /c`, a visitor to `/a` goes straight to `/c`. The list shows the chain next to the redirect so it can be shortened. The visitor gets the status of the first redirect.
@@ -468,6 +474,7 @@ final class CalendarDays implements SitemapSource
 |---|---|---|
 | `atrium.head` | filter, core | HTML added to `<head>` of public pages |
 | `atrium.seo.fields` | filter, core | The fields of every record's SEO tab |
+| `atrium.seo.preview` | filter, core | What the preview on a record's form is made of: the module adds its templates and the default picture |
 | `atrium.sitemap.entries` | filter, core | A record's sitemap entries; return `[]` to leave it out, or add `images` |
 | `atrium.seo.schema` | filter | The provider classes for a page |
 | `atrium.record.saved` | action, core | Sends the record's addresses to IndexNow |

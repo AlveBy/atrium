@@ -39,6 +39,8 @@ Items are dragged by the handle: above another item, below it, or onto it to bec
 
 A record with a page on the site can also go to the menu from its own list or form: **Add to header menu** puts it, linked, at the end of the site's `header` menu for all languages. The button needs the right to edit menus; a record already there is not added twice.
 
+A page's own form has a **Menus** tab where its places are chosen: which menu, under which item, the title and the order ([the guide](site-builder.md#menus-and-seo-on-the-pages-screen)). Another module puts the same field on its form with `...Soft::when(Menu::class, fn (): array => [MenuPlacesField::make('menu_places')])`; it needs no column.
+
 ## On the site
 
 With the theme (`alveby/atrium-theme`), the module draws the header menu from the menu with the code `header` and adds the `footer` menu above the copyright line. Until the site has a `header` menu, the theme keeps its own menu of the modules.

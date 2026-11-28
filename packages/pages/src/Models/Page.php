@@ -21,12 +21,15 @@ use Atrium\Admin\Contracts\Previewable;
 use Atrium\Admin\Contracts\Sitemapable;
 use Atrium\Admin\Fields\CheckboxField;
 use Atrium\Admin\Fields\ContentField;
+use Atrium\Admin\Fields\Field;
 use Atrium\Admin\Fields\LayoutField;
 use Atrium\Admin\Fields\NumberField;
 use Atrium\Admin\Fields\SelectField;
+use Atrium\Admin\Fields\SeoPreviewField;
 use Atrium\Admin\Fields\TextField;
 use Atrium\Admin\Fields\TreeSelectField;
 use Atrium\Admin\Filters\BooleanFilter;
+use Atrium\Admin\Modules\Soft;
 use Atrium\Admin\Support\PublicUrl;
 use Atrium\Admin\Templates\OwnsTemplateColumn;
 use Atrium\Admin\Traits\BelongsToSite;
@@ -34,11 +37,16 @@ use Atrium\Admin\Traits\HasAdminSeo;
 use Atrium\Admin\Traits\HasAdminTabs;
 use Atrium\Admin\Traits\InteractsWithAdmin;
 use Atrium\Admin\Traits\Translatable;
+use Atrium\Menus\Fields\MenuPlacesField;
+use Atrium\Menus\Models\Menu;
 use Atrium\Pages\Actions\ChangeVisibility;
+use Atrium\Pages\Addresses\PageAddresses;
+use Atrium\Pages\Fields\OldAddressesField;
 use Atrium\Pages\Fields\PageCodeField;
 use Atrium\Pages\PageTree;
 use Atrium\Pages\PageView;
 use Atrium\Pages\Templates;
+use Atrium\Seo\Models\Redirect;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -157,6 +165,8 @@ class Page extends Model implements Administrable, Cacheable, HasSeoFields, Owns
     {
         return [
             ['name' => 'params', 'label' => __('atrium::fields.tabs.main')],
+            // Drawn only when the menus module is there and may be seen.
+            ['name' => 'menus', 'label' => __('atrium-pages::pages.tabs.menus')],
             ['name' => 'seo', 'label' => __('atrium::fields.tabs.seo')],
         ];
     }
@@ -175,6 +185,31 @@ class Page extends Model implements Administrable, Cacheable, HasSeoFields, Owns
             NumberField::make('sort')->label(__('atrium::fields.standard.sort'))->default(500),
             ContentField::make('content')->label(__('atrium-pages::pages.fields.content'))->defaultMode('html')->ai(),
             LayoutField::make('layout')->label(__('atrium-pages::pages.fields.layout'))->hint(__('atrium-pages::pages.hints.layout')),
+            ...self::publishingFields(),
+        ];
+    }
+
+    /**
+     * What puts a page on the site, on its own form: how it looks in search
+     * results, the addresses it had before (the SEO module) and its places
+     * in the menus (the menus module).
+     *
+     * @return array<int,Field>
+     */
+    private static function publishingFields(): array
+    {
+        return [
+            SeoPreviewField::make('seo_preview')->label(__('atrium-pages::pages.fields.preview'))->tab('seo')->tabOrder(-1)
+                ->model(self::class)->text('content')
+                ->address('code', 'parent_id', static fn (): array => app(PageAddresses::class)->paths()),
+            ...Soft::when(Redirect::class, static fn (): array => [
+                OldAddressesField::make('old_addresses')->label(__('atrium-pages::pages.fields.old_addresses'))
+                    ->hint(__('atrium-pages::pages.hints.old_addresses'))->tab('seo')->tabOrder(1),
+            ]),
+            ...Soft::when(Menu::class, static fn (): array => [
+                MenuPlacesField::make('menu_places')->label(__('atrium-pages::pages.fields.menu_places'))
+                    ->hint(__('atrium-pages::pages.hints.menu_places'))->tab('menus'),
+            ]),
         ];
     }
 

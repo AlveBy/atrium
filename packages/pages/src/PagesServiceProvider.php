@@ -10,8 +10,13 @@ declare(strict_types=1);
 namespace Atrium\Pages;
 
 use Atrium\Admin\Modules\Modules;
+use Atrium\Admin\Modules\Soft;
+use Atrium\Pages\Addresses\AddressHistory;
 use Atrium\Pages\Console\ImportBitrixPagesCommand;
 use Atrium\Pages\Http\Controllers\PageController;
+use Atrium\Pages\Models\Page;
+use Atrium\Seo\Models\Redirect;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -27,6 +32,7 @@ final class PagesServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/atrium-pages.php', 'atrium-pages');
         $this->app->singleton(PageTree::class);
+        $this->app->scoped(AddressHistory::class);
     }
 
     public function boot(): void
@@ -41,6 +47,14 @@ final class PagesServiceProvider extends ServiceProvider
 
         if ($installed && config('atrium-pages.routes', true) && ! $this->app->routesAreCached()) {
             $this->registerRoutes();
+        }
+
+        // With the SEO module a page that moves leaves a redirect behind.
+        if ($installed && Soft::available(Redirect::class)) {
+            Page::updating(static fn (Page $page) => app(AddressHistory::class)->updating($page));
+            Page::updated(static fn (Page $page) => app(AddressHistory::class)->updated($page));
+            Page::created(static fn (Page $page) => app(AddressHistory::class)->appeared($page));
+            Event::listen('eloquent.restored: '.Page::class, static fn (Page $page) => app(AddressHistory::class)->appeared($page));
         }
 
         if ($this->app->runningInConsole()) {

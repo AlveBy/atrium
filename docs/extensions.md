@@ -596,7 +596,7 @@ How it works:
 | S4 | Layout per width: phone, tablet, desktop | Pages look right on a phone |
 | S5 | Data blocks: list, card and filter from entities | The builder's entities appear on the site without code |
 | S6 | Forms into entities and rules; dependent lists on the site | A request from the site lands in your own table and starts a rule |
-| S7 | Menus and SEO from the editor | One screen for a page |
+| S7 | Menus and SEO from the editor. **Built**: [the guide](site-builder.md#menus-and-seo-on-the-pages-screen) | One screen for a page |
 | S8 | Themes and site templates in the extension catalogue | A new look or a ready site in one click |
 
 S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). S5 and S6 come after PR 12 (views) and PR 14 (rules).

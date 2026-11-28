@@ -24,8 +24,14 @@
         "alveby/atrium-theme": "^0.2"
     },
     "require-dev": {
+        "alveby/atrium-menus": "^0.2",
+        "alveby/atrium-seo": "^0.2",
         "orchestra/testbench": "^11.0",
         "phpunit/phpunit": "^12.5"
+    },
+    "suggest": {
+        "alveby/atrium-menus": "Puts a page into the menus of the site from the page's form",
+        "alveby/atrium-seo": "Old addresses of a page: redirects on its form, and one left behind when it moves"
     },
     "autoload": {
         "psr-4": {
