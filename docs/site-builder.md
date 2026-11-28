@@ -44,6 +44,56 @@ A page with at least one section is shown from its blocks; the **Text** field is
 
 With several content languages the language switch also switches the texts of the blocks. A text that is not written in a language is shown in the default one.
 
+## Menus and SEO on the page's screen
+
+A landing page is made and put on the site from its own form. Besides **General** it has the tabs **Menus** and **SEO**, and one **Save** writes everything together: when one value is refused, nothing is saved.
+
+### Place in the menus
+
+The **Menus** tab appears with the [menus module](menus.md).
+
+- **Add to a menu**: choose the menu, the item to put the page under, and the order among its neighbours. The title follows the page's name until you type another one.
+- A page may stand in several menus, or in one more than once.
+- Change a place to move or rename it. **Remove from the menu** takes the item away; the items below it move up into its place.
+- These are the menu's own items that link to the page: the **Menus** screen shows the same ones, and nothing is kept twice. As any [link to a record](menus.md#in-the-admin), an item is left off the site while the page is switched off.
+- The menus' permissions count. Without `menus.view` the tab is not shown, and without `menus.update` it is read only.
+
+### In search results and when shared
+
+At the top of the **SEO** tab the form shows the page as a search result and as a shared link, drawn from what is typed, before anything is saved. It follows the page's language, address and parent, and fills an empty title or description the way the site does. It is an approximation: search engines and social networks may show a page differently.
+
+Under it, in words and with a sign, it says when:
+
+- the page is hidden from search engines (noindex);
+- the page is not active;
+- another address is named as the main one (canonical);
+- the title is over 60 characters (`atrium-seo.check.title_max` with the SEO module);
+- the description is over 160 characters.
+
+The title, the description and the picture for sharing are fields of the same tab. The [SEO module](seo.md) adds **Search engines** (noindex) and **Canonical address**: a full address or a path of the site, one for all languages.
+
+### Old addresses
+
+With the SEO module the **SEO** tab ends with **Old addresses**: the [redirects](seo.md#redirects) that lead to this page.
+
+- Add the addresses the page had before (`/promo-2025`, `/old-section/*`), each with the type of redirect (301, 302, 307, 308) and the language of the page it opens. A redirect can be switched off or removed.
+- An address is refused when it is the home page, this page's own address, another page that visitors open, already redirected elsewhere, or when the redirect would go in a circle.
+- The redirects' permissions count: without `seo_redirects.view` the list is not shown, and adding, changing and removing need `seo_redirects.create`, `update` and `delete`.
+
+**A published page that moves keeps its old address by itself.** Change the code or the parent, and the old address answers with a 301 to the new one:
+
+- pages below it come along (`/old/*` → `/new/*`);
+- redirects that led to the old address lead to the new one;
+- a redirect standing at an address a page takes, which would hide the page, is removed when it leads back to where the page came from, and switched off otherwise.
+
+This needs no permission on redirects, and works for a page saved through the API too. A page nobody could open (switched off, or without a name in that language) leaves no redirect behind. A page restored from the [trash](history.md#trash) takes its address back: a redirect made there meanwhile is switched off.
+
+### History and the API
+
+Menu places and old addresses are part of the page like any field: the [activity log](history.md) shows what changed, and restoring a version puts them back. A menu that is gone is left out; an old address that has been taken since makes the restore refuse and say why. The form sends them only when they were changed on it, so it does not overwrite what someone changed meanwhile on the **Menus** or **Redirects** screen. Changes without the permission for them are ignored.
+
+The [API](configuration.md) reads and writes them as `menu_places` and `old_addresses` of `/api/v1/pages`; send the whole list, or leave the field out to keep it. A token also needs the right to the module behind the field (`menus`, `seo_redirects`). An import does not fill them.
+
 ## Built-in blocks
 
 | Block | Key | Settings (`*` required, `⇄` per language) | Comes with |

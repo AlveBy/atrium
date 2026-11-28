@@ -95,6 +95,7 @@ Every field is made with `::make('column')` and takes `label()`, `required()`, `
 | `LinkField` | A link: an address, or a record of any module with pages chosen by name. The value is `{"type": "url", "url": …}` or `{"type": "record", "model": …, "id": …}` | `urlsOnly()` |
 | `MapField` | A point on a map | `yandex()` or `google()`, `defaultCenter()`, `defaultZoom()` |
 | `DisplayField` | Read-only HTML drawn from the record on the edit form: order lines, a summary, a link | `html(fn (Model $record): string => view('…')->render())`; not on the create form, never submitted |
+| `SeoPreviewField` | How the record's page will look in search results and as a shared link, drawn in the browser from the form: `model(Page::class)` (whose templates apply), `text('content')` (stands in for a missing description), `address('code', 'parent_id', fn (): array => $pathsById)`. Warns in words about a long title or description, noindex, an inactive record and another canonical address; never submitted | `tab('seo')`, `tabOrder(-1)` |
 
 The demo shop's product (`packages/catalog/src/Models/Product.php`) uses nearly all of them.
 
@@ -107,6 +108,18 @@ BelongsToManyField::make('related')->model(Product::class)->searchThreshold(100)
 ```
 
 The records come from `GET /admin/{module}/fields/{field}/options?q=…&page=…`, which answers `{"data": [{"value": 7, "label": "Quiet One"}], "more": true}`. It searches the `displayColumn()` (a translatable one in every content language) and the id, keeps the field's `query()` and the linked module's `scopeAdminList()`, the current site and the records that site may see, and is open to whoever may open the module and see the linked one. Saving, validation, `maxItems()` / `minItems()`, the API, MCP and import read and write these fields as before. `searchRoute('name or address')` sends the search elsewhere whatever the number of records, on `BelongsToManyField` too; that route must answer the same shape and take `q` and `page`.
+
+### Fields with rows of their own
+
+A field whose value is not a column of the record (its places in the menus, the redirects that lead to it) implements `Atrium\Admin\Contracts\KeepsOwnValue`:
+
+| Method | What it does |
+|---|---|
+| `readValue($record)` | The value as the form shows it, in a stable order: the activity log compares two readings |
+| `writeValue($record, $value)` | Writes what was sent, inside the save's transaction, the record already saved. Throw a `ValidationException` to refuse the whole save. The value may be an old version being restored: skip what can no longer be put back, and ignore what this administrator may not change |
+| `valueSchema()` | The schema and a note for the API documentation |
+
+The panel does the rest as for any field: validation, the API and MCP, the activity log, versions and **Restore**. A save that does not send the field leaves its rows as they are, the form sends it only when it was changed there, and an import cannot fill it. For a field on another module's data, `app(Permissions::class)->currentMay('menus', 'update')` says whether whoever the request acts for (an administrator, or an API token's owner within the token's abilities) may; `null` means nobody is signed in.
 
 ## List columns
 
@@ -819,6 +832,7 @@ The core fires these:
 | `atrium.admin.menu` | filter | `array $items`, `?AdminUser $user` | The panel's menu is built; an item is `['label' => ..., 'route' => ..., 'icon' => ...]`, and items the user may not open are dropped afterwards |
 | `atrium.record.present` | filter | `array $data`, `Model $record`, `string $context` (`form` or `list`) | A record is handed to the edit form or to a list row, the API's included |
 | `atrium.module.fields` | filter | `array $fields`, `string $model` | A module's form fields are read: the form, validation, the API and its documentation, MCP |
+| `atrium.seo.preview` | filter | `array $preview`, `?string $model` | A `SeoPreviewField` is drawn: change the title and description patterns (`titlePattern`, or `patterns` per language), `titleSuffix`, the default `image` and the limits |
 | `atrium.module.columns` | filter | `array $columns`, `string $model` | A module's list columns are read, in the panel and for the API's `search=`; a `Column` may carry `value()` and `permission()` (see "List columns") |
 | `atrium.module.filters` | filter | `array $filters`, `string $model` | A module's list filters are read: the list, its export, the API's `filter[]=` and MCP; `SelectFilter`, `BooleanFilter` or a bare name (see "Filters above the list") |
 | `atrium.module.views` | filter | `array $views`, `string $model` | A module's other looks of its list are read (`KanbanView`, `CalendarView`; see "Kanban board" and "Calendar"); of two views of one type the first wins |

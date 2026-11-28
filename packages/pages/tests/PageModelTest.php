@@ -51,7 +51,7 @@ final class PageModelTest extends TestCase
     {
         $fields = $this->byName(Page::getAdministrationFields());
 
-        $this->assertSame(['active', 'name', 'code', 'parent_id', 'template', 'sort', 'content', 'layout'], array_keys($fields));
+        $this->assertSame(['active', 'name', 'code', 'parent_id', 'template', 'sort', 'content', 'layout', 'seo_preview'], array_keys($fields));
         $this->assertTrue($fields['active']->getDefault());
         $this->assertContains('max:255', $fields['name']->getValidationRules());
         $this->assertNotContains('max:254', $fields['name']->getValidationRules());
@@ -61,7 +61,7 @@ final class PageModelTest extends TestCase
             fn ($rule): bool => is_string($rule),
         )));
 
-        $this->assertSame([['name' => 'params', 'label' => 'General'], ['name' => 'seo', 'label' => 'SEO']], Page::getAdminTabs());
+        $this->assertSame([['name' => 'params', 'label' => 'General'], ['name' => 'menus', 'label' => 'Menus'], ['name' => 'seo', 'label' => 'SEO']], Page::getAdminTabs());
         $this->assertSame([['name' => 'subpage', 'label' => 'Subpage', 'fill' => ['parent_id' => 'id']]], array_map(fn ($action): array => $action->toArray(), Page::getAdministrationActions()));
         $this->assertSame(
             ['id', 'name', 'code', 'sort', 'active', 'updated_at'],
