@@ -17,13 +17,33 @@ The editor has three parts: the blocks there are and the **page structure** on t
 3. Drag a block from the list into a column, or press it: it goes after the selected block, into the selected column, or to the end of the page, in a new section when the page has no column.
 4. Select a block, a column or a section, in the structure or by clicking it in the preview, and fill in its settings.
 5. Drag blocks between columns and sections. The arrow buttons move a section, a column or a block one step; **Move to column** under the settings of a block puts it at the end of any column; the cross deletes. Deleting a column deletes its blocks.
-6. **Publish**.
+6. Choose **Tablet** and **Phone** above the preview and look: [set up what should differ](#desktop-tablet-and-phone).
+7. **Publish**.
 
 Everything the mouse does has a button, so the editor works from the keyboard alone: **Tab** reaches every control, **Enter** or **Space** presses it. After a move the keyboard stays on what moved, after a deletion it goes to the neighbour, and screen readers are told what was added, moved or removed and where it is now. The selected node, the place a dragged block will land and a node with an error are marked with a frame, a sign or words, never with a colour alone. Dragging works on touch screens too.
 
 ### Preview
 
-The preview is the page itself, drawn on the server by the theme and the template of the page, with what is in the editor now, saved or not. It is drawn again a moment after each change, in the language chosen in the language switch. A click in it selects the block, column or section under the pointer; links and forms do nothing there, and the scripts of the page do not run. A frame narrower than 800 pixels shows the page scaled down. A block that the page does not show yet (nothing to show in it, or its module is gone) is marked **Not shown on the page yet** in the structure.
+The preview is the page itself, drawn on the server by the theme and the template of the page, with what is in the editor now, saved or not. It is drawn again a moment after each change, in the language chosen in the language switch. A click in it selects the block, column or section under the pointer; links and forms do nothing there, and the scripts of the page do not run. It is as wide as the [screen chosen](#desktop-tablet-and-phone): a desktop page is at least 1100 pixels wide, a tablet 768, a phone 375, and a frame narrower than that shows the page scaled down. A block that the page does not show yet (nothing to show in it, or its module is gone) is marked **Not shown on the page yet** in the structure.
+
+### Desktop, tablet and phone
+
+**Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:
+
+| Setting | Of | Choices |
+|---|---|---|
+| Width in columns of 12 | a column | 1 to 12 |
+| Visibility | all three | **Shown**, **Hidden** |
+| Place on this screen | all three | Its place among its neighbours: 1 is first |
+| Space above and below | a section | **None**, **Small**, **Medium** (as without a choice), **Large** |
+| Space between columns | a section | The same four |
+| Space between blocks | a column | The same four |
+
+- **The desktop is the base.** A tablet (a screen up to 1024 pixels wide) follows the desktop, a phone (up to 640) follows the tablet, in everything not set for it. An empty setting says what that gives: **Not set: Large**.
+- **Columns on a phone** stand one under another: each takes the whole width unless it has a width set for the phone itself.
+- **Place** moves a node on the screen only, say a picture above its text on a phone. The keyboard, screen readers and search engines keep the order of the structure, so keep that order the one a reader should follow. A place after the last means last; of two nodes asking for one place the earlier in the structure gets it.
+- **Hidden** nodes are marked **Hidden on this screen** in the structure. They are hidden by the stylesheet and stay in the HTML of the page: do not use it to keep something secret.
+- Everything else, such as the texts of a block or the background of a section, is the same on every screen; on a tablet and a phone the panel shows it under **On every screen**.
 
 ### Draft, publishing and earlier versions
 
@@ -40,7 +60,7 @@ A page has one draft of its blocks, shared by those who edit it. When someone el
 
 The form of a page keeps saving every other field, the **Active** switch too, and leaves the blocks to the editor. Publishing from the editor does not switch a page on.
 
-A page with at least one section is shown from its blocks; the **Text** field is kept but not shown. Delete every section and the text is shown again. On a screen narrower than 40rem the columns stand one under another.
+A page with at least one section is shown from its blocks; the **Text** field is kept but not shown. Delete every section and the text is shown again. On a phone the columns stand one under another, unless [set up otherwise](#desktop-tablet-and-phone).
 
 With several content languages the language switch also switches the texts of the blocks. A text that is not written in a language is shown in the default one.
 
@@ -128,6 +148,7 @@ The tree is the `layout` column of the page (JSON). It lives on the record, so a
                 {
                     "id": "c1",
                     "settings": { "span": 6 },
+                    "screens": { "tablet": { "span": 12 }, "phone": { "order": 2 } },
                     "blocks": [
                         {
                             "id": "b1",
@@ -164,6 +185,10 @@ The tree is the `layout` column of the page (JSON). It lives on the record, so a
 | column `settings` | `span`: 1 to 12 of the twelve columns of the row; 12 when absent |
 | block `settings` | The values of the type's fields, by field name, in the shape the field keeps on a record (a link is `{"type": "url", "url": …}` or `{"type": "record", "model": …, "id": …}`, a gallery is a list of paths) |
 | translatable setting | `{"en": …, "de": …}` by content language; `null` or absent: not written |
+| `screens` | Of a section, a column or a block, optional: `desktop`, `tablet` and `phone`, each a map of the settings below. A setting that is `null` or absent is that of the wider screen |
+| on a screen, every node | `visibility`: `shown`, `hidden`; `order`: its place among its neighbours, from 1 to as many as a list holds (100 sections, 12 columns, 100 blocks) |
+| on a screen, a section | also `padding` (above and below) and `gap` (between columns): `none`, `small`, `medium`, `large` |
+| on a screen, a column | also `gap` (between blocks), the same four; on `tablet` and `phone` also `span`, 1 to 12. The desktop width is `settings.span`; a phone without a `span` of its own takes 12 |
 
 No other keys are allowed in a node.
 
@@ -171,9 +196,9 @@ No other keys are allowed in a node.
 
 Publishing, saving the form, the API and restoring a version check the whole tree: its shape, and the settings of every block against the validation rules of the type's fields. A setting the type does not have is refused. For a translatable setting the default language must satisfy the rules; the others may be empty. The first problem is reported with its place: `Section 1, column 2, block 1 (Button): The Link field is required.`
 
-A draft is checked only for its shape and the settings of sections and columns: the settings of its blocks may be unfinished until it is published.
+A draft is checked only for its shape, the settings of sections and columns and the `screens` of every node: the settings of its blocks may be unfinished until it is published.
 
-A block that arrives exactly as it is stored (the same id, type and settings) is not checked again. So a page stays editable after a module was removed: its blocks can be moved, kept or deleted. Restoring an old version that holds such a block is refused if the page does not have it any more.
+A block that arrives exactly as it is stored (the same id, type and settings) is not checked again; its `screens` always are. So a page stays editable after a module was removed: its blocks can be moved, kept or deleted. Restoring an old version that holds such a block is refused if the page does not have it any more.
 
 The [API](configuration.md) reads and writes `layout` as an object. [Import and export](import-export.md) leave it out.
 
@@ -195,6 +220,7 @@ The [API](configuration.md) reads and writes `layout` as an object. [Import and 
 </div>
 ```
 
+- What a node sets per screen becomes classes of the grid (`b-tablet-span-12`, `b-phone-hidden`, `b-pad-large`), and nodes that were moved get their places as the custom properties `--b-order`, `--b-order-tablet` and `--b-order-phone`. It is plain CSS with media queries at 64rem and 40rem; no script takes part.
 - Styles and scripts are put into the page once per type that is drawn. A page loads nothing for types it does not use.
 - A block of an unknown type (its module is gone) is left out, and the log says so, once per type on a page. A block that throws an error is left out and logged too. The rest of the page is drawn.
 - A theme of your own changes a block's look with a view of the same name in `resources/views/vendor/atrium-theme/builder/blocks/`.
@@ -325,6 +351,7 @@ The admin field describes itself to the screen that edits it. `LayoutField` give
 |---|---|
 | `types` | `[{type, label, fields}]`: the block types that work now, with their fields in the same shape as on a record form; `translatable: true` marks the per-language ones |
 | `sectionFields`, `columnFields` | The settings of sections and columns, as fields |
+| `screenFields` | What may be set per screen: `{"desktop": {"section": […], "column": […], "block": […]}, "tablet": …, "phone": …}`, as fields |
 | `maxSections`, `maxColumns`, `maxBlocks`, `version` | The limits and the format version |
 
 The editor takes a tree and sends back the whole tree. Everything it may rely on is the format above; the screens (`Pages/Admin/Builder/Editor.vue` and `Components/Admin/Builder`) can be replaced without touching the stored pages or the block types.
