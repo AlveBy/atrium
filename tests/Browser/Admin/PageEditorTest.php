@@ -343,6 +343,90 @@ final class PageEditorTest extends AdminTestCase
         });
     }
 
+    public function test_a_page_is_set_up_for_a_phone_and_the_site_follows(): void
+    {
+        $admin = $this->admin();
+        $wide = '<table><tbody><tr>'.str_repeat('<td>Unbroken</td>', 9).'</tr></tbody></table><p>'.str_repeat('long', 40).'</p>';
+        $page = $this->pageOf([[
+            [$this->textBlock('b1', 'Text first'), $this->textBlock('b2', 'Large screens only')],
+            [['id' => 'b3', 'type' => 'text', 'settings' => ['html' => ['en' => '<p>Text second</p>'.$wide]]]],
+        ]]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $framed = fn (): int => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').contentWindow.innerWidth;')[0];
+
+            $browser->loginAs($admin, 'admin');
+            $this->openEditor($browser, $page);
+            $browser->assertAttribute('@builder-screen-desktop', 'aria-pressed', 'true')
+                ->assertSeeIn('@builder-screen-desktop', '✓')
+                ->assertDontSeeIn('@builder-screen-phone', '✓');
+            $this->assertGreaterThan(1024, $framed());
+
+            $browser->click('@builder-screen-phone')
+                ->assertAttribute('@builder-screen-phone', 'aria-pressed', 'true')
+                ->assertAttribute('@builder-screen-desktop', 'aria-pressed', 'false')
+                ->assertSeeIn('@builder-screen-phone', '✓')
+                ->assertAttribute('@builder-frame', 'data-screen', 'phone');
+            $this->assertSame(375, $framed());
+            // Looking at a screen changes nothing.
+            $this->editorIs($browser, 'published');
+
+            // The second column goes first, and one block is left out.
+            $browser->click('@layout-select-column-0-1')
+                ->waitFor('@layout-screen-order input')
+                ->assertAttribute('@layout-screen-settings', 'data-screen', 'phone')
+                ->assertSeeIn('@layout-screen-settings', 'On a phone')
+                ->type('@layout-screen-order input', '1')
+                ->click('@layout-block-toggle-0-0-1')
+                ->waitFor('@layout-screen-visibility select')
+                ->select('@layout-screen-visibility select', 'hidden')
+                ->waitFor('@layout-hidden-block-0-0-1')
+                ->assertSeeIn('@layout-hidden-block-0-0-1', 'Hidden on this screen')
+                ->assertMissing('@layout-hidden-block-0-0-0');
+            $this->editorIs($browser, 'unsaved');
+            $this->drawn($browser);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissingText('Large screens only')->assertSee('Text first'))
+                ->screenshot('site-builder/phone');
+
+            // A desktop does not take what a phone was given.
+            $browser->tap($this->toTop(...))->click('@builder-screen-desktop')
+                ->assertAttribute('@layout-screen-settings', 'data-screen', 'desktop')
+                ->assertSelected('@layout-screen-visibility select', '')
+                ->assertMissing('@layout-hidden-block-0-0-1');
+            $this->drawn($browser);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitForText('Large screens only'))
+                ->click('@builder-publish');
+            $this->editorIs($browser, 'published');
+
+            $tops = 'return [...document.querySelectorAll(".b-column")].map((column) => Math.round(column.getBoundingClientRect().top));';
+            $fits = 'return document.documentElement.scrollWidth <= document.documentElement.clientWidth;';
+
+            try {
+                $browser->resize(375, 800)->visit('/camp')
+                    ->assertSee('Text first')
+                    ->assertDontSee('Large screens only')
+                    ->screenshot('site-builder/phone-site');
+                $this->assertTrue($browser->script('return matchMedia("(max-width: 40rem)").matches;')[0]);
+                [$first, $second] = $browser->script($tops)[0];
+                $this->assertLessThan($first, $second, 'The second column comes first on a phone');
+                $this->assertTrue($browser->script($fits)[0], 'A wide table and a long word do not widen the page');
+
+                $browser->resize(1440, 900)->visit('/camp')->assertSee('Large screens only');
+                [$first, $second] = $browser->script($tops)[0];
+                $this->assertSame($first, $second, 'The columns stand side by side on a desktop');
+                $this->assertTrue($browser->script($fits)[0], 'A wide table stays in its column');
+            } finally {
+                // One browser serves the whole class.
+                $browser->resize(1920, 1080);
+            }
+        });
+
+        $columns = $page->fresh()->layout['sections'][0]['columns'];
+        $this->assertSame(['phone' => ['order' => 1]], array_map(static fn (array $screen): array => array_map(intval(...), $screen), $columns[1]['screens']));
+        $this->assertSame(['phone' => ['visibility' => 'hidden']], $columns[0]['blocks'][1]['screens']);
+        $this->assertArrayNotHasKey('screens', $columns[0]);
+    }
+
     public function test_an_unfinished_block_can_wait_in_a_draft_but_is_not_published(): void
     {
         $admin = $this->admin();
