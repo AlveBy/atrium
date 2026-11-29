@@ -221,6 +221,7 @@ The [API](configuration.md) reads and writes `layout` as an object. [Import and 
 ```
 
 - What a node sets per screen becomes classes of the grid (`b-tablet-span-12`, `b-phone-hidden`, `b-pad-large`), and nodes that were moved get their places as the custom properties `--b-order`, `--b-order-tablet` and `--b-order-phone`. It is plain CSS with media queries at 64rem and 40rem; no script takes part.
+- Nothing in a block widens the page: a long word or address breaks, and a table or a piece of code wider than its column scrolls by itself.
 - Styles and scripts are put into the page once per type that is drawn. A page loads nothing for types it does not use.
 - A block of an unknown type (its module is gone) is left out, and the log says so, once per type on a page. A block that throws an error is left out and logged too. The rest of the page is drawn.
 - A theme of your own changes a block's look with a view of the same name in `resources/views/vendor/atrium-theme/builder/blocks/`.

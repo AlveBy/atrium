@@ -21,7 +21,13 @@
 .main-builder .b-section { padding-inline: 1.25rem; }
 .main-builder .b-tone-tinted { border-radius: 0; }
 .b-column { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+/* Nothing in a block pushes the page sideways: long words break, wide code and tables scroll. */
+.b-block { min-width: 0; overflow-wrap: break-word; }
+.b-block pre { max-width: 100%; overflow-x: auto; }
+.b-block iframe, .b-block video, .b-block embed, .b-block object { max-width: 100%; }
 .b-block .content { max-width: none; }
+/* The padding keeps focus outlines inside the scrolling box. */
+.b-block .content:has(table) { overflow-x: auto; margin: -.35rem; padding: .35rem; }
 .b-block .content > :first-child { margin-top: 0; }
 .b-block .content > :last-child { margin-bottom: 0; }
 /* The place a node was given among its neighbours; the same for all of them when none was. */
