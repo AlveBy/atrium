@@ -192,18 +192,18 @@ final class PageEditorTest extends AdminTestCase
             $browser->withinFrame('@builder-frame', function (Browser $frame): void {
                 $frame->assertSee('First text')
                     ->assertSee('Book')
-                    ->assertPresent('.atrium-layout .b-type-text')
-                    ->click('[data-block-id="b1"]');
+                    ->assertPresent('.atrium-layout .b-type-text');
             });
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
             $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Text)')
                 ->assertAttribute('@layout-block-toggle-0-0-0', 'aria-current', 'true');
             $browser->withinFrame('@builder-frame', function (Browser $frame): void {
                 $frame->waitFor('[data-block-id="b1"][data-builder-selected="Selected: Section 1, column 1, block 1 (Text)"]')
                     // The page's own scripts do not run in the editor.
-                    ->assertMissing('body[data-ran]')
-                    // A link selects its block and leads nowhere.
-                    ->click('[data-block-id="b3"] a');
+                    ->assertMissing('body[data-ran]');
             });
+            // A link selects its block and leads nowhere.
+            $this->clickInPreview($browser, '[data-block-id="b3"] a');
             $browser->waitForTextIn('@layout-panel-title', 'block 3 (Button)')
                 ->assertPathIs("/admin/pages/{$page->id}/builder/layout");
             $browser->withinFrame('@builder-frame', function (Browser $frame): void {
@@ -387,6 +387,10 @@ final class PageEditorTest extends AdminTestCase
             $this->drawn($browser);
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissingText('Large screens only')->assertSee('Text first'))
                 ->screenshot('site-builder/phone');
+            // The narrow frame takes clicks where it stands.
+            $this->clickInPreview($browser, '[data-block-id="b3"] p');
+            $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 2, block 1 (Text)')
+                ->click('@layout-block-toggle-0-0-1');
 
             // A desktop does not take what a phone was given.
             $browser->tap($this->toTop(...))->click('@builder-screen-desktop')

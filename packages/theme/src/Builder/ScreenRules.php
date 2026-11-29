@@ -151,6 +151,8 @@ final class ScreenRules
     /** A whole number from 1, or null. */
     private static function whole(mixed $value): ?int
     {
-        return is_numeric($value) && (int) $value >= 1 ? (int) $value : null;
+        $number = is_numeric($value) ? (int) $value : 0;
+
+        return $number >= 1 ? $number : null;
     }
 }
