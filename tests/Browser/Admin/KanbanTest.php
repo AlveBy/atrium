@@ -25,19 +25,40 @@ use Laravel\Dusk\Browser;
 final class KanbanTest extends AdminTestCase
 {
     /**
-     * A drag a person makes: a press, a few moves, a release.
+     * A drag a person makes: a press, a few moves, and a release once the
+     * card is where the drag aims: in the column, or below the other card.
+     * With $moves false the card must not be picked up at all.
      */
-    private function drag(Browser $browser, string $card, string $to, int $offset = 20): void
+    private function drag(Browser $browser, string $card, string $to, int $offset = 20, bool $moves = true): void
     {
-        $actions = $browser->driver->action();
-        $actions->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector($card)))
+        $find = fn (string $selector) => $browser->driver->findElement(WebDriverBy::cssSelector($selector));
+        [$dragged, $target] = [$find($card), $find($to)];
+
+        $browser->driver->action()
+            ->moveToElement($dragged)
             ->clickAndHold()
             ->moveByOffset(8, 8)
             ->moveByOffset(8, 8)
-            ->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector($to)), 10, $offset)
+            ->moveToElement($target, 10, $offset)
             ->moveByOffset(2, 2)
-            ->release()
             ->perform();
+
+        if ($moves) {
+            // The drag library looks under the pointer on a timer of its own: a
+            // button released before it did drops the card where it was.
+            $browser->waitUsing(5, 50, fn (): bool => $browser->driver->executeScript(
+                'const [dragged, target] = arguments;'
+                .'if (target.matches("[data-column]")) return target.contains(dragged);'
+                .'return target.parentNode === dragged.parentNode'
+                .' && (target.compareDocumentPosition(dragged) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;',
+                [$dragged, $target],
+            ), "Not dragged: {$card} onto {$to}");
+        } else {
+            // A card that is picked up has a copy of itself under the pointer.
+            $this->assertCount(1, $browser->driver->findElements(WebDriverBy::cssSelector($card)));
+        }
+
+        $browser->driver->action()->release()->perform();
     }
 
     private function review(string $author, string $status): Review
@@ -173,10 +194,9 @@ final class KanbanTest extends AdminTestCase
                 ->waitFor("[data-card=\"{$anna->id}\"]")
                 ->assertMissing('[data-move-to]');
 
-            $this->drag($browser, "[data-card=\"{$anna->id}\"]", '[data-kanban-column="published"] [data-column]');
+            $this->drag($browser, "[data-card=\"{$anna->id}\"]", '[data-kanban-column="published"] [data-column]', moves: false);
 
-            $browser->pause(500)
-                ->assertPresent("[data-kanban-column=\"new\"] [data-card=\"{$anna->id}\"]")
+            $browser->assertPresent("[data-kanban-column=\"new\"] [data-card=\"{$anna->id}\"]")
                 ->assertMissing("[data-kanban-column=\"published\"] [data-card=\"{$anna->id}\"]");
 
             $this->assertSame('new', $anna->fresh()->status->value);
