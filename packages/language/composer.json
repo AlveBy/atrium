@@ -22,7 +22,7 @@
         "illuminate/support": "^13.0"
     },
     "require-dev": {
-        "alveby/atrium": "^0.2",
+        "alveby/atrium": "^0.3",
         "orchestra/testbench": "^11.0",
         "phpunit/phpunit": "^12.5"
     },
@@ -46,7 +46,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     },
     "minimum-stability": "dev",

@@ -20,9 +20,9 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^13.0",
-        "alveby/atrium": "^0.2",
-        "alveby/atrium-forms": "^0.2",
-        "alveby/atrium-integrations": "^0.2"
+        "alveby/atrium": "^0.3",
+        "alveby/atrium-forms": "^0.3",
+        "alveby/atrium-integrations": "^0.3"
     },
     "require-dev": {
         "orchestra/testbench": "^11.0",
@@ -54,7 +54,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     },
     "minimum-stability": "dev",
