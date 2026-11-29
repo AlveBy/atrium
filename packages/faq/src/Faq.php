@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Atrium\Faq;
 
 use Atrium\Admin\Cache\Card;
+use Atrium\Admin\Embeds\Embeds;
 use Atrium\Faq\Models\Category;
 use Atrium\Faq\Models\Question;
 use Illuminate\Support\Collection;
@@ -21,6 +22,8 @@ use Illuminate\Support\HtmlString;
  */
 final class Faq
 {
+    public function __construct(private readonly Embeds $embeds) {}
+
     /**
      * Active questions of active categories, in the editors' order: by
      * category, then by sort. Only those asked and answered in the current
@@ -53,6 +56,10 @@ final class Faq
     }
 
     /**
+     * The structured data has the written text of an answer: the forms and
+     * blocks put into it are left out, and so is a question whose answer is
+     * nothing but them.
+     *
      * @param  iterable<Question>  $questions
      * @return array<string,mixed>
      */
@@ -61,12 +68,20 @@ final class Faq
         $entities = [];
 
         foreach ($questions as $question) {
+            $answer = $question->translated('answer');
+            $text = trim($this->embeds->strip($answer));
+
+            // An editor leaves an empty paragraph around what it inserts.
+            if ($text !== $answer && trim(strip_tags($text)) === '') {
+                continue;
+            }
+
             $entities[] = [
                 '@type' => 'Question',
                 'name' => $question->translated('question'),
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => $question->translated('answer'),
+                    'text' => $text,
                 ],
             ];
         }

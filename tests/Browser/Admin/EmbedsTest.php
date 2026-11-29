@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Browser\Admin;
 
 use Atrium\Blocks\Models\Block;
+use Atrium\Faq\Models\Category;
+use Atrium\Faq\Models\Question;
 use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormField;
 use Atrium\Forms\Models\FormSubmission;
@@ -180,6 +182,50 @@ final class EmbedsTest extends AdminTestCase
                     ->assertSeeNothingIn('#form-contact [data-atrium-sent]');
                 $this->assertTrue($browser->script('return window.stillHere === true;')[0]);
                 $browser->screenshot('embeds/page-text');
+            });
+        });
+
+        $this->assertSame('+1 555 0199', FormSubmission::query()->sole()->data[0]['value']);
+    }
+
+    public function test_the_site_draws_what_is_put_into_an_answer_of_the_faq(): void
+    {
+        // The served app counts the submissions per minute in this cache.
+        cache()->flush();
+
+        $block = Block::query()->create(['name' => 'Phone number', 'code' => 'phone', 'content' => ['en' => 'Call +1 555 0100']]);
+        $form = Form::query()->create(['name' => 'Callback', 'code' => 'callback']);
+        FormField::query()->create(['form_id' => $form->id, 'name' => 'who', 'type' => 'text', 'label' => 'Your phone', 'required' => true, 'sort' => 10]);
+        $category = Category::query()->create(['name' => 'Help', 'code' => 'help']);
+        Question::query()->create(['category_id' => $category->id, 'question' => 'How do I reach you?', 'sort' => 10, 'answer' => '<p>By phone or here.</p>'
+            .'<div data-atrium-embed="block" data-id="'.$block->id.'"></div>'
+            .'<div data-atrium-embed="form" data-id="'.$form->id.'"></div><p></p>']);
+
+        $this->withEnv(['ATRIUM_FORMS_MIN_SECONDS' => '0'], function (): void {
+            $this->browse(function (Browser $browser): void {
+                $browser->visit('/faq/help')
+                    ->assertSeeIn('h1', 'Help')
+                    // The answer opens under the question.
+                    ->assertDontSee('Call +1 555 0100')
+                    ->click('.faq-question summary')
+                    ->waitForText('Call +1 555 0100')
+                    ->assertSee('By phone or here.')
+                    ->assertSourceMissing('data-atrium-embed');
+                // Gone if the page reloads.
+                $browser->script('window.stillHere = true;');
+
+                $browser->type('#form-callback-who', '+1 555 0199')
+                    ->within('#form-callback', fn (Browser $form) => $form->press('Send')
+                        ->waitForText('Thank you! Your message has been sent.'));
+                $this->assertTrue($browser->script('return window.stillHere === true;')[0]);
+                $browser->screenshot('embeds/faq-answer');
+
+                // The list of every category draws it too.
+                $browser->visit('/faq')
+                    ->click('.faq-question summary')
+                    ->waitForText('Call +1 555 0100')
+                    ->assertPresent('#form-callback')
+                    ->assertSourceMissing('data-atrium-embed');
             });
         });
 
