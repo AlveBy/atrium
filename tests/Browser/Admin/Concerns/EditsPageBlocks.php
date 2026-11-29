@@ -129,21 +129,37 @@ trait EditsPageBlocks
 
     /**
      * Drags the first element onto the second, as a mouse does: press, move
-     * a little so a drag starts, move there, release.
+     * a little so a drag starts, move there, release once it has made room:
+     * above the second element for a negative offset, below for a positive.
      */
     private function drag(Browser $browser, string $from, string $to, int $down = 0): void
     {
         $find = fn (string $selector) => $browser->driver->findElement(WebDriverBy::cssSelector($selector));
         $this->toTop($browser);
+        [$dragged, $target] = [$find($from), $find($to)];
 
         $browser->driver->action()
-            ->moveToElement($find($from))
+            ->moveToElement($dragged)
             ->clickAndHold()
             ->moveByOffset(6, 6)
             ->moveByOffset(6, 6)
-            ->moveToElement($find($to), 0, $down)
+            ->moveToElement($target, 0, $down)
             ->moveByOffset(1, 1)
-            ->release()
             ->perform();
+
+        // The drag library looks under the pointer on a timer of its own: a
+        // button released before it did drops the element where it was.
+        $browser->waitUsing(5, 50, fn (): bool => $browser->driver->executeScript(
+            'const [dragged, target, down] = arguments;'
+            // A block, or the box an empty column shows.
+            .'const place = target.closest("[data-node-block]") ?? target;'
+            .'if (place.contains(dragged)) return true;'
+            .'if (!place.parentNode.contains(dragged)) return false;'
+            .'const side = down > 0 ? Node.DOCUMENT_POSITION_FOLLOWING : Node.DOCUMENT_POSITION_PRECEDING;'
+            .'return down === 0 || (place.compareDocumentPosition(dragged) & side) !== 0;',
+            [$dragged, $target, $down],
+        ), "Not dragged: {$from} onto {$to}");
+
+        $browser->driver->action()->release()->perform();
     }
 }
