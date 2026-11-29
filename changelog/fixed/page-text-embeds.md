@@ -1,1 +1,0 @@
-- A form or a block put into the text of a page ([embeds](docs/embeds.md)) is now drawn on the site and in the editor's preview, in the shipped page templates and in your own ones that print `$content`; the site showed nothing in its place.

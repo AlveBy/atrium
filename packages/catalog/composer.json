@@ -19,13 +19,13 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^13.0",
-        "alveby/atrium": "^0.2"
+        "alveby/atrium": "^0.3"
     },
     "require-dev": {
-        "alveby/atrium-brands": "^0.2",
-        "alveby/atrium-news": "^0.2",
-        "alveby/atrium-stores": "^0.2",
-        "alveby/atrium-theme": "^0.2",
+        "alveby/atrium-brands": "^0.3",
+        "alveby/atrium-news": "^0.3",
+        "alveby/atrium-stores": "^0.3",
+        "alveby/atrium-theme": "^0.3",
         "orchestra/testbench": "^11.0",
         "phpunit/phpunit": "^12.5"
     },
@@ -71,7 +71,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     },
     "minimum-stability": "dev",
