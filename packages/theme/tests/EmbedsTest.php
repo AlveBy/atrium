@@ -14,6 +14,9 @@ use Atrium\Admin\Facades\Hook;
 use Atrium\Theme\Tests\Fixtures\NoteEmbed;
 use Atrium\Theme\Tests\Fixtures\Product;
 use Atrium\Theme\Tests\Fixtures\ProductSection;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\View\ViewException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The forms and blocks an editor put into a text appear where the theme
@@ -58,6 +61,41 @@ final class EmbedsTest extends TestCase
             ->assertSee('<aside>NOTE 7</aside>', false)
             ->assertSee('<aside>NOTE 2</aside>', false)
             ->assertDontSee('data-atrium-embed', false);
+    }
+
+    /**
+     * @return array<string,array{string|null}>
+     */
+    public static function skins(): array
+    {
+        return ['the theme' => [null], 'a skin' => ['atrium']];
+    }
+
+    #[DataProvider('skins')]
+    public function test_an_embed_whose_view_fails_leaves_the_rest_of_the_page(?string $skin): void
+    {
+        Exceptions::fake();
+        config(['atrium-theme.skin' => $skin]);
+        $section = ProductSection::query()->create(['name' => 'Computers', 'code' => 'computers', 'description' => '<p>Intro</p>'.$this->note(0).$this->note(7)]);
+        Product::query()->create([
+            'section_id' => $section->id,
+            'name' => 'Laptop Pro',
+            'code' => 'laptop-pro',
+            'preview_text' => '<p>Teaser</p>'.$this->note(0),
+            'preview_text_type' => 'html',
+            'detail_text' => '<p>Before</p>'.$this->note(0).'<p>After</p>',
+            'specs' => '<ul><li>16 GB</li></ul>'.$this->note(3),
+        ]);
+
+        $this->get('/catalog/computers/laptop-pro')
+            ->assertOk()
+            ->assertSeeInOrder(['<title>', 'Laptop Pro', '<p>Before</p><p>After</p>', '<aside>NOTE 3</aside>', '</html>'], false);
+
+        $this->get('/catalog/computers')
+            ->assertOk()
+            ->assertSeeInOrder(['<title>', 'Computers', '<p>Intro</p><aside>NOTE 7</aside>', '<p>Teaser</p>', '</html>'], false);
+
+        Exceptions::assertReported(fn (ViewException $error): bool => str_contains($error->getMessage(), 'broken note'));
     }
 
     public function test_a_page_with_a_placeholder_of_a_missing_type_still_opens_and_shows_nothing(): void

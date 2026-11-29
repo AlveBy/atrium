@@ -17,7 +17,6 @@ use Atrium\Theme\Builder\LayoutRenderer;
 use Atrium\Theme\Pages as ThemePages;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
-use Illuminate\View\Factory;
 
 /**
  * The view of a page as its address shows it: the template its editor
@@ -32,7 +31,6 @@ final class PageView
         private readonly ThemePages $theme,
         private readonly LayoutRenderer $layouts,
         private readonly Embeds $embeds,
-        private readonly Factory $views,
     ) {}
 
     /**
@@ -63,12 +61,14 @@ final class PageView
             ->values()
             ->all();
 
-        // A page with sections is drawn from them, any other from its text.
+        // A page with sections is drawn from them, any other from its text,
+        // with the forms and blocks put into it already in their places: any
+        // template prints $content as it is.
         $sections = Layout::sections($page->layout);
         $text = trim((string) $page->content);
         $content = match (true) {
             $sections !== [] => $this->layouts->render($sections),
-            $text !== '' => $this->written($text),
+            $text !== '' => new HtmlString($this->embeds->render($text)),
             default => null,
         };
 
@@ -84,26 +84,5 @@ final class PageView
             'alternates' => $urls,
             'switch' => $switch,
         ]);
-    }
-
-    /**
-     * A page's text with the forms and blocks put into it in their places,
-     * so that any template prints it as it is. Drawn before the page's view,
-     * as the blocks are (see LayoutRenderer), and as one render: what a view
-     * marks @once is printed once however many of them the text holds.
-     */
-    private function written(string $text): HtmlString
-    {
-        $this->views->incrementRender();
-        $html = $this->embeds->render($text);
-
-        // An embed whose view failed made the factory start counting anew.
-        if (! $this->views->doneRendering()) {
-            $this->views->decrementRender();
-        }
-
-        $this->views->flushStateIfDoneRendering();
-
-        return new HtmlString($html);
     }
 }

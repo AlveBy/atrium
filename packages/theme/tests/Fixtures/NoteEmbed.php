@@ -11,8 +11,12 @@ namespace Atrium\Theme\Tests\Fixtures;
 
 use Atrium\Admin\Embeds\Embed;
 use Atrium\Admin\Models\AdminUser;
+use Illuminate\Support\Facades\Blade;
 
-/** An embed that draws "NOTE <id>" and needs no table. */
+/**
+ * An embed that draws "NOTE <id>" and needs no table. The item 0 has a view
+ * that fails.
+ */
 final class NoteEmbed implements Embed
 {
     public function label(): string
@@ -42,6 +46,8 @@ final class NoteEmbed implements Embed
 
     public function render(string $id): string
     {
-        return '<aside>NOTE '.$id.'</aside>';
+        return $id === '0'
+            ? Blade::render('{{ throw new \RuntimeException("broken note") }}')
+            : '<aside>NOTE '.$id.'</aside>';
     }
 }
