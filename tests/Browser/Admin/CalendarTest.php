@@ -90,6 +90,8 @@ final class CalendarTest extends AdminTestCase
                 ->assertMissing("[data-calendar-day=\"{$this->day(10)}\"] [data-event=\"{$item->id}\"]")
                 ->assertMissing('[data-calendar-error]');
 
+            // The calendar shows a move before the server has saved it.
+            $browser->waitUsing(5, 100, fn (): bool => $item->fresh()->active_from->format('Y-m-d H:i:s') === $target.' 10:30:00', 'The move was not saved.');
             $this->assertSame($target.' 10:30:00', $item->fresh()->active_from->format('Y-m-d H:i:s'));
             $this->assertSame('Opening', $item->fresh()->name);
 
@@ -112,6 +114,7 @@ final class CalendarTest extends AdminTestCase
 
             $browser->waitFor("[data-calendar-day=\"{$this->day(20)}\"] [data-event=\"{$item->id}\"]");
 
+            $browser->waitUsing(5, 100, fn (): bool => $item->fresh()->active_from->format('Y-m-d H:i:s') === $this->day(20).' 10:30:00', 'The move was not saved.');
             $this->assertSame($this->day(20).' 10:30:00', $item->fresh()->active_from->format('Y-m-d H:i:s'));
         });
     }
