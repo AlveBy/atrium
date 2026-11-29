@@ -11,7 +11,10 @@ namespace Tests\Browser\Admin;
 
 use Atrium\Blocks\Models\Block;
 use Atrium\Forms\Models\Form;
+use Atrium\Forms\Models\FormField;
+use Atrium\Forms\Models\FormSubmission;
 use Atrium\News\Models\News;
+use Atrium\Pages\Models\Page;
 use Laravel\Dusk\Browser;
 
 /**
@@ -134,5 +137,52 @@ final class EmbedsTest extends AdminTestCase
                 ->assertSee('Call +1 555 0100')
                 ->assertSourceMissing('data-atrium-embed');
         });
+    }
+
+    public function test_the_site_draws_what_is_put_into_the_text_of_a_page(): void
+    {
+        // The served app counts the submissions per minute in this cache.
+        cache()->flush();
+
+        $block = Block::query()->create(['name' => 'Phone number', 'code' => 'phone', 'content' => ['en' => 'Call +1 555 0100']]);
+        $off = Block::query()->create(['name' => 'Old offer', 'code' => 'offer', 'active' => false, 'content' => ['en' => 'Half price']]);
+        $embeds = [];
+
+        foreach (['contact' => 'Your name', 'callback' => 'Your phone'] as $code => $label) {
+            $form = Form::query()->create(['name' => ucfirst($code), 'code' => $code]);
+            FormField::query()->create(['form_id' => $form->id, 'name' => 'who', 'type' => 'text', 'label' => $label, 'required' => true, 'sort' => 10]);
+            $embeds[] = '<div data-atrium-embed="form" data-id="'.$form->id.'"></div>';
+        }
+
+        Page::query()->create(['name' => 'Contacts', 'code' => 'contacts', 'content' => '<p>Before</p>'
+            .'<div data-atrium-embed="block" data-id="'.$block->id.'"></div>'
+            .'<div data-atrium-embed="block" data-id="'.$off->id.'"></div>'
+            .implode('', $embeds).'<p>After</p>']);
+
+        $this->withEnv(['ATRIUM_FORMS_MIN_SECONDS' => '0'], function (): void {
+            $this->browse(function (Browser $browser): void {
+                $browser->visit('/contacts')
+                    ->assertSeeIn('h1', 'Contacts')
+                    ->assertSee('Call +1 555 0100')
+                    ->assertDontSee('Half price')
+                    ->assertSee('After')
+                    ->assertSourceMissing('data-atrium-embed')
+                    ->assertPresent('#form-contact')
+                    ->assertPresent('#form-callback');
+                // The script of the forms comes once for both of them.
+                $this->assertSame(1, $browser->script('return document.querySelectorAll(\'script[src*="/forms/script.js"]\').length;')[0]);
+                // Gone if the page reloads.
+                $browser->script('window.stillHere = true;');
+
+                $browser->type('#form-callback-who', '+1 555 0199')
+                    ->within('#form-callback', fn (Browser $form) => $form->press('Send')
+                        ->waitForText('Thank you! Your message has been sent.'))
+                    ->assertSeeNothingIn('#form-contact [data-atrium-sent]');
+                $this->assertTrue($browser->script('return window.stillHere === true;')[0]);
+                $browser->screenshot('embeds/page-text');
+            });
+        });
+
+        $this->assertSame('+1 555 0199', FormSubmission::query()->sole()->data[0]['value']);
     }
 }

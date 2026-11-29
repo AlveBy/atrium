@@ -28,7 +28,7 @@ The theme draws every text of a page, a section, a product and so on through the
 @embeds($page->detail_text)
 ```
 
-instead of `{!! $page->detail_text !!}`. The directive leaves text without placeholders untouched (one string search), accepts a string, `null` or an `Htmlable`, and a type that is not installed, an id that points at nothing or an embed that throws an error gives an empty string; the error is reported to the log and the rest of the page is drawn.
+instead of `{!! $page->detail_text !!}`. A template of a [page](../packages/pages/README.md) is the exception: its `$content` comes with the embeds already in place, so `{!! $content !!}` is enough. The directive leaves text without placeholders untouched (one string search), accepts a string, `null` or an `Htmlable`, and a type that is not installed, an id that points at nothing or an embed that throws an error gives an empty string; the error is reported to the log and the rest of the page is drawn.
 
 ## Registering your own type
 
