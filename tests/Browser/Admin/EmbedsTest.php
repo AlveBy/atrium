@@ -17,6 +17,7 @@ use Atrium\Forms\Models\FormField;
 use Atrium\Forms\Models\FormSubmission;
 use Atrium\News\Models\News;
 use Atrium\Pages\Models\Page;
+use Illuminate\Support\Facades\File;
 use Laravel\Dusk\Browser;
 
 /**
@@ -139,6 +140,39 @@ final class EmbedsTest extends AdminTestCase
                 ->assertSee('Call +1 555 0100')
                 ->assertSourceMissing('data-atrium-embed');
         });
+    }
+
+    public function test_a_form_whose_view_fails_leaves_the_visitor_the_rest_of_the_page(): void
+    {
+        $block = Block::query()->create(['name' => 'Phone number', 'code' => 'phone', 'content' => ['en' => 'Call +1 555 0100']]);
+        $form = Form::query()->create(['name' => 'Contact us', 'code' => 'contact']);
+        News::query()->create(['name' => 'Spring', 'code' => 'spring', 'active' => true, 'sort' => 500, 'detail_text' => '<p>Before</p>'
+            .'<div data-atrium-embed="form" data-id="'.$form->id.'"></div>'
+            .'<div data-atrium-embed="block" data-id="'.$block->id.'"></div>'
+            .'<p>After</p>']);
+
+        // The site's own view of the forms, with a mistake in it.
+        $views = resource_path('views/vendor/atrium-forms');
+        $this->assertDirectoryDoesNotExist($views, 'The test would delete the views published here.');
+        File::ensureDirectoryExists($views.'/components');
+        File::put($views.'/components/form.blade.php', "{{ throw new \\RuntimeException('A mistake in the view of the forms') }}");
+
+        try {
+            $this->browse(function (Browser $browser): void {
+                $browser->visit('/news/spring')
+                    ->assertTitleContains('Spring')
+                    ->assertSeeIn('h1', 'Spring')
+                    ->assertSee('Before')
+                    ->assertSee('Call +1 555 0100')
+                    ->assertSee('After')
+                    ->assertMissing('#form-contact')
+                    ->assertSourceMissing('data-atrium-embed')
+                    ->assertPresent('footer')
+                    ->screenshot('embeds/failing-view');
+            });
+        } finally {
+            File::deleteDirectory($views);
+        }
     }
 
     public function test_the_site_draws_what_is_put_into_the_text_of_a_page(): void

@@ -133,13 +133,14 @@ final class EmbedsTest extends TestCase
 
         $this->aPage('<p>Before</p>'.$this->note('1').$this->note('broken').$this->note('2').'<p>After</p>');
 
-        $this->get('/about')
+        $response = $this->get('/about')
             ->assertOk()
             ->assertSee('<h1>About us</h1>', false)
             ->assertSee('<title>About us | Demo site</title>', false)
             ->assertSeeInOrder(['<p>Before</p>', 'NOTE 1', 'NOTE 2', '<p>After</p>', '</html>'], false)
             ->assertDontSee('NOTE broken');
 
+        $this->assertSame(1, substr_count((string) $response->getContent(), '<style>.note {}</style>'));
         Exceptions::assertReported(fn (ViewException $error): bool => str_contains($error->getMessage(), 'broken note'));
     }
 

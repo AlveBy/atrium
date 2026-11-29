@@ -1,0 +1,1 @@
+- A form or block whose view fails inside the text of a news item, a product or another record no longer takes the whole page down with it: it is left out, the error goes to the log and the rest of the page is shown, with the script of the forms still loaded once ([embeds](docs/embeds.md)).
