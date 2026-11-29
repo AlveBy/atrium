@@ -34,19 +34,37 @@ final class CalendarTest extends AdminTestCase
     }
 
     /**
-     * A drag a person makes: a press, a few moves, a release.
+     * A drag a person makes: a press, a few moves, and a release once the
+     * news is in the day the drag aims at. With $moves false it must not be
+     * picked up at all.
      */
-    private function drag(Browser $browser, string $event, string $to): void
+    private function drag(Browser $browser, string $event, string $to, bool $moves = true): void
     {
-        $actions = $browser->driver->action();
-        $actions->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector($event)))
+        $find = fn (string $selector) => $browser->driver->findElement(WebDriverBy::cssSelector($selector));
+        [$dragged, $target] = [$find($event), $find($to)];
+
+        $browser->driver->action()
+            ->moveToElement($dragged)
             ->clickAndHold()
             ->moveByOffset(8, 8)
             ->moveByOffset(8, 8)
-            ->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector($to)), 10, 20)
+            ->moveToElement($target, 10, 20)
             ->moveByOffset(2, 2)
-            ->release()
             ->perform();
+
+        if ($moves) {
+            // The drag library looks under the pointer on a timer of its own: a
+            // button released before it did drops the news where it was.
+            $browser->waitUsing(5, 50, fn (): bool => $browser->driver->executeScript(
+                'const [dragged, target] = arguments; return target.contains(dragged);',
+                [$dragged, $target],
+            ), "Not dragged: {$event} onto {$to}");
+        } else {
+            // News that is picked up has a copy of itself under the pointer.
+            $this->assertCount(1, $browser->driver->findElements(WebDriverBy::cssSelector($event)));
+        }
+
+        $browser->driver->action()->release()->perform();
     }
 
     public function test_news_dragged_to_another_day_is_saved_there_with_its_time(): void
@@ -153,10 +171,9 @@ final class CalendarTest extends AdminTestCase
                 ->waitFor("[data-event=\"{$item->id}\"]")
                 ->assertMissing('[data-day-add]');
 
-            $this->drag($browser, "[data-event=\"{$item->id}\"]", "[data-day=\"{$target}\"]");
+            $this->drag($browser, "[data-event=\"{$item->id}\"]", "[data-day=\"{$target}\"]", moves: false);
 
-            $browser->pause(500)
-                ->assertPresent("[data-calendar-day=\"{$this->day(10)}\"] [data-event=\"{$item->id}\"]")
+            $browser->assertPresent("[data-calendar-day=\"{$this->day(10)}\"] [data-event=\"{$item->id}\"]")
                 ->assertMissing("[data-calendar-day=\"{$target}\"] [data-event=\"{$item->id}\"]")
                 ->visit('/admin/news?view=calendar&mode=list')
                 ->waitFor("[data-event=\"{$item->id}\"]")
