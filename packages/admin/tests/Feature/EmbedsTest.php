@@ -95,15 +95,6 @@ final class EmbedsTest extends TestCase
         $this->assertSame('', $this->embeds()->render(''));
     }
 
-    public function test_a_text_without_placeholders_leaves_the_views_as_they_are(): void
-    {
-        View::startSection('title', 'Kept');
-
-        $this->embeds()->render('<p>Plain text</p>');
-
-        $this->assertSame('Kept', View::yieldContent('title'));
-    }
-
     public function test_html_that_is_htmlable_is_taken_too(): void
     {
         $post = $this->makePost('Hello');
@@ -255,6 +246,15 @@ final class EmbedsTest extends TestCase
         Exceptions::assertReported(fn (ViewException $error): bool => str_contains($error->getMessage(), 'broken view'));
         // The next text starts afresh.
         $this->assertSame('<style>.view {}</style><aside>VIEW 3</aside>', $this->embeds()->render($this->placeholder('view', 3)));
+    }
+
+    public function test_a_text_without_placeholders_leaves_the_views_as_they_are(): void
+    {
+        View::startSection('title', 'Kept');
+
+        $this->embeds()->render('<p>Plain text</p>');
+
+        $this->assertSame('Kept', View::yieldContent('title'));
     }
 
     public function test_an_error_that_gets_out_leaves_no_render_open(): void
