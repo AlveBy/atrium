@@ -3,20 +3,29 @@
  * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
  */
 
-/* A page made of blocks: sections, each a grid of twelve columns. */
+/*
+ * A page made of blocks: sections, each a grid of twelve columns.
+ *
+ * Screen widths: a desktop is wider than 64rem, a tablet up to 64rem, a phone
+ * up to 40rem. The classes of a narrower screen come later, so they win over
+ * those of the wider ones; a node is hidden screen by screen.
+ */
 .content:has(> .atrium-layout) { max-width: none; }
+.atrium-layout { display: flex; flex-direction: column; }
 .b-section { padding: 1.5rem 0; }
-.b-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; max-width: 72rem; margin: 0 auto; }
+/* The gap between columns is capped: eleven of them never push a narrow screen sideways. */
+.b-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem min(1.5rem, 5%); max-width: 72rem; margin: 0 auto; }
 .b-width-narrow .b-inner { max-width: 46rem; }
 .b-width-full .b-inner { max-width: none; }
 .b-tone-tinted { background: var(--surface); padding-inline: 1.25rem; border-radius: .6rem; }
 .main-builder .b-section { padding-inline: 1.25rem; }
 .main-builder .b-tone-tinted { border-radius: 0; }
-.b-column { min-width: 0; }
-.b-column > * + * { margin-top: 1.25rem; }
+.b-column { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
 .b-block .content { max-width: none; }
 .b-block .content > :first-child { margin-top: 0; }
 .b-block .content > :last-child { margin-bottom: 0; }
+/* The place a node was given among its neighbours; the same for all of them when none was. */
+.b-section, .b-column, .b-block { order: var(--b-order, 0); }
 .b-span-1 { grid-column: span 1; }
 .b-span-2 { grid-column: span 2; }
 .b-span-3 { grid-column: span 3; }
@@ -29,4 +38,83 @@
 .b-span-10 { grid-column: span 10; }
 .b-span-11 { grid-column: span 11; }
 .b-span-12 { grid-column: span 12; }
-@media (max-width: 40rem) { .b-column { grid-column: 1 / -1; } }
+.b-section.b-pad-none { padding-block: 0; }
+.b-section.b-pad-small { padding-block: .75rem; }
+.b-section.b-pad-medium { padding-block: 1.5rem; }
+.b-section.b-pad-large { padding-block: 3rem; }
+.b-section.b-gap-none > .b-inner { gap: 0; }
+.b-section.b-gap-small > .b-inner { gap: .75rem min(.75rem, 5%); }
+.b-section.b-gap-medium > .b-inner { gap: 1.5rem min(1.5rem, 5%); }
+.b-section.b-gap-large > .b-inner { gap: 3rem min(3rem, 5%); }
+.b-column.b-gap-none { gap: 0; }
+.b-column.b-gap-small { gap: .5rem; }
+.b-column.b-gap-medium { gap: 1.25rem; }
+.b-column.b-gap-large { gap: 2.5rem; }
+@media (max-width: 64rem) {
+    .b-section, .b-column, .b-block { order: var(--b-order-tablet, 0); }
+    .b-tablet-span-1 { grid-column: span 1; }
+    .b-tablet-span-2 { grid-column: span 2; }
+    .b-tablet-span-3 { grid-column: span 3; }
+    .b-tablet-span-4 { grid-column: span 4; }
+    .b-tablet-span-5 { grid-column: span 5; }
+    .b-tablet-span-6 { grid-column: span 6; }
+    .b-tablet-span-7 { grid-column: span 7; }
+    .b-tablet-span-8 { grid-column: span 8; }
+    .b-tablet-span-9 { grid-column: span 9; }
+    .b-tablet-span-10 { grid-column: span 10; }
+    .b-tablet-span-11 { grid-column: span 11; }
+    .b-tablet-span-12 { grid-column: span 12; }
+    .b-section.b-tablet-pad-none { padding-block: 0; }
+    .b-section.b-tablet-pad-small { padding-block: .75rem; }
+    .b-section.b-tablet-pad-medium { padding-block: 1.5rem; }
+    .b-section.b-tablet-pad-large { padding-block: 3rem; }
+    .b-section.b-tablet-gap-none > .b-inner { gap: 0; }
+    .b-section.b-tablet-gap-small > .b-inner { gap: .75rem min(.75rem, 5%); }
+    .b-section.b-tablet-gap-medium > .b-inner { gap: 1.5rem min(1.5rem, 5%); }
+    .b-section.b-tablet-gap-large > .b-inner { gap: 3rem min(3rem, 5%); }
+    .b-column.b-tablet-gap-none { gap: 0; }
+    .b-column.b-tablet-gap-small { gap: .5rem; }
+    .b-column.b-tablet-gap-medium { gap: 1.25rem; }
+    .b-column.b-tablet-gap-large { gap: 2.5rem; }
+}
+@media (max-width: 40rem) {
+    .b-section, .b-column, .b-block { order: var(--b-order-phone, 0); }
+    /* On a phone the columns stand one under another, unless a column says otherwise. */
+    .b-column { grid-column: 1 / -1; }
+    .b-phone-span-1 { grid-column: span 1; }
+    .b-phone-span-2 { grid-column: span 2; }
+    .b-phone-span-3 { grid-column: span 3; }
+    .b-phone-span-4 { grid-column: span 4; }
+    .b-phone-span-5 { grid-column: span 5; }
+    .b-phone-span-6 { grid-column: span 6; }
+    .b-phone-span-7 { grid-column: span 7; }
+    .b-phone-span-8 { grid-column: span 8; }
+    .b-phone-span-9 { grid-column: span 9; }
+    .b-phone-span-10 { grid-column: span 10; }
+    .b-phone-span-11 { grid-column: span 11; }
+    .b-phone-span-12 { grid-column: span 12; }
+    .b-section.b-phone-pad-none { padding-block: 0; }
+    .b-section.b-phone-pad-small { padding-block: .75rem; }
+    .b-section.b-phone-pad-medium { padding-block: 1.5rem; }
+    .b-section.b-phone-pad-large { padding-block: 3rem; }
+    .b-section.b-phone-gap-none > .b-inner { gap: 0; }
+    .b-section.b-phone-gap-small > .b-inner { gap: .75rem min(.75rem, 5%); }
+    .b-section.b-phone-gap-medium > .b-inner { gap: 1.5rem min(1.5rem, 5%); }
+    .b-section.b-phone-gap-large > .b-inner { gap: 3rem min(3rem, 5%); }
+    .b-column.b-phone-gap-none { gap: 0; }
+    .b-column.b-phone-gap-small { gap: .5rem; }
+    .b-column.b-phone-gap-medium { gap: 1.25rem; }
+    .b-column.b-phone-gap-large { gap: 2.5rem; }
+}
+/* Last, and !important: a hidden node stays hidden whatever its block's styles say. */
+@media not all and (max-width: 64rem) {
+    .b-desktop-hidden { display: none !important; }
+}
+@media (max-width: 64rem) {
+    @media not all and (max-width: 40rem) {
+        .b-tablet-hidden { display: none !important; }
+    }
+}
+@media (max-width: 40rem) {
+    .b-phone-hidden { display: none !important; }
+}

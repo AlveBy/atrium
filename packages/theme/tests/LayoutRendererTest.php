@@ -11,6 +11,7 @@ namespace Atrium\Theme\Tests;
 
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Builder\BlockTypes;
+use Atrium\Admin\Builder\Layout;
 use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Models\Language;
 use Atrium\Admin\Support\ContentLanguages;
@@ -168,6 +169,64 @@ final class LayoutRendererTest extends TestCase
         $html = $this->render([['id' => 's1', 'columns' => [['id' => 'c1', 'settings' => $settings, 'blocks' => []]]]]);
 
         $this->assertStringContainsString('<div class="b-column b-span-'.$span.'" data-column-id="c1">', $html);
+    }
+
+    public function test_each_node_is_set_up_for_the_screens_as_it_says(): void
+    {
+        $this->type('probe', new ProbeBlock);
+        // Every node says everything; each takes only what is its to set.
+        $screens = ['phone' => ['visibility' => 'hidden', 'padding' => 'small', 'gap' => 'none', 'span' => 6]];
+
+        $html = $this->render([['id' => 's1', 'screens' => $screens, 'columns' => [
+            ['id' => 'c1', 'settings' => ['span' => 4], 'screens' => $screens, 'blocks' => [$this->block('a', 'probe') + ['screens' => $screens]]],
+        ]]]);
+
+        $this->assertStringContainsString('<section class="b-section b-width-default b-tone-plain b-phone-hidden b-phone-pad-small b-phone-gap-none" data-section-id="s1">', $html);
+        $this->assertStringContainsString('<div class="b-column b-span-4 b-phone-hidden b-phone-span-6 b-phone-gap-none" data-column-id="c1">', $html);
+        $this->assertStringContainsString('<div class="b-block b-type-probe b-phone-hidden" data-block-id="a">', $html);
+    }
+
+    public function test_moved_nodes_carry_their_places_among_their_neighbours(): void
+    {
+        Exceptions::fake();
+        $this->type('probe', new ProbeBlock);
+        $last = ['screens' => ['phone' => ['order' => 1]]];
+        $place = static fn (int $wide, int $phone): string => 'style="--b-order:'.$wide.';--b-order-tablet:'.$wide.';--b-order-phone:'.$phone.'"';
+
+        $html = $this->render([
+            ['id' => 's1', 'columns' => []],
+            ['id' => 's2', 'columns' => [
+                ['id' => 'c1', 'blocks' => []],
+                // A block that cannot be drawn still counts as a neighbour.
+                ['id' => 'c2', 'blocks' => [$this->block('a', 'probe'), $this->block('b', 'gone'), $this->block('c', 'probe') + $last]],
+            ]] + $last,
+        ]);
+
+        $this->assertStringContainsString('data-section-id="s1" '.$place(1, 2).'>', $html);
+        $this->assertStringContainsString('data-section-id="s2" '.$place(2, 1).'>', $html);
+        $this->assertStringContainsString('data-column-id="c1">', $html);
+        $this->assertStringContainsString('data-block-id="a" '.$place(1, 2).'>', $html);
+        $this->assertStringContainsString('data-block-id="c" '.$place(3, 1).'>', $html);
+    }
+
+    public function test_the_grid_styles_know_every_class_a_screen_may_give(): void
+    {
+        $css = $this->gridCss();
+
+        foreach (Layout::SCREENS as $screen) {
+            $prefix = $screen === 'desktop' ? 'b-' : "b-{$screen}-";
+            $this->assertStringContainsString(".b-{$screen}-hidden { display: none !important; }", $css);
+
+            foreach (Layout::SPACES as $space) {
+                $this->assertStringContainsString(".b-section.{$prefix}pad-{$space} {", $css);
+                $this->assertStringContainsString(".b-section.{$prefix}gap-{$space} > .b-inner {", $css);
+                $this->assertStringContainsString(".b-column.{$prefix}gap-{$space} {", $css);
+            }
+
+            foreach (range(1, Layout::MAX_COLUMNS) as $span) {
+                $this->assertStringContainsString(".{$prefix}span-{$span} { grid-column: span {$span}; }", $css);
+            }
+        }
     }
 
     public function test_identifiers_that_are_not_text_are_left_empty(): void
