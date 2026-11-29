@@ -93,6 +93,8 @@ final class KanbanTest extends AdminTestCase
                 ->assertSeeIn('[data-kanban-column="published"] [data-column-count]', 'Cards: 1')
                 ->assertMissing('[data-kanban-error]');
 
+            // The board shows a move before the server has saved it.
+            $browser->waitUsing(5, 100, fn (): bool => $anna->fresh()->status->value === 'published', 'The move was not saved.');
             $this->assertSame('published', $anna->fresh()->status->value);
             $this->assertSame('new', $boris->fresh()->status->value);
 
@@ -113,6 +115,7 @@ final class KanbanTest extends AdminTestCase
                 ->select("[data-card=\"{$anna->id}\"] [data-move-to]", 'rejected')
                 ->waitFor("[data-kanban-column=\"rejected\"] [data-card=\"{$anna->id}\"]");
 
+            $browser->waitUsing(5, 100, fn (): bool => $anna->fresh()->status->value === 'rejected', 'The move was not saved.');
             $this->assertSame('rejected', $anna->fresh()->status->value);
         });
     }
