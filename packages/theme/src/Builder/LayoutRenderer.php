@@ -21,8 +21,8 @@ use Throwable;
 
 /**
  * Draws a page's tree (Atrium\Admin\Builder\Layout) on the server: sections,
- * columns and blocks, with the styles and scripts of the block types the page
- * uses and of no others. A block of an unknown type, and one that fails, is
+ * columns and blocks, set up for each screen width (ScreenRules), with the
+ * styles and scripts of the block types the page uses and of no others. A block of an unknown type, and one that fails, is
  * left out and told to the log; the rest of the page is drawn.
  *
  * Call it before the page's view is rendered, as the controller of the pages
@@ -58,25 +58,35 @@ final class LayoutRenderer
 
         try {
             $drawn = [];
+            $sectionRules = ScreenRules::of($sections, ['padding', 'gap']);
 
-            foreach ($sections as $section) {
+            foreach ($sections as $s => $section) {
                 $columns = [];
+                $nodes = Layout::nodes($section['columns'] ?? null);
+                $columnRules = ScreenRules::of($nodes, ['span', 'gap']);
 
-                foreach (Layout::nodes($section['columns'] ?? null) as $column) {
+                foreach ($nodes as $c => $column) {
                     $blocks = [];
+                    $inside = Layout::nodes($column['blocks'] ?? null);
+                    // A block that is left out keeps its place in the count.
+                    $blockRules = ScreenRules::of($inside);
 
-                    foreach (Layout::nodes($column['blocks'] ?? null) as $block) {
-                        $blocks[] = $this->block($block, $assets, $unknown);
+                    foreach ($inside as $b => $block) {
+                        $one = $this->block($block, $assets, $unknown);
+
+                        if ($one !== null) {
+                            $blocks[] = $one + $blockRules[$b];
+                        }
                     }
 
-                    $columns[] = [
+                    $columns[] = $columnRules[$c] + [
                         'id' => $this->id($column),
                         'span' => $this->span($column),
-                        'blocks' => array_filter($blocks),
+                        'blocks' => $blocks,
                     ];
                 }
 
-                $drawn[] = [
+                $drawn[] = $sectionRules[$s] + [
                     'id' => $this->id($section),
                     'width' => $this->choice($section, 'width', Layout::WIDTHS, 'default'),
                     'tone' => $this->choice($section, 'tone', Layout::TONES, 'plain'),
