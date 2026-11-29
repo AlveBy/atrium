@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'Sayfa adresinin son kısmı. Aynı üst sayfanın altındaki sayfaların adresleri farklı olmalıdır.',
-        'layout' => 'Bölümleri olan sayfa metinden değil, bölümlerden gösterilir. Metni yeniden göstermek için tüm bölümleri silin.',
+        'layout' => 'Bölümleri olan sayfa metinden değil, bölümlerden gösterilir. Metni yeniden göstermek için tüm bölümleri silin. Açılış sayfası şablonu kendi başlığıyla gelir: bunun için “Tam genişlik, başlıksız” sayfa şablonunu seçin.',
         'old_addresses' => 'Ziyaretçiler ve arama motorları bu adreslerden bu sayfaya yönlendirilir. Yayındaki bir sayfanın adresi değişince eskisi buraya kendiliğinden eklenir.',
         'menu_places' => 'Ziyaretçilerin bu sayfaya bağlantı bulacağı yer. Sayfayla birlikte kaydedilir.',
     ],

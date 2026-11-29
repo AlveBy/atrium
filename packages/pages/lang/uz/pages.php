@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'Sahifa manzilining oxirgi qismi. Bitta ota sahifa ichidagi sahifalarning manzillari har xil bo\'lishi kerak.',
-        'layout' => 'Seksiyalari bor sahifa matn oʻrniga ulardan koʻrsatiladi. Matnni yana koʻrsatish uchun barcha seksiyalarni oʻchiring.',
+        'layout' => 'Seksiyalari bor sahifa matn oʻrniga ulardan koʻrsatiladi. Matnni yana koʻrsatish uchun barcha seksiyalarni oʻchiring. Lending andozasining oʻz sarlavhasi bor: u uchun “To\'liq kenglikda, sarlavhasiz” sahifa andozasini tanlang.',
         'old_addresses' => 'Tashrif buyuruvchilar va qidiruv tizimlari shu manzillardan ushbu sahifaga yo‘naltiriladi. E’lon qilingan sahifaning manzili o‘zgarsa, eskisi bu yerga o‘zi qo‘shiladi.',
         'menu_places' => 'Tashrif buyuruvchilar bu sahifaga havolani qayerdan topadi. Sahifa bilan birga saqlanadi.',
     ],

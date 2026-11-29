@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'Ostatnia część adresu strony. Strony w obrębie jednej strony nadrzędnej muszą mieć różne adresy.',
-        'layout' => 'Strona z sekcjami jest wyświetlana z nich, a nie z tekstu. Usuń wszystkie sekcje, aby znów wyświetlać tekst.',
+        'layout' => 'Strona z sekcjami jest wyświetlana z nich, a nie z tekstu. Usuń wszystkie sekcje, aby znów wyświetlać tekst. Szablon strony docelowej ma własny nagłówek: wybierz dla niego szablon strony „Pełna szerokość, bez nagłówka”.',
         'old_addresses' => 'Z tych adresów odwiedzający i wyszukiwarki trafiają na tę stronę. Gdy opublikowana strona dostaje nowy adres, stary dopisuje się tutaj sam.',
         'menu_places' => 'Gdzie odwiedzający znajdą link do tej strony. Zapisywane razem ze stroną.',
     ],

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Atrium\Theme;
 
 use Atrium\Admin\Builder\BlockTypes;
+use Atrium\Admin\Builder\LandingTemplates;
 use Atrium\Admin\Cache\RecordCache;
 use Atrium\Admin\Contracts\Sitemapable;
 use Atrium\Admin\Hooks\Hooks;
@@ -63,6 +64,12 @@ final class ThemeServiceProvider extends ServiceProvider
         // The block types of the site builder that need no other module.
         foreach ([10 => ['text', TextBlock::class], 20 => ['picture', PictureBlock::class], 30 => ['gallery', GalleryBlock::class], 40 => ['button', ButtonBlock::class], 50 => ['map', MapBlock::class]] as $priority => [$key, $class]) {
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, new $class, $priority);
+        }
+
+        // The ready pages an editor starts an empty page from. One with a
+        // block of a module that is not installed (the form) is not offered.
+        foreach ([10 => 'product', 20 => 'event', 30 => 'business', 40 => 'lead'] as $priority => $key) {
+            $this->app->make(Hooks::class)->register(LandingTemplates::REGISTRY, $key, require __DIR__."/../resources/landing/{$key}.php", $priority);
         }
 
         View::composer(['atrium-theme::layout', 'atrium-theme::home', 'atrium-theme::list', 'atrium-theme::page', 'atrium-theme::skins.*'], function (\Illuminate\View\View $view): void {

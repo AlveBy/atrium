@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'Der letzte Teil der Seitenadresse. Seiten unter derselben übergeordneten Seite brauchen verschiedene.',
-        'layout' => 'Eine Seite mit Abschnitten wird aus ihnen angezeigt, nicht aus dem Text. Löschen Sie alle Abschnitte, um wieder den Text anzuzeigen.',
+        'layout' => 'Eine Seite mit Abschnitten wird aus ihnen angezeigt, nicht aus dem Text. Löschen Sie alle Abschnitte, um wieder den Text anzuzeigen. Eine Landingpage-Vorlage bringt ihre eigene Überschrift mit: Wählen Sie dafür die Seitenvorlage „Volle Breite, ohne Überschrift“.',
         'old_addresses' => 'Von diesen Adressen werden Besucher und Suchmaschinen auf diese Seite geleitet. Erhält eine veröffentlichte Seite eine neue Adresse, wird die alte hier von selbst ergänzt.',
         'menu_places' => 'Wo Besucher einen Link auf diese Seite finden. Wird zusammen mit der Seite gespeichert.',
     ],

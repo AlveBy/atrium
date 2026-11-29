@@ -579,6 +579,7 @@ How it works:
 - **Block types are a registry** (`atrium.site.blocks`). Each type has its settings (the same `Field` classes as a form), its Blade view, its styles and scripts, and a preview.
   - Built-in types: text, picture, gallery, button, columns, a reusable block from #104, a form, a menu, a map.
   - Three types bring the builder's entities to the site without code: a **list** (an entity, a filter, a sort, a page size, a card template), a **card** (the public page of a record) and a **filter** (the facets of custom fields).
+- **Landing templates are a registry** too (`atrium.site.landing_templates`): ready trees of blocks that an empty page starts from, copied into the page. **Built**: [the guide](site-builder.md#landing-templates).
 - **The editor** has:
   - drag and drop of blocks;
   - settings beside the page;

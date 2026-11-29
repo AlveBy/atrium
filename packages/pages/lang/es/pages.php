@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'La última parte de la dirección de la página. Las páginas bajo el mismo padre necesitan direcciones distintas.',
-        'layout' => 'Una página con secciones se muestra a partir de ellas y no del texto. Elimine todas las secciones para volver a mostrar el texto.',
+        'layout' => 'Una página con secciones se muestra a partir de ellas y no del texto. Elimine todas las secciones para volver a mostrar el texto. Una plantilla de aterrizaje trae su propio título: elija para ella la plantilla de página «Ancho completo, sin título».',
         'old_addresses' => 'Desde estas direcciones se envía a los visitantes y buscadores a esta página. Cuando una página publicada cambia de dirección, la antigua se añade aquí sola.',
         'menu_places' => 'Dónde encontrarán los visitantes un enlace a esta página. Se guarda junto con la página.',
     ],

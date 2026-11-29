@@ -35,7 +35,7 @@ return [
     ],
     'hints' => [
         'code' => 'The last part of the page address. Pages under one parent need different ones.',
-        'layout' => 'A page with sections is shown from them instead of the text. Delete every section to show the text again.',
+        'layout' => 'A page with sections is shown from them instead of the text. Delete every section to show the text again. A landing template brings its own heading: pick the page template “Full width, no heading” for it.',
         'old_addresses' => 'Visitors and search engines are sent from these addresses to this page. When a published page gets a new address, the old one is added here by itself.',
         'menu_places' => 'Where visitors find a link to this page. Saved together with the page.',
     ],
