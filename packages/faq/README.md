@@ -34,6 +34,8 @@ A question opens its answer on a click (`<details>`). Each page puts the FAQPage
 
 Only active questions of active categories are shown, by sort; a question appears in a language when both the question and the answer are written in it.
 
+An answer may hold [forms and blocks](../../docs/embeds.md): the pages and the component draw them. The structured data has the written text of the answer without them, and leaves out a question answered by a form or a block alone.
+
 To move the pages, list the categories in `config/atrium.php` → `public_urls` yourself (the site's rule wins over the module's); `false` leaves the FAQ without pages:
 
 ```php
@@ -60,7 +62,7 @@ php artisan vendor:publish --tag=atrium-faq-views
 php artisan vendor:publish --tag=atrium-faq-lang
 ```
 
-The views land in `resources/views/vendor/atrium-faq`: `index` (the FAQ page), `category`, `partials/questions` and `components/questions`. The admin labels are in 15 languages; English and Russian are written by hand, the others are machine translations.
+The views land in `resources/views/vendor/atrium-faq`: `index` (the FAQ page), `category`, `partials/questions` and `components/questions`. A view of your own prints an answer with `@embeds($question->translated('answer'))`. The admin labels are in 15 languages; English and Russian are written by hand, the others are machine translations.
 
 ## Tests
 

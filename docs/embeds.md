@@ -81,3 +81,4 @@ The picker is served at `GET /admin/embeds/{type}?q=…` (and `?ids=1,2` for the
 - The placeholder is plain HTML, so it survives export, import, the API and a Bitrix or WordPress migration like any other text. The editor stores it as `<div data-atrium-embed="form" data-id="3"></div>`; spelling with single quotes or another case is read too.
 - Texts are cached with the placeholder in them, not with the form: a form always carries a fresh CSRF and spam-protection token.
 - `Embeds::render()` is the one entry point; call it from PHP when you build HTML yourself.
+- `Embeds::strip()` takes the placeholders out and draws nothing, for a reader that cannot use a form or a block. The [FAQ](../packages/faq/README.md) does so for its structured data.
