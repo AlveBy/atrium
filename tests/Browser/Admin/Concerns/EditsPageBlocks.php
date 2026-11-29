@@ -98,6 +98,29 @@ trait EditsPageBlocks
         return $browser->script('return [...document.querySelectorAll(\'[dusk="layout-list-'.$section.'-'.$column.'"] > [data-node-block]\')].map((block) => block.dataset.nodeBlock);')[0];
     }
 
+    /**
+     * Clicks a part of the page in the preview with the pointer. The frame may
+     * be scaled down, which the driver's own click inside a frame leaves out.
+     */
+    private function clickInPreview(Browser $browser, string $selector): void
+    {
+        $this->toTop($browser);
+
+        [$right, $down] = $browser->script(
+            'const frame = document.querySelector(\'[dusk="builder-frame"]\');'
+            .'const outer = frame.getBoundingClientRect(), scale = outer.width / frame.offsetWidth;'
+            .'const node = frame.contentDocument.querySelector('.json_encode($selector).').getBoundingClientRect();'
+            // The pointer is placed from the middle of the part of the frame that is in the window.
+            .'return [Math.round((node.x + node.width / 2) * scale - outer.width / 2),'
+            .'Math.round(outer.top + (node.y + node.height / 2) * scale - (Math.max(outer.top, 0) + Math.min(outer.bottom, innerHeight)) / 2)];'
+        )[0];
+
+        $browser->driver->action()
+            ->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="builder-frame"]')), $right, $down)
+            ->click()
+            ->perform();
+    }
+
     /** The editor's buttons are at its top, under the panel's sticky header once scrolled. */
     private function toTop(Browser $browser): void
     {
