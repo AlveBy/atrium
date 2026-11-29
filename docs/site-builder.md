@@ -8,7 +8,7 @@ An existing site gets the new column with `php artisan migrate`. Pages without b
 
 ## What an editor does
 
-A saved page has **Sections and blocks** under the text, with a line saying what the page holds and the button **Open the page editor**. The editor needs the right to change the page (`pages.update`). While a page is being created, the same blocks are put together right on the form, without a preview.
+A saved page has **Sections and blocks** under the text, with a line saying what the page holds and the button **Open the page editor**. The editor needs the right to change the page (`pages.update`). While a page is being created, the same blocks are put together right on the form, without a preview. An empty page may [start from a landing template](#landing-templates).
 
 The editor has three parts: the blocks there are and the **page structure** on the left, the **preview** in the middle, the **settings** of what is selected on the right (on a narrower screen, under the structure).
 
@@ -63,6 +63,89 @@ The form of a page keeps saving every other field, the **Active** switch too, an
 A page with at least one section is shown from its blocks; the **Text** field is kept but not shown. Delete every section and the text is shown again. On a phone the columns stand one under another, unless [set up otherwise](#desktop-tablet-and-phone).
 
 With several content languages the language switch also switches the texts of the blocks. A text that is not written in a language is shown in the default one.
+
+## Landing templates
+
+A landing template is a ready page: take one, change the texts and the pictures, publish.
+
+While a page has no sections, **Start the page** stands above the blocks, in the page editor and on the form of a new page. It offers **Empty** and the templates, each with a picture, a name and a line about it.
+
+| Template | What is on the page | Comes with |
+|---|---|---|
+| **Product or service** | A heading with a picture and a button, three benefits, how it works, a closing button | theme |
+| **Event** | Date and place, the programme, three speakers, a map and a button to register | theme |
+| **Business card** | Who you are, buttons to call and to write, services, examples of work, opening hours and a map | theme |
+| **Request form** | An offer beside a form and what happens next | theme, with `alveby/atrium-forms` |
+
+- Choosing a template **copies** it into the page. The copy is the page's own: edit, reorder and delete as in any page. A later change of the template, for example by an update, changes no page.
+- In the page editor the copy is saved as the page's [draft](#draft-publishing-and-earlier-versions) at once: the site does not change until you publish. On the form of a new page it is saved with the page, so the page is on the site after **Create** when **Active** is on.
+- **Empty** hides the choice: add sections yourself. A page without sections offers it again the next time it is opened.
+- The texts are written in every [content language](#the-data-format) of the site that the template has them in; the others show the default language. The templates of the theme have the 15 languages of the admin.
+- The pictures are drawings of the project, free to keep. They are copied to the uploads disk (the folder `landing`), so your page does not depend on the package. Replace them in the settings of their blocks.
+- Replace the sample address of the buttons (`hello@example.com`, `+1 555 0100`), the contacts in the texts and the point of the map with your own.
+- **Request form**: choose your [form](forms.md) in the **Form** block. A draft may stay without it; publishing, or saving the form of a new page, asks for it.
+- A template brings its own main heading. Pick the page template **Full width, no heading** so that the page does not show its name above it.
+
+Choosing a template needs a role that may change something, as uploading a file does.
+
+### Adding your own template
+
+A template is data: the [tree](#the-data-format) without ids, a name and a picture. A module or the application registers it when it boots:
+
+```php
+use Atrium\Admin\Builder\LandingTemplate;
+use Atrium\Admin\Builder\LandingTemplates;
+use Atrium\Admin\Hooks\Hooks;
+
+$this->app->make(Hooks::class)->register(LandingTemplates::REGISTRY, 'course', new LandingTemplate(
+    name: 'acme-course::templates.course.name',
+    picture: __DIR__.'/../resources/templates/course.svg',
+    sections: [
+        [
+            'settings' => ['width' => 'default', 'tone' => 'tinted'],
+            'columns' => [
+                [
+                    'settings' => ['span' => 6],
+                    'screens' => ['tablet' => ['span' => 12]],
+                    'blocks' => [
+                        ['type' => 'text', 'settings' => ['html' => 'acme-course::templates.course.hero']],
+                    ],
+                ],
+                [
+                    'settings' => ['span' => 6],
+                    'screens' => ['tablet' => ['span' => 12]],
+                    'blocks' => [
+                        ['type' => 'picture', 'settings' => [
+                            'image' => 'picture:teacher',
+                            'alt' => 'acme-course::templates.course.teacher_alt',
+                        ]],
+                    ],
+                ],
+            ],
+        ],
+    ],
+    description: 'acme-course::templates.course.description',
+    files: ['picture:teacher' => __DIR__.'/../resources/templates/teacher.svg'],
+), 50);
+```
+
+There is nothing to migrate or configure.
+
+| Argument | What it holds |
+|---|---|
+| `name` | The name on the card: a translation key, or the text itself |
+| `picture` | The file of the card's picture, 4:3. It is put into the editor's page as it is, so keep it small |
+| `sections` | The sections of the [tree](#the-data-format), without `id`: `settings`, `screens`, `columns` and their `blocks` |
+| `description` | A line under the name, optional |
+| `files` | Pictures of the page: name ⇒ file. A setting of a block that holds the name (also inside a list, as in a gallery) gets the address of the copy. Give a name that no other value of the template can have |
+
+- **Texts.** A [translatable](#registering-your-own-block-type) setting takes a translation key (or the text itself): the copy writes it in every content language that has the line, the default language always. A map `['en' => …, 'de' => …]` is taken as it is. Other settings are copied unchanged.
+- **Values** have the shape the block's fields keep on a record: a link is `['type' => 'url', 'url' => 'https://…']`.
+- **Blocks.** A template is offered only while all its block types work: one with a `form` block is not offered without the forms module, and appears when it is installed.
+- **The key** (`course`) is what the editor asks for. The theme's templates are `product`, `event`, `business` and `lead`; registering one of these keys with the same priority from the application, or with a higher one, replaces it and keeps its place.
+- **The priority** (the last argument of `register`) orders the cards: the theme's take 10 to 40, lower first.
+- Give pictures and texts that you may share: whoever uses the template publishes them. Keep the contrast of text to its background at 4.5:1 or more, and say nothing with a colour alone.
+- Test it the way the theme tests its own: make the copy with `app(LandingTemplateCopy::class)->of($template)` and check it with `app(LayoutValidator::class)->problem($tree)`, which returns `null` for a tree that can be published.
 
 ## Menus and SEO on the page's screen
 
@@ -354,6 +437,7 @@ The admin field describes itself to the screen that edits it. `LayoutField` give
 | `sectionFields`, `columnFields` | The settings of sections and columns, as fields |
 | `screenFields` | What may be set per screen: `{"desktop": {"section": […], "column": […], "block": […]}, "tablet": …, "phone": …}`, as fields |
 | `maxSections`, `maxColumns`, `maxBlocks`, `version` | The limits and the format version |
+| `landingTemplates` | `[{template, name, description, picture}]`: the [landing templates](#landing-templates) on offer; `picture` is a `data:` address |
 
 The editor takes a tree and sends back the whole tree. Everything it may rely on is the format above; the screens (`Pages/Admin/Builder/Editor.vue` and `Components/Admin/Builder`) can be replaced without touching the stored pages or the block types.
 
@@ -366,5 +450,7 @@ It talks to the panel with these routes, all under `/admin/{module}/{id}/builder
 | `PUT /draft`, `DELETE /draft` | Saves or removes the draft |
 | `POST /publish` | Saves the field through the module's form |
 | `GET /versions/{version}` | The tree of an earlier version |
+
+`POST /admin/site-builder/template` with `template` (the key) answers `{"tree": …}`, the copy for the page; it saves nothing of a page. A template that is not on offer answers 404, and it asks for a role that may write something.
 
 A draft is a row of `admin_revisions` marked with the name of the field. It is not a version: the history, the API and the count of versions kept leave it out. A record in the [trash](history.md#trash) keeps it, and it goes when the record is deleted for good. It is kept for modules that keep no versions too.

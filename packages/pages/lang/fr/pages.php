@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'La dernière partie de l\'adresse de la page. Les pages d\'un même parent doivent en avoir des différentes.',
-        'layout' => 'Une page avec des sections est affichée à partir d\'elles et non du texte. Supprimez toutes les sections pour afficher de nouveau le texte.',
+        'layout' => 'Une page avec des sections est affichée à partir d\'elles et non du texte. Supprimez toutes les sections pour afficher de nouveau le texte. Un modèle de page d’atterrissage a son propre titre : choisissez pour lui le modèle de page « Pleine largeur, sans titre ».',
         'old_addresses' => 'Les visiteurs et les moteurs de recherche sont envoyés de ces adresses vers cette page. Quand une page publiée change d’adresse, l’ancienne s’ajoute ici toute seule.',
         'menu_places' => 'Où les visiteurs trouvent un lien vers cette page. Enregistré avec la page.',
     ],

@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'A última parte do endereço da página. Páginas sob o mesmo pai precisam de endereços diferentes.',
-        'layout' => 'Uma página com seções é exibida a partir delas, e não do texto. Exclua todas as seções para exibir o texto novamente.',
+        'layout' => 'Uma página com seções é exibida a partir delas, e não do texto. Exclua todas as seções para exibir o texto novamente. Um modelo de landing page traz o próprio título: escolha para ele o modelo de página “Largura total, sem título”.',
         'old_addresses' => 'Visitantes e buscadores são enviados destes endereços para esta página. Quando uma página publicada ganha um novo endereço, o antigo é adicionado aqui automaticamente.',
         'menu_places' => 'Onde os visitantes encontram um link para esta página. Salvo junto com a página.',
     ],

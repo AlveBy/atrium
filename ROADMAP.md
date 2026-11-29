@@ -107,7 +107,7 @@ A landing page without knowing a programming language. The builder is the site p
 - **The editor**: blocks dragged with the mouse, settings beside the page, a draft, a preview, publishing and going back to an earlier version.
 - **Phone, tablet and desktop**: settings per width, so a page looks right on a phone.
 - **Menus and SEO** from the same screen.
-- **Ready landing templates**: take one, change the texts and the pictures, publish.
+- **Ready landing templates**: take one, change the texts and the pictures, publish ([the guide](docs/site-builder.md#landing-templates)).
 - **Fast by construction**: a page loads the styles and scripts of the blocks it has, pictures in webp at the size they are shown.
 
 ## 0.5 — data and logic without code

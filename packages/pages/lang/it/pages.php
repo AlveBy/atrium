@@ -36,7 +36,7 @@ return [
     ],
     'hints' => [
         'code' => 'L\'ultima parte dell\'indirizzo della pagina. Le pagine sotto lo stesso padre devono averne di diversi.',
-        'layout' => 'Una pagina con sezioni viene mostrata a partire da esse e non dal testo. Elimina tutte le sezioni per mostrare di nuovo il testo.',
+        'layout' => 'Una pagina con sezioni viene mostrata a partire da esse e non dal testo. Elimina tutte le sezioni per mostrare di nuovo il testo. Un modello di landing page ha un titolo proprio: scegli per esso il modello di pagina «Larghezza piena, senza titolo».',
         'old_addresses' => 'Da questi indirizzi visitatori e motori di ricerca vengono mandati a questa pagina. Quando una pagina pubblicata cambia indirizzo, quello vecchio si aggiunge qui da solo.',
         'menu_places' => 'Dove i visitatori trovano un link a questa pagina. Si salva insieme alla pagina.',
     ],
