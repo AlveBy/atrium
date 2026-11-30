@@ -13,9 +13,7 @@ use Atrium\Admin\Builder\BlockContext;
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Builder\Layout;
-use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Support\ContentLanguages;
-use Atrium\Admin\Support\Locales;
 use Atrium\Language\FormulaError;
 use Atrium\Language\Problem;
 use Illuminate\Database\Eloquent\Model;
@@ -50,7 +48,7 @@ final class LayoutRenderer
         private readonly Factory $views,
         private readonly Filesystem $files,
         private readonly Visibility $visibility,
-        private readonly Locales $locales,
+        private readonly Preview $preview,
     ) {}
 
     /**
@@ -166,7 +164,7 @@ final class LayoutRenderer
      */
     private function failed(array $block, Throwable $error): false|array
     {
-        $preview = request()->routeIs('admin.*.builder.preview');
+        $preview = $this->preview->shown();
 
         // The editor reads what is wrong with a formula on the page; the rest is for the log.
         if (! $preview || ! $error instanceof FormulaError) {
@@ -191,8 +189,7 @@ final class LayoutRenderer
      */
     private function broken(array $block, array $problems, array &$assets): array
     {
-        $user = auth()->guard(config('atrium.auth.guard', 'admin'))->user();
-        $locale = $this->locales->resolve(request(), $user instanceof AdminUser ? $user : null);
+        $locale = $this->preview->language();
         $assets['styles'] += $this->read([__DIR__.'/../../resources/css/builder/condition.css']);
 
         return [

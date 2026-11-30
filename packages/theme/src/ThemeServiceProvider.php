@@ -22,6 +22,7 @@ use Atrium\Admin\Support\Sitemap;
 use Atrium\Admin\Support\Sites;
 use Atrium\Admin\Templates\Templates;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
+use Atrium\Theme\Builder\Blocks\CalculatorBlock;
 use Atrium\Theme\Builder\Blocks\CardBlock;
 use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
@@ -72,8 +73,9 @@ final class ThemeServiceProvider extends ServiceProvider
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, new $class, $priority);
         }
 
-        // The blocks that draw records of modules (Data\Sources).
-        foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class] as $priority => $class) {
+        // The blocks that draw records of modules (Data\Sources), and the
+        // calculator, which needs the application to be made.
+        foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class, 58 => CalculatorBlock::class] as $priority => $class) {
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $class::KEY, $this->app->make($class), $priority);
         }
 

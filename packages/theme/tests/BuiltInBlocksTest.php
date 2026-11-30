@@ -16,6 +16,7 @@ use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Fields\Field;
 use Atrium\Theme\Builder\BlockLinks;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
+use Atrium\Theme\Builder\Blocks\CalculatorBlock;
 use Atrium\Theme\Builder\Blocks\CardBlock;
 use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
@@ -34,7 +35,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The block types that come with the theme: text, picture, gallery, button
  * and map — what they ask for, what they draw and what they refuse to. The
- * data blocks (list, card, filter) have DataBlocksTest of their own.
+ * data blocks (list, card, filter) have DataBlocksTest of their own, the
+ * calculator CalculatorTest.
  */
 final class BuiltInBlocksTest extends TestCase
 {
@@ -47,6 +49,7 @@ final class BuiltInBlocksTest extends TestCase
         'list' => [ListBlock::class, 52],
         'card' => [CardBlock::class, 54],
         'filter' => [FilterBlock::class, 56],
+        'calculator' => [CalculatorBlock::class, 58],
     ];
 
     protected function defineEnvironment($app): void
@@ -161,7 +164,7 @@ final class BuiltInBlocksTest extends TestCase
     {
         $labels = fn (): array => array_map(static fn (BlockType $type): string => $type->label(), $this->app->make(BlockTypes::class)->all());
 
-        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map', 'list' => 'List', 'card' => 'Card', 'filter' => 'Filter'], $labels());
+        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map', 'list' => 'List', 'card' => 'Card', 'filter' => 'Filter', 'calculator' => 'Calculator'], $labels());
 
         $this->app->setLocale('de');
 
@@ -567,7 +570,7 @@ final class BuiltInBlocksTest extends TestCase
             $this->assertSame([realpath(__DIR__."/../resources/css/builder/{$key}.css")], array_map(realpath(...), $this->type($key)->styles()));
         }
 
-        foreach (array_keys(self::TYPES) as $key) {
+        foreach (array_diff(array_keys(self::TYPES), ['calculator']) as $key) {
             $this->assertSame([], $this->type($key)->scripts(), $key);
         }
     }
