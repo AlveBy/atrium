@@ -1,1 +1,0 @@
-- On a page made of blocks, a long address, a wide table or a piece of code no longer widens the page on a phone: the word breaks, and the table or the code scrolls by itself.

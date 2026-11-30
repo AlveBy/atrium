@@ -6,6 +6,20 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 The changes since the last release are in [changelog/](https://github.com/AlveBy/atrium/tree/main/changelog), one file each, so pull requests do not conflict over this file; they come here when a version is released.
 
+## [0.4.0] - 2026-11-30
+
+### Added
+- Landing templates in the site builder ([guide](docs/site-builder.md#landing-templates)): an empty page, in the page editor or on the form of a new page, starts **Empty** or from **Product or service**, **Event**, **Business card** or **Request form** (with the forms module), each with a picture and a name. The template is copied into the page with its texts in the site's languages and its own pictures; in the editor the copy is a draft until you publish. A module or the application adds templates by registering a `LandingTemplate` in `LandingTemplates::REGISTRY`; nothing to migrate or configure. Labels and texts in 15 languages.
+- A page is put on the site from its own screen ([guide](docs/site-builder.md#menus-and-seo-on-the-pages-screen)). A **Menus** tab (with the menus module, under its permissions) adds, moves, renames and removes the page's places: menu, parent item, title and order. The **SEO** tab shows the page as a search result and a shared link while it is typed, and says in words when the title or description is too long, the page is hidden from search engines, switched off or points to another canonical address. With the SEO module every record's SEO tab gets **Canonical address**, a page's tab lists and edits its **Old addresses** (redirects, under their permissions), and a published page that gets a new code or parent leaves a 301 behind by itself, pages below it included. All of it is saved with the page, in the activity log and the versions, and read and written by the API as `menu_places` and `old_addresses`. For module authors: the `KeepsOwnValue` field contract, `SeoPreviewField` and the `atrium.seo.preview` filter. Labels in 15 languages. No migration.
+- Pages made of blocks are set up for each screen width: choose Desktop, Tablet or Phone in the page editor and give a column its width, hide or show a section, a column or a block, move it to another place and set the spacing for that screen. The preview takes the chosen width, and the site draws it with plain CSS. The desktop is the base and narrower screens follow it; pages saved before look as they did ([the guide](docs/site-builder.md#desktop-tablet-and-phone)).
+
+### Fixed
+- The browser test of the collapsed admin menu no longer fails now and then: it clicks the menu button again only after the header has finished sliding. A click on the way could land on the "Go to site" link next to the button and open the site in a new tab.
+- A form or block whose view fails inside the text of a news item, a product or another record no longer takes the whole page down with it: it is left out, the error goes to the log and the rest of the page is shown, with the script of the forms still loaded once ([embeds](docs/embeds.md)).
+- A form or a block put into an answer of the [FAQ](packages/faq/README.md) ([embeds](docs/embeds.md)) is now drawn on the FAQ pages and in the questions component; the site showed nothing in its place. The FAQPage structured data leaves the placeholders out, and a question answered by an embed alone. A copy of `partials/questions` published earlier needs `@embeds($question->translated('answer'))` in place of `{!! … !!}`.
+- The admin menu no longer shows the demo articles as `{ "module": "Articles" }` in English and French on a disk that ignores case, as on macOS: a menu label that matches the name of a translation file (`Articles` and `lang/en/articles.php`) now stays as it is instead of becoming the whole file. Such a label in `atrium.menu` no longer breaks the screens that name modules after their menu entry either, such as the roles, the API tokens and the API documentation.
+- On a page made of blocks, a long address, a wide table or a piece of code no longer widens the page on a phone: the word breaks, and the table or the code scrolls by itself.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
@@ -241,7 +255,8 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - API tokens and MCP keep to the sites their administrator may work with, as the panel does: records of other sites are not listed, read, changed or deleted, `?site=` naming another site answers 404, and new records go to an allowed site. Neither the API nor the panel takes `site_id` from the request any more, so a record cannot be moved to another site.
 - Uploads are judged by what the file contains, not by the name the client sends: a script, a page or any other file whose content does not match its extension is refused, and an SVG that can run code (scripts, event handlers, `javascript:` links, embedded HTML, entities) is refused too.
 
-[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/AlveBy/atrium/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/AlveBy/atrium/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/AlveBy/atrium/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/AlveBy/atrium/releases/tag/v0.1.0

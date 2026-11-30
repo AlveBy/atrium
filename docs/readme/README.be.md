@@ -203,7 +203,7 @@ php artisan atrium:bitrix:parity
 Пакеты ўжо на Packagist, але пакуль 0.1 не пазначана тэгам — толькі як версія для распрацоўкі, таму ўкажыце яе:
 
 ```bash
-composer require alveby/atrium:^0.3
+composer require alveby/atrium:^0.4
 php artisan atrium:install
 ```
 

@@ -99,7 +99,7 @@ A ready-made site is a set of modules, theme settings and demo content installed
 
 What is already in the main branch, out as a release: page templates, reusable blocks and embeds, versions of every record, roles on one site, own tabs for custom fields, RSS and the Yandex Market feed, the kanban view. With it come the parts of record history still in progress: a trash with restore, and publishing and unpublishing on a schedule.
 
-## 0.4 — the page builder
+## 0.4 — the page builder, released
 
 A landing page without knowing a programming language. The builder is the site plugin's own track (S2–S4, S7 in [Extensions: the site builder](docs/extensions.md#the-site-builder)):
 
