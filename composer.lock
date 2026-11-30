@@ -672,10 +672,11 @@
             "dist": {
                 "type": "path",
                 "url": "packages/custom-fields",
-                "reference": "7ce91ea08d666458dc9e563f39292875c82f7001"
+                "reference": "df82bdf6e7eb9271b344241d86d2e927a51e58e8"
             },
             "require": {
                 "alveby/atrium": "^0.4",
+                "alveby/atrium-language": "^0.4",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -2017,10 +2018,11 @@
             "dist": {
                 "type": "path",
                 "url": "packages/theme",
-                "reference": "f394d9d7e970390e3a487b4d4cf84736fc5289ab"
+                "reference": "3546d049dcb8f1f500b6b1c6dbe2af25b32bf8a1"
             },
             "require": {
                 "alveby/atrium": "^0.4",
+                "alveby/atrium-language": "^0.4",
                 "ext-intl": "*",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
