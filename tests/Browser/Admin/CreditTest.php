@@ -147,6 +147,12 @@ final class CreditTest extends AdminTestCase
                 ->assertAttribute(self::SIDEBAR.' [data-credit-link]', 'aria-label', 'Made by AlveSoft Solutions')
                 ->assertAttribute(self::SIDEBAR.' [data-credit-link]', 'title', 'Made by AlveSoft Solutions')
                 ->assertVisible(self::SIDEBAR.' [data-credit-logo]')
+                // The header, the button with it, slides after the narrower
+                // menu. A click on the way can land on the link next to it.
+                ->waitUntil(
+                    "document.querySelector('header').getBoundingClientRect().left === document.querySelector('aside').getBoundingClientRect().right",
+                    message: 'The header did not reach the collapsed menu.',
+                )
                 ->click('[data-action="collapse-sidebar"]')
                 ->waitFor(self::SIDEBAR.' [data-credit-text]')
                 ->assertAttributeMissing(self::SIDEBAR.' [data-credit-link]', 'aria-label');
