@@ -56,12 +56,11 @@ final class ListBlock extends DataBlock
 
     public function fields(): array
     {
-        return [
-            ...parent::fields(),
+        return array_merge(parent::fields(), [
             NumberField::make('per_page')->label(__('atrium-theme::builder.data.per_page'))->min(1)->max(self::MAX_PER_PAGE)->default(self::PER_PAGE),
             CheckboxField::make('pages')->label(__('atrium-theme::builder.data.pages'))->default(true),
             CheckboxField::make('filtered')->label(__('atrium-theme::builder.data.filtered'))->default(true),
-        ];
+        ]);
     }
 
     public function dataFor(array $settings, BlockContext $context): ?array
@@ -77,7 +76,7 @@ final class ListBlock extends DataBlock
         $asked = ($settings['filtered'] ?? true)
             ? FilterRequest::conditions(request()->query(), $key, $source, $this->pageFacets($context, $key, $fields))
             : [];
-        $paginated = (bool) ($settings['pages'] ?? true);
+        $paginated = $settings['pages'] ?? true;
         $pageName = 'page_'.$context->id;
         $perPage = is_numeric($settings['per_page'] ?? null) ? max(1, min(self::MAX_PER_PAGE, (int) $settings['per_page'])) : self::PER_PAGE;
         $anchor = 'list-'.$context->id;
@@ -179,7 +178,8 @@ final class ListBlock extends DataBlock
                 $condition = Condition::range($field, $settings["only__{$name}__from"] ?? null, $settings["only__{$name}__to"] ?? null);
             } else {
                 $value = $settings["only__{$name}"] ?? null;
-                $condition = is_scalar($value) && (string) $value !== '' ? new Condition($name, [(string) $value]) : null;
+                $value = is_scalar($value) ? (string) $value : '';
+                $condition = $value !== '' ? new Condition($name, [$value]) : null;
             }
 
             if ($condition !== null) {

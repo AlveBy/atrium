@@ -11,6 +11,13 @@ namespace Atrium\Theme\Tests;
 
 use Atrium\Admin\Cache\RecordCache;
 use Atrium\Admin\Facades\Hook;
+use Atrium\Admin\Fields\BelongsToField;
+use Atrium\Admin\Fields\BelongsToManyField;
+use Atrium\Admin\Fields\CheckboxField;
+use Atrium\Admin\Fields\NumberField;
+use Atrium\Admin\Fields\SelectField;
+use Atrium\Admin\Fields\TextField;
+use Atrium\Admin\Fields\TreeSelectField;
 use Atrium\Admin\Models\AdminRole;
 use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Support\Sites;
@@ -18,6 +25,7 @@ use Atrium\Theme\Data\Condition;
 use Atrium\Theme\Data\DataField;
 use Atrium\Theme\Data\Item;
 use Atrium\Theme\Data\Kind;
+use Atrium\Theme\Data\ModuleFields;
 use Atrium\Theme\Data\ModuleSource;
 use Atrium\Theme\Data\Selection;
 use Atrium\Theme\Data\Source;
@@ -27,6 +35,7 @@ use Atrium\Theme\Tests\Fixtures\CachedOffer;
 use Atrium\Theme\Tests\Fixtures\LinkedStory;
 use Atrium\Theme\Tests\Fixtures\Offer;
 use Atrium\Theme\Tests\Fixtures\ProductSection;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -108,6 +117,61 @@ final class DataSourceTest extends DataTestCase
     {
         // Stories have a name, a code and a text: all have places of their own.
         $this->assertSame([], $this->source('linked_stories')->fields());
+    }
+
+    public function test_a_field_and_a_selection_ask_for_nothing_unless_told(): void
+    {
+        $field = new DataField('name', 'Name', Kind::Number);
+        $selection = new Selection;
+
+        $this->assertSame([false, false, true], [$field->filterable, $field->sortable, $field->shown]);
+        $this->assertSame(
+            [[], Selection::MODULE_ORDER, false, 12, 1, 'page', []],
+            [$selection->conditions, $selection->sort, $selection->descending, $selection->perPage, $selection->page, $selection->pageName, $selection->show],
+        );
+    }
+
+    /**
+     * Only what the database can answer is filtered or sorted by: a field
+     * with no column, no options, no model or no relation is only shown.
+     */
+    public function test_a_field_the_database_knows_nothing_of_is_not_filtered_or_sorted_by(): void
+    {
+        Hook::filter('atrium.module.fields', static fn (array $fields, string $model): array => $model !== Offer::class ? $fields : [
+            ...$fields,
+            NumberField::make('ghost_number')->label('Number'),
+            SelectField::make('ghost_choice')->label('Choice')->options(['a' => 'A']),
+            SelectField::make('preview_text_type')->label('No options'),
+            BelongsToField::make('ghost_link')->label('Link')->model(Brand::class),
+            BelongsToField::make('orphan')->label('No model'),
+            CheckboxField::make('ghost_flag')->label('Flag'),
+            BelongsToManyField::make('ghost_links')->label('No relation')->model(Brand::class),
+            BelongsToManyField::make('similar')->label('Similar without a model'),
+            TreeSelectField::make('ghost_sections')->label('Sections')->model(ProductSection::class)->multiple(),
+        ]);
+
+        $fields = $this->source()->fields();
+
+        foreach (['ghost_number', 'ghost_choice', 'preview_text_type', 'ghost_link', 'orphan', 'ghost_flag', 'ghost_links', 'similar'] as $name) {
+            $this->assertSame([false, false], [$fields[$name]->filterable, $fields[$name]->sortable], $name);
+        }
+
+        // Several sections at once are not offered at all.
+        $this->assertArrayNotHasKey('ghost_sections', $fields);
+        $this->assertSame([], $this->source()->options('orphan'));
+    }
+
+    public function test_the_options_of_a_choice_are_text_whatever_the_field_holds(): void
+    {
+        $field = SelectField::make('size')->options([
+            ['value' => ['a'], 'label' => 'A list'],
+            ['value' => 1.5, 'label' => 5],
+            ['label' => 'No value'],
+            ['value' => 'bare'],
+        ]);
+
+        $this->assertSame(['1.5' => '5', 'bare' => 'bare'], ModuleFields::choices($field));
+        $this->assertSame([], ModuleFields::choices(TextField::make('name')));
     }
 
     public function test_the_values_of_a_choice_field_are_its_options(): void
@@ -239,6 +303,8 @@ final class DataSourceTest extends DataTestCase
             'a boolean that is off or empty' => [[['hit', ['0']]], ['One', 'Three']],
             'all conditions at once' => [[['tags', ['sale']], ['price', [], '20', null]], ['Two']],
             'a choice of nothing' => [[['color', []]], ['One', 'Two', 'Three']],
+            'a range whatever its values' => [[['price', ['999'], '20', null]], ['Two']],
+            'what follows a field that is not there' => [[['secret', ['1']], ['color', ['black']]], ['Two']],
             'a field that is not there' => [[['secret', ['1']]], ['One', 'Two', 'Three']],
             'a column that is no field' => [[['sort', ['999']]], ['One', 'Two', 'Three']],
             'a field that is only shown' => [[['summary', ['nothing']]], ['One', 'Two', 'Three']],
@@ -307,7 +373,8 @@ final class DataSourceTest extends DataTestCase
         $this->assertNotContains('list:'.Brand::class, $cache->readNames());
 
         $cache->reset();
-        $this->titles([new Condition('section_id', [(string) $section->id]), new Condition('similar', ['1'])]);
+        // Each of the other modules a selection reads.
+        $this->titles([new Condition('similar', ['1']), new Condition('section_id', [(string) $section->id])]);
         $this->assertContains('list:'.ProductSection::class, $cache->readNames());
         $this->assertContains('list:'.Offer::class, $cache->readNames());
     }
@@ -420,6 +487,26 @@ final class DataSourceTest extends DataTestCase
         $this->assertSame(['Full', null, null, null, []], [$full->title, $full->image, $full->date, $full->text, $full->lines]);
     }
 
+    /**
+     * PostgreSQL refuses to compare a numeric key with other text: such a
+     * name never reaches the database.
+     */
+    public function test_a_name_that_cannot_be_a_key_asks_the_database_nothing(): void
+    {
+        $source = $this->source();
+        $source->fields();
+        $cache = $this->app->make(RecordCache::class);
+        $cache->reset();
+        DB::enableQueryLog();
+
+        $this->assertNull($source->item('one', []));
+        $this->assertSame([], DB::getQueryLog());
+        $this->assertSame([], $cache->readNames());
+
+        $this->assertNull($source->item('1', []));
+        $this->assertNotSame([], DB::getQueryLog());
+    }
+
     #[DataProvider('modules')]
     public function test_one_record_is_given_while_a_visitor_may_see_it(string $key): void
     {
@@ -476,9 +563,11 @@ final class DataSourceTest extends DataTestCase
             'a line break after one' => [Kind::Number, "1\n2", ['1'], null],
             'nothing' => [Kind::Number, null, null, null],
             'two dates' => [Kind::Date, '2026-01-31', ' 2026-02-28 ', ['2026-01-31', '2026-02-28']],
+            'a leap day' => [Kind::Date, "2024-02-29\n", null, ['2024-02-29', null]],
             'no such day' => [Kind::Date, '2026-02-29', '2026-13-01', null],
             'not a date' => [Kind::Date, '31.01.2026', 'x2026-01-31', null],
             'text after a date' => [Kind::Date, '2026-01-31x', '2026-1-3', null],
+            'a longer year' => [Kind::Date, '12026-01-31', null, null],
         ];
     }
 

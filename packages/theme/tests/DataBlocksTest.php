@@ -13,12 +13,22 @@ use Atrium\Admin\Builder\BlockContext;
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Builder\SearchesRecords;
+use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Fields\Field;
 use Atrium\Admin\Models\AdminRole;
 use Atrium\Admin\Models\AdminUser;
 use Atrium\Theme\Builder\Blocks\CardBlock;
+use Atrium\Theme\Builder\Blocks\ListBlock;
+use Atrium\Theme\Data\Condition;
+use Atrium\Theme\Data\DataField;
+use Atrium\Theme\Data\Kind;
+use Atrium\Theme\Data\Selection;
+use Atrium\Theme\Data\Source;
+use Atrium\Theme\Data\Sources;
 use Atrium\Theme\Tests\Fixtures\ProductSection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -202,6 +212,7 @@ final class DataBlocksTest extends DataTestCase
 
         $this->assertSame(['source', 'facets'], array_keys($filter));
         $this->assertTrue($filter['facets']['required']);
+        $this->assertContains(['value' => 'price', 'label' => 'Price'], $filter['facets']['options']);
         $this->assertSame(
             ['active_from', 'section_id', 'price', 'stock', 'issued', 'color', 'tags', 'brand', 'similar', 'orderable', 'hit'],
             array_column($filter['facets']['options'], 'value'),
@@ -443,6 +454,8 @@ final class DataBlocksTest extends DataTestCase
 
         $this->assertSame(['Black'], $this->cards($this->visit([$filter, $list], $asked)));
         $this->assertSame(['Black'], $this->cards($this->visit([$list, $filter], $asked)));
+        // A field with nothing asked of it does not stop the ones after it.
+        $this->assertSame(['Black'], $this->cards($this->visit([$this->offers('filter', ['facets' => ['color', 'price']], 'f1'), $list], 'f[offers][price][min]=15')));
         $this->assertSame(['Silver', 'Black'], $this->cards($this->visit([$filter, $list])));
         // No filter block on the page, or one of another module: the address says nothing.
         $this->assertSame(['Silver', 'Black'], $this->cards($this->visit([$list], $asked)));
@@ -540,6 +553,55 @@ final class DataBlocksTest extends DataTestCase
         );
     }
 
+    /**
+     * Parameters that are numbers are sent again like any other.
+     */
+    public function test_the_filter_sends_numbered_parameters_again(): void
+    {
+        $html = $this->visit([$this->offers('filter', ['facets' => ['color']], 'f1')], '7=x&8[a]=y&9=');
+
+        $this->assertSame(['7=x', '8[a]=y'], $this->inputs($html, 'hidden'));
+    }
+
+    /**
+     * What a source is asked for is clean: names for the parts of a card,
+     * the editor's choices as text, and only values it offers.
+     */
+    public function test_a_source_is_asked_only_for_what_makes_sense(): void
+    {
+        $asked = null;
+        $source = $this->createStub(Source::class);
+        $source->method('fields')->willReturn([
+            'brand' => new DataField('brand', 'Brand', Kind::Link, true),
+            'hit' => new DataField('hit', 'Hit', Kind::Flag, true),
+            'color' => new DataField('color', 'Color', Kind::Choice, true),
+        ]);
+        $source->method('options')->willReturn(['black' => 'Black']);
+        $source->method('items')->willReturnCallback(function (Selection $selection) use (&$asked): LengthAwarePaginator {
+            $asked = $selection;
+
+            return new LengthAwarePaginator([], 0, $selection->perPage);
+        });
+        Hook::register(Sources::REGISTRY, 'spy', $source);
+
+        $this->visit([
+            $this->block('filter', ['source' => 'spy', 'facets' => ['color']], 'f1'),
+            $this->block('list', ['source' => 'spy', 'show' => [1, '@picture', ['@date']], 'only__brand' => 5, 'only__hit' => false]),
+        ], 'f[spy][color][]=junk&f[spy][color][]=black');
+
+        $this->assertInstanceOf(Selection::class, $asked);
+        $this->assertSame(['@picture'], $asked->show);
+        $this->assertSame(
+            [[0, 'brand', ['5']], [1, 'color', ['black']]],
+            array_map(static fn (int $key, Condition $condition): array => [$key, $condition->field, $condition->values], array_keys($asked->conditions), $asked->conditions),
+        );
+
+        $data = $this->app->make(ListBlock::class)->dataFor(['source' => 'spy'], new BlockContext('b1', 12, []));
+
+        // Whole pixels.
+        $this->assertSame(['rem' => 17.06, 'px' => 273], $data['picture'] ?? null);
+    }
+
     public function test_a_filter_with_nothing_to_choose_is_left_out(): void
     {
         // No section is written, and a text is not filtered by.
@@ -567,6 +629,7 @@ final class DataBlocksTest extends DataTestCase
 
     public function test_the_place_of_a_card_whose_record_is_gone_stays_empty(): void
     {
+        Exceptions::fake();
         $offer = $this->offer('One');
         $off = $this->offer('Off', ['active' => false]);
 
@@ -576,6 +639,7 @@ final class DataBlocksTest extends DataTestCase
             ['record' => ''],
             ['record' => null],
             ['record' => [$offer->id]],
+            ['record' => false],
             [],
             ['record' => $offer->id, 'source' => 'sites'],
             ['record' => $offer->id, 'source' => null],
@@ -589,19 +653,24 @@ final class DataBlocksTest extends DataTestCase
 
         $this->assertStringNotContainsString('b-type-card"', $this->visit([$this->offers('card', ['record' => $offer->id])]));
         $this->assertNull($this->app->make(CardBlock::class)->dataFor(['source' => 'offers', 'record' => $offer->id], new BlockContext('b1', 12, [])));
+        // An empty place, not a block that failed.
+        Exceptions::assertNothingReported();
     }
 
     public function test_a_block_whose_module_is_gone_is_left_out(): void
     {
+        Exceptions::fake();
         $this->offer('One', ['color' => 'black']);
 
         $html = $this->visit([
             $this->block('list', ['source' => 'gone'], 'b1'),
             $this->block('filter', ['source' => 'gone', 'facets' => ['color']], 'f1'),
             $this->block('list', [], 'b2'),
+            $this->block('card', ['source' => 'gone', 'record' => '1'], 'c1'),
         ]);
 
         $this->assertStringNotContainsString('data-block-id', $html);
+        Exceptions::assertNothingReported();
     }
 
     public function test_a_page_without_data_blocks_gets_none_of_their_styles(): void

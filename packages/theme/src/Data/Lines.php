@@ -99,7 +99,7 @@ final class Lines
         $labels = [];
 
         foreach ($query->whereIn($query->getModel()->qualifyColumn($form->getValueColumn()), $values)->get() as $record) {
-            $labels[(string) $record->getAttribute($form->getValueColumn())] = $this->pages->text($record, $form->getDisplayColumn());
+            $labels[$record->getAttribute($form->getValueColumn())] = $this->pages->text($record, $form->getDisplayColumn());
         }
 
         return $labels;
