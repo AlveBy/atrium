@@ -73,4 +73,11 @@ return [
         'range_from' => 'Dan',
         'range_to' => 'Gacha',
     ],
+    'condition' => [
+        'group' => 'Koʻrsatish',
+        'label' => 'Faqat shunda koʻrsatilsin',
+        'hint' => '«Ha» yoki «yoʻq» natijasini beradigan formula, masalan Language = "uz" yoki PARAM("promo") = "1". Maydon boʻsh boʻlsa, blok doim koʻrsatiladi. Bu himoya emas: maxfiy maʼlumotni bunday yashirmang.',
+        'problem' => ':label: :message',
+        'broken' => 'Tashrif buyuruvchilar bu blokni koʻrmaydi: uning shartida xato bor.',
+    ],
 ];

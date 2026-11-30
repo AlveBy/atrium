@@ -72,4 +72,11 @@ return [
         'range_from' => 'From',
         'range_to' => 'To',
     ],
+    'condition' => [
+        'group' => 'Visibility',
+        'label' => 'Show only when',
+        'hint' => 'A formula that comes to yes or no, for example Language = "en" or PARAM("promo") = "1". Left empty, the block is always shown. This protects nothing: do not hide secrets this way.',
+        'problem' => ':label: :message',
+        'broken' => 'Visitors do not see this block: its condition has an error.',
+    ],
 ];

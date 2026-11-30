@@ -73,4 +73,11 @@ return [
         'range_from' => 'Da',
         'range_to' => 'A',
     ],
+    'condition' => [
+        'group' => 'Visibilità',
+        'label' => 'Mostra solo quando',
+        'hint' => 'Una formula che dà sì o no, per esempio Language = "it" o PARAM("promo") = "1". Se il campo è vuoto, il blocco è sempre mostrato. Non è una protezione: non nascondere segreti in questo modo.',
+        'problem' => ':label: :message',
+        'broken' => 'I visitatori non vedono questo blocco: la sua condizione contiene un errore.',
+    ],
 ];

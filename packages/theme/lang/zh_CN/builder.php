@@ -73,4 +73,11 @@ return [
         'range_from' => '从',
         'range_to' => '到',
     ],
+    'condition' => [
+        'group' => '显示条件',
+        'label' => '仅在以下情况显示',
+        'hint' => '结果为“是”或“否”的公式，例如 Language = "zh" 或 PARAM("promo") = "1"。留空时始终显示该区块。这并不能保护内容：请勿用它隐藏机密。',
+        'problem' => ':label：:message',
+        'broken' => '访客看不到此区块：它的条件有错误。',
+    ],
 ];

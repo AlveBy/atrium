@@ -73,4 +73,11 @@ return [
         'range_from' => 'Von',
         'range_to' => 'Bis',
     ],
+    'condition' => [
+        'group' => 'Sichtbarkeit',
+        'label' => 'Nur anzeigen, wenn',
+        'hint' => 'Eine Formel, die Ja oder Nein ergibt, zum Beispiel Language = "de" oder PARAM("promo") = "1". Bleibt das Feld leer, wird der Block immer angezeigt. Das ist kein Schutz: Verstecken Sie so keine Geheimnisse.',
+        'problem' => ':label: :message',
+        'broken' => 'Besucher sehen diesen Block nicht: Seine Bedingung enthält einen Fehler.',
+    ],
 ];

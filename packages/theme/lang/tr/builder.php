@@ -73,4 +73,11 @@ return [
         'range_from' => 'En az',
         'range_to' => 'En çok',
     ],
+    'condition' => [
+        'group' => 'Görünürlük',
+        'label' => 'Yalnızca şu durumda göster',
+        'hint' => 'Sonucu evet veya hayır olan bir formül, örneğin Language = "tr" veya PARAM("promo") = "1". Alan boşsa blok her zaman gösterilir. Bu bir koruma değildir: sırları böyle gizlemeyin.',
+        'problem' => ':label: :message',
+        'broken' => 'Ziyaretçiler bu bloğu görmüyor: koşulunda bir hata var.',
+    ],
 ];

@@ -73,4 +73,11 @@ return [
         'range_from' => 'Od',
         'range_to' => 'Do',
     ],
+    'condition' => [
+        'group' => 'Widoczność',
+        'label' => 'Pokazuj tylko, gdy',
+        'hint' => 'Formuła dająca „tak” lub „nie”, na przykład Language = "pl" lub PARAM("promo") = "1". Gdy pole jest puste, blok jest zawsze widoczny. To niczego nie chroni: nie ukrywaj tak tajemnic.',
+        'problem' => ':label: :message',
+        'broken' => 'Odwiedzający nie widzą tego bloku: w jego warunku jest błąd.',
+    ],
 ];

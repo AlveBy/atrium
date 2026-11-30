@@ -13,6 +13,7 @@ use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Builder\LandingTemplates;
 use Atrium\Admin\Cache\RecordCache;
 use Atrium\Admin\Contracts\Sitemapable;
+use Atrium\Admin\Fields\Field;
 use Atrium\Admin\Hooks\Hooks;
 use Atrium\Admin\Support\ContentLanguages;
 use Atrium\Admin\Support\PublicUrl;
@@ -28,6 +29,8 @@ use Atrium\Theme\Builder\Blocks\ListBlock;
 use Atrium\Theme\Builder\Blocks\MapBlock;
 use Atrium\Theme\Builder\Blocks\PictureBlock;
 use Atrium\Theme\Builder\Blocks\TextBlock;
+use Atrium\Theme\Builder\ConditionField;
+use Atrium\Theme\Builder\Visibility;
 use Atrium\Theme\Errors\ErrorPages;
 use Atrium\Theme\Errors\ErrorViewFinder;
 use Atrium\Theme\Http\Controllers\PageController;
@@ -73,6 +76,13 @@ final class ThemeServiceProvider extends ServiceProvider
         foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class] as $priority => $class) {
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $class::KEY, $this->app->make($class), $priority);
         }
+
+        // Every block may have a condition it is shown on (Builder\Visibility).
+        $this->app->make(Hooks::class)->register(BlockTypes::FIELDS, Visibility::SETTING, static fn (): Field => ConditionField::make(Visibility::SETTING)
+            ->label(__('atrium-theme::builder.condition.label'))
+            ->hint(__('atrium-theme::builder.condition.hint'))
+            ->rows(2)
+            ->withAttributes(['group' => __('atrium-theme::builder.condition.group')]));
 
         // The ready pages an editor starts an empty page from. One with a
         // block of a module that is not installed (the form) is not offered.

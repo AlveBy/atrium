@@ -73,4 +73,11 @@ return [
         'range_from' => 'De',
         'range_to' => 'À',
     ],
+    'condition' => [
+        'group' => 'Visibilité',
+        'label' => 'Afficher seulement si',
+        'hint' => 'Une formule qui répond oui ou non, par exemple Language = "fr" ou PARAM("promo") = "1". Si le champ est vide, le bloc est toujours affiché. Ce n’est pas une protection : ne cachez pas de secrets ainsi.',
+        'problem' => ':label : :message',
+        'broken' => 'Les visiteurs ne voient pas ce bloc : sa condition contient une erreur.',
+    ],
 ];

@@ -73,4 +73,11 @@ return [
         'range_from' => 'Desde',
         'range_to' => 'Hasta',
     ],
+    'condition' => [
+        'group' => 'Visibilidad',
+        'label' => 'Mostrar solo si',
+        'hint' => 'Una fórmula que da sí o no, por ejemplo Language = "es" o PARAM("promo") = "1". Si se deja vacía, el bloque se muestra siempre. Esto no protege nada: no oculte secretos así.',
+        'problem' => ':label: :message',
+        'broken' => 'Los visitantes no ven este bloque: su condición tiene un error.',
+    ],
 ];
