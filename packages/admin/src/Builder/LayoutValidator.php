@@ -177,7 +177,8 @@ final class LayoutValidator
             }
         }
 
-        return $this->settings($settings, [...$type->fieldsFor($given), ...$this->types->fields()], $type->translatable());
+        return $this->settings($settings, [...$type->fieldsFor($given), ...$this->types->fields()], $type->translatable())
+            ?? $type->settingsProblem($given);
     }
 
     /**
