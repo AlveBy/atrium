@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Байланысты жазбада «:name» өрісі жоқ.',
         'not_a_record' => '«.:name» үшін нүктенің алдында байланысты жазба қажет, табылғаны: :actual.',
         'unknown_function' => '«:name» функциясы жоқ.',
+        'browser' => 'Формуланың бұл бөлігін браузерде есептеу мүмкін емес.',
         'permission' => ':function функциясына «:permission» рұқсаты қажет.',
         'operand' => '«:operator» операторына қажет: :expected, табылғаны: :actual.',
         'argument' => ':function функциясының :argument-аргументіне қажет: :expected, табылғаны: :actual.',

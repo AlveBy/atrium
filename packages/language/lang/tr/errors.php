@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Bağlı kayıtta “:name” alanı yok.',
         'not_a_record' => '“.:name” için noktadan önce bağlı bir kayıt gerekir, bulunan: :actual.',
         'unknown_function' => '“:name” adlı bir işlev yok.',
+        'browser' => 'Formülün bu bölümü tarayıcıda hesaplanamaz.',
         'permission' => ':function işlevi “:permission” iznini gerektirir.',
         'operand' => '“:operator” işleci için gereken: :expected, bulunan: :actual.',
         'argument' => ':function işlevinin :argument. bağımsız değişkeni için gereken: :expected, bulunan: :actual.',

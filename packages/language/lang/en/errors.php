@@ -53,6 +53,7 @@ return [
         'unknown_member' => 'The related record has no field “:name”.',
         'not_a_record' => '“.:name” needs a related record before the dot, found: :actual.',
         'unknown_function' => 'There is no function “:name”.',
+        'browser' => 'This part of the formula cannot be worked out in the browser.',
         'permission' => 'The function :function needs the permission “:permission”.',
         'operand' => 'The operator “:operator” needs: :expected, found: :actual.',
         'argument' => 'Argument :argument of the function :function needs: :expected, found: :actual.',

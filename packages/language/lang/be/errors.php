@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'У звязанага запісу няма поля «:name».',
         'not_a_record' => 'Перад «.:name» патрэбен звязаны запіс, а там: :actual.',
         'unknown_function' => 'Функцыі «:name» няма.',
+        'browser' => 'Гэту частку формулы нельга палічыць у браўзеры.',
         'permission' => 'Для функцыі :function патрэбна права «:permission».',
         'operand' => 'Аператару «:operator» патрэбен тып: :expected, а атрыманы: :actual.',
         'argument' => 'Аргумент :argument функцыі :function: патрэбен тып «:expected», а атрыманы «:actual».',

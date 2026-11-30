@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Powiązany rekord nie ma pola „:name”.',
         'not_a_record' => '„.:name” wymaga przed kropką powiązanego rekordu, a jest: :actual.',
         'unknown_function' => 'Nie ma funkcji „:name”.',
+        'browser' => 'Tej części formuły nie można obliczyć w przeglądarce.',
         'permission' => 'Funkcja :function wymaga uprawnienia „:permission”.',
         'operand' => 'Operator „:operator” wymaga: :expected, a jest: :actual.',
         'argument' => 'Argument :argument funkcji :function wymaga: :expected, a jest: :actual.',

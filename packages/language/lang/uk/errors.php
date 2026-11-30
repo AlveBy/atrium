@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'У пов’язаного запису немає поля «:name».',
         'not_a_record' => 'Перед «.:name» потрібен пов’язаний запис, а там: :actual.',
         'unknown_function' => 'Функції «:name» немає.',
+        'browser' => 'Цю частину формули не можна порахувати в браузері.',
         'permission' => 'Для функції :function потрібне право «:permission».',
         'operand' => 'Оператору «:operator» потрібен тип: :expected, а отримано: :actual.',
         'argument' => 'Аргумент :argument функції :function: потрібен тип «:expected», а отримано «:actual».',
