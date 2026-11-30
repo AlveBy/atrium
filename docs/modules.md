@@ -849,6 +849,15 @@ The core fires these:
 | `atrium.module.enabled` | action | `Module $module` | a superadmin has switched it on |
 | `atrium.module.disabled` | action | `Module $module` | a superadmin has switched it off |
 
+The theme's [data blocks](site-builder.md#data-blocks-list-card-and-filter) ask two more, while a page is drawn or edited:
+
+| Hook | Kind | Arguments | What it is for |
+|---|---|---|---|
+| `atrium.site.data` | registry | the key, an `Atrium\Theme\Data\Source` | Where the list, card and filter blocks get records from. Every module with public pages is there already, under its key; register your own for records of another kind ([A data source of your own](site-builder.md#a-data-source-of-your-own)) |
+| `atrium.site.data.fields` | filter | `array $fields`, `string $model` | A package that adds fields with `atrium.module.fields` says what the database can do with them: `[name => ['filter' => bool, 'sort' => bool, 'value' => Closure(Model): mixed]]`. `value` reads a record's stored value for a card |
+
+A field named in `atrium.site.data.fields` is filtered through `atrium.query.filter` and sorted through `atrium.query.sort`, so answer both for it. The filter value is `['min' => ?string, 'max' => ?string]` for a number or a date, `'1'` or `'0'` for yes or no, and a list of option values otherwise. A package that only adds to these hooks needs no dependency on the theme: the hook names are strings.
+
 ### Saying no before a save or a delete
 
 `atrium.record.data` and `atrium.record.deleting` run before anything is written, so a module may refuse there: throw `Atrium\Admin\Hooks\Refused` with a message for the person who pressed the button.

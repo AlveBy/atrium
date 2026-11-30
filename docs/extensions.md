@@ -578,7 +578,7 @@ How it works:
 - **A page is data**: a tree of sections, columns and blocks with their settings. It is stored with versions on the page record and rendered by Blade on the server. A page template from #106 may become such a tree.
 - **Block types are a registry** (`atrium.site.blocks`). Each type has its settings (the same `Field` classes as a form), its Blade view, its styles and scripts, and a preview.
   - Built-in types: text, picture, gallery, button, columns, a reusable block from #104, a form, a menu, a map.
-  - Three types bring the builder's entities to the site without code: a **list** (an entity, a filter, a sort, a page size, a card template), a **card** (the public page of a record) and a **filter** (the facets of custom fields).
+  - Three types bring the builder's entities to the site without code: a **list** (an entity, a filter, a sort, a page size, a card template), a **card** (the public page of a record) and a **filter** (the facets of custom fields). **Built for modules**: [the guide](site-builder.md#data-blocks-list-card-and-filter).
 - **Landing templates are a registry** too (`atrium.site.landing_templates`): ready trees of blocks that an empty page starts from, copied into the page. **Built**: [the guide](site-builder.md#landing-templates).
 - **The editor** has:
   - drag and drop of blocks;
@@ -595,12 +595,25 @@ How it works:
 | S2 | A page as a tree of blocks, the block registry, rendering, the built-in static blocks. **Built**: [the guide](site-builder.md) | Pages are assembled, not written in HTML |
 | S3 | The editor: drag and drop, settings, preview, draft, versions. **Built**: [the guide](site-builder.md#what-an-editor-does) | People build pages themselves |
 | S4 | Layout per width: phone, tablet, desktop. **Built**: [the guide](site-builder.md#desktop-tablet-and-phone) | Pages look right on a phone |
-| S5 | Data blocks: list, card and filter from entities | The builder's entities appear on the site without code |
+| S5 | Data blocks: list, card and filter from entities. **Built for modules**: [the guide](site-builder.md#data-blocks-list-card-and-filter); the entity part waits for entities, [below](#data-blocks-modules-now-entities-later) | The builder's entities appear on the site without code |
 | S6 | Forms into entities and rules; dependent lists on the site | A request from the site lands in your own table and starts a rule |
 | S7 | Menus and SEO from the editor. **Built**: [the guide](site-builder.md#menus-and-seo-on-the-pages-screen) | One screen for a page |
 | S8 | Themes and site templates in the extension catalogue | A new look or a ready site in one click |
 
-S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). S5 and S6 come after PR 12 (views) and PR 14 (rules).
+S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). The entity part of S5, and S6, come after PR 12 (views) and PR 14 (rules).
+
+### Data blocks: modules now, entities later
+
+**Decided**: S5 was built before entities exist. The list, card and filter blocks draw from modules, and read them only through a small interface, `Atrium\Theme\Data\Source` ([the guide](site-builder.md#a-data-source-of-your-own)). Entities plug in there as one more source, with no change to the blocks or to stored pages.
+
+| Built | Waits for entities |
+|---|---|
+| The list: a module, the records to show only, the order, the page size, pages, what a card shows | A source of the builder's entities in the registry `atrium.site.data` |
+| The card: one chosen record with a link to its public page | The public page of an entity's record |
+| The filter: facets from the module's fields and from custom fields, as a shareable GET form | Facets of an entity's own fields, of its formulas included |
+| The editor offers what the administrator may view; visitors see active records of the current site and language only | Record and field permissions of an entity (PR 15) |
+| The narrowing and the order are chosen field by field in the block | Taking them from a saved view of an entity (PR 12), and a condition written as a formula |
+| A card is made of the parts the editor ticks | A card template an editor lays out |
 
 ## Importers make entities
 
@@ -868,7 +881,7 @@ Inside a stage the order follows who is waiting. The tracker needs panels, then 
 | Track | Pull requests | Starts after |
 |---|---|---|
 | M. Moving out of the core | M1, M2 (stage 1), then S1, then one part a step: captcha into forms, custom fields into the builder, two-factor into the core | Stage 1 |
-| S. The site builder | S1–S8, [above](#the-site-builder) | S1 at once, S2 after PR 8, S5 after PR 14 |
+| S. The site builder | S1–S8, [above](#the-site-builder) | S1 at once, S2 after PR 8, the entity part of S5 after PR 14 |
 | E. Towards an ERP | E1 auto-numbering, E2 VAT and currencies, E3 registers and posting, E4 approvals, E5 a closed period | Stage 3 |
 | I. Importers | I1 adoption of models, I2 Bitrix, I3 WordPress, I4 Jira | PR 10 for I1–I3; the tracker's template for I4 |
 

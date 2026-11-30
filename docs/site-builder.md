@@ -206,6 +206,9 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 | Gallery | `gallery` | `images` * | theme |
 | Button | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `new_tab` | theme |
 | Map | `map` | `point` * (`"48.8584, 2.2945"`), `zoom` (0–19, 15 by default), `address` ⇄ | theme |
+| List | `list` | `source` *, how many, in what order, what a card shows: [data blocks](#data-blocks-list-card-and-filter) | theme |
+| Card | `card` | `source` *, `record` *, `show` | theme |
+| Filter | `filter` | `source` *, `facets` * | theme |
 | Reusable block | `block` | `block` *: the id of a [block](blocks.md) | `alveby/atrium-blocks` |
 | Form | `form` | `form` *: the id of a [form](forms.md); `modal`: a button that opens it in a window | `alveby/atrium-forms` |
 | Menu | `menu` | `menu` *: the code of a [menu](menus.md), so each language shows its own menu of that code | `alveby/atrium-menus` |
@@ -215,6 +218,91 @@ Columns and sections are not blocks: they are the structure of the tree.
 - A block that has nothing to show (a form that is switched off, an empty menu, a link to a hidden page on a button) is left out of the page.
 - Pictures are resized by the [CDN or imgproxy](cdn.md) when an image driver is set; without one the file is shown as it was uploaded.
 - The map is a frame from openstreetmap.org: the visitor's browser asks that site for it when the map comes into view. Mention it in your privacy policy if that matters to you.
+
+## Data blocks: list, card and filter
+
+Three blocks put the records of your modules on a page: a **List** of cards, one chosen record as a **Card**, and a **Filter** that visitors narrow a list with. They work with every module whose records have [pages on the site](modules.md#pages-on-the-site) (`public_urls` in `config/atrium.php`), and with [sources of your own](#a-data-source-of-your-own). Without such a module they are not offered.
+
+Choose the **Module** first: the other settings are made from its form. The editor offers the modules you may view (`{module}.view`), and a data block of a module you may not view cannot be added or changed. The preview shows the real records of the site chosen in the header of the panel, in the language of the preview.
+
+### What visitors see
+
+A list and a card show only records a visitor can open now: switched on, inside their active period (`active_from`, `active_to`), of the current site, and with a page in the current language (a translated name and code have to be written in it). The title of a card links to the record's page.
+
+A **Card** whose record is switched off or deleted later leaves its place empty. The page is shown without it, and the editor marks the block **Not shown on the page yet**.
+
+### The settings
+
+| Block | Setting | Key | What it does |
+|---|---|---|---|
+| List | Records per page | `per_page` | 1 to 48; 12 when not set |
+| | Split into pages | `pages` | On by default: links to the next and previous page under the cards. Off: the first records only |
+| | Follow the filter block on this page | `filtered` | On by default |
+| | Order by, Direction | `sort`, `direction` | The module's own order (`@module`), the title (`@title`), or a number or date field. Records without a value come last |
+| | Show only | `only__{field}`, or `only__{field}__from` and `__to` | Narrows the list for good: a choice, yes or no, or a range |
+| Card | Record | `record` | Found by name or ID |
+| List, Card | Show on a card | `show` | `@picture`, `@date`, `@text` (the preview text), all three by default, and fields of the module: a price, say |
+| Filter | Filter by | `facets` | The fields visitors may narrow by, in this order |
+
+Which fields of a module's form take part:
+
+| Field | On a card | Filter | Order |
+|---|---|---|---|
+| Number, date | Yes | A range, from and to | Yes |
+| Yes or no | No | Any, yes, no | No |
+| Choice, several choices | Yes | Check boxes | No |
+| Link to one or many records | Yes | Check boxes, up to 200 of the linked records | No |
+| Section of a tree | No | Check boxes; a section takes the sections below it too | No |
+| One line of text | Yes | No | No |
+
+- To filter or order by a field, the module's table needs a column of that name which is not translated; links to many records need the relation on the model.
+- Other fields (long texts, files, galleries and so on) are not offered. Name, code, active, order, the pictures, the preview and detail texts and the SEO fields have their own places on a card or are not meant for visitors.
+- [Custom fields](custom-fields.md) join in when the package is installed: the **Filterable** ones can be filtered by (lines of text excepted), the **Sortable** ones ordered by.
+
+### The filter on the site
+
+A filter works on the lists of the same module on its page: put both blocks anywhere on it.
+
+- It is a plain form that sends a GET request, so it works without JavaScript, and the address, such as `/offers?f[catalog_products][colors][]=black&f[catalog_products][price][min]=100`, can be sent to somebody or bookmarked.
+- Only the fields a filter block of the page offers, and only values it offers, are read from the address. Everything else in it is ignored; a name from a request never becomes a column name.
+- Each list has its own pages (`page_{block id}`). A new choice starts at the first page.
+- **Reset** appears once something is chosen and keeps the other parameters of the address.
+- A field with nothing to choose from is left out; a list nothing matches says **Nothing matches the filter.**
+
+### Speed
+
+- The cards of a page are read together, linked records once per field, and modules with the [record cache](cache.md) are read from it. The number of queries does not grow with the number of cards.
+- A [page kept whole](cache.md#page-cache) is dropped when a record of a module it lists changes.
+- With a [CDN or imgproxy](cdn.md) driver, pictures are asked for at the width the card has in its column.
+- The stylesheet of the data blocks is put only on pages that have one.
+
+### A data source of your own
+
+The blocks read records through a small interface, `Atrium\Theme\Data\Source`; a module with public pages is its first implementation (`ModuleSource`). Records of another kind, such as the [entities of the planned builder](extensions.md#the-site-builder) or an outside service, plug in without touching the blocks or the stored pages:
+
+```php
+use Atrium\Admin\Hooks\Hooks;
+use Atrium\Theme\Data\Sources;
+
+$this->app->make(Hooks::class)->register(Sources::REGISTRY, 'events', new EventsSource);
+```
+
+| Method | What it answers |
+|---|---|
+| `label()` | The name in the **Module** list |
+| `allowed()` | Whether who is signed in may put it on a page |
+| `fields()` | `DataField`s by name: a label, a `Kind`, whether it can be filtered, ordered by, shown |
+| `options($field)` | The values of a field of a choice kind, as value ⇒ label |
+| `items(Selection)` | One page of `Item`s (title, address, picture, date, text, lines) matching the conditions, in the order asked |
+| `item($id, $show)` | One `Item`, or `null` when a visitor may not see it |
+| `picker($name, $searchUrl)`, `search($text, $page)` | The editor's field that chooses one record, and its search |
+
+- The key (`events`) is stored in pages: keep it stable.
+- `items()` and `item()` answer for visitors: only public records of the current site and language.
+- A `Selection` and its `Condition`s name only fields the source listed. Ignore any other name, and bind the values.
+- If your records are cached or the page cache is on, tell it what you read with `app(RecordCache::class)->markRead([...])`.
+
+A package that only adds fields to modules, as custom fields do, needs no source: it answers the filter `atrium.site.data.fields` ([Modules: hooks](modules.md#hooks)).
 
 ## The data format
 
@@ -415,11 +503,14 @@ The editor, the check on save and the site know the type from this: a module nee
 | `fields()` | The settings, as [form fields](modules.md). The field name is the key in `settings` |
 | `translatable()` | The settings written per content language |
 | `data($settings)` | What the view gets. Translatable settings arrive already in the visitor's language, or `null`. Return `null` to leave the block out. The stored tree may be older than your class: expect any setting to be missing or of another shape |
+| `dataFor($settings, $context)` | Override instead of `data()` when the block needs to know its place: `$context->id`, `$context->span` (1 to 12) and `$context->settingsOf('type')`, the settings of the other blocks of the page by id |
+| `variantBy()`, `variants()` | For settings that depend on one of them: the name of the choosing field and, for each of its values, a closure that returns the further fields |
 | `styles()`, `scripts()` | Paths of CSS and JavaScript files whose text goes into the page |
 | `available()` | `false` while the module behind the type is not installed: the type is not offered and its blocks are not drawn |
 
 Good to know:
 
+- **A record picker.** A field that searches records on the server (`BelongsToField::searchRoute()`) uses the route `admin.site-builder.records` with `type` (your key) and `source`; the class implements `Atrium\Admin\Builder\SearchesRecords` and answers there, `null` for what it does not have or the user may not see.
 - **The key** (`price`) is stored in pages: keep it stable.
 - **The priority** (the last argument of `register`) orders the editor's list: the built-in types take 10 to 80, lower first. Registering a key that exists, with a higher priority, replaces that type and keeps its place.
 - **Fields** that keep a plain value work in a block: text, number, checkbox, select, content, image, gallery, link, map and the like. Fields that need the record itself (links to many records, files of a record) do not. A select lists all of its options, so use it for lists of a reasonable size. A checkbox is stored as the editor sends it.
@@ -433,7 +524,7 @@ The admin field describes itself to the screen that edits it. `LayoutField` give
 
 | Prop | What it holds |
 |---|---|
-| `types` | `[{type, label, fields}]`: the block types that work now, with their fields in the same shape as on a record form; `translatable: true` marks the per-language ones |
+| `types` | `[{type, label, fields, variantBy, variants}]`: the block types that work now, with their fields in the same shape as on a record form; `translatable: true` marks the per-language ones. `variants` maps each value of the field `variantBy` to the fields that come with it. Fields with the attribute `group` are shown folded together under that heading |
 | `sectionFields`, `columnFields` | The settings of sections and columns, as fields |
 | `screenFields` | What may be set per screen: `{"desktop": {"section": […], "column": […], "block": […]}, "tablet": …, "phone": …}`, as fields |
 | `maxSections`, `maxColumns`, `maxBlocks`, `version` | The limits and the format version |
@@ -450,6 +541,8 @@ It talks to the panel with these routes, all under `/admin/{module}/{id}/builder
 | `PUT /draft`, `DELETE /draft` | Saves or removes the draft |
 | `POST /publish` | Saves the field through the module's form |
 | `GET /versions/{version}` | The tree of an earlier version |
+
+`GET /admin/site-builder/records` with `type`, `source`, `q` and `page` searches the records a block setting chooses from; it answers 404 for a source the user may not see.
 
 `POST /admin/site-builder/template` with `template` (the key) answers `{"tree": …}`, the copy for the page; it saves nothing of a page. A template that is not on offer answers 404, and it asks for a role that may write something.
 

@@ -186,6 +186,10 @@ A translatable field is edited with the form's language switch, like the module'
 
 A per-site field has a value per site, and filters and facets look at the current site's. A field limited to one site appears only in that site's forms and lists.
 
+## On the site
+
+The [data blocks](site-builder.md#data-blocks-list-card-and-filter) of the site builder (list, card and filter) offer a module's custom fields with its own: any of them can be shown on a card, visitors filter by the "Filterable" ones (lines of text excepted), and a list is ordered by the "Sortable" ones.
+
 ## API and MCP
 
 Custom fields are fields of the module: `POST /api/v1/catalog_products` and `PATCH` take them, the responses return them, `GET /api/v1/catalog_products?filter[color]=red,blue&filter[price][min]=10&sort=rating&direction=desc` filters and sorts by them, `search=` looks into the searchable ones. They are listed in the API documentation (`/api/v1`, `openapi.json`) and in the MCP tool `describe_module`, so an AI assistant fills them like any other field.

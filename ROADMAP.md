@@ -112,7 +112,7 @@ A landing page without knowing a programming language. The builder is the site p
 
 ## 0.5 — data and logic without code
 
-- **Your own data on the page**: a list, a card and a filter from any module or entity, set up in the builder (S5).
+- **Your own data on the page**: a list, a card and a filter from any module or entity, set up in the builder (S5). **Built for modules** ([the guide](docs/site-builder.md#data-blocks-list-card-and-filter)); entities follow when the builder has them.
 - **Forms into your own tables**, with dependent lists, and a rule started by a submission (S6).
 - **Atrium's own language, first steps**: formulas as in Excel, with Russian and English names, for conditions ("show this block if…"), calculators on a landing page and computed fields. One small language whose compiler is the security boundary, so it runs on any hosting ([Extensions: one language](docs/extensions.md#level-2-one-language-formulas-rules-and-plugins)). The text plugin language comes after it.
 - **Themes and site templates** in the extension catalogue, installed in one click (S8).
