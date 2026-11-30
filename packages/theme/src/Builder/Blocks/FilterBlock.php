@@ -140,8 +140,8 @@ final class FilterBlock extends DataBlock
 
             if (is_array($value)) {
                 array_push($inputs, ...$this->flatten($value, $name));
-            } elseif (is_scalar($value) && (string) $value !== '') {
-                $inputs[] = [$name, (string) $value];
+            } elseif (is_string($value) && $value !== '') {
+                $inputs[] = [$name, $value];
             }
         }
 

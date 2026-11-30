@@ -38,12 +38,13 @@ final class CardBlock extends DataBlock implements SearchesRecords
     {
         $found = $this->source($settings);
         $record = $settings['record'] ?? null;
+        $id = is_scalar($record) ? (string) $record : '';
 
-        if ($found === null || ! is_scalar($record) || (string) $record === '') {
+        if ($found === null || $id === '') {
             return null;
         }
 
-        $item = $found[1]->item((string) $record, $this->show($settings));
+        $item = $found[1]->item($id, $this->show($settings));
 
         return $item === null ? null : [
             'item' => $item,

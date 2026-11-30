@@ -47,12 +47,18 @@ final class Condition
         $value = trim((string) $value);
 
         if ($kind === Kind::Date) {
-            return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $date) === 1 && checkdate((int) $date[2], (int) $date[3], (int) $date[1]) ? $value : null;
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) !== 1) {
+                return null;
+            }
+
+            [$year, $month, $day] = array_map(intval(...), explode('-', $value));
+
+            return checkdate($month, $day, $year) ? $value : null;
         }
 
         // Either decimal separator, and no number a column cannot hold.
         $value = str_replace(',', '.', $value);
 
-        return preg_match('/^-?\d{1,12}(\.\d{1,6})?$/D', $value) === 1 ? $value : null;
+        return preg_match('/^-?\d{1,12}(\.\d{1,6})?$/', $value) === 1 ? $value : null;
     }
 }

@@ -195,14 +195,14 @@ final class ModuleQuery
      *
      * @param  class-string<Model>  $tree
      * @param  array<int,string>  $sections
-     * @return array<int,string>
+     * @return array<array-key,mixed>
      */
     private function withDescendants(string $tree, string $key, string $parent, array $sections): array
     {
         $children = [];
 
         foreach ($tree::query()->get([$key, $parent]) as $section) {
-            $children[(string) $section->getAttribute($parent)][] = (string) $section->getAttribute($key);
+            $children[$section->getAttribute($parent) ?? ''][] = $section->getAttribute($key);
         }
 
         $found = [];
@@ -215,6 +215,6 @@ final class ModuleQuery
             }
         }
 
-        return array_values($found);
+        return $found;
     }
 }

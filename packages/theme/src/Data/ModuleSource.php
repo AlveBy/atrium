@@ -225,7 +225,7 @@ final class ModuleSource implements Source
 
         foreach ($this->pages->visible($class)->limit(self::MAX_OPTIONS)->get() as $record) {
             if (($label = $this->pages->text($record, $display)) !== '') {
-                $options[(string) $record->getAttribute($value)] = $label;
+                $options[$record->getAttribute($value)] = $label;
             }
         }
 
@@ -245,7 +245,7 @@ final class ModuleSource implements Source
         $children = [];
 
         foreach ($sections as $key => $section) {
-            $parent = (string) $section->getAttribute($form->getParentColumn());
+            $parent = $section->getAttribute($form->getParentColumn()) ?? '';
             // One below a section that is not shown stands on its own.
             $children[$sections->has($parent) ? $parent : ''][] = $key;
         }
@@ -254,7 +254,7 @@ final class ModuleSource implements Source
         $walk = function (string $parent, int $depth) use (&$walk, &$options, $children, $sections, $form): void {
             foreach ($children[$parent] ?? [] as $key) {
                 if (($label = $this->pages->text($sections[$key], $form->getDisplayColumn())) !== '') {
-                    $options[(string) $key] = str_repeat('— ', $depth).$label;
+                    $options[$key] = str_repeat('— ', $depth).$label;
                 }
 
                 $walk((string) $key, $depth + 1);

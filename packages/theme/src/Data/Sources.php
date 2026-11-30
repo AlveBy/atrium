@@ -48,7 +48,7 @@ final class Sources
 
         foreach ($this->resources->all() as $key => $model) {
             if ((PublicUrl::ruleFor($model)['prefix'] ?? '') !== '') {
-                $modules[$key] = $this->container->make(ModuleSource::class, ['key' => (string) $key, 'model' => $model]);
+                $modules[$key] = $this->container->make(ModuleSource::class, ['key' => $key, 'model' => $model]);
             }
         }
 
