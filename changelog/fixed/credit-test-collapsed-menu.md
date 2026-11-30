@@ -1,1 +1,0 @@
-- The browser test of the collapsed admin menu no longer fails now and then: it clicks the menu button again only after the header has finished sliding. A click on the way could land on the "Go to site" link next to the button and open the site in a new tab.
