@@ -16,7 +16,10 @@ use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Fields\Field;
 use Atrium\Theme\Builder\BlockLinks;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
+use Atrium\Theme\Builder\Blocks\CardBlock;
+use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
+use Atrium\Theme\Builder\Blocks\ListBlock;
 use Atrium\Theme\Builder\Blocks\MapBlock;
 use Atrium\Theme\Builder\Blocks\PictureBlock;
 use Atrium\Theme\Builder\Blocks\TextBlock;
@@ -30,7 +33,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The block types that come with the theme: text, picture, gallery, button
- * and map — what they ask for, what they draw and what they refuse to.
+ * and map — what they ask for, what they draw and what they refuse to. The
+ * data blocks (list, card, filter) have DataBlocksTest of their own.
  */
 final class BuiltInBlocksTest extends TestCase
 {
@@ -40,6 +44,9 @@ final class BuiltInBlocksTest extends TestCase
         'gallery' => [GalleryBlock::class, 30],
         'button' => [ButtonBlock::class, 40],
         'map' => [MapBlock::class, 50],
+        'list' => [ListBlock::class, 52],
+        'card' => [CardBlock::class, 54],
+        'filter' => [FilterBlock::class, 56],
     ];
 
     protected function defineEnvironment($app): void
@@ -154,7 +161,7 @@ final class BuiltInBlocksTest extends TestCase
     {
         $labels = fn (): array => array_map(static fn (BlockType $type): string => $type->label(), $this->app->make(BlockTypes::class)->all());
 
-        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map'], $labels());
+        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map', 'list' => 'List', 'card' => 'Card', 'filter' => 'Filter'], $labels());
 
         $this->app->setLocale('de');
 

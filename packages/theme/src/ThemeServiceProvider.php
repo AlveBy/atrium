@@ -21,7 +21,10 @@ use Atrium\Admin\Support\Sitemap;
 use Atrium\Admin\Support\Sites;
 use Atrium\Admin\Templates\Templates;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
+use Atrium\Theme\Builder\Blocks\CardBlock;
+use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
+use Atrium\Theme\Builder\Blocks\ListBlock;
 use Atrium\Theme\Builder\Blocks\MapBlock;
 use Atrium\Theme\Builder\Blocks\PictureBlock;
 use Atrium\Theme\Builder\Blocks\TextBlock;
@@ -64,6 +67,11 @@ final class ThemeServiceProvider extends ServiceProvider
         // The block types of the site builder that need no other module.
         foreach ([10 => ['text', TextBlock::class], 20 => ['picture', PictureBlock::class], 30 => ['gallery', GalleryBlock::class], 40 => ['button', ButtonBlock::class], 50 => ['map', MapBlock::class]] as $priority => [$key, $class]) {
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, new $class, $priority);
+        }
+
+        // The blocks that draw records of modules (Data\Sources).
+        foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class] as $priority => $class) {
+            $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $class::KEY, $this->app->make($class), $priority);
         }
 
         // The ready pages an editor starts an empty page from. One with a

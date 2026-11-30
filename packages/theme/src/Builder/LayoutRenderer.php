@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Atrium\Theme\Builder;
 
+use Atrium\Admin\Builder\BlockContext;
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Builder\Layout;
@@ -57,6 +58,7 @@ final class LayoutRenderer
         $this->views->incrementRender();
 
         try {
+            $page = $this->blocks($sections);
             $drawn = [];
             $sectionRules = ScreenRules::of($sections, ['padding', 'gap']);
 
@@ -72,7 +74,7 @@ final class LayoutRenderer
                     $blockRules = ScreenRules::of($inside);
 
                     foreach ($inside as $b => $block) {
-                        $one = $this->block($block, $assets, $unknown);
+                        $one = $this->block($block, new BlockContext($this->id($block), $this->span($column), $page), $assets, $unknown);
 
                         if ($one !== null) {
                             $blocks[] = $one + $blockRules[$b];
@@ -106,14 +108,40 @@ final class LayoutRenderer
     }
 
     /**
+     * Every block of the page, in its order, for the types that ask what else
+     * is on it.
+     *
+     * @param  array<int,array<array-key,mixed>>  $sections
+     * @return array<int,array{id:string,type:string,settings:array<array-key,mixed>}>
+     */
+    private function blocks(array $sections): array
+    {
+        $blocks = [];
+
+        foreach ($sections as $section) {
+            foreach (Layout::nodes($section['columns'] ?? null) as $column) {
+                foreach (Layout::nodes($column['blocks'] ?? null) as $block) {
+                    $blocks[] = [
+                        'id' => $this->id($block),
+                        'type' => is_string($block['type'] ?? null) ? $block['type'] : '',
+                        'settings' => is_array($block['settings'] ?? null) ? $block['settings'] : [],
+                    ];
+                }
+            }
+        }
+
+        return $blocks;
+    }
+
+    /**
      * @param  array<array-key,mixed>  $block
      * @param  array{styles:array<string,string>,scripts:array<string,string>}  $assets
      * @param  array<string,string>  $unknown  type => the block it was reported for
      * @return array{id:string,type:string,html:string}|null
      */
-    private function block(array $block, array &$assets, array &$unknown): ?array
+    private function block(array $block, BlockContext $context, array &$assets, array &$unknown): ?array
     {
-        $id = $this->id($block);
+        $id = $context->id;
         $key = is_string($block['type'] ?? null) ? $block['type'] : '';
         $type = $this->types->get($key);
 
@@ -129,7 +157,7 @@ final class LayoutRenderer
         $this->views->markAsRenderedOnce(self::MARK);
 
         try {
-            $data = $type->data($this->settings($type, $block['settings'] ?? null));
+            $data = $type->dataFor($this->settings($type, $block['settings'] ?? null), $context);
 
             if ($data === null) {
                 return null;
