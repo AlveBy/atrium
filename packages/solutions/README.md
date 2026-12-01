@@ -25,6 +25,10 @@ php artisan atrium:solution:install law --locale=de
 
 Install a solution into a fresh project: one solution per installation. Everything it adds is ordinary content, edited in the admin like any other.
 
+## From the admin
+
+**Themes and templates** in the admin adds a solution to one site: its content in the site's languages, its menu (with `alveby/atrium-menus`) and its skin, after a preview, and with an undo. Nothing the site has is overwritten. It needs the solution's modules installed, and unlike the command it does not install, switch off, rename or move modules, or set the site's name and languages: [Themes and site templates](https://github.com/AlveBy/atrium/blob/main/docs/themes.md).
+
 ## A business in your country
 
 `--locale` (or `APP_LOCALE` when it is not given) says where the business is. `--locale=de` gives a German law firm: a German name, a Berlin address and phone numbers, prices in euros written the German way, and an Impressum and a Datenschutzerklärung; `--locale=ja` a firm in Fukuoka with prices in yen and a プライバシーポリシー; `--locale=pt_BR` one in Curitiba with a política de privacidade. The other 14 languages are translations of that same firm. A locale it does not know gives the American firm.
@@ -53,7 +57,8 @@ A solution is a folder with a `solution.json`, a seeder and its pictures:
 solutions/law/
 ├── solution.json
 ├── content/         # en.php, de.php, … one file per language
-└── demo/            # pictures, copied to the uploads disk under demo/
+├── demo/            # pictures, copied to the uploads disk under demo/
+└── preview.svg      # the picture in the admin while there is no desktop screenshot
 ```
 
 ```json
@@ -71,7 +76,7 @@ solutions/law/
 
 Texts are in `content/{locale}.php`, each written for its country rather than translated: `brand`, `company` (for e-mail addresses), `catalogue` (label and description), `labels` (the solution's names for the modules), `legal` (that country's legal pages) and the site's texts. The main language's file describes the business; the others speak of it through placeholders the seeder fills in (`:brand`, `:city`, `:founder`, `:fee_hour`…). People, addresses, phone numbers and prices come from `Atrium\Solutions\Support\Country`. A test checks that every file has the keys and placeholders of English.
 
-The seeder extends `Atrium\Solutions\SolutionSeeder`: `filled()` says whether the content is there already, `fill()` puts it in with helpers that skip a module that is not installed (`page()`, `news()`, `department()`, `member()`, `form()`, `office()`, `questions()`, `review()`). Add the folder that holds your solutions to `config('atrium-solutions.paths')`.
+The seeder extends `Atrium\Solutions\SolutionSeeder`: `filled()` says whether the content is there already, `fill()` puts it in with helpers that skip a module that is not installed (`page()`, `news()`, `department()`, `member()`, `form()`, `office()`, `questions()`, `review()`). A record the helpers do not cover is saved with `save($record, $sameQuery, $label)`: the admin's install lists, keeps and undoes only the records made that way. Add the folder that holds your solutions to `config('atrium-solutions.paths')`.
 
 ## Tests
 

@@ -14,6 +14,8 @@ return [
     'review' => 'Opinia',
 
     'travel' => [
+        'label' => 'Podróże',
+        'description' => 'Biuro podróży: wycieczki na dużej stronie głównej, biura i pytania.',
         'modules' => ['catalog' => 'Wycieczki', 'news' => 'Aktualności', 'stores' => 'Biura', 'faq' => 'Pytania'],
         'price' => 'od :price',
         'eyebrow' => 'Wycieczki po kraju i za granicę',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restauracja',
+        'description' => 'Ciemny i ciepły, dla kawiarni lub restauracji: menu, wydarzenia i rezerwacja stolika.',
         'modules' => ['catalog' => 'Menu', 'news' => 'Wydarzenia', 'stores' => 'Lokalizacje', 'faq' => 'Pytania'],
         'price' => ':price',
         'eyebrow' => 'Domowa kuchnia',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Klinika',
+        'description' => 'Spokojny i czytelny, dla kliniki: usługi, lekarze, placówki i wizyty.',
         'modules' => ['catalog' => 'Usługi', 'news' => 'Aktualności', 'stores' => 'Oddziały', 'faq' => 'Pytania'],
         'price' => 'od :price',
         'services_title' => 'Usługi',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Sklep',
+        'description' => 'Najpierw katalog produktów: działy, marki i sklepy.',
         'modules' => ['catalog' => 'Katalog', 'news' => 'Aktualności', 'stores' => 'Sklepy', 'faq' => 'Pomoc'],
         'price' => ':price',
         'eyebrow' => 'Nowa kolekcja',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Witryna demonstracyjna Atrium: bogata strona główna i własne strony katalogu.',
         'modules' => ['catalog' => 'Katalog'],
         'price' => ':price',
         'in_stock' => 'Dostępny',
@@ -114,5 +124,10 @@ return [
         'description' => 'O produkcie',
         'details' => 'Szczegóły',
         'related' => 'Dobrze pasuje do',
+    ],
+
+    'neutral' => [
+        'label' => 'Neutralny',
+        'description' => 'Prosty motyw: pokazuje każdy moduł, bez ozdób.',
     ],
 ];

@@ -14,6 +14,8 @@ return [
     'review' => 'Yorum',
 
     'travel' => [
+        'label' => 'Seyahat',
+        'description' => 'Bir seyahat acentesi: büyük bir ana sayfada turlar, ofisler ve sorular.',
         'modules' => ['catalog' => 'Turlar', 'news' => 'Haberler', 'stores' => 'Ofisler', 'faq' => 'Sorular'],
         'price' => 'Başlangıç: :price',
         'eyebrow' => 'Yurt içi ve yurt dışı turlar',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restoran',
+        'description' => 'Kafe veya restoran için koyu ve sıcak: menü, etkinlikler ve masa rezervasyonu.',
         'modules' => ['catalog' => 'Menü', 'news' => 'Etkinlikler', 'stores' => 'Şubeler', 'faq' => 'Sorular'],
         'price' => ':price',
         'eyebrow' => 'Ev yemekleri',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Klinik',
+        'description' => 'Klinik için sakin ve anlaşılır: hizmetler, doktorlar, şubeler ve randevular.',
         'modules' => ['catalog' => 'Hizmetler', 'news' => 'Haberler', 'stores' => 'Şubeler', 'faq' => 'Sorular'],
         'price' => 'Başlangıç: :price',
         'services_title' => 'Hizmetler',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Mağaza',
+        'description' => 'Önce ürün kataloğu: bölümler, markalar ve mağazalar.',
         'modules' => ['catalog' => 'Katalog', 'news' => 'Haberler', 'stores' => 'Mağazalar', 'faq' => 'Yardım'],
         'price' => ':price',
         'eyebrow' => 'Yeni koleksiyon',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Atrium’un tanıtım sitesi: zengin bir ana sayfa ve kendine ait katalog sayfaları.',
         'modules' => ['catalog' => 'Katalog'],
         'price' => ':price',
         'in_stock' => 'Stokta',
@@ -114,5 +124,10 @@ return [
         'description' => 'Ürün hakkında',
         'details' => 'Ayrıntılar',
         'related' => 'Şununla iyi gider',
+    ],
+
+    'neutral' => [
+        'label' => 'Nötr',
+        'description' => 'Sade tema: her modülü süslemeden gösterir.',
     ],
 ];

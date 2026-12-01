@@ -14,6 +14,8 @@ return [
     'review' => 'Review',
 
     'travel' => [
+        'label' => 'Travel',
+        'description' => 'A travel agency: tours on a big home page, offices and questions.',
         'modules' => ['catalog' => 'Tours', 'news' => 'News', 'stores' => 'Offices', 'faq' => 'Questions'],
         'price' => 'from :price',
         'eyebrow' => 'Tours at home and abroad',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restaurant',
+        'description' => 'Dark and warm, for a café or a restaurant: the menu, events and table booking.',
         'modules' => ['catalog' => 'Menu', 'news' => 'Events', 'stores' => 'Locations', 'faq' => 'Questions'],
         'price' => ':price',
         'eyebrow' => 'Home-style cooking',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Clinic',
+        'description' => 'Calm and clear, for a clinic: services, doctors, branches and appointments.',
         'modules' => ['catalog' => 'Services', 'news' => 'News', 'stores' => 'Branches', 'faq' => 'Questions'],
         'price' => 'from :price',
         'services_title' => 'Services',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Shop',
+        'description' => 'The product catalog first: sections, brands and stores.',
         'modules' => ['catalog' => 'Catalog', 'news' => 'News', 'stores' => 'Stores', 'faq' => 'Help'],
         'price' => ':price',
         'eyebrow' => 'New collection',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'The demo site of Atrium: a rich home page and catalog pages of its own.',
         'modules' => ['catalog' => 'Catalog'],
         'price' => ':price',
         'in_stock' => 'In stock',
@@ -114,5 +124,10 @@ return [
         'description' => 'About this product',
         'details' => 'Details',
         'related' => 'Goes well with',
+    ],
+
+    'neutral' => [
+        'label' => 'Neutral',
+        'description' => 'The plain theme: shows every module, without decoration.',
     ],
 ];

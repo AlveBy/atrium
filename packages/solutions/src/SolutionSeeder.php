@@ -9,13 +9,19 @@ declare(strict_types=1);
 
 namespace Atrium\Solutions;
 
+use Atrium\Admin\Contracts\Administrable;
 use Atrium\Admin\Models\Language;
 use Atrium\Admin\Modules\DemoSeeder;
 use Atrium\Admin\Modules\Soft;
 use Atrium\Admin\Support\Sites;
 use Atrium\Solutions\Support\Country;
+use Atrium\Theme\Designs\SiteWriter;
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * The content of a ready-made site. A solution fills the modules itself
@@ -29,6 +35,11 @@ use Illuminate\Support\Arr;
  * prices) that the seeder fills in from the main country. A module that is
  * not installed is skipped by the helpers, so a solution still installs
  * with one module less.
+ *
+ * The command fills a whole fresh project (run()); the panel adds the same
+ * content to one site that may have content already (into()). A seeder
+ * serves both as long as it makes its records with the helpers, or with
+ * save(): they tell the panel what is new and keep what the site has.
  */
 abstract class SolutionSeeder extends DemoSeeder
 {
@@ -53,6 +64,9 @@ abstract class SolutionSeeder extends DemoSeeder
     public const REVIEW = 'Atrium\Reviews\Models\Review';
 
     protected Solution $solution;
+
+    /** Set while the panel adds the content to a site. */
+    private ?SiteWriter $writer = null;
 
     /** The country the site is set in. */
     protected Country $country;
@@ -99,6 +113,24 @@ abstract class SolutionSeeder extends DemoSeeder
         $this->fill();
 
         return true;
+    }
+
+    /**
+     * Add the content to the writer's site, in its languages. Whether the
+     * site has content already is not asked: the writer keeps what is there.
+     * Its name and languages stay as they are.
+     */
+    public function into(SiteWriter $writer): void
+    {
+        $this->writer = $writer;
+        $this->content = self::content($this->solution);
+        $this->facts = $this->facts();
+
+        if (! $writer->preview) {
+            $this->addFiles($this->solution->file('demo'));
+        }
+
+        $this->fill();
     }
 
     /**
@@ -154,7 +186,9 @@ abstract class SolutionSeeder extends DemoSeeder
      * A text in every language there is a file for, by its key in the
      * files (`areas.ip`, `faq.name`), with the placeholders filled in:
      * content language => text. A language whose file lacks the key is left
-     * out, and the site shows the main language there.
+     * out, and the site shows the main language there. Filling a site from
+     * the panel, only its languages are given, and its main one always: the
+     * main text when there is no file for it.
      *
      * @param  array<string,string>  $facts  more placeholders
      * @return array<string,mixed>
@@ -171,7 +205,52 @@ abstract class SolutionSeeder extends DemoSeeder
             }
         }
 
+        if ($this->writer !== null) {
+            $texts = array_intersect_key($texts, array_flip($this->writer->languages()));
+            $main = $this->mainText($key, $facts);
+
+            if ($main !== null && $main !== '' && $main !== []) {
+                $texts += [$this->writer->language() => $main];
+            }
+        }
+
         return $texts;
+    }
+
+    /**
+     * The main language of the site: the country's, or the one the site has
+     * when the panel fills it.
+     */
+    protected function language(): string
+    {
+        return $this->writer?->language() ?? $this->country->language();
+    }
+
+    /**
+     * Save a record. $same finds the record the site has already, by what
+     * makes it the same one (its code); the panel then keeps that one.
+     * $parts adds what belongs to a new record alone.
+     *
+     * @template T of Model&Administrable
+     *
+     * @param  T  $record
+     * @param  Builder<T>  $same
+     * @param  (Closure(T):void)|null  $parts
+     * @return T|null null when the panel leaves the record out
+     */
+    protected function save(Model $record, Builder $same, string $label, ?Closure $parts = null): ?Model
+    {
+        if ($this->writer !== null) {
+            return $this->writer->create($record, $same, $label, $parts);
+        }
+
+        $record->save();
+
+        if ($parts !== null) {
+            $parts($record);
+        }
+
+        return $record;
     }
 
     /**
@@ -276,9 +355,7 @@ abstract class SolutionSeeder extends DemoSeeder
             $page->setTranslation('name', $language, $name)->setTranslation('content', $language, $content);
         }
 
-        $page->save();
-
-        return $page;
+        return $this->save($page, (self::PAGE)::query()->where('code', $code)->where('parent_id', $parent?->getKey()), $texts[$this->language()][0] ?? $code);
     }
 
     /**
@@ -301,9 +378,7 @@ abstract class SolutionSeeder extends DemoSeeder
                 ->setTranslation('detail_text', $language, $detail);
         }
 
-        $news->save();
-
-        return $news;
+        return $this->save($news, (self::NEWS)::query()->where('code->'.$this->language(), $code), $texts[$this->language()][0] ?? $code);
     }
 
     /**
@@ -313,7 +388,13 @@ abstract class SolutionSeeder extends DemoSeeder
      */
     protected function department(array $name, int $sort = 500): ?Model
     {
-        return Soft::available(self::DEPARTMENT) ? (self::DEPARTMENT)::query()->create(['name' => $name, 'sort' => $sort]) : null;
+        if (! Soft::available(self::DEPARTMENT)) {
+            return null;
+        }
+
+        $label = $name[$this->language()] ?? (string) reset($name);
+
+        return $this->save(new (self::DEPARTMENT)(['name' => $name, 'sort' => $sort]), (self::DEPARTMENT)::query()->where('name->'.$this->language(), $label), $label);
     }
 
     /**
@@ -344,9 +425,7 @@ abstract class SolutionSeeder extends DemoSeeder
             }
         }
 
-        $member->save();
-
-        return $member;
+        return $this->save($member, (self::MEMBER)::query()->where('code->'.$this->language(), $code), $texts[$this->language()][0] ?? $code);
     }
 
     /**
@@ -362,21 +441,21 @@ abstract class SolutionSeeder extends DemoSeeder
             return null;
         }
 
-        $form = (self::FORM)::query()->create(['code' => $code, 'name' => $name, 'active' => true, 'button_label' => $button, 'success_message' => $success]);
+        $form = new (self::FORM)(['code' => $code, 'name' => $name, 'active' => true, 'button_label' => $button, 'success_message' => $success]);
 
-        foreach ($fields as $sort => $field) {
-            (self::FORM_FIELD)::query()->create([
-                'form_id' => $form->getKey(),
-                'name' => $field[0],
-                'type' => $field[1],
-                'label' => $field[2],
-                'required' => $field[3] ?? false,
-                'options' => $field[4] ?? null,
-                'sort' => ($sort + 1) * 10,
-            ]);
-        }
-
-        return $form;
+        return $this->save($form, (self::FORM)::query()->where('code', $code), $name, static function (Model $form) use ($fields): void {
+            foreach ($fields as $sort => $field) {
+                (self::FORM_FIELD)::query()->create([
+                    'form_id' => $form->getKey(),
+                    'name' => $field[0],
+                    'type' => $field[1],
+                    'label' => $field[2],
+                    'required' => $field[3] ?? false,
+                    'options' => $field[4] ?? null,
+                    'sort' => ($sort + 1) * 10,
+                ]);
+            }
+        });
     }
 
     /**
@@ -391,7 +470,7 @@ abstract class SolutionSeeder extends DemoSeeder
             return null;
         }
 
-        return (self::STORE)::query()->create([
+        $office = new (self::STORE)([
             'code' => $code,
             'name' => $name,
             'address' => $address,
@@ -401,6 +480,8 @@ abstract class SolutionSeeder extends DemoSeeder
             'detail_text' => $hours === '' ? null : '<p>'.e($hours).'</p>',
             'preview_picture' => $picture === null ? null : $this->path($picture),
         ]);
+
+        return $this->save($office, (self::STORE)::query()->where('code', $code), $name);
     }
 
     /**
@@ -415,19 +496,28 @@ abstract class SolutionSeeder extends DemoSeeder
             return;
         }
 
-        $group = (self::FAQ_CATEGORY)::query()->create([
+        $language = $this->language();
+        $group = new (self::FAQ_CATEGORY)([
             'name' => array_map(static fn (array $text): string => $text[0], $category),
             'code' => array_map(static fn (array $text): string => $text[1], $category),
             'sort' => $sort,
         ]);
+        $group = $this->save($group, (self::FAQ_CATEGORY)::query()->where('code->'.$language, $category[$language][1] ?? ''), $category[$language][0] ?? '');
+
+        if ($group === null) {
+            return;
+        }
 
         foreach ($questions as $index => $texts) {
-            (self::QUESTION)::query()->create([
+            $question = new (self::QUESTION)([
                 'category_id' => $group->getKey(),
                 'question' => array_map(static fn (array $text): string => $text[0], $texts),
                 'answer' => array_map(static fn (array $text): string => '<p>'.$text[1].'</p>', $texts),
                 'sort' => ($index + 1) * 10,
             ]);
+            $asked = $texts[$language][0] ?? '';
+
+            $this->save($question, (self::QUESTION)::query()->where('category_id', $group->getKey())->where('question->'.$language, $asked), $asked);
         }
     }
 
@@ -440,7 +530,7 @@ abstract class SolutionSeeder extends DemoSeeder
             return null;
         }
 
-        return (self::REVIEW)::query()->create([
+        $review = new (self::REVIEW)([
             'reviewable_type' => $about === null ? null : $about::class,
             'reviewable_id' => $about?->getKey(),
             'author_name' => $author,
@@ -449,5 +539,22 @@ abstract class SolutionSeeder extends DemoSeeder
             'status' => 'published',
             'posted_at' => $date,
         ]);
+
+        return $this->save($review, (self::REVIEW)::query()->where('author_name', $author)->where('posted_at', $date), $author);
+    }
+
+    /**
+     * Copy the files of a folder that the uploads disk does not have yet:
+     * a file another site already uses, or someone replaced, stays.
+     */
+    private function addFiles(string $folder): void
+    {
+        $disk = Storage::disk(config()->string('atrium.uploads.disk', 'public'));
+
+        foreach (File::glob($folder.'/*') as $file) {
+            if (File::isFile($file) && ! $disk->exists($this->path(basename($file)))) {
+                $disk->put($this->path(basename($file)), File::get($file));
+            }
+        }
     }
 }

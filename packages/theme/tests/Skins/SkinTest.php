@@ -172,7 +172,7 @@ final class SkinTest extends TestCase
 
     public function test_another_package_adds_a_skin_or_replaces_one(): void
     {
-        $skins = new Skins;
+        $skins = app(Skins::class);
         $law = new Skin('law', []);
         $skins->register($law);
 
@@ -191,7 +191,7 @@ final class SkinTest extends TestCase
 
     public function test_the_current_skin_is_the_configured_one(): void
     {
-        $skins = new Skins;
+        $skins = app(Skins::class);
 
         config(['atrium-theme.skin' => ' clinic ']);
         $this->assertSame('clinic', $skins->current()?->name);

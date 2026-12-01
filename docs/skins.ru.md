@@ -38,6 +38,8 @@
 
 ## Как включить скин
 
+В админке экран **[Темы и шаблоны](themes.ru.md)** ставит скин выбранному сайту в один клик, с предпросмотром и отменой. Сайт, которому там тема не выбрана, носит ту, что задана в `.env`:
+
 ```dotenv
 ATRIUM_THEME_SKIN=clinic
 ```
@@ -139,5 +141,7 @@ public function boot(): void
 - `resources/skins/law/*.svg` — картинки для `$skin->illustration('name')`, если они нужны;
 - `resources/views/skins/law/home.blade.php`, `brand.blade.php`, `footer.blade.php` и, по желанию, `banner` и `actions`;
 - `lang/{locale}/skins.php` с текстами под ключом `law`; `modules.catalog`, `modules.news` и так далее переименовывают пункты меню.
+
+Для экрана [Темы и шаблоны](themes.ru.md) добавьте ещё тексты `law.label` и `law.description` и картинку `resources/skins/law/preview.svg`. Имя состоит из букв, цифр, точек, дефисов и подчёркиваний; `neutral` занято.
 
 Пожалуйста, оставьте в подвале ссылку «Made with Atrium», пока включён `config('atrium-theme.credit')`; как это сделать, видно по подвалам темы.
