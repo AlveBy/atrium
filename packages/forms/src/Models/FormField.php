@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Atrium\Forms\Models;
 
 use Atrium\Admin\Traits\Translatable;
+use Atrium\Forms\Choices\Choice;
+use Atrium\Forms\Choices\Offer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\Rule;
@@ -28,6 +30,10 @@ use Illuminate\Validation\Rule;
  * @property int $width
  * @property int|null $min
  * @property int|null $max
+ * @property string|null $depends_on the code of the list above this one depends on
+ * @property string|null $source where a list takes its choices: a module's key,
+ *                               Choices::TARGET, or null for typed ones
+ * @property string|null $source_filter the module field compared with the list above
  * @property-read Form|null $form
  */
 class FormField extends Model
@@ -48,7 +54,7 @@ class FormField extends Model
     /** @var array<int,string> */
     protected array $translatable = ['label', 'options', 'hint', 'placeholder'];
 
-    protected $fillable = ['form_id', 'name', 'type', 'label', 'required', 'options', 'sort', 'width', 'hint', 'placeholder', 'min', 'max'];
+    protected $fillable = ['form_id', 'name', 'type', 'label', 'required', 'options', 'sort', 'width', 'hint', 'placeholder', 'min', 'max', 'depends_on', 'source', 'source_filter'];
 
     protected function casts(): array
     {
@@ -79,24 +85,31 @@ class FormField extends Model
     /**
      * Rules for the visitor's value. The least and most the builder set are
      * characters for text and the value itself for a number, on top of the
-     * longest a type takes anyway.
+     * longest a type takes anyway. A list takes what it offers: the typed
+     * choices, or the $offer of the form (Choices) under the value of the list
+     * above. One that has nothing to offer under it asks for nothing.
      *
      * @return array<int,mixed>
      */
-    public function publicRules(): array
+    public function publicRules(?Offer $offer = null, mixed $above = null): array
     {
+        $values = $offer === null
+            ? $this->optionList()
+            : array_map(static fn (Choice $choice): string => $choice->value, $offer->under($above));
+        $required = $this->required && ($offer?->parent === null || $values !== []);
+
         $bounds = in_array($this->type, self::BOUNDED_TYPES) ? [
             ...($this->min !== null ? ["min:{$this->min}"] : []),
             ...($this->max !== null ? ["max:{$this->max}"] : []),
         ] : [];
 
-        return [$this->required ? 'required' : 'nullable', ...match ($this->type) {
+        return [$required ? 'required' : 'nullable', ...match ($this->type) {
             'email' => ['string', 'email', 'max:255'],
             'tel' => ['string', 'max:50', 'regex:/^[0-9+()\-.\s]+$/'],
             'number' => ['numeric'],
             'date' => ['date'],
             'textarea' => ['string', 'max:10000'],
-            'select', 'radio' => ['string', Rule::in($this->optionList())],
+            'select', 'radio' => ['string', Rule::in($values)],
             'checkbox' => $this->required ? ['accepted'] : ['boolean'],
             default => ['string', 'max:1000'],
         }, ...$bounds];

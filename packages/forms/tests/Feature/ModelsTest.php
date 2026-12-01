@@ -47,7 +47,7 @@ final class ModelsTest extends TestCase
     {
         $fields = $this->byName(Form::getAdministrationFields());
 
-        $this->assertSame(['active', 'name', 'code', 'recipients', 'button_label', 'success_message', 'builder', 'snippets'], array_keys($fields));
+        $this->assertSame(['active', 'name', 'code', 'recipients', 'button_label', 'success_message', 'builder', 'target', 'snippets'], array_keys($fields));
         $this->assertTrue($fields['active']->getDefault());
         $this->assertContains('alpha_dash:ascii', $fields['code']->getValidationRules());
         $this->assertSame(
@@ -280,7 +280,7 @@ final class ModelsTest extends TestCase
         $this->assertFalse(FormSubmission::isEditableInAdmin());
 
         $fields = $this->byName(FormSubmission::getAdministrationFields());
-        $this->assertSame(['form_name', 'submitted_at', 'content', 'page_url', 'locale', 'ip', 'user_agent'], array_keys($fields));
+        $this->assertSame(['form_name', 'submitted_at', 'content', 'record_label', 'page_url', 'locale', 'ip', 'user_agent'], array_keys($fields));
         $this->assertSame(10, $fields['content']->toArray()['rows']);
         $this->assertSame(
             ['id', 'submitted_at', 'form_name', 'preview'],

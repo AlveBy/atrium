@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Atrium\Forms\View\Components;
 
 use Atrium\Admin\Support\ContentLanguages;
+use Atrium\Forms\Choices\Choices;
+use Atrium\Forms\Choices\Offer;
 use Atrium\Forms\FormsServiceProvider;
 use Atrium\Forms\Http\Controllers\ScriptController;
 use Atrium\Forms\Http\Controllers\SubmitController;
@@ -71,13 +73,20 @@ final class Form extends Component
         $errors = $session?->get('errors');
 
         $languages = app(ContentLanguages::class);
+        $offers = app(Choices::class)->of($form, app()->getLocale());
+        // A window is sent without a reload too: reloading would close it.
+        $async = $this->ajax || $this->modal;
+        $dependent = array_filter($offers, static fn (Offer $offer): bool => $offer->parent !== null) !== [];
 
         return view('atrium-forms::components.form', [
             'form' => $form,
             'action' => $languages->route('atrium.forms.submit', ['code' => $form->code]),
-            // The script that sends the form; a window is sent that way too:
-            // reloading the page would close it.
-            'script' => $this->ajax || $this->modal ? route('atrium.forms.script', ['v' => ScriptController::version()]) : null,
+            'offers' => $offers,
+            // Not `ajax`: the component's own property would replace it.
+            'async' => $async,
+            // The script sends the form, and narrows a list that depends on
+            // another one.
+            'script' => $async || $dependent ? route('atrium.forms.script', ['v' => ScriptController::version()]) : null,
             'page' => $languages->route('atrium.forms.show', ['code' => $form->code]),
             'opener' => $this->trigger ?? $form->name,
             'heading' => $this->title ?? $form->name,
