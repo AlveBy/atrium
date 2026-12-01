@@ -15,7 +15,11 @@ use Atrium\Admin\Cache\RecordCache;
 use Atrium\Admin\Contracts\Administrable;
 use Atrium\Admin\Fields\BelongsToField;
 use Atrium\Admin\Fields\Field;
+use Atrium\Admin\Fields\MapField;
 use Atrium\Admin\Fields\TreeSelectField;
+use Atrium\Admin\Http\Controllers\AdminController;
+use Atrium\Admin\Maps\Location;
+use Atrium\Admin\Maps\Pin;
 use Atrium\Theme\Pages;
 use Atrium\Theme\RecordView;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,7 +32,7 @@ use Illuminate\Pagination\Paginator;
  * is what has such a page now: active, inside its active period, of the
  * current site and written in the current language.
  */
-final class ModuleSource implements Source
+final class ModuleSource implements HasPlaces
 {
     /** The values a field offers to choose from, at most. */
     public const MAX_OPTIONS = 200;
@@ -135,6 +139,35 @@ final class ModuleSource implements Source
         return $this->cards($views, $this->shown($show), $show)[0] ?? null;
     }
 
+    public function hasPlaces(): bool
+    {
+        return $this->placeColumn() !== null;
+    }
+
+    public function places(int $limit): array
+    {
+        $column = $this->placeColumn();
+
+        if ($column === null) {
+            return [];
+        }
+
+        $query = $this->listed();
+        $query->whereNotNull($query->getModel()->qualifyColumn($column))->limit($limit);
+        $this->cache->markRead(['list:'.$this->model]);
+        $pins = [];
+
+        foreach ($this->pages->records($query) as $view) {
+            $location = Location::from($view->record->getAttribute($column));
+
+            if ($location !== null) {
+                $pins[] = new Pin($location, $view->title(), $view->url());
+            }
+        }
+
+        return $pins;
+    }
+
     public function picker(string $name, string $searchUrl): Field
     {
         return BelongsToField::make($name)->model($this->model)->searchRoute($searchUrl);
@@ -143,6 +176,24 @@ final class ModuleSource implements Source
     public function search(string $text, int $page): array
     {
         return BelongsToField::make('record')->model($this->model)->search($text, $page);
+    }
+
+    /**
+     * The column of the first map field of the module's form the database has.
+     */
+    private function placeColumn(): ?string
+    {
+        $model = new $this->model;
+
+        foreach (AdminController::fieldsOf($this->model) as $field) {
+            $column = $field->getColumn();
+
+            if ($field instanceof MapField && isset($this->pages->columns($model)[$column]) && ! $this->pages->isTranslatable($model, $column)) {
+                return $column;
+            }
+        }
+
+        return null;
     }
 
     /**

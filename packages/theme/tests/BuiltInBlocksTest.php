@@ -104,7 +104,7 @@ final class BuiltInBlocksTest extends TestCase
      */
     private function field(string $type, string $name): array
     {
-        foreach ($this->type($type)->fields() as $field) {
+        foreach ($this->type($type)->fieldsFor([]) as $field) {
             if ($field->toArray()['name'] === $name) {
                 return $field->toArray();
             }
@@ -116,7 +116,7 @@ final class BuiltInBlocksTest extends TestCase
     /** The first complaint about a value of a setting, or null. */
     private function complaint(string $type, string $name, mixed $value): ?string
     {
-        $field = array_values(array_filter($this->type($type)->fields(), static fn (Field $field): bool => $field->toArray()['name'] === $name))[0];
+        $field = array_values(array_filter($this->type($type)->fieldsFor([]), static fn (Field $field): bool => $field->toArray()['name'] === $name))[0];
 
         return Validator::make([$name => $value], [$name => $field->getValidationRules()])->errors()->first() ?: null;
     }
@@ -190,8 +190,10 @@ final class BuiltInBlocksTest extends TestCase
                 'new_tab' => ['checkbox', 'Open in a new tab', false],
             ], ['label']],
             'map' => ['map', [
-                'point' => ['map', 'Place (latitude, longitude)', true],
+                'source' => ['select', 'Places from a module', false],
+                'provider' => ['select', 'Map provider', false],
                 'zoom' => ['number', 'Zoom', false],
+                'point' => ['map', 'Place (latitude, longitude)', true],
                 'address' => ['text', 'Address', false],
             ], ['address']],
         ];
@@ -206,7 +208,8 @@ final class BuiltInBlocksTest extends TestCase
     {
         $fields = [];
 
-        foreach ($this->type($key)->fields() as $field) {
+        // With nothing chosen: what a new block asks for.
+        foreach ($this->type($key)->fieldsFor([]) as $field) {
             $field = $field->toArray();
             $fields[$field['name']] = [$field['type'], $field['label'], $field['required']];
         }

@@ -42,6 +42,11 @@ return [
         'invalid_point' => 'Escreva o local como latitude e longitude, por exemplo 48.8584, 2.2945.',
         'open' => 'Abrir o mapa',
         'title' => 'Mapa',
+        'source' => 'Lugares de um módulo',
+        'source_hint' => 'Cada registro do módulo que tem um ponto é colocado no mapa. Vazio: um único lugar, escrito abaixo.',
+        'provider' => 'Provedor do mapa',
+        'provider_hint' => 'Vazio: o provedor do site, definido na tela “Mapas”.',
+        'limit' => 'Máximo de registros',
     ],
     'data' => [
         'source' => 'Módulo',

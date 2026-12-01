@@ -42,6 +42,11 @@ return [
         'invalid_point' => 'Podaj miejsce jako szerokość i długość geograficzną, na przykład 48.8584, 2.2945.',
         'open' => 'Otwórz mapę',
         'title' => 'Mapa',
+        'source' => 'Miejsca z modułu',
+        'source_hint' => 'Na mapę trafia każdy rekord modułu, który ma punkt. Puste: jedno miejsce, wpisane poniżej.',
+        'provider' => 'Dostawca mapy',
+        'provider_hint' => 'Puste: dostawca strony, ustawiony na ekranie „Mapy”.',
+        'limit' => 'Maksymalna liczba rekordów',
     ],
     'data' => [
         'source' => 'Moduł',

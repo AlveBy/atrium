@@ -290,6 +290,46 @@ final class SkinTest extends TestCase
         $this->assertSame($expected, app(HomeContent::class)->address($this->record(['address' => $address])));
     }
 
+    /**
+     * @return array<string,array{mixed}>
+     */
+    public static function storePoints(): array
+    {
+        return [
+            'the string of a map field' => ['52.52,13.405'],
+            'an object' => [['lat' => 52.52, 'lng' => 13.405, 'address' => '12 Market Street']],
+        ];
+    }
+
+    #[DataProvider('storePoints')]
+    public function test_a_store_card_has_a_map_of_its_point_however_it_was_kept(mixed $location): void
+    {
+        $html = $this->storeCard($location);
+
+        $this->assertStringContainsString('href="https://www.openstreetmap.org/?mlat=52.52&amp;mlon=13.405#map=17/52.52/13.405"', $html);
+        $this->assertStringContainsString('marker=52.52%2C13.405"', $html);
+    }
+
+    public function test_a_store_card_without_a_point_has_no_map(): void
+    {
+        $html = $this->storeCard('Market Street');
+
+        $this->assertStringNotContainsString('openstreetmap.org', $html);
+        $this->assertStringNotContainsString('class="at-map"', $html);
+    }
+
+    private function storeCard(mixed $location): string
+    {
+        // The view composer gives the skin of the config.
+        config(['atrium-theme.skin' => 'atrium']);
+
+        return view('atrium-theme::skins.atrium.store-card', [
+            'store' => $this->record(['name' => 'Central', 'location' => $location]),
+            'home' => app(HomeContent::class),
+            'map' => true,
+        ])->render();
+    }
+
     private function product(mixed $price): RecordView
     {
         return $this->record(['price' => $price]);
