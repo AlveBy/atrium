@@ -138,6 +138,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 - [Menus: header and footer, a tree of links, items that unfold a module](docs/menus.md)
 - [Forms: a builder in columns, without reloading the page, in a window, your own markup and fetch](docs/forms.md)
 - [Site builder: pages made of blocks, the data format, your own block type](docs/site-builder.md)
+- [Themes and site templates: install in one click with a preview and an undo, offer your own](docs/themes.md)
 - [Embeds: a form or a block inside a text, and how a module registers its own type](docs/embeds.md)
 - [Blocks: a phone number or a banner written once and shown in templates and texts](docs/blocks.md)
 - [Search: the results page, the admin box, what is searched and how](docs/search.md)

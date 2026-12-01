@@ -131,7 +131,7 @@ What the code on `main` and in the open pull requests already gives an extension
 | Blocks | [#104](https://github.com/AlveBy/atrium/pull/104) | Reusable pieces of text or HTML, edited in one place, shown in templates and inside any text | Not a page builder: no layout, no settings per block, no data from entities |
 | Page templates | [#106](https://github.com/AlveBy/atrium/pull/106) | Blade templates for a record's public page, picked per record | Written in Blade, not assembled |
 | Custom fields | `alveby/atrium-custom-fields`, [custom-fields.md](custom-fields.md) | Fields of 11 types added to any module from the admin, stored in the `custom` JSON column; filters, sorting, search, facets, own tabs ([#103](https://github.com/AlveBy/atrium/pull/103)), API and MCP | Only on modules that exist: no new entities; the types are a fixed enum |
-| Ready-made sites | `alveby/atrium-solutions` | A folder with `solution.json` (modules, skin, menu, pages, palette, labels, URLs), content written per country in 15 languages and a seeder in PHP, installed by `atrium:solution:install`; a catalogue with screenshots (`--json`) | Sites only; the content is put in by PHP code, so a solution cannot be made in the admin or exported from it |
+| Ready-made sites | `alveby/atrium-solutions` | A folder with `solution.json` (modules, skin, menu, pages, palette, labels, URLs), content written per country in 15 languages and a seeder in PHP, installed by `atrium:solution:install`, or added to one site from the admin ([Themes and templates](themes.md)); a catalogue with screenshots (`--json`) | Sites only; the content is put in by PHP code, so a solution cannot be made in the admin or exported from it |
 | Views of a list, kanban | [#116](https://github.com/AlveBy/atrium/pull/116) | `getAdministrationViews()` and the `atrium.module.views` filter, `Atrium\Admin\Views\View`; `KanbanView` by a select or a link field; the chosen view per administrator | A calendar view |
 | Activity log, versions | [#115](https://github.com/AlveBy/atrium/pull/115), [#117](https://github.com/AlveBy/atrium/pull/117) | Every save and delete of every module, with who, from where and what changed; versions of every record, compare, restore | An actor that is a plugin or an app |
 | Import and export | `Atrium\Admin\Transfer`, [import-export.md](import-export.md) | CSV and Excel for every module, a check before writing, the console, a schedule | Structure and data of a project in one file |
@@ -586,7 +586,7 @@ How it works:
   - a layout for phone, tablet and desktop, with settings per width;
   - a draft, a preview, publishing, and going back to an earlier version.
 - **Fast by construction.** A page loads the styles and scripts of the blocks it has, and no more. Pictures are in webp, at the size they are shown.
-- **Themes and templates come from the extension catalogue** and are checked like any plugin. A theme is styles and Blade views; a site template is pages, menus, forms and settings.
+- **Themes and templates come from the extension catalogue** and are checked like any plugin. A theme is styles and Blade views; a site template is pages, menus, forms and settings. **Built for installed packages**: [the guide](themes.md); the archives of the catalogue wait for PR 17, [below](#themes-and-templates-packages-now-archives-later).
 - **Menus, forms and SEO** are edited from the same screen. A page has its place in a menu, its title, description, social picture and redirects.
 
 | # | Pull request | Useful at once because |
@@ -598,7 +598,7 @@ How it works:
 | S5 | Data blocks: list, card and filter from entities. **Built for modules**: [the guide](site-builder.md#data-blocks-list-card-and-filter); the entity part waits for entities, [below](#data-blocks-modules-now-entities-later) | The builder's entities appear on the site without code |
 | S6 | Forms into entities and rules; dependent lists on the site | A request from the site lands in your own table and starts a rule |
 | S7 | Menus and SEO from the editor. **Built**: [the guide](site-builder.md#menus-and-seo-on-the-pages-screen) | One screen for a page |
-| S8 | Themes and site templates in the extension catalogue | A new look or a ready site in one click |
+| S8 | Themes and site templates in the extension catalogue, installed in one click. **Built for installed packages**: [the guide](themes.md); signed archives wait for PR 17, [below](#themes-and-templates-packages-now-archives-later) | A new look or a ready site in one click |
 
 S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). The entity part of S5, and S6, come after PR 12 (views) and PR 14 (rules).
 
@@ -614,6 +614,24 @@ S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types f
 | The editor offers what the administrator may view; visitors see active records of the current site and language only | Record and field permissions of an entity (PR 15) |
 | The narrowing and the order are chosen field by field in the block | Taking them from a saved view of an entity (PR 12), and a condition written as a formula |
 | A card is made of the parts the editor ticks | A card template an editor lays out |
+
+### Themes and templates: packages now, archives later
+
+**Decided**: S8 was built before the extension catalogue (PR 17) exists. The themes and site templates of installed packages are listed, previewed, installed and undone from the admin ([the guide](themes.md)), and read only from two registries, `atrium.site.themes` and `atrium.site.templates`. The catalogue plugs in there as one more source, with no change to the screen, the installer or the record of what was installed.
+
+| Built | Waits for the extension catalogue |
+|---|---|
+| Themes: the built-in skins and those a package registers | Themes from signed archives, added to the same registry with `Hook::filter()` |
+| Site templates: the solutions and those a package registers, as a PHP class (`SiteTemplate`) | A template as data from an archive, written to the site by one class of the core, so no code of the archive runs during an install |
+| A package arrives with `composer require` | Download, signatures and sums, requirements, updates and removal of the package; the checks on publishing (PR 28) |
+| | Whether a theme of an unverified author may carry Blade views, which run PHP |
+
+Decided along the way:
+
+- **The screen is its own**, **Themes and templates**, in the theme package, open to superadmins. The **Extensions** screen of PR 17 may take it in.
+- **An install adds to one site** and overwrites nothing. It does not install, switch off, rename or move modules: those belong to the whole project, and `atrium:solution:install` still does them for a fresh one.
+- **Undo instead of a question about the data**: an install keeps the list of what it made, and undoing it removes that (to the trash where the module has one), resets the settings it set and brings the earlier theme back.
+- **Project templates** (PR 16: entities, rules, roles, export and update with a preview) and solutions without PHP (PR 34) are not part of this step.
 
 ## Importers make entities
 

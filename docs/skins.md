@@ -38,6 +38,8 @@ A skin may name two views of its own, `list` (a module's list and a section) and
 
 ## Switching a skin on
 
+In the admin, **[Themes and templates](themes.md)** installs a skin on the chosen site in one click, with a preview and an undo. A site with no theme picked there wears the one in `.env`:
+
 ```dotenv
 ATRIUM_THEME_SKIN=clinic
 ```
@@ -139,5 +141,7 @@ The arguments are the name (`ATRIUM_THEME_SKIN=law`), the theme's fonts it uses 
 - `resources/skins/law/*.svg`: pictures for `$skin->illustration('name')`, if it uses any;
 - `resources/views/skins/law/home.blade.php`, `brand.blade.php`, `footer.blade.php`, and optionally `banner` and `actions`;
 - `lang/{locale}/skins.php` with the texts under `law`; `modules.catalog`, `modules.news` and so on rename the menu items.
+
+For the [Themes and templates](themes.md) screen, give it also the texts `law.label` and `law.description` and a picture, `resources/skins/law/preview.svg`. The name is made of letters, digits, dots, dashes and underscores, and `neutral` is taken.
 
 Please keep the "Made with Atrium" link in the footer while `config('atrium-theme.credit')` is on; the theme's footers show how.
