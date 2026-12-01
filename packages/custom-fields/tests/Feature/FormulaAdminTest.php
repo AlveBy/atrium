@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Atrium\CustomFields\Tests\Feature;
 
+use Atrium\Brands\Models\Brand;
 use Atrium\Catalog\Models\Product;
 use Atrium\CustomFields\Admin\CustomFieldsExtension;
 use Atrium\CustomFields\CustomFacets;
@@ -114,6 +115,7 @@ final class FormulaAdminTest extends TestCase
         $this->get(route('admin.custom_fields.create'))->assertInertia(function (AssertableInertia $page): void {
             $fields = collect($page->toArray()['props']['fields'])->keyBy('name');
             $this->assertSame('textarea', $fields['formula']['type']);
+            $this->assertSame([3, 2000], [$fields['formula']['rows'], $fields['formula']['maxLength']]);
             $this->assertSame('Formula', $fields['formula']['label']);
             $this->assertStringContainsString('"formula"', (string) json_encode($fields['type']));
         });
@@ -138,6 +140,22 @@ final class FormulaAdminTest extends TestCase
         $field = $this->field('total', 'formula', ['formula' => 'price']);
 
         $this->assertSame(['sort' => 1], $field->transformAdminData(['sort' => 1]));
+
+        // Spaces are no formula, whoever sends them.
+        try {
+            $field->transformAdminData(['formula' => "  \n "]);
+            $this->fail('A formula of spaces was taken.');
+        } catch (ValidationException $error) {
+            $this->assertSame(['formula' => [$this->message('formula_required')]], $error->errors());
+        }
+
+        // Another module cannot be chosen; what is sent is still read against it.
+        try {
+            $field->transformAdminData(['module' => (new Brand)->getMorphClass(), 'formula' => 'price']);
+            $this->fail('The module of a field was changed.');
+        } catch (ValidationException $error) {
+            $this->assertSame(['module', 'formula'], array_keys($error->errors()));
+        }
 
         CustomField::query()->whereKey($field->id)->update(['formula' => 'nothing']);
 

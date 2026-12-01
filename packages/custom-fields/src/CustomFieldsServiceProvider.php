@@ -106,7 +106,7 @@ final class CustomFieldsServiceProvider extends ServiceProvider
         Event::listen('eloquent.saving: *', function (string $event, array $payload): void {
             $record = $payload[0] ?? null;
 
-            if ($record instanceof Model && $this->app->make(CustomFields::class)->hasFieldsFor($record)) {
+            if ($record instanceof Model) {
                 $this->app->make(Formulas::class)->compute($record);
             }
         });

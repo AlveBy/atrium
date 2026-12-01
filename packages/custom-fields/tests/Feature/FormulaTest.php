@@ -20,6 +20,8 @@ use Atrium\CustomFields\Index\Indexer;
 use Atrium\CustomFields\Jobs\RecomputeField;
 use Atrium\CustomFields\Jobs\ReindexField;
 use Atrium\CustomFields\Models\CustomField;
+use Atrium\CustomFields\Tests\Fixtures\CountingProduct;
+use Atrium\CustomFields\Tests\Fixtures\OwnWordsProduct;
 use Atrium\CustomFields\Tests\Fixtures\PlainProduct;
 use Atrium\CustomFields\Tests\Fixtures\ProductWithFields;
 use Atrium\CustomFields\Tests\Fixtures\TranslatedProduct;
@@ -62,6 +64,21 @@ final class FormulaTest extends TestCase
         $product->save();
 
         return $product;
+    }
+
+    /**
+     * The same values, whatever order the database gives them back in: MySQL
+     * sorts the keys of a JSON object.
+     *
+     * @param  array<string,mixed>  $expected
+     * @param  array<string,mixed>  $actual
+     */
+    private function assertValues(array $expected, array $actual): void
+    {
+        ksort($expected);
+        ksort($actual);
+
+        $this->assertSame($expected, $actual);
     }
 
     /**
@@ -346,13 +363,13 @@ final class FormulaTest extends TestCase
         $part = Product::query()->select(['id', 'name', 'code'])->findOrFail($id);
         $part->name = 'Pear';
         $part->save();
-        $this->assertSame($before, $this->kept($part));
+        $this->assertValues($before, $this->kept($part));
 
         // With them, but without the price: only what can be told changes.
         $part = Product::query()->select(['id', 'name', 'code', 'custom'])->findOrFail($id);
         $part->name = 'Plum';
         $part->save();
-        $this->assertSame([...$before, 'shout' => 'Plum!'], $this->kept($part));
+        $this->assertValues([...$before, 'shout' => 'Plum!'], $this->kept($part));
     }
 
     public function test_a_promoted_field_that_was_not_read_leaves_the_value(): void
@@ -383,6 +400,30 @@ final class FormulaTest extends TestCase
 
         $this->app->make(Formulas::class)->recompute(VirtualProduct::class, $this->fields()->fieldOrFail(Product::class, 'computed'));
         $this->assertSame('APPLE', $this->kept(Product::query()->findOrFail($id))['computed']);
+    }
+
+    public function test_the_fields_of_a_module_are_asked_for_once(): void
+    {
+        $this->formula('computed', 'name');
+        $formulas = $this->app->make(Formulas::class);
+        $record = new CountingProduct(['name' => 'Apple']);
+        CountingProduct::$asked = 0;
+
+        $formulas->compute($record);
+        $formulas->compute($record);
+
+        $this->assertSame(1, CountingProduct::$asked);
+        $this->assertSame('Apple', $this->fields()->stored($record)['computed']);
+    }
+
+    public function test_a_model_with_a_translation_of_its_own_is_read_as_it_is(): void
+    {
+        $this->formula('computed', 'name');
+        $record = new OwnWordsProduct(['name' => 'Apple']);
+
+        $this->app->make(Formulas::class)->compute($record);
+
+        $this->assertSame('Apple', $this->fields()->stored($record)['computed']);
     }
 
     public function test_a_model_that_is_not_a_module_gives_only_its_custom_fields(): void

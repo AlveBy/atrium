@@ -304,7 +304,7 @@ class CustomField extends Model implements Administrable
             SelectField::make('type')->label($t('fields.type'))->fromEnum(FieldType::class)->required()
                 ->default(FieldType::String->value)->hint($t('hints.fixed')),
             TextareaField::make('options')->label($t('fields.options'))->rows(6)->hint($t('hints.options')),
-            TextareaField::make('formula')->label($t('fields.formula'))->rows(3)->rules(['string', 'max:2000'])
+            TextareaField::make('formula')->label($t('fields.formula'))->rows(3)->maxLength(2000)
                 ->hint($t('hints.formula')),
             SelectField::make('link_module')->label($t('fields.link_module'))->options($modules->options())
                 ->hint($t('hints.link_module')),

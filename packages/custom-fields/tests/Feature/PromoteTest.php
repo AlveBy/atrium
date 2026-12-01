@@ -167,6 +167,7 @@ final class PromoteTest extends TestCase
 
         $this->artisan('atrium:custom-fields:promote', ['module' => Product::class, 'code' => 'spec'])
             ->expectsOutputToContain('A computed field is not moved')
+            ->doesntExpectOutputToContain('Only a single value')
             ->assertFailed();
         $this->assertFalse(Schema::hasColumn('catalog_products', 'spec'));
         $this->assertNull($this->fields()->fieldOrFail(Product::class, 'spec')->column);
