@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Atrium\Theme\Builder;
 
 use Atrium\Admin\Contracts\Administrable;
+use Atrium\Admin\Fields\CheckboxField;
 use Atrium\Admin\Hooks\Hooks;
 use Atrium\Admin\Http\Controllers\AdminController;
 use Atrium\Admin\Support\Sites;
@@ -126,7 +127,8 @@ final class Visibility
 
                 $schema->field($name, $type);
                 $value = $added[$name]['value'] ?? null;
-                $read[$name] = static fn (): mixed => RecordFields::value($type, $value === null ? $record->getAttribute($field->getColumn()) : $value($record));
+                $checked = $field instanceof CheckboxField ? $field->getCheckedValue() : null;
+                $read[$name] = static fn (): mixed => RecordFields::value($type, $value === null ? $record->getAttribute($field->getColumn()) : $value($record), $checked);
             }
         }
 

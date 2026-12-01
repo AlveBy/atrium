@@ -97,6 +97,27 @@ final class RecordFieldsTest extends TestCase
         $this->assertSame($value, RecordFields::value($type, $stored));
     }
 
+    /**
+     * @return array<string,array{Type,mixed,mixed}>
+     */
+    public static function flags(): array
+    {
+        return [
+            'on' => [Type::boolean(), 'Y', true],
+            'off is nothing' => [Type::boolean(), null, false],
+            'off is an empty text' => [Type::boolean(), '', false],
+            'off is another text' => [Type::boolean(), 'N', false],
+            'the letter in another case is off' => [Type::boolean(), 'y', false],
+            'a text field has no use for it' => [Type::text(), 'N', 'N'],
+        ];
+    }
+
+    #[DataProvider('flags')]
+    public function test_a_flag_kept_as_a_text_is_on_when_it_holds_that_text(Type $type, mixed $stored, mixed $value): void
+    {
+        $this->assertSame($value, RecordFields::value($type, $stored, 'Y'));
+    }
+
     public function test_a_moment_itself_is_left_to_the_run(): void
     {
         $moment = new DateTimeImmutable('2026-12-01 13:45:00');

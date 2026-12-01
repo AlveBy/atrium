@@ -38,11 +38,17 @@ final class RecordFields
     /**
      * A record's value for a field of this type. What does not fit stays as it
      * is: the run says which field holds it.
+     *
+     * @param  string|null  $checked  what a flag that is kept as a text holds when it is on ('Y'); anything else is off
      */
-    public static function value(Type $type, mixed $stored): mixed
+    public static function value(Type $type, mixed $stored, ?string $checked = null): mixed
     {
         if ($stored instanceof BackedEnum) {
             $stored = $stored->value;
+        }
+
+        if ($checked !== null && $type->kind === Kind::Boolean) {
+            return $stored === $checked;
         }
 
         return match ($type->kind) {

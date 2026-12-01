@@ -52,6 +52,7 @@ final class VisibilityTest extends TestCase
             'сайт' => 'own',
             'meta_title' => 'Meta',
             'rank' => null,
+            'promoted' => 'Y',
         ]);
     }
 
@@ -73,6 +74,7 @@ final class VisibilityTest extends TestCase
             'a number of the record' => ['price > 150', true],
             'a field read from its column' => ['cost = 90', true],
             'a flag kept as a number' => ['stocked', true],
+            'a flag kept as a letter, on' => ['promoted', true],
             'a date kept with its time' => ['starts = DATE(2026; 6; 1)', true],
             'a list kept as JSON' => ['COUNT(tags) = 2', true],
             'a name of the page, not the record field' => ['LANGUAGE = "en" AND Сайт <> "own"', true],
@@ -85,6 +87,15 @@ final class VisibilityTest extends TestCase
     public function test_a_condition_is_true_or_false_on_a_page(string $source, bool $holds): void
     {
         $this->assertSame($holds, $this->holds($source, $this->banner()));
+    }
+
+    public function test_a_flag_kept_as_a_letter_is_off_without_it(): void
+    {
+        $banner = $this->banner();
+        $banner->setAttribute('promoted', null);
+
+        $this->assertTrue($this->holds('NOT(promoted)', $banner));
+        $this->assertFalse($this->holds('promoted', $banner));
     }
 
     public function test_the_site_is_named_by_its_code(): void

@@ -46,6 +46,7 @@ class Banner extends Model implements Administrable
             NumberField::make('price')->label('Price'),
             NumberField::make('cost')->label('Cost')->column('cost_total'),
             CheckboxField::make('stocked')->label('Stocked'),
+            CheckboxField::make('promoted')->label('Promoted')->checkedValue('Y'),
             DateField::make('starts')->label('Starts'),
             MultiSelectField::make('tags')->label('Tags')->options(['new' => 'New', 'sale' => 'Sale']),
             ImageField::make('picture')->label('Picture'),
