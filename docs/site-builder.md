@@ -207,7 +207,7 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 | Picture | `picture` | `image` *, `alt` ⇄, `caption` ⇄, `link` | theme |
 | Gallery | `gallery` | `images` *; with the [gallery module](gallery.md#in-the-page-builder), an `album` can be shown instead | theme |
 | Button | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `new_tab` | theme |
-| Map | `map` | `point` * (`"48.8584, 2.2945"`), `zoom` (0–19, 15 by default), `address` ⇄ | theme |
+| Map | `map` | `source` or `point` * (`"48.8584, 2.2945"`) with `address` ⇄; `provider`, `zoom` (0–19, 15 by default): [the map block](#the-map-block) | theme |
 | List | `list` | `source` *, how many, in what order, what a card shows: [data blocks](#data-blocks-list-card-and-filter) | theme |
 | Card | `card` | `source` *, `record` *, `show` | theme |
 | Filter | `filter` | `source` *, `facets` * | theme |
@@ -220,7 +220,23 @@ Columns and sections are not blocks: they are the structure of the tree.
 
 - A block that has nothing to show (a form that is switched off, an empty menu, a link to a hidden page on a button) is left out of the page.
 - Pictures are resized by the [CDN or imgproxy](cdn.md) when an image driver is set; without one the file is shown as it was uploaded.
-- The map is a frame from openstreetmap.org: the visitor's browser asks that site for it when the map comes into view. Mention it in your privacy policy if that matters to you.
+
+## The map block
+
+A **Map** block shows one place, or every place of a module.
+
+| Setting | Key | What it does |
+|---|---|---|
+| Places from a module | `source` | Empty: one place, written below. A module chosen: every record of it that has a point |
+| Map provider | `provider` | `osm`, `yandex` or `google`; empty: [the site's](maps.md#the-provider-and-the-keys) |
+| Zoom | `zoom` | 0 to 19, 15 by default. Several places are shown all at once, no closer than this |
+| Place | `point` * | Without a module: latitude and longitude, `"48.8584, 2.2945"` |
+| Address | `address` ⇄ | Without a module: the line under the map |
+| Records at most | `limit` | With a module: 1 to 500, 100 by default |
+
+- The modules offered are those whose records have [pages on the site](modules.md#pages-on-the-site) and a `MapField` that is not translatable, such as the stores (`alveby/atrium-stores`). Each marker's balloon links to the record's page. A visitor sees only the records they can open, in the module's order, as in a [list](#what-visitors-see).
+- One place on OpenStreetMap is a frame from openstreetmap.org with a link to the full map. Everything else is drawn by [`<x-atrium::map>`](maps.md#a-map-on-the-site). Either way the visitor's browser asks the provider for the map when it comes near the screen: mention it in your privacy policy if that matters to you.
+- A page saved by an earlier version keeps its map: the point, the address and the zoom are read as before.
 
 ## Data blocks: list, card and filter
 
@@ -299,6 +315,8 @@ $this->app->make(Hooks::class)->register(Sources::REGISTRY, 'events', new Events
 | `items(Selection)` | One page of `Item`s (title, address, picture, date, text, lines) matching the conditions, in the order asked |
 | `item($id, $show)` | One `Item`, or `null` when a visitor may not see it |
 | `picker($name, $searchUrl)`, `search($text, $page)` | The editor's field that chooses one record, and its search |
+
+A source whose records have a point on a map implements `Atrium\Theme\Data\HasPlaces` too, and the [map block](#the-map-block) offers it: `hasPlaces()`, and `places($limit)` with a [`Pin`](maps.md#a-map-on-the-site) for each record a visitor may see.
 
 - The key (`events`) is stored in pages: keep it stable.
 - `items()` and `item()` answer for visitors: only public records of the current site and language.

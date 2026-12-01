@@ -143,6 +143,7 @@ Bitrix veritabanından yalnızca okuma yapılır. Sekmeler, alan sırası ve lis
 - [Formlar: sütunlu bir oluşturucu, sayfayı yenilemeden gönderme, pencerede, kendi işaretlemeniz ve fetch](../forms.md)
 - [Site oluşturucu: bloklardan oluşan sayfalar, veri biçimi ve kendi blok türünüz](../site-builder.md)
 - [Galeri: fotoğraf ve video albümleri, sitede görüntüleyici, sayfa oluşturucuda bir blok](../gallery.md)
+- [Haritalar: OpenStreetMap, Yandex veya Google, formda nokta ve alan, sitede kayıtların haritası](../maps.md)
 - [Gömmeler: metnin içinde bir form veya blok ve bir modülün kendi türünü nasıl kaydettiği](../embeds.md)
 - [Bloklar: bir kez yazılan telefon veya afiş, şablonlarda ve metinlerde gösterilir](../blocks.md)
 - [Arama: sonuç sayfası, yönetim panelindeki kutu, neyin nasıl arandığı](../search.md)

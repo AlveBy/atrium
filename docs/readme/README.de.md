@@ -143,6 +143,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 - [Formulare: ein Baukasten in Spalten, Senden ohne Neuladen, im Fenster, eigenes Markup und fetch](../forms.md)
 - [Website-Baukasten: Seiten aus Blöcken, das Datenformat, ein eigener Blocktyp](../site-builder.md)
 - [Galerie: Foto- und Videoalben, ein Betrachter auf der Website, ein Block im Seitenbaukasten](../gallery.md)
+- [Karten: OpenStreetMap, Yandex oder Google, Punkt und Gebiet im Formular, eine Karte der Einträge auf der Website](../maps.md)
 - [Einbettungen: ein Formular oder Block im Text und wie ein Modul einen eigenen Typ registriert](../embeds.md)
 - [Blöcke: eine Telefonnummer oder ein Banner, einmal geschrieben und in Vorlagen und Texten gezeigt](../blocks.md)
 - [Suche: die Ergebnisseite, das Suchfeld im Admin-Bereich, was und wie gesucht wird](../search.md)
