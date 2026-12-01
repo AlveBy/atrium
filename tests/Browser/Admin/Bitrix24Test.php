@@ -76,6 +76,9 @@ final class Bitrix24Test extends AdminTestCase
                 ->waitForText('Line 2 is not')
                 ->type('#mapping', "phone = PHONE\nmessage = COMMENTS")
                 ->press('[data-action="save"]')
+                // The form to create has both texts among its options, so the
+                // list is waited for by its address first.
+                ->waitForLocation('/admin/bitrix24_forms')
                 ->waitForText('Callback')
                 ->assertSee('Deal with a contact')
                 ->screenshot('bitrix24-forms');
