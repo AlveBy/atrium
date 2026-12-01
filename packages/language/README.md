@@ -1,6 +1,6 @@
 # Atrium Language
 
-The first part of [Atrium](https://github.com/AlveBy/atrium)'s own language: formulas written the way a spreadsheet writes them, in English or Russian, parsed into a typed tree and run by an interpreter with limits. A formula reads only the fields it is given, calls only registered functions, never becomes PHP and cannot hang a page. Errors carry a line and a column and are written for people, in the 15 admin languages.
+The first part of [Atrium](https://github.com/AlveBy/atrium)'s own language: formulas written the way a spreadsheet writes them, in English or Russian, parsed into a typed tree and run by an interpreter with limits, with a script that works the same formulas out in the browser. A formula reads only the fields it is given, calls only registered functions, never becomes PHP and cannot hang a page. Errors carry a line and a column and are written for people, in the 15 admin languages.
 
 ## Install
 

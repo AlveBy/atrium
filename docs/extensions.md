@@ -92,7 +92,7 @@ This table shows what `packages/admin` holds today and where each part goes. "Co
 | Files and the media library | `packages/admin` | Core: every entity may hold files |
 | Import and export, activity log, versions | `Atrium\Admin\Transfer`, [#115](https://github.com/AlveBy/atrium/pull/115), [#117](https://github.com/AlveBy/atrium/pull/117) | Core |
 | Custom fields | `alveby/atrium-custom-fields` | Core, merged into the builder: an entity is "an empty module plus fields" |
-| The builder, the formula language | not built | Core |
+| The builder, the formula language | the builder is not built; formulas are in `alveby/atrium-language` | Core |
 | SEO of records, slugs and their history, robots and the sitemap | `SeoMeta`, `Slug`, `SlugHistory`, `SeoFilesController` in `packages/admin` | Plugin: the site |
 | Theme, skins, slots of the site, embeds, page timing and the speed gadgets | `ThemeController`, `Hook::slot()`, `Atrium\Admin\Embeds`, `PageTiming` | Plugin: the site |
 | Captcha | `CaptchaController` | Plugin: forms (sign-in keeps its own throttle) |
@@ -130,7 +130,7 @@ What the code on `main` and in the open pull requests already gives an extension
 | Embeds | `Atrium\Admin\Embeds`, [embeds.md](embeds.md) | A registry of things a text can embed (a form, a block) | — |
 | Blocks | [#104](https://github.com/AlveBy/atrium/pull/104) | Reusable pieces of text or HTML, edited in one place, shown in templates and inside any text | Not a page builder: no layout, no settings per block, no data from entities |
 | Page templates | [#106](https://github.com/AlveBy/atrium/pull/106) | Blade templates for a record's public page, picked per record | Written in Blade, not assembled |
-| Custom fields | `alveby/atrium-custom-fields`, [custom-fields.md](custom-fields.md) | Fields of 11 types added to any module from the admin, stored in the `custom` JSON column; filters, sorting, search, facets, own tabs ([#103](https://github.com/AlveBy/atrium/pull/103)), API and MCP | Only on modules that exist: no new entities; the types are a fixed enum |
+| Custom fields | `alveby/atrium-custom-fields`, [custom-fields.md](custom-fields.md) | Fields of 12 types, one computed by a [formula](custom-fields.md#formula-fields), added to any module from the admin, stored in the `custom` JSON column; filters, sorting, search, facets, own tabs ([#103](https://github.com/AlveBy/atrium/pull/103)), API and MCP | Only on modules that exist: no new entities; the types are a fixed enum |
 | Ready-made sites | `alveby/atrium-solutions` | A folder with `solution.json` (modules, skin, menu, pages, palette, labels, URLs), content written per country in 15 languages and a seeder in PHP, installed by `atrium:solution:install`; a catalogue with screenshots (`--json`) | Sites only; the content is put in by PHP code, so a solution cannot be made in the admin or exported from it |
 | Views of a list, kanban | [#116](https://github.com/AlveBy/atrium/pull/116) | `getAdministrationViews()` and the `atrium.module.views` filter, `Atrium\Admin\Views\View`; `KanbanView` by a select or a link field; the chosen view per administrator | A calendar view |
 | Activity log, versions | [#115](https://github.com/AlveBy/atrium/pull/115), [#117](https://github.com/AlveBy/atrium/pull/117) | Every save and delete of every module, with who, from where and what changed; versions of every record, compare, restore | An actor that is a plugin or an app |
@@ -364,7 +364,7 @@ A template is data, not code: it is installed without Composer and can be shared
 
 ## Level 2. One language: formulas, rules and plugins
 
-**Built so far:** the IR, formulas with their function registry and the interpreter with limits ([Formulas](language.md)). The rest follows [the table below](#when-each-part-comes).
+**Built so far:** the IR, formulas with their function registry and the interpreter with limits ([Formulas](language.md)), and their first uses: [conditions of blocks](site-builder.md#conditions) and the [calculator block](site-builder.md#calculator) of the site builder, and [formula fields](custom-fields.md#formula-fields) of custom fields. The rest follows [the table below](#when-each-part-comes).
 
 ### Why a language of our own
 
@@ -422,6 +422,8 @@ Formulas are used in:
 
 A plugin adds functions to the registry.
 
+**Built** of this list: computed fields, as [custom fields](custom-fields.md#formula-fields), and visibility for [blocks of a page](site-builder.md#conditions). Stored versions of formulas are not built.
+
 ### The plugin language
 
 When rules are not enough, a plugin is written as text in a safe subset of JavaScript, with TypeScript types allowed.
@@ -458,7 +460,9 @@ export function onTaskDone(task) {
 | Rules stored as the IR | PR 14 | Rules made of blocks are the second front end; one store for both |
 | The compiler of the IR to PHP, the runtime, the sandbox tests | PR 31 | It comes after the core it calls: API, events, permissions, points |
 | The text syntax and the editor | PR 32 | It needs the compiler, and the registry of functions to complete from |
-| The compiler to JavaScript | PR 33 | Conditional forms and charts work in the browser without a request |
+| The compiler to JavaScript | PR 33 | Plugins work in the browser too; formulas already do |
+
+**Decided**, with the calculator block: a formula runs in the browser without being compiled. [`formula.js`](language.md#in-the-browser) walks the same checked IR as the interpreter, and shared tests hold it to the server's answers. A formula turned into JavaScript would be code made from what somebody typed, one more thing to prove safe, and it would still have to repeat the interpreter's exact numbers, empty values and limits. Conditional forms and charts can use the same script; the compiler of PR 33 is left for plugins.
 
 ## Level 3. Outside apps in any language
 
@@ -585,6 +589,7 @@ How it works:
   - settings beside the page;
   - a layout for phone, tablet and desktop, with settings per width;
   - a draft, a preview, publishing, and going back to an earlier version.
+- **Formulas.** Any block may have a [condition](site-builder.md#conditions), and a [calculator](site-builder.md#calculator) block counts as the visitor types. **Built**.
 - **Fast by construction.** A page loads the styles and scripts of the blocks it has, and no more. Pictures are in webp, at the size they are shown.
 - **Themes and templates come from the extension catalogue** and are checked like any plugin. A theme is styles and Blade views; a site template is pages, menus, forms and settings.
 - **Menus, forms and SEO** are edited from the same screen. A page has its place in a menu, its title, description, social picture and redirects.
@@ -827,8 +832,8 @@ Inside a stage the order follows who is waiting. The tracker needs panels, then 
 
 | # | Pull request | Useful at once because |
 |---|---|---|
-| 7 | **Formulas**: the IR, the Excel-like parser with Russian and English names, the interpreter with limits, errors with line and field, "how it was counted", versions, the function registry | One language for everything after it |
-| 8 | **Field types as a registry** in custom fields, with money, formula and roll-up types | Plugins add types; the status, auto-number and table part build on it |
+| 7 | **Formulas**: the IR, the Excel-like parser with Russian and English names, the interpreter with limits, errors with line and field, "how it was counted", versions, the function registry. **Built**, versions excepted: [the guide](language.md) | One language for everything after it |
+| 8 | **Field types as a registry** in custom fields, with money, formula and roll-up types. **Built in part**: [formula fields](custom-fields.md#formula-fields), as one more of the fixed types; the registry, money and roll-ups are not | Plugins add types; the status, auto-number and table part build on it |
 | 9 | **Outgoing webhooks**: subscriptions in the admin, signed sending through integrations | Any outside system hears the catalogue, before apps exist |
 
 **Stage 3. The builder core.** Check: a simple CRM is built without a line of code.
@@ -874,7 +879,7 @@ Inside a stage the order follows who is waiting. The tracker needs panels, then 
 | 37 | **A company site** moved in from Bitrix (S1–S8, I1, I2) | The site as a solution |
 | 31 | **The compiler of the IR to PHP**, the runtime, the sandbox tests | Community plugins run safely in the site |
 | 32 | **The text syntax and the editor** | Plugins written as text, with highlighting and hints |
-| 33 | **The compiler to JavaScript** | Conditions and charts in the browser |
+| 33 | **The compiler to JavaScript** | Plugins in the browser; formulas [already run there](#when-each-part-comes) |
 
 **Tracks.**
 

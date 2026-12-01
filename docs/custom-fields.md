@@ -7,6 +7,7 @@
 - [Install](#install)
 - [Adding a field](#adding-a-field)
 - [Types](#types)
+- [Formula fields](#formula-fields)
 - [Where the values live](#where-the-values-live)
 - [Reading and writing in code](#reading-and-writing-in-code)
 - [Filters, sorting and facets](#filters-sorting-and-facets)
@@ -39,6 +40,7 @@ Open a module's list, press **Fields** and **Add a field**. A field has:
 | Linked module | For a link: the module whose records it picks |
 | Hint | A line under the field in the form |
 | Options | For a list: one option per line, `value = Label` or just the label |
+| Formula | For a computed field: see [Formula fields](#formula-fields) |
 | Tab | The tab of the module's form it goes on: one the form has, or one you added (see [Tabs](#tabs)) |
 | Required, Show in the list | |
 | Filterable | The values are copied into the filter index: filters, facet counts, ranges |
@@ -89,6 +91,47 @@ Seeders and code may create tabs as rows, as they do with fields: `CustomFieldTa
 | `multiselect` | Several options | text, a row per option |
 | `link` | The id of a record of another module | number |
 | `file`, `image` | A file URL | — |
+| `formula` | [Worked out from the other fields](#formula-fields): a number, a text, a date or yes / no | as the result |
+
+## Formula fields
+
+A field of the type **Formula** is computed: its value is a [formula](language.md) over the other fields of the record, and nobody types it.
+
+| Formula | The field holds |
+|---|---|
+| `price * quantity` | A number |
+| `IF(in_stock; "In stock"; "To order")` | A text |
+| `EDATE(bought; 24)` | The date a warranty ends |
+| `AND(price > 1000; in_stock)` | Yes or no |
+
+### What a formula can name
+
+- A custom field of the module, by its **code**.
+- A field of the module's own form, by its **name**: a text, a number, a date, yes or no, one or several choices. A date with a time is its day. SEO fields, links to other records, files and pictures of the form, hidden attributes and what looks like a secret (`atrium.history.secrets`) cannot be read. Should a custom field and a field of the module ever share a name, the module's is meant.
+- Of a custom field: a link is the number of its record, a file or a picture its address, several choices a list.
+- Not another formula field, and not a field that differs between sites: there is one result for all of them.
+- A translated field is read in the default content language.
+
+All the [functions of the language](language.md#functions) work, and the ones modules [add](language.md#adding-a-function), unless they ask for a permission.
+
+Saving the field checks the formula and says the line and column of what is wrong. What it comes to (a number, a text, a date, yes or no) is the type of the field from then on: the list, the filters and the sorting treat it as a field of that type. A formula that comes to a list or a record, or to a type that cannot be told before it runs, is refused.
+
+### When it is worked out
+
+- **Every save of a record**, however it is saved: the admin, the API, MCP, an import, a seeder, your code.
+- **After the formula is written or changed**, every record of the module is worked out again by a queued job. Only the values change: no model events, no new "updated at", no entry in the history.
+- **On demand**, with `php artisan atrium:custom-fields:reindex` (name the module and add `--field=total` for one field). A formula over `TODAY()` holds the day the record was last worked out: schedule the command daily if that matters. Do the same after writing records past the model, with the query builder.
+
+A record that was read without a column its formula names (a partial `select`) keeps the value it has.
+
+### The value
+
+- In the form the field is disabled. A value sent by the form, the API or an import is ignored, and one set by code is replaced when the record is saved.
+- It is empty when the formula cannot be worked out for the record (a field it needs is empty, a division by zero, a [limit](language.md#limits)), and for a number of 100 000 000 000 000 (10¹⁴) or more, either side of zero. A text is cut to 255 characters. A number with a fraction is kept as the `decimal` type keeps it.
+- It can be shown in the list, filtered, sorted and used by the [data blocks](site-builder.md#data-blocks-list-card-and-filter), and [conditions of blocks](site-builder.md#conditions) name it by its code. `$product->custom('total')` reads it.
+- It cannot be required, translatable, per site or searchable, and it cannot be [moved to a column](#hot-fields-a-real-column).
+
+An existing site gets formula fields with `php artisan migrate`.
 
 ## Where the values live
 
@@ -106,6 +149,8 @@ For filters and sorting the values of "Filterable" and "Sortable" fields are als
 php artisan atrium:custom-fields:reindex
 php artisan atrium:custom-fields:reindex "Atrium\Catalog\Models\Product" --field=color
 ```
+
+The command also works the [formula fields](#formula-fields) out again, before it reads them.
 
 Ticking "Filterable" on an existing field fills its index rows by a queued job.
 
