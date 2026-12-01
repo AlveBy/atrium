@@ -42,6 +42,9 @@ final class BuilderTest extends TestCase
             'hint' => [],
             'placeholder' => [],
             'options' => [],
+            'depends_on' => null,
+            'source' => null,
+            'source_filter' => null,
         ], $form->builder[1]);
         $this->assertSame(['name', 'email', 'topic', 'message', 'consent'], array_column($form->builder, 'name'));
         $this->assertSame(['en' => "Order\nDelivery"], $form->builder[2]['options']);

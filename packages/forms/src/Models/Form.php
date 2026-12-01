@@ -22,8 +22,13 @@ use Atrium\Admin\Support\ContentLanguages;
 use Atrium\Admin\Traits\BelongsToSite;
 use Atrium\Admin\Traits\InteractsWithAdmin;
 use Atrium\Admin\Traits\Translatable;
+use Atrium\Forms\Choices\Choices;
+use Atrium\Forms\Fields\FormTargetField;
+use Atrium\Forms\Rules\ChoicesRule;
 use Atrium\Forms\Rules\EmailList;
 use Atrium\Forms\Support\Snippets;
+use Atrium\Forms\Targets\Modules;
+use Atrium\Forms\Targets\Target;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -40,6 +45,7 @@ use Illuminate\Support\Facades\DB;
  * @property string $code
  * @property bool $active
  * @property string|null $recipients
+ * @property array{module:string,fields:array<string,string>}|null $target see Target
  * @property int $submissions_count
  * @property-read array<int,array<string,mixed>> $builder
  * @property-read Collection<int,FormField> $fields
@@ -53,14 +59,14 @@ class Form extends Model implements Administrable
     /** @var array<int,string> */
     protected array $translatable = ['button_label', 'success_message'];
 
-    protected $fillable = ['site_id', 'name', 'code', 'active', 'recipients', 'button_label', 'success_message'];
+    protected $fillable = ['site_id', 'name', 'code', 'active', 'recipients', 'button_label', 'success_message', 'target'];
 
     /** @var list<string> */
     protected $appends = ['builder'];
 
     protected function casts(): array
     {
-        return ['active' => 'boolean'];
+        return ['active' => 'boolean', 'target' => 'array'];
     }
 
     /**
@@ -141,7 +147,12 @@ class Form extends Model implements Administrable
                 ->label(__('atrium-forms::forms.fields.builder'))
                 ->hint(__('atrium-forms::forms.hints.builder'))
                 ->types(self::typeLabels())
-                ->choiceTypes(FormField::CHOICE_TYPES),
+                ->choiceTypes(FormField::CHOICE_TYPES)
+                ->dynamicOptions(self::choiceSettings(...))
+                ->rules([new ChoicesRule]),
+            FormTargetField::make('target')
+                ->label(__('atrium-forms::forms.fields.target'))
+                ->hint(__('atrium-forms::forms.hints.target')),
             DisplayField::make('snippets')
                 ->label(__('atrium-forms::forms.snippets.label'))
                 ->html(static fn (Model $form): string => $form instanceof self ? view('atrium-forms::admin.snippets', ['snippets' => new Snippets($form)])->render() : ''),
@@ -181,6 +192,9 @@ class Form extends Model implements Administrable
             'hint' => $field->getTranslations('hint'),
             'placeholder' => $field->getTranslations('placeholder'),
             'options' => $field->getTranslations('options'),
+            'depends_on' => $field->depends_on,
+            'source' => $field->source,
+            'source_filter' => $field->source_filter,
         ])->all();
     }
 
@@ -213,6 +227,7 @@ class Form extends Model implements Administrable
                     'min' => self::bound($item, 'min'),
                     'max' => self::bound($item, 'max'),
                     'sort' => ($index + 1) * 10,
+                    ...self::choiceAttributes($item),
                 ];
 
                 foreach (['label', 'hint', 'placeholder', 'options'] as $text) {
@@ -228,6 +243,70 @@ class Form extends Model implements Administrable
         });
 
         $this->unsetRelation('fields');
+    }
+
+    /**
+     * An empty module is no target.
+     *
+     * @param  array<string,mixed>  $data
+     * @return array<string,mixed>
+     */
+    public function transformAdminData(array $data): array
+    {
+        if (array_key_exists('target', $data)) {
+            $data['target'] = Target::from($data['target'])?->toArray();
+        }
+
+        return $data;
+    }
+
+    /**
+     * What the builder offers to set a list up with: the modules whose records
+     * a list can offer, and the texts of the settings.
+     *
+     * @return array{sources:array<string,array{label:string,fields:array<int,array{name:string,label:string}>}>,texts:array<string,string>}
+     */
+    private static function choiceSettings(): array
+    {
+        $choices = app(Choices::class);
+        $sources = [];
+
+        foreach (app(Modules::class)->all() as $key => $model) {
+            $fields = [];
+
+            foreach ($choices->filters($model) as $name => $field) {
+                $fields[] = ['name' => $name, 'label' => $field->getLabel() ?: $name];
+            }
+
+            $sources[$key] = ['label' => $model::getAdminLabel(), 'fields' => $fields];
+        }
+
+        $texts = [];
+
+        foreach (['depends_on', 'independent', 'source', 'typed', 'target', 'records', 'filter', 'choose', 'headings', 'from_source'] as $text) {
+            $texts[$text] = __("atrium-forms::forms.choices.{$text}");
+        }
+
+        return ['sources' => $sources, 'texts' => $texts];
+    }
+
+    /**
+     * @param  array<string,mixed>  $item
+     * @return array{depends_on:string|null,source:string|null,source_filter:string|null}
+     */
+    private static function choiceAttributes(array $item): array
+    {
+        $choice = in_array($item['type'], FormField::CHOICE_TYPES, true);
+        $dependsOn = $choice ? (($item['depends_on'] ?? null) ?: null) : null;
+        $source = $choice ? (($item['source'] ?? null) ?: null) : null;
+        // Only a list of records is filtered, and only under another list.
+        $filtered = $dependsOn !== null && $source !== null && $source !== Choices::TARGET;
+
+        return [
+            'depends_on' => $dependsOn,
+            'source' => $source,
+            'source_filter' => $filtered ? (($item['source_filter'] ?? null) ?: null) : null,
+        ];
     }
 
     /**
