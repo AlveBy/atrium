@@ -43,6 +43,11 @@ return [
         'invalid_point' => 'Indiquez le lieu par sa latitude et sa longitude, par exemple 48.8584, 2.2945.',
         'open' => 'Ouvrir la carte',
         'title' => 'Carte',
+        'source' => 'Lieux d’un module',
+        'source_hint' => 'Chaque enregistrement du module qui a un point est placé sur la carte. Vide : un seul lieu, saisi ci-dessous.',
+        'provider' => 'Fournisseur de la carte',
+        'provider_hint' => 'Vide : le fournisseur du site, choisi sur l’écran « Cartes ».',
+        'limit' => 'Nombre maximal d’enregistrements',
     ],
     'data' => [
         'source' => 'Module',
