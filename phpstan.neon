@@ -26,6 +26,7 @@ parameters:
         - packages/errors/src
         - packages/faq/src
         - packages/forms/src
+        - packages/gallery/src
         - packages/integrations/src
         - packages/language/src
         - packages/bitrix24/src
@@ -56,6 +57,7 @@ parameters:
         - packages/docs/config
         - packages/errors/config
         - packages/forms/config
+        - packages/gallery/config
         - packages/integrations/config
         - packages/monitoring/config
         - packages/seo/config
@@ -75,6 +77,7 @@ parameters:
         - packages/errors/database/migrations
         - packages/faq/database/migrations
         - packages/forms/database/migrations
+        - packages/gallery/database/migrations
         - packages/integrations/database/migrations
         - packages/bitrix24/database/migrations
         - packages/tracker/database/migrations

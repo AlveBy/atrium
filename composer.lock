@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b75de4c9d7367a5410ca5029a7c9ed15",
+    "content-hash": "eb2010f61d966c302b9284cc08c3ed9d",
     "packages": [
         {
             "name": "alveby/atrium",
@@ -1016,6 +1016,85 @@
                 "i18n",
                 "laravel",
                 "multisite"
+            ],
+            "support": {
+                "issues": "https://github.com/AlveBy/atrium/issues",
+                "source": "https://github.com/AlveBy/atrium"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "alveby/atrium-gallery",
+            "version": "0.4.x-dev",
+            "dist": {
+                "type": "path",
+                "url": "packages/gallery",
+                "reference": "fe8e3c6f0743a85a2b5c03d6abf037334ea96502"
+            },
+            "require": {
+                "alveby/atrium": "^0.4",
+                "illuminate/support": "^13.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "alveby/atrium-theme": "^0.4",
+                "orchestra/testbench": "^11.0",
+                "phpunit/phpunit": "^12.5"
+            },
+            "suggest": {
+                "alveby/atrium-theme": "Draws the albums on the site and shows an album in the Gallery block of the page builder",
+                "ext-exif": "Turns the copies of phone photos the right way up"
+            },
+            "type": "atrium-module",
+            "extra": {
+                "atrium": {
+                    "resources": [
+                        "Atrium\\Gallery\\Models\\Album"
+                    ],
+                    "public_urls": {
+                        "Atrium\\Gallery\\Models\\Album": {
+                            "prefix": "gallery"
+                        }
+                    },
+                    "migrations": "database/migrations",
+                    "demo": "Atrium\\Gallery\\Database\\GalleryDemoSeeder"
+                },
+                "laravel": {
+                    "providers": [
+                        "Atrium\\Gallery\\GalleryServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "0.4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Atrium\\Gallery\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Atrium\\Gallery\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Photo and video albums for Atrium: bulk upload, drag-and-drop order, YouTube, VK and Rutube links, a lightbox on the site and a site builder block",
+            "homepage": "https://github.com/AlveBy/atrium",
+            "keywords": [
+                "admin",
+                "cms",
+                "gallery",
+                "i18n",
+                "laravel",
+                "multisite",
+                "photos",
+                "video"
             ],
             "support": {
                 "issues": "https://github.com/AlveBy/atrium/issues",
@@ -15599,6 +15678,7 @@
         "alveby/atrium-errors": 20,
         "alveby/atrium-faq": 20,
         "alveby/atrium-forms": 20,
+        "alveby/atrium-gallery": 20,
         "alveby/atrium-integrations": 20,
         "alveby/atrium-language": 20,
         "alveby/atrium-menus": 20,
