@@ -94,16 +94,17 @@ final class MapPlacesTest extends DataTestCase
     }
 
     /**
-     * @return array<string,array{string,string}>
+     * @return array<string,array{string}>
      */
     public static function offices(): array
     {
-        return ['without a record cache' => ['offices', 'offices'], 'from the record cache' => ['cached_offices', 'cached-offices']];
+        return ['without a record cache' => ['offices'], 'from the record cache' => ['cached_offices']];
     }
 
     #[DataProvider('offices')]
-    public function test_the_places_are_those_of_the_records_a_visitor_may_open(string $key, string $path): void
+    public function test_the_places_are_those_of_the_records_a_visitor_may_open(string $key): void
     {
+        $path = str_replace('_', '-', $key);
         $this->office('Second', ['sort' => 20, 'location' => '3,4', 'entrance' => '9,9']);
         $this->office('First', ['sort' => 10, 'location' => ['lat' => 1, 'lng' => 2, 'address' => 'Pier 1'], 'entrance' => '9,9']);
         $this->office('No point', ['sort' => 1, 'entrance' => '9,9']);
