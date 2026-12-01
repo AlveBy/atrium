@@ -142,6 +142,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 - [Menus : en-tête et pied de page, arbre de liens, éléments qui déplient un module](../menus.md)
 - [Formulaires : un constructeur en colonnes, envoi sans recharger la page, dans une fenêtre, votre propre balisage et fetch](../forms.md)
 - [Constructeur de site : des pages faites de blocs, le format des données, votre propre type de bloc](../site-builder.md)
+- [Thèmes et modèles de site : installation en un clic avec aperçu et annulation, vos propres thèmes et modèles](../themes.md)
 - [Intégrations : un formulaire ou un bloc dans un texte, et comment un module enregistre son propre type](../embeds.md)
 - [Blocs : un numéro ou un bandeau écrit une fois et affiché dans les modèles et les textes](../blocks.md)
 - [Recherche : la page de résultats, le champ de l'administration, ce qui est cherché et comment](../search.md)

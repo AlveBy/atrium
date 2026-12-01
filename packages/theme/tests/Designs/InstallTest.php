@@ -167,14 +167,15 @@ final class InstallTest extends DesignTestCase
             [$site->id, 'template', 'starter', 'Starter', $admin->id, 'Ada', null],
             [$install->site_id, $install->kind, $install->name, $install->title, $install->admin_user_id, $install->admin_name, $install->undone_at],
         );
-        $this->assertSame(['from' => null, 'to' => 'clinic'], $install->changes['theme']);
+        // Read back from the database, which may order the keys its own way.
+        $this->assertEquals(['from' => null, 'to' => 'clinic'], $install->changes['theme']);
         $tag = Tag::query()->firstOrFail();
-        $this->assertSame([
+        $this->assertEquals([
             ['model' => Note::class, 'id' => $home->id, 'label' => 'Home', 'hash' => Fingerprint::of($home)],
             ['model' => Note::class, 'id' => $about->id, 'label' => 'About', 'hash' => Fingerprint::of($about)],
             ['model' => Tag::class, 'id' => $tag->id, 'label' => 'News', 'hash' => Fingerprint::of($tag)],
         ], $install->changes['records']);
-        $this->assertSame([
+        $this->assertEquals([
             ['module' => 'notes', 'field' => 'motto', 'label' => 'Motto', 'hash' => Fingerprint::value('Hello')],
             ['module' => 'banners', 'field' => 'banner', 'label' => 'Banner', 'hash' => Fingerprint::value('Sale')],
         ], $install->changes['settings']);

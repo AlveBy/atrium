@@ -59,15 +59,15 @@ final class DesignScreenTest extends DesignTestCase
             'the list' => ['get', '/admin/designs'],
             'a preview' => ['get', '/admin/designs/theme/clinic'],
             'an install' => ['post', '/admin/designs/theme/travel'],
-            'the account of an undo' => ['get', '/admin/designs/installs/1'],
-            'an undo' => ['delete', '/admin/designs/installs/1'],
+            'the account of an undo' => ['get', '/admin/designs/installs/{install}'],
+            'an undo' => ['delete', '/admin/designs/installs/{install}'],
         ];
     }
 
     #[DataProvider('requests')]
     public function test_a_guest_is_sent_to_sign_in(string $method, string $uri): void
     {
-        $this->install('clinic', Installer::THEME);
+        $uri = $this->withInstall($uri);
 
         $this->{$method}($uri, ['site_id' => $this->defaultSite()->id])->assertRedirect(route('admin.login'));
 
@@ -77,7 +77,7 @@ final class DesignScreenTest extends DesignTestCase
     #[DataProvider('requests')]
     public function test_only_a_superadmin_gets_in(string $method, string $uri): void
     {
-        $this->install('clinic', Installer::THEME);
+        $uri = $this->withInstall($uri);
         $editor = AdminUser::query()->create(['name' => 'Eve', 'email' => 'eve@example.com', 'password' => 'secret-secret', 'is_active' => true]);
 
         $this->actingAs($editor, 'admin')->{$method}($uri, ['site_id' => $this->defaultSite()->id])->assertForbidden();
@@ -319,7 +319,7 @@ final class DesignScreenTest extends DesignTestCase
             'template' => ['/admin/designs/template/nope'],
             'kind' => ['/admin/designs/plugin/clinic'],
             'name with a space' => ['/admin/designs/theme/no%20pe'],
-            'install' => ['/admin/designs/installs/999'],
+            'install' => ['/admin/designs/installs/999999999'],
             'install that is no number' => ['/admin/designs/installs/first'],
         ];
     }
@@ -484,6 +484,15 @@ final class DesignScreenTest extends DesignTestCase
         foreach (['index', 'show', 'install', 'removal', 'undo'] as $action) {
             $this->assertTrue((new ReflectionMethod(DesignController::class, $action))->isPublic(), $action);
         }
+    }
+
+    /**
+     * An address of the data provider with the id of an install made now:
+     * only SQLite starts the ids over in every test.
+     */
+    private function withInstall(string $uri): string
+    {
+        return str_replace('{install}', (string) $this->install('clinic', Installer::THEME)->id, $uri);
     }
 
     /** The install made before a refused request is as it was. */
