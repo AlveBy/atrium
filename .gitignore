@@ -32,3 +32,6 @@ Thumbs.db
 
 /public/vendor/atrium
 /public/vendor/atrium-theme
+
+# Made by the maps tests while they run.
+/public/dusk-maps
