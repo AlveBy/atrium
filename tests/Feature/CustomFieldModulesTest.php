@@ -24,6 +24,7 @@ use Atrium\Faq\Models\Category;
 use Atrium\Faq\Models\Question;
 use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormSubmission;
+use Atrium\Gallery\Models\Album;
 use Atrium\Menus\Models\Menu;
 use Atrium\Monitoring\Models\Incident;
 use Atrium\Monitoring\Models\UptimeCheck;
@@ -52,7 +53,7 @@ final class CustomFieldModulesTest extends TestCase
     private const CONTENT = [
         Site::class, Product::class, CatalogSection::class, Brand::class, News::class, Store::class,
         Category::class, Question::class, Form::class, Page::class, Review::class, Menu::class,
-        Member::class, Department::class, Article::class,
+        Member::class, Department::class, Album::class, Article::class,
     ];
 
     /** @var list<class-string> */

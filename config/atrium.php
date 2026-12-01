@@ -66,6 +66,7 @@ return [
         'alveby/atrium-ai',
         'alveby/atrium-custom-fields',
         'alveby/atrium-team',
+        'alveby/atrium-gallery',
         'alveby/atrium-backup',
         'alveby/atrium-2fa',
         'alveby/atrium-social-login',

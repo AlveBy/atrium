@@ -24,6 +24,7 @@
             <directory>packages/errors/tests</directory>
             <directory>packages/faq/tests</directory>
             <directory>packages/forms/tests</directory>
+            <directory>packages/gallery/tests</directory>
             <directory>packages/integrations/tests</directory>
             <directory>packages/language/tests</directory>
             <directory>packages/bitrix24/tests</directory>
@@ -60,6 +61,7 @@
             <directory>packages/errors/src</directory>
             <directory>packages/faq/src</directory>
             <directory>packages/forms/src</directory>
+            <directory>packages/gallery/src</directory>
             <directory>packages/integrations/src</directory>
             <directory>packages/language/src</directory>
             <directory>packages/bitrix24/src</directory>
