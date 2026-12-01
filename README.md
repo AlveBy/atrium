@@ -140,6 +140,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 - [Site builder: pages made of blocks, the data format, your own block type](docs/site-builder.md)
 - [Gallery: photo and video albums, a viewer on the site, a block of the page builder](docs/gallery.md)
 - [Themes and site templates: install in one click with a preview and an undo, offer your own](docs/themes.md)
+- [Maps: OpenStreetMap, Yandex or Google, a point and an area in a form, a map of records on the site](docs/maps.md)
 - [Embeds: a form or a block inside a text, and how a module registers its own type](docs/embeds.md)
 - [Blocks: a phone number or a banner written once and shown in templates and texts](docs/blocks.md)
 - [Search: the results page, the admin box, what is searched and how](docs/search.md)
