@@ -65,6 +65,48 @@ final class CustomFieldsTest extends AdminTestCase
         $this->assertSame([$product->id], Product::query()->whereCustom('colour', 'blue')->pluck('id')->all());
     }
 
+    public function test_add_a_computed_field_to_the_products(): void
+    {
+        $admin = $this->admin();
+        $product = Product::query()->create(['name' => 'Aero 14', 'active' => true, 'price' => 150]);
+
+        $this->browse(function (Browser $browser) use ($admin, $product): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit('/admin/custom_fields/create?module='.urlencode((new Product)->getMorphClass()))
+                ->waitFor('#code')
+                ->type('#label', 'Double price')
+                ->type('#code', 'double_price')
+                ->select('#type', 'formula')
+                ->type('#formula', 'price * costs')
+                ->check('#show_in_list')
+                ->press('[data-action="save"]')
+                // Told where it is wrong, and nothing is saved.
+                ->waitForText('Line 1, column 9: There is no field “costs”.');
+
+            $this->assertSame(0, CustomField::query()->count());
+
+            $browser->type('#formula', 'price * 2')
+                ->press('[data-action="save"]')
+                ->waitForText('Double price');
+
+            // The record that was there has its value already.
+            $browser->visit("/admin/catalog_products/{$product->id}/edit")
+                ->waitFor('#double_price')
+                ->assertDisabled('#double_price')
+                ->assertInputValue('#double_price', '300')
+                ->assertSee('Worked out by a formula when the record is saved.')
+                ->clear('#price')
+                ->type('#price', '40')
+                ->press('[data-action="save"]')
+                ->waitForLocation('/admin/catalog_products')
+                ->waitForTextIn('table', '80');
+        });
+
+        app(CustomFields::class)->flush();
+
+        $this->assertEquals(80, app(CustomFields::class)->get(Product::query()->findOrFail($product->id), 'double_price'));
+    }
+
     public function test_add_a_tab_to_the_products_form_and_put_a_field_on_it(): void
     {
         $admin = $this->admin();

@@ -2,11 +2,11 @@
 
 [Русский](language.ru.md)
 
-`alveby/atrium-language` is the first part of the [one language](extensions.md#level-2-one-language-formulas-rules-and-plugins) of Atrium: formulas written the way a spreadsheet writes them, a typed tree they are parsed into, a check before running and an interpreter with limits. It gives conditions ("show this block if …"), calculators and computed values to anything that calls it.
+`alveby/atrium-language` is the first part of the [one language](extensions.md#level-2-one-language-formulas-rules-and-plugins) of Atrium: formulas written the way a spreadsheet writes them, a typed tree they are parsed into, a check before running and an interpreter with limits. It gives conditions ("show this block if …"), calculators and computed values to anything that calls it. Atrium itself uses it for the [conditions of blocks](site-builder.md#conditions) and the [calculator block](site-builder.md#calculator) of the site builder, and for [computed custom fields](custom-fields.md#formula-fields).
 
 A formula reads only the fields it is given, calls only registered functions, is never turned into PHP and cannot keep a page busy without end.
 
-Not here yet: the text syntax of plugins, the compilers to PHP and JavaScript, a formula editor in the admin and stored versions of formulas.
+Not here yet: the text syntax of plugins, compiling to PHP or JavaScript (a browser has an [interpreter of its own](#in-the-browser)), a formula editor in the admin and stored versions of formulas.
 
 ## Install
 
@@ -94,6 +94,31 @@ $step = Formula::parse('Quantity * Price')->explain($context)->trace;
 (string) $step->steps[1]->value;     // '19.9'
 $step->steps[1]->node->name;         // 'Price'
 ```
+
+### The fields of a record
+
+For a formula over a model, `RecordFields` says how an admin field and a stored value read, and `LazyValues` reads a value only when the formula names it:
+
+```php
+use Atrium\Language\LazyValues;
+use Atrium\Language\RecordFields;
+
+$type = RecordFields::type($field->getType());        // a Type, or null: a formula cannot read it
+
+$values = new LazyValues([
+    $key => fn () => RecordFields::value($type, $record->getAttribute($field->getColumn())),
+]);
+```
+
+| Field of a form (`getType()`) | Type in a formula |
+|---|---|
+| `text`, `textarea`, `slug`, `color`, `content`, `wysiwyg`, `select` | text |
+| `number` | number |
+| `date`, `datetime` | date |
+| `checkbox` | yes or no |
+| `multiSelect` | list of texts |
+
+`value()` takes what a record and a database give: a backed enum, a flag as `0` or `1`, a date with its time, a list kept as JSON. A checkbox that keeps a text, say `Y`, needs it as the third argument (`CheckboxField::getCheckedValue()`): the value is yes when the record holds exactly that, otherwise no.
 
 ## Writing a formula
 
@@ -246,6 +271,35 @@ A run started from inside a function of another run spends the same budget under
 Some bounds cannot be raised: a formula's text is at most 10 000 characters with brackets 64 deep; a tree has at most 5 000 nodes, 200 levels; a stored formula is at most 1 000 000 bytes; lists and records given as values go at most 64 deep into one another; and numbers are bounded as above.
 
 PHP cannot be stopped in the middle of a function: the time and steps are looked at between the parts of a formula. A function that loops, or makes something big, asks for it itself (below).
+
+## In the browser
+
+`resources/js/formula.js` works a formula out in a browser, as a page that counts while somebody types needs. The server checks the formula and hands the script its tree:
+
+```php
+use Atrium\Language\Browser;
+
+$schema = Schema::make()->number('price', 'Price')->number('quantity', 'Quantity');
+
+$program = Browser::program(Formula::parse('Price * Quantity'), $schema);   // an array: print it as JSON
+$script = Browser::script();                                                // the path of formula.js
+```
+
+```js
+AtriumFormula.run(program, {
+    types: { price: 'number', quantity: 'number' },
+    values: { price: '19.90', quantity: '3' },
+    today: '2026-12-01',
+})
+// { type: 'number', value: '59.7' }, or { problem: 'value.empty_field' }
+```
+
+- A value is a text, `true`, `false` or `null`; a number and a date come back as texts, so that no precision is lost. `AtriumFormula.round(number, places)` rounds such a number, half away from zero.
+- The answers are those of the interpreter: the same exact decimals, dates, empty values and problem codes, and the same limit of memory and bounds of numbers. `tests/Unit/BrowserTest.php` works the same cases and thousands of formulas made at random out in both (it needs Node).
+- **No text is turned into code.** The script walks the tree; there is no `eval` and no `new Function`.
+- It runs the functions that come with the language over numbers, texts, dates and yes or no. Functions that modules add are PHP; lists, related records and loops have no counterpart either. `Browser::program()` refuses a formula that needs one of them, with the line and column.
+
+A change of the interpreter or of a standard function has to be made in the script too: the test fails otherwise.
 
 ## Adding a function
 

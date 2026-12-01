@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'L’enregistrement lié n’a pas de champ « :name ».',
         'not_a_record' => '« .:name » demande un enregistrement lié avant le point, trouvé : :actual.',
         'unknown_function' => 'Il n’y a pas de fonction « :name ».',
+        'browser' => 'Cette partie de la formule ne peut pas être calculée dans le navigateur.',
         'permission' => 'La fonction :function exige l’autorisation « :permission ».',
         'operand' => 'L’opérateur « :operator » attend : :expected, trouvé : :actual.',
         'argument' => 'L’argument :argument de la fonction :function attend : :expected, trouvé : :actual.',

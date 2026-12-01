@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Der verknüpfte Datensatz hat kein Feld „:name“.',
         'not_a_record' => '„.:name“ braucht vor dem Punkt einen verknüpften Datensatz, gefunden: :actual.',
         'unknown_function' => 'Eine Funktion „:name“ gibt es nicht.',
+        'browser' => 'Dieser Teil der Formel kann nicht im Browser berechnet werden.',
         'permission' => 'Die Funktion :function braucht die Berechtigung „:permission“.',
         'operand' => 'Der Operator „:operator“ braucht: :expected, gefunden: :actual.',
         'argument' => 'Argument :argument der Funktion :function braucht: :expected, gefunden: :actual.',

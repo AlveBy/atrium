@@ -11,6 +11,7 @@ namespace Atrium\Theme\Tests;
 
 use Atrium\Admin\AtriumServiceProvider;
 use Atrium\Admin\Support\PublicUrl;
+use Atrium\Language\LanguageServiceProvider;
 use Atrium\Theme\Tests\Fixtures\Post;
 use Atrium\Theme\Tests\Fixtures\Product;
 use Atrium\Theme\Tests\Fixtures\ProductSection;
@@ -30,6 +31,7 @@ abstract class TestCase extends Orchestra
             InertiaServiceProvider::class,
             ZiggyServiceProvider::class,
             AtriumServiceProvider::class,
+            LanguageServiceProvider::class,
             ThemeServiceProvider::class,
         ];
     }

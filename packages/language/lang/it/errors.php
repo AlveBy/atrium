@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Il record collegato non ha il campo «:name».',
         'not_a_record' => '«.:name» richiede un record collegato prima del punto, trovato: :actual.',
         'unknown_function' => 'La funzione «:name» non esiste.',
+        'browser' => 'Questa parte della formula non può essere calcolata nel browser.',
         'permission' => 'La funzione :function richiede il permesso «:permission».',
         'operand' => 'L’operatore «:operator» richiede: :expected, trovato: :actual.',
         'argument' => 'L’argomento :argument della funzione :function richiede: :expected, trovato: :actual.',

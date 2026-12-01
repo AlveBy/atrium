@@ -1,0 +1,12 @@
+/*
+ * This file is part of Atrium (https://github.com/AlveBy/atrium).
+ * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
+ */
+
+/*
+ * In the page editor's preview: a block whose condition has an error. It says
+ * so in words; the colour and the dashed frame only draw the eye to it.
+ */
+.b-condition-error { border: 2px dashed var(--error); border-radius: .4rem; padding: .75rem 1rem; color: var(--text); }
+.b-condition-error p { margin: 0; font-weight: 600; }
+.b-condition-error ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
