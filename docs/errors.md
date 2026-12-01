@@ -178,7 +178,7 @@ Before an event is stored or sent anywhere, it is scrubbed:
 
 - headers, cookies, the request body and the IP address are not taken at all;
 - values under keys that name a password, secret, token, API key, authorization, cookie, session, CSRF token, card, CVV, IBAN, signature, DSN, e-mail, phone, PIN or one-time code are replaced with `[Filtered]` — in the context and the job's data, including keys like `user_password` or `X-Api-Key`, and in query parameters of the address;
-- in any text — messages, addresses, queries, log lines — `password=…`-like pairs are filtered; e-mails become `[email]`, card numbers (checked with Luhn, so an order number stays) become `[card]`, phone numbers become `[phone]`.
+- in any text — messages, addresses, queries, log lines — `password=…`-like pairs and the `?key=…` of an address (how a [map script](maps.md) takes its key) are filtered; e-mails become `[email]`, card numbers (checked with Luhn, so an order number stays) become `[card]`, phone numbers become `[phone]`.
 
 Add your own keys in `scrub_keys` in `config/atrium-errors.php`.
 
