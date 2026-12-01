@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'O registro relacionado não tem o campo “:name”.',
         'not_a_record' => '“.:name” precisa de um registro relacionado antes do ponto, encontrado: :actual.',
         'unknown_function' => 'Não existe a função “:name”.',
+        'browser' => 'Esta parte da fórmula não pode ser calculada no navegador.',
         'permission' => 'A função :function exige a permissão “:permission”.',
         'operand' => 'O operador “:operator” precisa de: :expected, encontrado: :actual.',
         'argument' => 'O argumento :argument da função :function precisa de: :expected, encontrado: :actual.',

@@ -172,7 +172,7 @@ final class BuilderTest extends TestCase
                 $this->assertSame('layout', $field['type']);
                 $this->assertSame('Sections and blocks', $field['label']);
                 $this->assertSame(__('atrium-pages::pages.hints.layout'), $field['hint']);
-                $this->assertSame(['text', 'picture', 'gallery', 'button', 'map'], array_column($field['types'], 'type'));
+                $this->assertSame(['text', 'picture', 'gallery', 'button', 'map', 'calculator'], array_column($field['types'], 'type'));
                 $inertia->where('item.layout.sections.0.columns.0.blocks.0.id', 'b1');
             });
     }

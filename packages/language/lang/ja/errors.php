@@ -55,6 +55,7 @@ return [
         'unknown_member' => '関連レコードにフィールド「:name」はありません。',
         'not_a_record' => '「.:name」の前には関連レコードが必要です。実際: :actual。',
         'unknown_function' => '関数「:name」はありません。',
+        'browser' => '数式のこの部分はブラウザーで計算できません。',
         'permission' => '関数 :function には権限「:permission」が必要です。',
         'operand' => '演算子「:operator」に必要な型: :expected、実際: :actual。',
         'argument' => '関数 :function の引数 :argument に必要な型: :expected、実際: :actual。',

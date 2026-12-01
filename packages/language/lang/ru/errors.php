@@ -53,6 +53,7 @@ return [
         'unknown_member' => 'У связанной записи нет поля «:name».',
         'not_a_record' => 'Перед «.:name» нужна связанная запись, а там: :actual.',
         'unknown_function' => 'Функции «:name» нет.',
+        'browser' => 'Эту часть формулы нельзя посчитать в браузере.',
         'permission' => 'Для функции :function нужно право «:permission».',
         'operand' => 'Оператору «:operator» нужен тип: :expected, а получен: :actual.',
         'argument' => 'Аргумент :argument функции :function: нужен тип «:expected», а получен «:actual».',

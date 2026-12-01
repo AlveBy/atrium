@@ -20,6 +20,8 @@ The editor has three parts: the blocks there are and the **page structure** on t
 6. Choose **Tablet** and **Phone** above the preview and look: [set up what should differ](#desktop-tablet-and-phone).
 7. **Publish**.
 
+A block can be [shown only on a condition](#conditions), say in one language or on a page with a discount.
+
 Everything the mouse does has a button, so the editor works from the keyboard alone: **Tab** reaches every control, **Enter** or **Space** presses it. After a move the keyboard stays on what moved, after a deletion it goes to the neighbour, and screen readers are told what was added, moved or removed and where it is now. The selected node, the place a dragged block will land and a node with an error are marked with a frame, a sign or words, never with a colour alone. Dragging works on touch screens too.
 
 ### Preview
@@ -209,6 +211,7 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 | List | `list` | `source` *, how many, in what order, what a card shows: [data blocks](#data-blocks-list-card-and-filter) | theme |
 | Card | `card` | `source` *, `record` *, `show` | theme |
 | Filter | `filter` | `source` *, `facets` * | theme |
+| Calculator | `calculator` | numbers and choices of a visitor, and results counted by formulas: [calculator](#calculator) | theme |
 | Reusable block | `block` | `block` *: the id of a [block](blocks.md) | `alveby/atrium-blocks` |
 | Form | `form` | `form` *: the id of a [form](forms.md); `modal`: a button that opens it in a window | `alveby/atrium-forms` |
 | Menu | `menu` | `menu` *: the code of a [menu](menus.md), so each language shows its own menu of that code | `alveby/atrium-menus` |
@@ -304,6 +307,89 @@ $this->app->make(Hooks::class)->register(Sources::REGISTRY, 'events', new Events
 
 A package that only adds fields to modules, as custom fields do, needs no source: it answers the filter `atrium.site.data.fields` ([Modules: hooks](modules.md#hooks)).
 
+## Conditions
+
+Any block may have a condition: a [formula](language.md) that comes to yes or no. The field **Show only when** is among the settings of every block, under **Visibility**. The block is on the page when the condition is true; with the field empty it is always there. A condition that comes to nothing, as a comparison with an empty number cannot, counts as no.
+
+| Condition | The block is shown |
+|---|---|
+| `Language = "en"` | On the English pages |
+| `site = "shop"` | On the site with the code `shop` |
+| `PARAM("promo") = "1"` | When the address ends in `?promo=1` |
+| `AND(price > 1000; in_stock)` | On the card of a record that costs more than 1000 and is in stock |
+| `TODAY() < 01.01.2027` | Until the end of 2026 |
+
+### What a condition can name
+
+| Name | What it is |
+|---|---|
+| `site`, `Сайт` | The code of the site |
+| `language`, `Язык` | The language of the page: `en`, `ru` and so on |
+| `PARAM("name")`, `ПАРАМЕТР("name")` | A parameter of the address, as a text; empty when there is none, or when it is not a single text |
+| A field of the record | On the page of a record: a field of its module's form by its **name**, not its label (labels change with the language), and a [custom field](custom-fields.md) by its code |
+
+- Fields that are a text, a number, a date, yes or no, or one or several choices can be named. A date with a time is its day. SEO fields, links to other records, files and pictures of the module's form cannot.
+- `site` and `language` always mean the two above, even if the record has a field of that name.
+- A translated field is read in the language of the page.
+- All the [functions of the language](language.md#functions) work, and the ones your modules [add](language.md#adding-a-function). `PARAM` exists only in conditions.
+
+### Errors
+
+Publishing the page, saving the form and the API check every condition and refuse one that cannot be read, names a field there is none of, or does not come to yes or no. The message says the block and the line and column. A draft is not checked. While a record is being created, its own fields are not known yet, so their names are accepted.
+
+A condition may still fail later: a field it names is empty, or was removed. Then **visitors do not get the block**, and the log says which one. The preview shows in its place **Visitors do not see this block: its condition has an error.** and what is wrong, in the language of the panel.
+
+A block that its condition leaves out is as if it were not on the page: it takes no space, and a list does not follow its filter. The preview leaves it out too; select it in the **page structure**. The preview's address has no parameters, so `PARAM` is empty there.
+
+### A condition is not access control
+
+Anybody can put a parameter into an address, and the language and the site are theirs to choose. Do not hide anything secret this way: use the rights of the module, or a page that is not public.
+
+With the [page cache](cache.md#page-cache) on, every address with its parameters is kept by itself, so `PARAM` works. A condition on `TODAY()` changes when the kept page expires (10 minutes by default).
+
+## Calculator
+
+A **Calculator** counts something for a visitor of a landing page: the cost of a service, a payment by month, the amount of material. The editor describes the inputs and writes the results as [formulas](language.md) over them; the page counts again with every change, without a request to the server.
+
+### Inputs
+
+Up to six, in the folded groups **Input 1** to **Input 6**. An input exists when it has a name.
+
+| Setting | Key | What it is |
+|---|---|---|
+| Name in formulas | `input1_name` | What formulas call it: words of letters, digits and `_`, not starting with a digit, say `price` or `floor area`. No two alike, whatever the case |
+| Label ⇄ | `input1_label` | What the visitor reads; the name when empty |
+| Kind | `input1_type` | **Number** (the default) or **Choice** |
+| Starting value | `input1_default` | A number: what the field holds at first |
+| Smallest value, Largest value | `input1_min`, `input1_max` | A number: what is accepted |
+| Choices ⇄ | `input1_options` | A choice: one per line, `Label = value`, or the value alone. At most 50, each value once. The first is chosen at first |
+
+- A choice is a number to the formulas when every one of its values is a number, otherwise a text.
+- Numbers in the settings take a point or a comma, up to 40 digits and 20 decimals.
+- The labels of choices are translated; their values have to be the same, in the same order, in every language. A language left empty shows the main one.
+- A visitor types a number as the page's language writes it, digits grouped or not. What is not a number, or is outside the limits, is marked by words under the field, and the results that need it show `—`.
+
+### Results
+
+Up to four, in the groups **Result 1** to **Result 4**. A result exists when it has a formula.
+
+| Setting | Key | What it is |
+|---|---|---|
+| Label ⇄ | `result1_label` | **Result** when empty |
+| Formula | `result1_formula` | Over the names of the inputs: `price * quantity`, `IF(distance > 20; 500; 0) + weight * 30` |
+| Unit ⇄ | `result1_suffix` | Written after the result: a currency, `m²` |
+| Decimal places | `result1_decimals` | The most digits after the point, 0 to 20; 2 when empty. Rounded half away from zero, no zeros at the end |
+
+Numbers, dates and yes or no are written as the language of the page writes them. A result there is none of is `—`: an input it needs is empty, or the formula divides by zero.
+
+The [functions that come with the language](language.md#functions) work, over single values. The functions modules add do not: they are PHP, and a calculator runs in the browser too. `TODAY()` is the day the page was made.
+
+### What is checked, and how it works
+
+Publishing refuses a calculator with no result, and says the first thing that is wrong, with the number of the input or the result: a bad or repeated name, limits that cross, a formula that cannot be read or names what no input is called. The preview lists what is wrong in the block, in the language of the panel. Visitors are never shown an error: what cannot be used is left out, and a calculator with no result left is not on the page.
+
+The server counts the first results, so the page is complete without JavaScript. In the browser the same checked formulas are [worked out by a script](language.md#in-the-browser) that gives the same answers; the formula's text is never run as code.
+
 ## The data format
 
 The tree is the `layout` column of the page (JSON). It lives on the record, so a page and its blocks are saved in one transaction, and the [history](history.md) of a page, restoring a version, access rights and the API work for blocks as for any field.
@@ -365,7 +451,7 @@ No other keys are allowed in a node.
 
 ### What is checked on save
 
-Publishing, saving the form, the API and restoring a version check the whole tree: its shape, and the settings of every block against the validation rules of the type's fields. A setting the type does not have is refused. For a translatable setting the default language must satisfy the rules; the others may be empty. The first problem is reported with its place: `Section 1, column 2, block 1 (Button): The Link field is required.`
+Publishing, saving the form, the API and restoring a version check the whole tree: its shape, and the settings of every block against the validation rules of the type's fields and of the fields [every block gets](#settings-every-block-gets); then the type may refuse settings that do not go together. A setting none of these has is refused. For a translatable setting the default language must satisfy the rules; the others may be empty. The first problem is reported with its place: `Section 1, column 2, block 1 (Button): The Link field is required.`
 
 A draft is checked only for its shape, the settings of sections and columns and the `screens` of every node: the settings of its blocks may be unfinished until it is published.
 
@@ -394,6 +480,7 @@ The [API](configuration.md) reads and writes `layout` as an object. [Import and 
 - What a node sets per screen becomes classes of the grid (`b-tablet-span-12`, `b-phone-hidden`, `b-pad-large`), and nodes that were moved get their places as the custom properties `--b-order`, `--b-order-tablet` and `--b-order-phone`. It is plain CSS with media queries at 64rem and 40rem; no script takes part.
 - Nothing in a block widens the page: a long word or address breaks, and a table or a piece of code wider than its column scrolls by itself.
 - Styles and scripts are put into the page once per type that is drawn. A page loads nothing for types it does not use.
+- A block whose [condition](#conditions) is not true is left out before its type is asked for anything.
 - A block of an unknown type (its module is gone) is left out, and the log says so, once per type on a page. A block that throws an error is left out and logged too. The rest of the page is drawn.
 - A theme of your own changes a block's look with a view of the same name in `resources/views/vendor/atrium-theme/builder/blocks/`.
 - The templates of a page (**Page**, **Full width, no heading**, your [own ones](modules.md#page-templates)) get the drawn blocks as `$content`, and `$built` says the page is made of blocks.
@@ -505,6 +592,7 @@ The editor, the check on save and the site know the type from this: a module nee
 | `data($settings)` | What the view gets. Translatable settings arrive already in the visitor's language, or `null`. Return `null` to leave the block out. The stored tree may be older than your class: expect any setting to be missing or of another shape |
 | `dataFor($settings, $context)` | Override instead of `data()` when the block needs to know its place: `$context->id`, `$context->span` (1 to 12) and `$context->settingsOf('type')`, the settings of the other blocks of the page by id |
 | `variantBy()`, `variants()` | For settings that depend on one of them: the name of the choosing field and, for each of its values, a closure that returns the further fields |
+| `settingsProblem($settings)` | What is wrong with settings that are each in order but do not go together, as a message in the admin's language; `null` when nothing is. Asked on publishing, not for a draft. Translatable settings arrive as stored, by language |
 | `styles()`, `scripts()` | Paths of CSS and JavaScript files whose text goes into the page |
 | `available()` | `false` while the module behind the type is not installed: the type is not offered and its blocks are not drawn |
 
@@ -518,6 +606,20 @@ Good to know:
 - **Escape** what you print with `{{ }}`: settings are typed by people.
 - The files of `scripts()` must not contain the text `</script>`, nor those of `styles()` `</style>`: they are placed inside the tags.
 
+### Settings every block gets
+
+A module can add a setting to the blocks of every type, as the theme adds [conditions](#conditions). Register a closure that makes a field:
+
+```php
+use Atrium\Admin\Builder\BlockTypes;
+use Atrium\Admin\Fields\TextField;
+use Atrium\Admin\Hooks\Hooks;
+
+$this->app->make(Hooks::class)->register(BlockTypes::FIELDS, 'anchor', fn () => TextField::make('anchor')->label('Anchor')->maxLength(64));
+```
+
+The value is kept in the block's `settings` under the field's name, so choose one no type uses, and reaches `data()` of the block with the rest. It is not translated. A rule of the field finds the record whose page is being checked in its `FieldContext`.
+
 ## For editors of the tree
 
 The admin field describes itself to the screen that edits it. `LayoutField` gives these props:
@@ -525,6 +627,7 @@ The admin field describes itself to the screen that edits it. `LayoutField` give
 | Prop | What it holds |
 |---|---|
 | `types` | `[{type, label, fields, variantBy, variants}]`: the block types that work now, with their fields in the same shape as on a record form; `translatable: true` marks the per-language ones. `variants` maps each value of the field `variantBy` to the fields that come with it. Fields with the attribute `group` are shown folded together under that heading |
+| `blockFields` | The settings [every block gets](#settings-every-block-gets), as fields |
 | `sectionFields`, `columnFields` | The settings of sections and columns, as fields |
 | `screenFields` | What may be set per screen: `{"desktop": {"section": […], "column": […], "block": […]}, "tablet": …, "phone": …}`, as fields |
 | `maxSections`, `maxColumns`, `maxBlocks`, `version` | The limits and the format version |

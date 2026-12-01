@@ -1,0 +1,25 @@
+/*
+ * This file is part of Atrium (https://github.com/AlveBy/atrium).
+ * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
+ */
+
+/* The fields of a calculator side by side where there is room, the results under them. */
+.b-calculator { display: flex; flex-direction: column; gap: 1.25rem; }
+.b-calculator-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); gap: 1rem; }
+.b-calculator-input { display: flex; flex-direction: column; gap: .3rem; margin: 0; min-width: 0; }
+.b-calculator-input label { font-weight: 600; }
+.b-calculator-input input, .b-calculator-input select { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--control); border-radius: .4rem; padding: .45rem .6rem; }
+.b-calculator-hint { color: var(--muted); }
+/* A value that does not fit: a thicker dashed frame, a sign and words, not the colour alone. */
+.b-calculator-input input[aria-invalid="true"] { border: 2px dashed var(--error); }
+.b-calculator-hint.is-wrong { color: var(--text); font-weight: 600; }
+.b-calculator-hint.is-wrong::before { content: "⚠ "; }
+.b-calculator-results { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.b-calculator-results div { min-width: 0; }
+.b-calculator-results dt { color: var(--muted); }
+.b-calculator-results dd { margin: 0; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.b-calculator-problem { display: block; font-size: .9rem; font-weight: 600; }
+/* In the page editor's preview: what is wrong with the settings, in words. */
+.b-calculator-problems { border: 2px dashed var(--error); border-radius: .4rem; padding: .75rem 1rem; }
+.b-calculator-problems p { margin: 0; font-weight: 600; }
+.b-calculator-problems ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }

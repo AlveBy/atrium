@@ -12,6 +12,7 @@ namespace Atrium\Pages\Tests;
 use Atrium\Admin\AtriumServiceProvider;
 use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Support\PublicUrl;
+use Atrium\Language\LanguageServiceProvider;
 use Atrium\Pages\PagesServiceProvider;
 use Atrium\Theme\ThemeServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,6 +30,7 @@ abstract class TestCase extends Orchestra
             InertiaServiceProvider::class,
             ZiggyServiceProvider::class,
             AtriumServiceProvider::class,
+            LanguageServiceProvider::class,
             ThemeServiceProvider::class,
             PagesServiceProvider::class,
         ];

@@ -67,7 +67,7 @@ final class PageView
         $sections = Layout::sections($page->layout);
         $text = trim((string) $page->content);
         $content = match (true) {
-            $sections !== [] => $this->layouts->render($sections),
+            $sections !== [] => $this->layouts->render($sections, $page),
             $text !== '' => new HtmlString($this->embeds->render($text)),
             default => null,
         };

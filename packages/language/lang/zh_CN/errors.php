@@ -55,6 +55,7 @@ return [
         'unknown_member' => '关联记录没有字段“:name”。',
         'not_a_record' => '“.:name”的点号前需要一个关联记录，实际为：:actual。',
         'unknown_function' => '没有函数“:name”。',
+        'browser' => '公式的这一部分无法在浏览器中计算。',
         'permission' => '函数 :function 需要权限“:permission”。',
         'operand' => '运算符“:operator”需要：:expected，实际为：:actual。',
         'argument' => '函数 :function 的第 :argument 个参数需要：:expected，实际为：:actual。',

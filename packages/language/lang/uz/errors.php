@@ -55,6 +55,7 @@ return [
         'unknown_member' => 'Bogʻlangan yozuvda «:name» maydoni yoʻq.',
         'not_a_record' => '«.:name» uchun nuqtadan oldin bogʻlangan yozuv kerak, topilgani: :actual.',
         'unknown_function' => '«:name» funksiyasi yoʻq.',
+        'browser' => 'Formulaning bu qismini brauzerda hisoblab boʻlmaydi.',
         'permission' => ':function funksiyasi uchun «:permission» ruxsati kerak.',
         'operand' => '«:operator» operatoriga kerak: :expected, topilgani: :actual.',
         'argument' => ':function funksiyasining :argument-argumentiga kerak: :expected, topilgani: :actual.',
