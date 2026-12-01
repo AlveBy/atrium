@@ -43,6 +43,11 @@ return [
         'invalid_point' => 'Yeri enlem ve boylam olarak yazın, örneğin 48.8584, 2.2945.',
         'open' => 'Haritayı aç',
         'title' => 'Harita',
+        'source' => 'Bir modülden yerler',
+        'source_hint' => 'Modülün noktası olan her kaydı haritaya eklenir. Boş: aşağıda yazılan tek bir yer.',
+        'provider' => 'Harita sağlayıcısı',
+        'provider_hint' => 'Boş: “Haritalar” ekranında belirlenen site sağlayıcısı.',
+        'limit' => 'En fazla kayıt sayısı',
     ],
     'data' => [
         'source' => 'Modül',

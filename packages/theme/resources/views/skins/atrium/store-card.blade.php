@@ -13,9 +13,10 @@
     $hours = $home->hours($store);
     $phones = array_filter((array) $store->record->getAttribute('phones'), 'is_string');
     $email = $store->record->getAttribute('email');
-    $location = $store->record->getAttribute('location');
-    $lat = is_array($location) && is_numeric($location['lat'] ?? null) ? (float) $location['lat'] : null;
-    $lng = is_array($location) && is_numeric($location['lng'] ?? null) ? (float) $location['lng'] : null;
+    // Whatever a map field keeps: "lat,lng" or {lat, lng}.
+    $location = \Atrium\Admin\Maps\Location::from($store->record->getAttribute('location'));
+    $lat = $location?->latitude;
+    $lng = $location?->longitude;
     $mapUrl = $lat !== null && $lng !== null ? 'https://www.openstreetmap.org/?mlat='.$lat.'&mlon='.$lng.'#map='.'17/'.$lat.'/'.$lng : null;
     $embed = $lat !== null && $lng !== null ? 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.008).'%2C'.($lat - 0.005).'%2C'.($lng + 0.008).'%2C'.($lat + 0.005).'&layer=mapnik&marker='.$lat.'%2C'.$lng : null;
 @endphp
