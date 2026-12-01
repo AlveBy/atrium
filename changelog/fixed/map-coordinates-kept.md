@@ -1,0 +1,1 @@
+- Coordinates written as `lat,lng` are kept: a map field emptied such a value when it was saved, the store card of the demo skin showed no map for it, and a point moved from 1C-Bitrix into SQLite read back empty.
