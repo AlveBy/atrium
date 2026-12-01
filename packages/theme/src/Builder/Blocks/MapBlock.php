@@ -57,12 +57,12 @@ final class MapBlock extends ThemeBlock
                 ->label(__('atrium-theme::builder.map.source'))
                 ->options($modules)
                 ->hint(__('atrium-theme::builder.map.source_hint'))
+                // A select with nothing to offer would take any value.
                 ->rules([Rule::in(array_keys($modules))]),
             SelectField::make('provider')
                 ->label(__('atrium-theme::builder.map.provider'))
                 ->options(Maps::names())
-                ->hint(__('atrium-theme::builder.map.provider_hint'))
-                ->rules([Rule::in(Maps::PROVIDERS)]),
+                ->hint(__('atrium-theme::builder.map.provider_hint')),
             NumberField::make('zoom')
                 ->label(__('atrium-theme::builder.fields.zoom'))
                 ->min(0)
