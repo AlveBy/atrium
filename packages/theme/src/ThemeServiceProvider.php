@@ -67,6 +67,13 @@ final class ThemeServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'atrium-theme');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'atrium-theme');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+
+        // Below the default priority: a package that registers a theme of the
+        // same name replaces it, whichever provider boots first.
+        foreach (Skins::builtIn() as $skin) {
+            $this->app->make(Hooks::class)->register(Skins::REGISTRY, $skin->name, $skin, 5);
+        }
 
         // The block types of the site builder that need no other module.
         foreach ([10 => ['text', TextBlock::class], 20 => ['picture', PictureBlock::class], 30 => ['gallery', GalleryBlock::class], 40 => ['button', ButtonBlock::class], 50 => ['map', MapBlock::class]] as $priority => [$key, $class]) {
@@ -129,6 +136,8 @@ final class ThemeServiceProvider extends ServiceProvider
                 return [...($skin === null ? [] : ["{$skin->views}::skins.{$skin->name}."]), 'atrium-theme::'];
             });
         });
+
+        $this->admin();
 
         // After every provider and the app's own routes: a route the app
         // defines itself is matched first, and an app's own "/" stays.
@@ -232,6 +241,23 @@ final class ThemeServiceProvider extends ServiceProvider
     public static function styles(): string
     {
         return once(static fn (): string => File::get(__DIR__.'/../resources/css/theme.css'));
+    }
+
+    /**
+     * The "Themes and templates" screen. A template writes into many modules
+     * at once, and a theme changes the whole site: superadmins only, the
+     * menu entry included.
+     */
+    private function admin(): void
+    {
+        $config = $this->app['config'];
+        $config->push('atrium.superadmin_routes', 'admin.designs.');
+
+        if (! in_array('admin.designs.index', array_column($config->array('atrium.menu', []), 'route'), true)) {
+            $config->push('atrium.menu', ['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'image']);
+        }
+
+        $this->loadRoutesFrom(__DIR__.'/../routes/admin.php');
     }
 
     private function registerRoutes(): void

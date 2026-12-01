@@ -69,7 +69,7 @@ final class LawSeeder extends SolutionSeeder
 
         foreach (array_keys($this->main()['legal'] ?? []) as $code) {
             [$name, $content] = $this->mainText("legal.{$code}");
-            $this->page($code, [$this->country->language() => [$name, $content]], sort: 900);
+            $this->page($code, [$this->language() => [$name, $content]], sort: 900);
         }
 
         $departments = [

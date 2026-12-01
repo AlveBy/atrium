@@ -143,6 +143,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 - [Moduli: un costruttore a colonne, invio senza ricaricare la pagina, in una finestra, il tuo markup e fetch](../forms.md)
 - [Costruttore del sito: pagine fatte di blocchi, il formato dei dati, un tipo di blocco proprio](../site-builder.md)
 - [Galleria: album di foto e video, un visualizzatore sul sito, un blocco del costruttore di pagine](../gallery.md)
+- [Temi e modelli di sito: installazione in un clic con anteprima e annullamento, temi e modelli propri](../themes.md)
 - [Incorporamenti: un modulo o un blocco dentro un testo e come un modulo registra un proprio tipo](../embeds.md)
 - [Blocchi: un telefono o un banner scritto una volta e mostrato in modelli e testi](../blocks.md)
 - [Ricerca: la pagina dei risultati, il campo nel pannello, cosa si cerca e come](../search.md)

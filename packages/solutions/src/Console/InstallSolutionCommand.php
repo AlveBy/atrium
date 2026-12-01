@@ -11,6 +11,7 @@ namespace Atrium\Solutions\Console;
 
 use Atrium\Admin\Modules\Modules;
 use Atrium\Admin\Support\PublicUrl;
+use Atrium\Admin\Support\Sites;
 use Atrium\Solutions\Solution;
 use Atrium\Solutions\Solutions;
 use Atrium\Solutions\SolutionSeeder;
@@ -74,6 +75,13 @@ final class InstallSolutionCommand extends Command
         } elseif ($solution->skin !== null) {
             $this->step("Wearing the {$solution->skin} skin", function () use ($solution): bool {
                 config(['atrium-theme.skin' => $solution->skin]);
+
+                // A theme picked for the site in the panel would win over the setting.
+                $site = app(Sites::class)->default();
+
+                if (isset($site->getAttributes()['skin'])) {
+                    $site->forceFill(['skin' => null])->save();
+                }
 
                 return Env::set('ATRIUM_THEME_SKIN', $solution->skin);
             });

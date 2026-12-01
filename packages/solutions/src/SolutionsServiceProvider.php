@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace Atrium\Solutions;
 
+use Atrium\Admin\Hooks\Hooks;
 use Atrium\Admin\Modules\Modules;
 use Atrium\Solutions\Console\InstallSolutionCommand;
 use Atrium\Solutions\Console\ListSolutionsCommand;
+use Atrium\Theme\Designs\SiteTemplate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\Translator;
@@ -33,6 +35,16 @@ final class SolutionsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Every solution is a site template of the panel. Added early, so a
+        // package that registers a template of the same name replaces it.
+        $this->app->make(Hooks::class)->filter(SiteTemplate::REGISTRY, function (array $templates): array {
+            foreach ($this->app->make(Solutions::class)->all() as $solution) {
+                $templates[$solution->name] = new SolutionTemplate($solution);
+            }
+
+            return $templates;
+        }, 5);
+
         // The installed solution's names for the modules: "Lawyers" for the
         // team, in the admin and on the site.
         $this->callAfterResolving('translator', function (Translator $translator): void {

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Atrium\Solutions\Tests\Feature;
 
+use Atrium\Admin\Models\Site;
+use Atrium\Admin\Support\Sites;
 use Atrium\Pages\Models\Page;
 use Atrium\Solutions\Solution;
 use Atrium\Solutions\Solutions;
@@ -315,16 +317,29 @@ final class InstallSolutionTest extends TestCase
         $this->assertSame('new look', file_get_contents($target), 'The assets are published over the old ones.');
     }
 
+    public function test_the_skin_replaces_a_theme_picked_for_the_default_site(): void
+    {
+        $this->themeWithSkins(['nordic']);
+        $this->offer(['skin' => 'nordic']);
+        app(Sites::class)->default()->forceFill(['skin' => 'travel'])->save();
+
+        $this->artisan('atrium:solution:install', ['name' => 'probe'])->assertSuccessful();
+
+        $this->assertNull(Site::query()->where('is_default', true)->sole()->getAttributes()['skin']);
+    }
+
     public function test_a_skin_the_theme_lacks_is_not_put_on_when_it_knows_other_skins(): void
     {
         $this->themeWithSkins(['classic']);
         $this->offer(['skin' => 'nordic']);
+        app(Sites::class)->default()->forceFill(['skin' => 'travel'])->save();
 
         $this->artisan('atrium:solution:install', ['name' => 'probe'])
             ->expectsOutputToContain('The nordic skin is not in this theme yet')
             ->assertSuccessful();
 
         $this->assertStringNotContainsString('ATRIUM_THEME_SKIN', $this->env());
+        $this->assertSame('travel', Site::query()->where('is_default', true)->sole()->getAttributes()['skin']);
     }
 
     public function test_a_solution_without_a_skin_or_a_seeder_only_switches_modules(): void

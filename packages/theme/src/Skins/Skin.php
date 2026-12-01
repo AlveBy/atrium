@@ -12,6 +12,7 @@ namespace Atrium\Theme\Skins;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 /**
  * One look of the theme for a kind of site: its colours and fonts (a
@@ -103,6 +104,42 @@ final class Skin
     public function hasText(string $key): bool
     {
         return Lang::has("{$this->views}::skins.{$this->name}.{$key}");
+    }
+
+    /**
+     * Its name in the panel: the "label" text, or the name itself.
+     */
+    public function label(): string
+    {
+        return $this->hasText('label') ? $this->text('label') : Str::headline($this->name);
+    }
+
+    /**
+     * What the panel says about it: the "description" text.
+     */
+    public function description(): string
+    {
+        return $this->hasText('description') ? $this->text('description') : '';
+    }
+
+    /**
+     * The picture the panel shows, `skins/{name}/preview.svg`, or null.
+     */
+    public function picture(): ?string
+    {
+        $file = $this->own("skins/{$this->name}/preview.svg");
+
+        return is_file($file) ? $file : null;
+    }
+
+    /**
+     * The names of its fonts as their authors write them, "JetBrains Mono".
+     *
+     * @return array<int,string>
+     */
+    public function fontNames(): array
+    {
+        return array_map(static fn (string $font): string => self::FONTS[$font][0] ?? Str::headline($font), $this->fonts);
     }
 
     /**

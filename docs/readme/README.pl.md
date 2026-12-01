@@ -143,6 +143,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Formularze: kreator w kolumnach, wysyłanie bez przeładowania strony, w oknie, własny znacznik i fetch](../forms.md)
 - [Kreator witryny: strony z bloków, format danych i własny typ bloku](../site-builder.md)
 - [Galeria: albumy zdjęć i filmów, przeglądarka w witrynie, blok kreatora stron](../gallery.md)
+- [Motywy i szablony witryn: instalacja jednym kliknięciem z podglądem i cofaniem, własne motywy i szablony](../themes.md)
 - [Osadzenia: formularz lub blok w tekście i jak moduł rejestruje własny typ](../embeds.md)
 - [Bloki: telefon lub baner napisany raz i pokazywany w szablonach i tekstach](../blocks.md)
 - [Wyszukiwanie: strona wyników, pole w panelu, co i jak jest wyszukiwane](../search.md)
