@@ -11,6 +11,7 @@
     .atrium-form__hint { margin: 0; font-size: .875em; }
     .atrium-form__field input:not([type=checkbox]):not([type=radio]), .atrium-form__field select, .atrium-form__field textarea { font: inherit; padding: .5rem .6rem; border: 1px solid var(--control, #6b7280); border-radius: .375rem; background: var(--bg, #fff); color: var(--text, inherit); }
     .atrium-form__choice { display: flex; gap: .5rem; align-items: center; }
+    .atrium-form__group { margin: 0; font-weight: bold; }
     .atrium-form__error { color: var(--error, #b91c1c); margin: 0; }
     .atrium-form__sent { margin: 0; font-weight: bold; }
     .atrium-form__sent:empty, .atrium-form__error:empty { display: none; }
@@ -41,7 +42,7 @@
             <button type="button" class="atrium-form-dialog__close" data-atrium-form-close aria-label="{{ __('atrium-forms::forms.public.close') }}"><span aria-hidden="true">&times;</span></button>
         </div>
 @endif
-<form id="form-{{ $form->code }}" method="post" action="{{ $action }}" {{ $attributes->merge(['class' => 'atrium-form']) }} @if ($script !== null) data-atrium-form data-atrium-failed="{{ __('atrium-forms::forms.public.failed') }}" novalidate @endif>
+<form id="form-{{ $form->code }}" method="post" action="{{ $action }}" {{ $attributes->merge(['class' => 'atrium-form']) }} @if ($async) data-atrium-form data-atrium-failed="{{ __('atrium-forms::forms.public.failed') }}" novalidate @endif>
     @csrf
     <input type="hidden" name="_form" value="{{ $form->code }}">
     <input type="hidden" name="{{ $timeField }}" value="{{ $token }}">
@@ -68,8 +69,22 @@
             $bounds = in_array($field->type, \Atrium\Forms\Models\FormField::BOUNDED_TYPES, true)
                 ? ($field->type === 'number' ? ['min' => $field->min, 'max' => $field->max] : ['minlength' => $field->min, 'maxlength' => $field->max])
                 : [];
+            $offer = $offers[$field->name] ?? null;
+            $above = $offer?->parent;
+            $grouped = [];
+            // Under each value of the list above, in its order; without the
+            // script all of them show, under that value's name.
+            if ($above !== null) {
+                foreach ($offers[$above]->choices as $group) {
+                    $under = $offer->under($group->value);
+                    if ($under !== []) {
+                        $grouped[$group->value] = [$group->label, $under];
+                    }
+                }
+                $first = __('atrium-forms::forms.public.choose_first', ['field' => (string) $form->fields->firstWhere('name', $above)?->label]);
+            }
         @endphp
-        <div class="atrium-form__field" style="--atrium-span: {{ $field->width }}" data-field="{{ $field->name }}">
+        <div class="atrium-form__field" style="--atrium-span: {{ $field->width }}" data-field="{{ $field->name }}" @if ($above !== null) data-atrium-depends="{{ $above }}" @if ($field->required) data-atrium-required @endif @endif>
             @if ($field->type === 'checkbox')
                 <label class="atrium-form__choice">
                     <input type="checkbox" id="{{ $id }}" name="{{ $name }}" value="1" @checked($value) @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
@@ -78,23 +93,48 @@
             @elseif ($field->type === 'radio')
                 <fieldset @if ($described !== '') aria-describedby="{{ $described }}" @endif>
                     <legend>{{ $field->label }}</legend>
-                    @foreach ($field->optionList() as $index => $option)
-                        <label class="atrium-form__choice">
-                            <input type="radio" name="{{ $name }}" value="{{ $option }}" @checked($value === $option) @required($field->required && $index === 0)>
-                            {{ $option }}
-                        </label>
-                    @endforeach
+                    @if ($above === null)
+                        @foreach ($offer->choices as $choice)
+                            <label class="atrium-form__choice">
+                                <input type="radio" name="{{ $name }}" value="{{ $choice->value }}" @checked($value === $choice->value) @required($field->required && $loop->first)>
+                                {{ $choice->label }}
+                            </label>
+                        @endforeach
+                    @else
+                        <p class="atrium-form__hint" data-atrium-first hidden>{{ $first }}</p>
+                        @foreach ($grouped as $parent => [$heading, $choices])
+                            <div role="group" aria-labelledby="{{ $id }}-group-{{ $loop->index }}" data-atrium-parent="{{ $parent }}">
+                                <p class="atrium-form__group" id="{{ $id }}-group-{{ $loop->index }}">{{ $heading }}</p>
+                                @foreach ($choices as $choice)
+                                    <label class="atrium-form__choice">
+                                        <input type="radio" name="{{ $name }}" value="{{ $choice->value }}" @checked($value === $choice->value && (string) ($old[$above] ?? '') === $choice->parent)>
+                                        {{ $choice->label }}
+                                    </label>
+                                @endforeach
+                            </div>
+                        @endforeach
+                    @endif
                 </fieldset>
             @else
                 <label for="{{ $id }}">{{ $field->label }}</label>
                 @if ($field->type === 'textarea')
                     <textarea id="{{ $id }}" name="{{ $name }}" rows="5" placeholder="{{ $field->placeholder }}" @foreach (array_filter($bounds, 'is_int') as $attribute => $bound) {{ $attribute }}="{{ $bound }}" @endforeach @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>{{ $value }}</textarea>
                 @elseif ($field->type === 'select')
-                    <select id="{{ $id }}" name="{{ $name }}" @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
+                    <select id="{{ $id }}" name="{{ $name }}" @required($field->required && $above === null) @if ($above !== null) data-atrium-first="{{ $first }}" @endif @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
                         <option value="">{{ __('atrium-forms::forms.public.choose') }}</option>
-                        @foreach ($field->optionList() as $option)
-                            <option value="{{ $option }}" @selected($value === $option)>{{ $option }}</option>
-                        @endforeach
+                        @if ($above === null)
+                            @foreach ($offer->choices as $choice)
+                                <option value="{{ $choice->value }}" @selected($value === $choice->value)>{{ $choice->label }}</option>
+                            @endforeach
+                        @else
+                            @foreach ($grouped as $parent => [$heading, $choices])
+                                <optgroup label="{{ $heading }}">
+                                    @foreach ($choices as $choice)
+                                        <option value="{{ $choice->value }}" data-atrium-parent="{{ $parent }}" @selected($value === $choice->value && (string) ($old[$above] ?? '') === $choice->parent)>{{ $choice->label }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endforeach
+                        @endif
                     </select>
                 @else
                     <input type="{{ $field->type }}" id="{{ $id }}" name="{{ $name }}" value="{{ $value }}" placeholder="{{ $field->placeholder }}" @foreach (array_filter($bounds, 'is_int') as $attribute => $bound) {{ $attribute }}="{{ $bound }}" @endforeach @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>

@@ -2,11 +2,14 @@
  * This file is part of Atrium (https://github.com/AlveBy/atrium).
  * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
  *
- * Sends the forms of alveby/atrium-forms without reloading the page and opens
- * them in a dialog. No dependencies; the page includes it once, deferred:
+ * Sends the forms of alveby/atrium-forms without reloading the page, opens
+ * them in a dialog and narrows a list that depends on another one. No
+ * dependencies; the page includes it once, deferred:
  *
  *   <form data-atrium-form …>                 sent with fetch, errors at the fields
  *   <a data-atrium-form-open="contact" …>      opens <dialog data-atrium-dialog="contact">
+ *   <div data-field="city" data-atrium-depends="country" …>
+ *       its options with data-atrium-parent show under that value of "country"
  *
  * The form says how it went with events: atrium-form:sent ({message}) and
  * atrium-form:failed ({status, errors}).
@@ -17,6 +20,63 @@
     }
 
     let opener = null;
+    // The options of each dependent <select>, all of them, as the page had them.
+    const offered = new WeakMap();
+
+    function fieldBox(form, name) {
+        return [...form.querySelectorAll('[data-field]')].find((node) => node.dataset.field === name);
+    }
+
+    function narrow(form, box) {
+        const above = fieldBox(form, box.dataset.atriumDepends);
+        const value = (above?.querySelector('select') || above?.querySelector('input:checked:not(:disabled)'))?.value || '';
+        const needed = box.hasAttribute('data-atrium-required');
+        const select = box.querySelector('select');
+
+        if (select) {
+            if (!offered.has(select)) {
+                offered.set(select, { empty: select.options[0].textContent, options: [...select.querySelectorAll('option[data-atrium-parent]')] });
+            }
+
+            const { empty, options } = offered.get(select);
+            const picked = select.value;
+            const matching = options.filter((option) => option.dataset.atriumParent === value);
+            const placeholder = select.options[0];
+
+            // Safari shows hidden options, so the others leave the list.
+            placeholder.textContent = (value === '' && select.dataset.atriumFirst) || empty;
+            select.replaceChildren(placeholder, ...matching);
+            select.value = matching.some((option) => option.value === picked) ? picked : '';
+            select.required = needed && matching.length > 0;
+
+            return;
+        }
+
+        const hint = box.querySelector('[data-atrium-first]');
+
+        if (hint) {
+            hint.hidden = value !== '';
+        }
+
+        let required = needed;
+
+        box.querySelectorAll('[data-atrium-parent]').forEach((group) => {
+            const shown = group.dataset.atriumParent === value;
+            group.hidden = !shown;
+            group.querySelectorAll('input').forEach((input) => {
+                input.disabled = !shown;
+                input.checked = shown && input.checked;
+                input.required = shown && required;
+                required &&= !shown;
+            });
+        });
+    }
+
+    // In page order: a list stands below the one it depends on, so a chain of
+    // them settles in one pass.
+    function narrowAll(form) {
+        form.querySelectorAll('[data-atrium-depends]').forEach((box) => narrow(form, box));
+    }
 
     function cookie(name) {
         const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
@@ -51,9 +111,9 @@
         const field = key.startsWith('fields.') ? key.slice(7) : null;
         const box = field === null
             ? [...form.querySelectorAll('[data-error-for]')].find((node) => node.dataset.errorFor === key)
-            : [...form.querySelectorAll('[data-field]')].find((node) => node.dataset.field === field);
+            : fieldBox(form, field);
 
-        const controls = box ? box.querySelectorAll('input:not([type=hidden]), select, textarea') : [];
+        const controls = box ? box.querySelectorAll('input:not([type=hidden]):not(:disabled), select, textarea') : [];
 
         if (!controls.length) {
             return null;
@@ -195,6 +255,21 @@
 
         return true;
     }
+
+    document.addEventListener('change', (event) => {
+        if (event.target.form) {
+            narrowAll(event.target.form);
+        }
+    });
+
+    // The event comes before the values go back.
+    document.addEventListener('reset', (event) => {
+        setTimeout(() => narrowAll(event.target));
+    });
+
+    // Also on a page the browser brings back with the values it had.
+    window.addEventListener('pageshow', () => document.querySelectorAll('form').forEach(narrowAll));
+    document.querySelectorAll('form').forEach(narrowAll);
 
     document.addEventListener('submit', (event) => {
         const form = event.target.closest('form[data-atrium-form]');
