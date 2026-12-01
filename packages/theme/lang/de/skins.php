@@ -14,6 +14,8 @@ return [
     'review' => 'Bewertung',
 
     'travel' => [
+        'label' => 'Reisen',
+        'description' => 'Ein Reisebüro: Reisen auf einer großen Startseite, Büros und Fragen.',
         'modules' => ['catalog' => 'Reisen', 'news' => 'Neuigkeiten', 'stores' => 'Büros', 'faq' => 'Fragen'],
         'price' => 'ab :price',
         'eyebrow' => 'Reisen im In- und Ausland',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restaurant',
+        'description' => 'Dunkel und warm, für Café oder Restaurant: Speisekarte, Veranstaltungen und Tischreservierung.',
         'modules' => ['catalog' => 'Speisekarte', 'news' => 'Veranstaltungen', 'stores' => 'Standorte', 'faq' => 'Fragen'],
         'price' => ':price',
         'eyebrow' => 'Hausmannskost',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Klinik',
+        'description' => 'Ruhig und klar, für eine Klinik: Leistungen, Ärzte, Standorte und Termine.',
         'modules' => ['catalog' => 'Leistungen', 'news' => 'Neuigkeiten', 'stores' => 'Standorte', 'faq' => 'Fragen'],
         'price' => 'ab :price',
         'services_title' => 'Leistungen',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Shop',
+        'description' => 'Der Produktkatalog zuerst: Bereiche, Marken und Filialen.',
         'modules' => ['catalog' => 'Katalog', 'news' => 'Neuigkeiten', 'stores' => 'Geschäfte', 'faq' => 'Hilfe'],
         'price' => ':price',
         'eyebrow' => 'Neue Kollektion',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Die Demo-Website von Atrium: eine reiche Startseite und eigene Katalogseiten.',
         'modules' => ['catalog' => 'Katalog'],
         'price' => ':price',
         'in_stock' => 'Auf Lager',
@@ -114,5 +124,10 @@ return [
         'description' => 'Über dieses Produkt',
         'details' => 'Details',
         'related' => 'Passt gut dazu',
+    ],
+
+    'neutral' => [
+        'label' => 'Neutral',
+        'description' => 'Das schlichte Theme: zeigt jedes Modul, ohne Verzierung.',
     ],
 ];

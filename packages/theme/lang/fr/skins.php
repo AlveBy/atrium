@@ -14,6 +14,8 @@ return [
     'review' => 'Avis',
 
     'travel' => [
+        'label' => 'Voyage',
+        'description' => 'Une agence de voyages : les circuits sur une grande page d’accueil, les agences et les questions.',
         'modules' => ['catalog' => 'Voyages', 'news' => 'Actualités', 'stores' => 'Agences', 'faq' => 'Questions'],
         'price' => 'à partir de :price',
         'eyebrow' => 'Voyages en France et à l’étranger',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restaurant',
+        'description' => 'Sombre et chaleureux, pour un café ou un restaurant : la carte, les événements et la réservation de table.',
         'modules' => ['catalog' => 'Carte', 'news' => 'Événements', 'stores' => 'Adresses', 'faq' => 'Questions'],
         'price' => ':price',
         'eyebrow' => 'Cuisine maison',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Clinique',
+        'description' => 'Calme et clair, pour une clinique : les soins, les médecins, les centres et les rendez-vous.',
         'modules' => ['catalog' => 'Prestations', 'news' => 'Actualités', 'stores' => 'Centres', 'faq' => 'Questions'],
         'price' => 'à partir de :price',
         'services_title' => 'Prestations',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Boutique',
+        'description' => 'Le catalogue de produits d’abord : rubriques, marques et magasins.',
         'modules' => ['catalog' => 'Catalogue', 'news' => 'Actualités', 'stores' => 'Boutiques', 'faq' => 'Aide'],
         'price' => ':price',
         'eyebrow' => 'Nouvelle collection',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Le site de démonstration d’Atrium : une page d’accueil riche et ses propres pages de catalogue.',
         'modules' => ['catalog' => 'Catalogue'],
         'price' => ':price',
         'in_stock' => 'En stock',
@@ -114,5 +124,10 @@ return [
         'description' => 'À propos de ce produit',
         'details' => 'Détails',
         'related' => 'À associer avec',
+    ],
+
+    'neutral' => [
+        'label' => 'Neutre',
+        'description' => 'Le thème sobre : il affiche chaque module, sans décor.',
     ],
 ];

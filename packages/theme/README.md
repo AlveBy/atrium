@@ -61,6 +61,10 @@ ATRIUM_THEME_SKIN=travel
 
 Prices are printed in the site's currency (`ATRIUM_THEME_CURRENCY`, EUR by default) the way the page's language writes it, with the PHP `intl` extension. The skins' texts are in all 15 languages of Atrium. A section of the home page whose module is not installed is left out. The fonts are served from your site (`php artisan vendor:publish --tag=atrium-theme-assets`), never from Google Fonts; until they are published the skin uses the system fonts. Text keeps at least 4.5:1 in every skin, light and dark, and `tests/SkinsContrastTest.php` checks it. Another package can add a skin with `Skins::register()`. More, with each skin's sections and colours: [Skins](https://github.com/AlveBy/atrium/blob/main/docs/skins.md).
 
+## Themes and templates in the admin
+
+**Themes and templates** in the admin menu (superadmins) installs a skin or a ready-made site template on the chosen site: a preview of every change first, nothing the site has overwritten, and an undo. Packages add their own to the same screen. It needs `php artisan migrate` after an update. [Themes and site templates](https://github.com/AlveBy/atrium/blob/main/docs/themes.md).
+
 ## Your own routes win
 
 The theme registers its routes after the app's. A route you define yourself is matched first, and the home page is left to you when the app has its own `GET /`.

@@ -14,6 +14,8 @@ return [
     'review' => 'Recensione',
 
     'travel' => [
+        'label' => 'Viaggi',
+        'description' => 'Un’agenzia di viaggi: i viaggi in una grande pagina iniziale, le sedi e le domande.',
         'modules' => ['catalog' => 'Viaggi', 'news' => 'Novità', 'stores' => 'Uffici', 'faq' => 'Domande'],
         'price' => 'da :price',
         'eyebrow' => 'Viaggi in Italia e all’estero',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Ristorante',
+        'description' => 'Scuro e caldo, per un caffè o un ristorante: il menu, gli eventi e la prenotazione dei tavoli.',
         'modules' => ['catalog' => 'Menu', 'news' => 'Eventi', 'stores' => 'Sedi', 'faq' => 'Domande'],
         'price' => ':price',
         'eyebrow' => 'Cucina casalinga',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Clinica',
+        'description' => 'Calmo e chiaro, per una clinica: prestazioni, medici, sedi e appuntamenti.',
         'modules' => ['catalog' => 'Servizi', 'news' => 'Novità', 'stores' => 'Sedi', 'faq' => 'Domande'],
         'price' => 'da :price',
         'services_title' => 'Servizi',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Negozio',
+        'description' => 'Prima il catalogo dei prodotti: sezioni, marchi e punti vendita.',
         'modules' => ['catalog' => 'Catalogo', 'news' => 'Novità', 'stores' => 'Negozi', 'faq' => 'Assistenza'],
         'price' => ':price',
         'eyebrow' => 'Nuova collezione',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Il sito dimostrativo di Atrium: una ricca pagina iniziale e pagine di catalogo proprie.',
         'modules' => ['catalog' => 'Catalogo'],
         'price' => ':price',
         'in_stock' => 'Disponibile',
@@ -114,5 +124,10 @@ return [
         'description' => 'Informazioni sul prodotto',
         'details' => 'Dettagli',
         'related' => 'Si abbina bene con',
+    ],
+
+    'neutral' => [
+        'label' => 'Neutro',
+        'description' => 'Il tema semplice: mostra ogni modulo, senza decorazioni.',
     ],
 ];

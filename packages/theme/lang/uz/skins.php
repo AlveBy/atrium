@@ -14,6 +14,8 @@ return [
     'review' => 'Sharh',
 
     'travel' => [
+        'label' => 'Sayohat',
+        'description' => 'Sayyohlik agentligi: katta bosh sahifada turlar, ofislar va savollar.',
         'modules' => ['catalog' => 'Turlar', 'news' => 'Yangiliklar', 'stores' => 'Ofislar', 'faq' => 'Savollar'],
         'price' => ':price dan',
         'eyebrow' => 'Mamlakat ichida va xorijga turlar',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'Restoran',
+        'description' => 'Kafe yoki restoran uchun to‘q va iliq mavzu: menyu, tadbirlar va stol band qilish.',
         'modules' => ['catalog' => 'Menyu', 'news' => 'Tadbirlar', 'stores' => 'Manzillar', 'faq' => 'Savollar'],
         'price' => ':price',
         'eyebrow' => 'Uy taomlari',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'Klinika',
+        'description' => 'Klinika uchun sokin va tushunarli mavzu: xizmatlar, shifokorlar, filiallar va qabulga yozilish.',
         'modules' => ['catalog' => 'Xizmatlar', 'news' => 'Yangiliklar', 'stores' => 'Filiallar', 'faq' => 'Savollar'],
         'price' => ':price dan',
         'services_title' => 'Xizmatlar',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'Do‘kon',
+        'description' => 'Avval mahsulotlar katalogi: bo‘limlar, brendlar va do‘konlar.',
         'modules' => ['catalog' => 'Katalog', 'news' => 'Yangiliklar', 'stores' => 'Doʻkonlar', 'faq' => 'Yordam'],
         'price' => ':price',
         'eyebrow' => 'Yangi kolleksiya',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Atrium namoyish sayti: boy bosh sahifa va katalogning o‘z sahifalari.',
         'modules' => ['catalog' => 'Katalog'],
         'price' => ':price',
         'in_stock' => 'Mavjud',
@@ -114,5 +124,10 @@ return [
         'description' => 'Mahsulot haqida',
         'details' => 'Tafsilotlar',
         'related' => 'Bunga yaxshi mos keladi',
+    ],
+
+    'neutral' => [
+        'label' => 'Neytral',
+        'description' => 'Oddiy mavzu: istalgan modulni bezaklarsiz ko‘rsatadi.',
     ],
 ];

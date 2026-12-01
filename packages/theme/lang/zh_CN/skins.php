@@ -14,6 +14,8 @@ return [
     'review' => '评价',
 
     'travel' => [
+        'label' => '旅游',
+        'description' => '旅行社：大幅首页展示线路，另有门店和常见问题。',
         'modules' => ['catalog' => '旅游线路', 'news' => '新闻', 'stores' => '门店', 'faq' => '常见问题'],
         'price' => ':price 起',
         'eyebrow' => '国内外旅游线路',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => '餐厅',
+        'description' => '深色暖调，适合咖啡馆或餐厅：菜单、活动和订位。',
         'modules' => ['catalog' => '菜单', 'news' => '活动', 'stores' => '门店', 'faq' => '常见问题'],
         'price' => ':price',
         'eyebrow' => '地道家常菜',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => '诊所',
+        'description' => '沉稳清晰，适合诊所：服务项目、医生、分院和预约。',
         'modules' => ['catalog' => '诊疗服务', 'news' => '新闻', 'stores' => '分院', 'faq' => '常见问题'],
         'price' => ':price 起',
         'services_title' => '诊疗服务',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => '商店',
+        'description' => '以商品目录为主：分类、品牌和门店。',
         'modules' => ['catalog' => '商品目录', 'news' => '新闻', 'stores' => '门店', 'faq' => '帮助'],
         'price' => ':price',
         'eyebrow' => '新品系列',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Atrium 的演示站点：内容丰富的首页和专属目录页面。',
         'modules' => ['catalog' => '商品目录'],
         'price' => ':price',
         'in_stock' => '有货',
@@ -114,5 +124,10 @@ return [
         'description' => '商品介绍',
         'details' => '详细信息',
         'related' => '搭配推荐',
+    ],
+
+    'neutral' => [
+        'label' => '中性',
+        'description' => '朴素主题：不加装饰地展示任意模块。',
     ],
 ];

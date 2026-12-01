@@ -14,6 +14,8 @@ return [
     'review' => 'レビュー',
 
     'travel' => [
+        'label' => '旅行',
+        'description' => '旅行代理店向け。大きなトップページにツアー、店舗とよくある質問を掲載します。',
         'modules' => ['catalog' => 'ツアー', 'news' => 'ニュース', 'stores' => '店舗', 'faq' => 'ご質問'],
         'price' => ':priceから',
         'eyebrow' => '国内・海外ツアー',
@@ -27,6 +29,8 @@ return [
     ],
 
     'restaurant' => [
+        'label' => 'レストラン',
+        'description' => 'カフェやレストラン向けの暗く温かみのあるテーマ。メニュー、イベント、席の予約があります。',
         'modules' => ['catalog' => 'メニュー', 'news' => 'イベント', 'stores' => '店舗', 'faq' => 'ご質問'],
         'price' => ':price',
         'eyebrow' => '家庭の味',
@@ -41,6 +45,8 @@ return [
     ],
 
     'clinic' => [
+        'label' => 'クリニック',
+        'description' => 'クリニック向けの落ち着いて分かりやすいテーマ。診療内容、医師、各院、予約を掲載します。',
         'modules' => ['catalog' => '診療案内', 'news' => 'ニュース', 'stores' => '医院', 'faq' => 'ご質問'],
         'price' => ':priceから',
         'services_title' => '診療案内',
@@ -53,6 +59,8 @@ return [
     ],
 
     'shop' => [
+        'label' => 'ショップ',
+        'description' => '商品カタログが中心。カテゴリ、ブランド、店舗を掲載します。',
         'modules' => ['catalog' => 'カタログ', 'news' => 'ニュース', 'stores' => '店舗', 'faq' => 'ヘルプ'],
         'price' => ':price',
         'eyebrow' => '新コレクション',
@@ -66,6 +74,8 @@ return [
     ],
 
     'atrium' => [
+        'label' => 'Atrium',
+        'description' => 'Atrium のデモサイト。充実したトップページと専用のカタログページがあります。',
         'modules' => ['catalog' => 'カタログ'],
         'price' => ':price',
         'in_stock' => '在庫あり',
@@ -114,5 +124,10 @@ return [
         'description' => '商品について',
         'details' => '詳細',
         'related' => '相性のよい商品',
+    ],
+
+    'neutral' => [
+        'label' => 'ニュートラル',
+        'description' => '装飾のないシンプルなテーマ。どのモジュールも表示できます。',
     ],
 ];
