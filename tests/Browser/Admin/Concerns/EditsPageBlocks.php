@@ -135,8 +135,10 @@ trait EditsPageBlocks
     private function drag(Browser $browser, string $from, string $to, int $down = 0): void
     {
         $find = fn (string $selector) => $browser->driver->findElement(WebDriverBy::cssSelector($selector));
-        $this->toTop($browser);
         [$dragged, $target] = [$find($from), $find($to)];
+        // In the middle of the window: near its edge the library scrolls the
+        // page, and what was aimed at slides away from under the pointer.
+        $browser->driver->executeScript('arguments[0].scrollIntoView({block: "center", behavior: "instant"});', [$target]);
 
         $browser->driver->action()
             ->moveToElement($dragged)
