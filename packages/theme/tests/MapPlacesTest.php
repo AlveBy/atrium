@@ -198,6 +198,15 @@ final class MapPlacesTest extends DataTestCase
         $this->assertFalse($this->accepts('source', 'offices'));
     }
 
+    public function test_no_module_is_taken_from_who_may_view_none(): void
+    {
+        $this->actingAs(AdminUser::query()->create(['name' => 'Guest', 'email' => 'guest@example.com', 'password' => 'secret-secret']), 'admin');
+
+        $this->assertSame([], $this->field([], 'source')['options']);
+        $this->assertFalse($this->accepts('source', 'offices'));
+        $this->assertTrue($this->accepts('source', null));
+    }
+
     public function test_a_block_with_a_module_asks_for_a_limit_in_place_of_a_point(): void
     {
         $names = array_map(static fn (Field $field): string => $field->getName(), $this->map()->fieldsFor(['source' => 'offices']));
