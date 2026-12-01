@@ -144,6 +144,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 - [Constructor del sitio: páginas hechas de bloques, el formato de los datos, un tipo de bloque propio](../site-builder.md)
 - [Galería: álbumes de fotos y vídeos, un visor en el sitio, un bloque del constructor de páginas](../gallery.md)
 - [Temas y plantillas de sitio: instalación en un clic con vista previa y deshacer, sus propios temas y plantillas](../themes.md)
+- [Mapas: OpenStreetMap, Yandex o Google, un punto y una zona en un formulario, un mapa de registros en el sitio](../maps.md)
 - [Inserciones: un formulario o un bloque dentro de un texto y cómo un módulo registra su propio tipo](../embeds.md)
 - [Bloques: un teléfono o un banner escrito una vez y mostrado en plantillas y textos](../blocks.md)
 - [Búsqueda: la página de resultados, el buscador del panel, qué se busca y cómo](../search.md)

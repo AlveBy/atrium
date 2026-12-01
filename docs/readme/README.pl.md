@@ -144,6 +144,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Kreator witryny: strony z bloków, format danych i własny typ bloku](../site-builder.md)
 - [Galeria: albumy zdjęć i filmów, przeglądarka w witrynie, blok kreatora stron](../gallery.md)
 - [Motywy i szablony witryn: instalacja jednym kliknięciem z podglądem i cofaniem, własne motywy i szablony](../themes.md)
+- [Mapy: OpenStreetMap, Yandex lub Google, punkt i obszar w formularzu, mapa rekordów na stronie](../maps.md)
 - [Osadzenia: formularz lub blok w tekście i jak moduł rejestruje własny typ](../embeds.md)
 - [Bloki: telefon lub baner napisany raz i pokazywany w szablonach i tekstach](../blocks.md)
 - [Wyszukiwanie: strona wyników, pole w panelu, co i jak jest wyszukiwane](../search.md)
