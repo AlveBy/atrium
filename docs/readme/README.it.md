@@ -142,6 +142,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 - [Menu: intestazione e piè di pagina, un albero di link, voci che espandono un modulo](../menus.md)
 - [Moduli: un costruttore a colonne, invio senza ricaricare la pagina, in una finestra, il tuo markup e fetch](../forms.md)
 - [Costruttore del sito: pagine fatte di blocchi, il formato dei dati, un tipo di blocco proprio](../site-builder.md)
+- [Galleria: album di foto e video, un visualizzatore sul sito, un blocco del costruttore di pagine](../gallery.md)
 - [Incorporamenti: un modulo o un blocco dentro un testo e come un modulo registra un proprio tipo](../embeds.md)
 - [Blocchi: un telefono o un banner scritto una volta e mostrato in modelli e testi](../blocks.md)
 - [Ricerca: la pagina dei risultati, il campo nel pannello, cosa si cerca e come](../search.md)
@@ -189,6 +190,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Negozi e uffici su una mappa |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Persone, reparti e contatti |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Domande e risposte |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Album di foto e video |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Attività e progetti per chi lavora nel pannello |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Generatore di moduli e invii |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Blocchi riutilizzabili: un telefono o un banner scritto una volta e mostrato ovunque |

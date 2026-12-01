@@ -70,7 +70,7 @@ The base for everything after it: the shop, the importers and the integrations a
 |---|---|
 | Pages | Static pages with a tree and templates; imports Bitrix static pages |
 | News / Blog | Feed, categories, tags, ~~RSS~~ (done: `/news.xml` per site and language, see [docs/feeds.md](docs/feeds.md)) |
-| Gallery | Photo and video albums on the site |
+| ~~Gallery~~ | done (`alveby/atrium-gallery`): photo and video albums on the site with a viewer, many photos at once, videos from YouTube, VK Video, Rutube or your own files, and an album in the page builder ([docs](docs/gallery.md)) |
 | Forms and leads | Form builder, submissions in the admin, e-mails, spam protection |
 | Menus | Site menus by drag and drop, per site and language. An item can be dynamic: point it at a module (shop categories, news sections) and it unfolds into that module's tree on the site, always up to date, with a depth limit and a starting section |
 | ~~Blocks~~ | done (`alveby/atrium-blocks`): a phone number, an address or a banner written once, in the editor with **+** and in templates with `@block('phone')`, per language and site, cached |

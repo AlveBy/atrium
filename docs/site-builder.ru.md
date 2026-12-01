@@ -203,7 +203,7 @@ $this->app->make(Hooks::class)->register(LandingTemplates::REGISTRY, 'course', n
 |---|---|---|---|
 | Текст | `text` | `html` *⇄: визуальный редактор или HTML. [Вставки](embeds.ru.md) внутри рисуются | тема |
 | Картинка | `picture` | `image` *, `alt` ⇄, `caption` ⇄, `link` | тема |
-| Галерея | `gallery` | `images` * | тема |
+| Галерея | `gallery` | `images` *; с [модулем «Галерея»](gallery.ru.md#в-конструкторе-страниц) вместо них можно показать `album` | тема |
 | Кнопка | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `new_tab` | тема |
 | Карта | `map` | `point` * (`"48.8584, 2.2945"`), `zoom` (0–19, по умолчанию 15), `address` ⇄ | тема |
 | Список | `list` | `source` *, сколько записей, в каком порядке и что в карточке: [блоки данных](#блоки-данных-список-карточка-и-фильтр) | тема |

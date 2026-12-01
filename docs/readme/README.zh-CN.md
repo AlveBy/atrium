@@ -142,6 +142,7 @@ Bitrix 数据库只读不写。标签页、字段顺序和列表列会保持编�
 - [菜单：页眉与页脚、链接树、展开模块的菜单项](../menus.md)
 - [表单：分栏构建器、无需刷新页面提交、在弹窗中打开、自定义标记与 fetch](../forms.md)
 - [网站构建器：由区块组成的页面、数据格式和自定义区块类型](../site-builder.md)
+- [图库：图片和视频相册、网站上的查看器、页面构建器区块](../gallery.md)
 - [嵌入：文本中的表单或区块，以及模块如何注册自己的类型](../embeds.md)
 - [区块：电话或横幅只写一次，在模板和文本中显示](../blocks.md)
 - [搜索：结果页、后台搜索框、搜索内容与方式](../search.md)
@@ -189,6 +190,7 @@ Bitrix 数据库只读不写。标签页、字段顺序和列表列会保持编�
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | 地图上的门店和办公室 |
 | [`alveby/atrium-team`](../../packages/team/README.md) | 人员、部门和联系方式 |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | 问答 |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | 图片和视频相册 |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | 为在管理后台工作的人准备的任务和项目 |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | 表单构建器和提交记录 |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | 可复用区块：电话或横幅只写一次，随处显示 |

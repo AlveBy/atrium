@@ -142,6 +142,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Menu: nagłówek i stopka, drzewo linków, pozycje rozwijające moduł](../menus.md)
 - [Formularze: kreator w kolumnach, wysyłanie bez przeładowania strony, w oknie, własny znacznik i fetch](../forms.md)
 - [Kreator witryny: strony z bloków, format danych i własny typ bloku](../site-builder.md)
+- [Galeria: albumy zdjęć i filmów, przeglądarka w witrynie, blok kreatora stron](../gallery.md)
 - [Osadzenia: formularz lub blok w tekście i jak moduł rejestruje własny typ](../embeds.md)
 - [Bloki: telefon lub baner napisany raz i pokazywany w szablonach i tekstach](../blocks.md)
 - [Wyszukiwanie: strona wyników, pole w panelu, co i jak jest wyszukiwane](../search.md)
@@ -189,6 +190,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Sklepy i biura na mapie |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Osoby, działy i kontakty |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Pytania i odpowiedzi |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Albumy zdjęć i filmów |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Zadania i projekty dla osób pracujących w panelu |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Kreator formularzy i zgłoszenia |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloki wielokrotnego użytku: telefon lub baner napisany raz i pokazywany gdziekolwiek |

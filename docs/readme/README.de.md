@@ -142,6 +142,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 - [Menüs: Kopf- und Fußzeile, ein Linkbaum, Einträge, die ein Modul aufklappen](../menus.md)
 - [Formulare: ein Baukasten in Spalten, Senden ohne Neuladen, im Fenster, eigenes Markup und fetch](../forms.md)
 - [Website-Baukasten: Seiten aus Blöcken, das Datenformat, ein eigener Blocktyp](../site-builder.md)
+- [Galerie: Foto- und Videoalben, ein Betrachter auf der Website, ein Block im Seitenbaukasten](../gallery.md)
 - [Einbettungen: ein Formular oder Block im Text und wie ein Modul einen eigenen Typ registriert](../embeds.md)
 - [Blöcke: eine Telefonnummer oder ein Banner, einmal geschrieben und in Vorlagen und Texten gezeigt](../blocks.md)
 - [Suche: die Ergebnisseite, das Suchfeld im Admin-Bereich, was und wie gesucht wird](../search.md)
@@ -189,6 +190,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Filialen und Büros auf einer Karte |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Personen, Abteilungen und Kontakte |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Fragen und Antworten |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Foto- und Videoalben |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Aufgaben und Projekte für alle, die im Admin arbeiten |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Formularbaukasten und Einsendungen |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Wiederverwendbare Blöcke: eine Telefonnummer oder ein Banner, einmal geschrieben und überall gezeigt |

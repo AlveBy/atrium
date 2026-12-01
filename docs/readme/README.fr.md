@@ -142,6 +142,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 - [Menus : en-tête et pied de page, arbre de liens, éléments qui déplient un module](../menus.md)
 - [Formulaires : un constructeur en colonnes, envoi sans recharger la page, dans une fenêtre, votre propre balisage et fetch](../forms.md)
 - [Constructeur de site : des pages faites de blocs, le format des données, votre propre type de bloc](../site-builder.md)
+- [Galerie : albums photo et vidéo, une visionneuse sur le site, un bloc du constructeur de pages](../gallery.md)
 - [Intégrations : un formulaire ou un bloc dans un texte, et comment un module enregistre son propre type](../embeds.md)
 - [Blocs : un numéro ou un bandeau écrit une fois et affiché dans les modèles et les textes](../blocks.md)
 - [Recherche : la page de résultats, le champ de l'administration, ce qui est cherché et comment](../search.md)
@@ -189,6 +190,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Magasins et bureaux sur une carte |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Personnes, services et contacts |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Questions et réponses |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Albums photo et vidéo |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Tâches et projets pour ceux qui travaillent dans l’admin |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Générateur de formulaires et soumissions |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Blocs réutilisables : un numéro de téléphone ou un bandeau écrit une fois, affiché partout |

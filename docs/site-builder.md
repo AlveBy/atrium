@@ -203,7 +203,7 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 |---|---|---|---|
 | Text | `text` | `html` *⇄: visual editor or HTML. [Embeds](embeds.md) in it are drawn | theme |
 | Picture | `picture` | `image` *, `alt` ⇄, `caption` ⇄, `link` | theme |
-| Gallery | `gallery` | `images` * | theme |
+| Gallery | `gallery` | `images` *; with the [gallery module](gallery.md#in-the-page-builder), an `album` can be shown instead | theme |
 | Button | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `new_tab` | theme |
 | Map | `map` | `point` * (`"48.8584, 2.2945"`), `zoom` (0–19, 15 by default), `address` ⇄ | theme |
 | List | `list` | `source` *, how many, in what order, what a card shows: [data blocks](#data-blocks-list-card-and-filter) | theme |
