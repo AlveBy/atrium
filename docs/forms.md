@@ -2,7 +2,7 @@
 
 [English](forms.md) · [Русский](forms.ru.md)
 
-The forms module (`alveby/atrium-forms`) lets editors build forms in the admin and keeps what visitors send: a contact form, a call-back request, a booking. Each submission is stored and mailed to the addresses set on the form. Spam is stopped without an outside service.
+The forms module (`alveby/atrium-forms`) lets editors build forms in the admin and keeps what visitors send: a contact form, a call-back request, a booking. Each submission is stored and mailed to the addresses set on the form, and can be [added to a module](#writing-into-a-module) as a record of your own: a request, an application, a review. One list of a form can [depend on another](#lists-that-depend-on-one-another). Spam is stopped without an outside service.
 
 ## Install
 
@@ -18,6 +18,34 @@ php artisan atrium:module:install alveby/atrium-forms
 The fields are built on the same page. Pick a type to add one (text, e-mail, phone, number, date, long text, list, radio buttons, checkbox), drag it into place or move it with the arrows, and open it to set the label, the code, whether it is required, the options of a list, the text in an empty field, a hint, the least and the most, and its width: from the whole row down to 1 of 12 columns. Fields that fit side by side share a row on a computer and stand one under another on a phone; the preview beside the builder shows both.
 
 **Submissions** lists what was sent, with the form, the page, the language, the IP address and the browser.
+
+## Writing into a module
+
+A form can add what visitors send to the table of any module of the panel: a "Requests" module of your own, or Reviews. Under **Also write into a module** pick the module, then say which form field fills which field of the module. The submission itself is stored and mailed either way.
+
+Offered are the content modules in which records can be created, without Sites and Forms. For each, the fields of its create form are listed, [custom fields](custom-fields.md) included:
+
+| Module field | Form fields that can fill it |
+|---|---|
+| Text, long text | text, e-mail, phone, number, date, long text, list, radio buttons |
+| Number | number, list, radio buttons |
+| Date, date and time | date |
+| Checkbox | checkbox |
+| Choice from a list, several choices | list, radio buttons |
+| A record of another module (one, several or in a tree) | list, radio buttons |
+
+Never offered, because a visitor must not decide them: publication (active, its period, publish and unpublish dates), the order, the site, SEO fields, read-only fields, passwords and anything named like a secret. Pictures, files and formatted text cannot be filled from a form, nor a relation to something that is not a module.
+
+- **A field the module requires** (and that has no default) must be filled from a form field that is required. Saving the form says which one is missing.
+- **A list that fills a list of the module** must offer the same values: type them, or choose *The module field this list fills* under **Options come from**. A list that fills a relation offers the records of that module ([below](#lists-that-depend-on-one-another)). A record chosen for a text field is written by its name.
+- **What the form does not fill** gets the field's default. An empty address (slug) is made from the name, with six random characters at the end.
+- **Records from the site arrive unpublished**: nothing a visitor sends appears on a page until someone publishes it.
+- **The same checks as in the admin.** The record is saved as the module's own form saves it: its validation, custom fields, history, hooks and the `{module}.created` event. A value the module refuses (a number too large, a unique value already taken, a [hook](modules.md) that refuses that field) comes back to the visitor under the form field that sent it, and nothing is kept. A module whose model has `getCreateValidationRules()` is checked by those rules.
+- **When the visitor cannot put it right** (the module was removed, a field the form does not fill is refused, a hook declined the record as a whole, the database failed), the visitor is told the message was sent, the submission is stored and mailed, and its **Record** says why there is no record. The reason is reported to the log.
+
+**Record** on a submission otherwise names what was made, for example "Requests #12". Choosing a module for a form needs the permission to create records in it.
+
+To make a module of your own fit, give it the fields a visitor fills and keep them plain: see [Writing modules](modules.md). A custom field added to the module is offered like any other.
 
 ## On a page
 
@@ -48,7 +76,30 @@ The same in one line:
 
 `ajax`, `modal`, `trigger` and `title` are options; everything else goes to the `<form>` tag as attributes.
 
-Both bring the module's script, `/forms/script.js`: no dependencies, 8 KB (under 3 KB compressed), cached for a year by its version, added once however many forms a page has.
+Both bring the module's script, `/forms/script.js`: no dependencies, 12 KB (under 4 KB compressed), cached for a year by its version, added once however many forms a page has. A form with a [dependent list](#lists-that-depend-on-one-another) brings it without either attribute.
+
+## Lists that depend on one another
+
+A list or radio buttons can offer what goes with a choice above: the cities of the chosen country, the products of the chosen brand. Open the field in the builder and set **Depends on the list** (only a list above it can be chosen) and **Options come from**:
+
+- **Typed below**: one option per line, in each language. In a dependent list each group of options stands under a heading in square brackets that names an option of the list above, by the name shown there:
+
+  ```text
+  [Germany]
+  Berlin
+  Bonn
+  [France]
+  Paris
+  ```
+
+- **The module field this list fills**: the options of that field, for a form that [writes into a module](#writing-into-a-module). Such a list stands on its own.
+- **Records: …** : the records of a module. In a dependent list also choose the **field of the records that matches the list above**: a relation to the module the list above offers, or a list, text or number field whose value is the chosen option or its name. A custom field works too.
+
+What visitors see of a module's records: those of the current site, active and inside their active period where the module has these, in the module's order, at most 1,000. A translated name must exist in the page's language, otherwise the record is left out. A record is named by its translatable `name`, else by `getAdminTitle()`; a module with neither `name` nor `title` shows numbers (`#12`), so give its model a `getAdminTitle()`. The names are public, so offering the records of a module needs the permission to view it.
+
+On the page a dependent list is empty until the choice above is made and says "First choose: …"; changing the choice above clears what no longer goes with it. A required dependent list with nothing to offer under the choice made is not required. The server checks the same: an option that does not go with the choice above is refused.
+
+**Without JavaScript** all the options are shown, grouped under the options above, and the server's check applies. Each group is labelled for screen readers.
 
 ## Your own markup
 
@@ -87,6 +138,31 @@ To send it without reloading the page, add `data-atrium-form` to the `<form>` an
 ```
 
 The script puts each error under the field whose `data-field` it names, the captcha's under `data-error-for="captcha"`, the message after sending in `[data-atrium-sent]` and other errors in `[data-atrium-alert]`.
+
+### Dependent lists in your own markup
+
+A list that depends on another, or offers records, is not copied into the markup: the snippet asks for its options each time the page is drawn.
+
+```blade
+<div data-field="city" data-atrium-depends="country" data-atrium-required>
+    <label for="form-contact-city">City</label>
+    <select id="form-contact-city" name="fields[city]" data-atrium-first="— First choose: Country —">
+        <option value="">— Choose —</option>
+        @foreach (\Atrium\Forms\Choices\Choices::options('contact', 'city') as $choice)
+            <option value="{{ $choice->value }}" data-atrium-parent="{{ $choice->parent }}">{{ $choice->label }}</option>
+        @endforeach
+    </select>
+</div>
+```
+
+Put the script on the page even if the form is sent the usual way: it does the narrowing.
+
+| Attribute | On | What it says |
+|---|---|---|
+| `data-atrium-depends` | the field's box (`data-field`) | the code of the list above |
+| `data-atrium-required` | the same box | require the field once there is something to choose; do not put `required` on the control itself |
+| `data-atrium-parent` | each `<option>`; for radio buttons an element around the buttons that go with one value | the value above it goes with |
+| `data-atrium-first` | the `<select>`, or a hidden element among the radio buttons | what to say before the choice above is made |
 
 ## Sending it from your own script
 
@@ -185,9 +261,40 @@ document.addEventListener('atrium-form:failed', (event) => {
 
 `php artisan vendor:publish --tag=atrium-forms-config` copies the config; `ATRIUM_FORMS_MIN_SECONDS` and `ATRIUM_FORMS_PER_MINUTE` work without it. To change the component's markup, `php artisan vendor:publish --tag=atrium-forms-views`.
 
-## Mail and your own handling
+## After a submission
 
-Each submission is mailed to every address of its form through Laravel's mail (`MAIL_*` in `.env`). A mail server that is down does not lose a submission: it is stored first. To send it somewhere else as well, listen to the model's event:
+In order:
+
+1. The values are checked by the form's rules.
+2. The record is added to the form's module, when it [has one](#writing-into-a-module).
+3. The submission is stored.
+4. It is mailed to every address of its form through Laravel's mail (`MAIL_*` in `.env`). A mail server that is down does not lose a submission: it is stored first.
+5. The [event catalogue](modules.md#the-event-catalogue) is told: `forms.submitted`. A listener that fails is reported to the log and does not turn the visitor's answer into an error.
+
+### Events for rules and other systems
+
+| Event | When | Subject | Data |
+|---|---|---|---|
+| `forms.submitted` | a submission is stored | the `FormSubmission` | `id`, `form` (code), `form_name`, `fields` (code => value, a chosen option by its name), `record` (`{"module", "id"}`, `{"module", "error"}` or null), `locale`, `page_url` |
+| `{module}.created` | a record is added to the module | the record | as for any record of the module |
+
+This is where the automation rules and outgoing webhooks of the [extension platform](extensions.md#forms-modules-now-entities-later) will plug in; there is no webhook address on the form itself. Until then, listen in your application. With [Integrations](integrations.md) the call is queued, retried and logged:
+
+```php
+use Atrium\Admin\Extensions\Occurrence;
+use Atrium\Admin\Facades\Hook;
+
+// In a service provider's boot():
+Hook::on('atrium.event.occurred', function (Occurrence $occurrence): void {
+    if ($occurrence->event === 'forms.submitted' && $occurrence->data['form'] === 'contact') {
+        SendRequest::dispatch($occurrence->data)->afterCommit(); // your IntegrationJob
+    }
+});
+```
+
+The data holds what the visitor typed: send it only where it may go.
+
+The model's own event works too:
 
 ```php
 use Atrium\Forms\Models\FormSubmission;

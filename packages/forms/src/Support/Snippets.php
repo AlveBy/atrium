@@ -11,6 +11,8 @@ namespace Atrium\Forms\Support;
 
 use Atrium\Admin\Captcha\CaptchaManager;
 use Atrium\Admin\Support\ContentLanguages;
+use Atrium\Forms\Choices\Choices;
+use Atrium\Forms\Choices\Offer;
 use Atrium\Forms\Http\Controllers\ScriptController;
 use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormField;
@@ -69,6 +71,15 @@ final class Snippets
         $button = e((string) ($this->form->getTranslation('button_label', $this->locale) ?: __('atrium-forms::forms.public.submit', [], $this->locale)));
 
         return implode("\n", [...$lines, '', "    <button type=\"submit\">{$button}</button>", '</form>']);
+    }
+
+    /**
+     * Whether a list of the form depends on another: the markup then needs
+     * the script even when the form is sent the usual way.
+     */
+    public function dependent(): bool
+    {
+        return array_filter($this->offers(), static fn (Offer $offer): bool => $offer->parent !== null) !== [];
     }
 
     /**
@@ -144,6 +155,9 @@ final class Snippets
     }
 
     /**
+     * A list that depends on another one, or takes its options from records,
+     * asks for them each time the page is drawn: they change.
+     *
      * @return list<string>
      */
     private function field(FormField $field): array
@@ -151,28 +165,62 @@ final class Snippets
         $id = "form-{$this->form->code}-{$field->name}";
         $name = "fields[{$field->name}]";
         $label = e((string) $field->getTranslation('label', $this->locale));
-        $options = $field->optionList($this->locale);
-        $required = $field->required ? ' required' : '';
+        $above = ($this->offers()[$field->name] ?? null)?->parent;
+        $live = $above !== null || $field->source !== null;
+        $options = $live ? [] : $field->optionList($this->locale);
+        // The script requires a dependent list once it has something to offer.
+        $required = $field->required && $above === null ? ' required' : '';
+        $parent = $above === null ? '' : ' data-atrium-parent="{{ $choice->parent }}"';
+        $first = $above === null ? null : e(__('atrium-forms::forms.public.choose_first', [
+            'field' => $this->form->fields->keyBy('name')[$above]->getTranslation('label', $this->locale),
+        ], $this->locale));
 
         $control = match ($field->type) {
             'checkbox' => ["        <label><input type=\"checkbox\" id=\"{$id}\" name=\"{$name}\" value=\"1\"{$required}> {$label}</label>"],
             'radio' => [
                 "        <fieldset><legend>{$label}</legend>",
-                ...array_map(static fn (string $option): string => '            <label><input type="radio" name="'.$name.'" value="'.e($option).'"'.$required.'> '.e($option).'</label>', $options),
+                ...($first === null ? [] : ["            <p data-atrium-first hidden>{$first}</p>"]),
+                ...($live
+                    ? $this->each($field, "<label{$parent}><input type=\"radio\" name=\"{$name}\" value=\"{{ \$choice->value }}\"{$required}> {{ \$choice->label }}</label>")
+                    : array_map(static fn (string $option): string => '            <label><input type="radio" name="'.$name.'" value="'.e($option).'"'.$required.'> '.e($option).'</label>', $options)),
                 '        </fieldset>',
             ],
             'select' => [
                 "        <label for=\"{$id}\">{$label}</label>",
-                "        <select id=\"{$id}\" name=\"{$name}\"{$required}>",
+                "        <select id=\"{$id}\" name=\"{$name}\"{$required}".($first === null ? '' : " data-atrium-first=\"{$first}\"").'>',
                 '            <option value="">'.e(__('atrium-forms::forms.public.choose', [], $this->locale)).'</option>',
-                ...array_map(static fn (string $option): string => '            <option>'.e($option).'</option>', $options),
+                ...($live
+                    ? $this->each($field, "<option value=\"{{ \$choice->value }}\"{$parent}>{{ \$choice->label }}</option>")
+                    : array_map(static fn (string $option): string => '            <option>'.e($option).'</option>', $options)),
                 '        </select>',
             ],
             'textarea' => ["        <label for=\"{$id}\">{$label}</label>", "        <textarea id=\"{$id}\" name=\"{$name}\"{$required}></textarea>"],
             default => ["        <label for=\"{$id}\">{$label}</label>", "        <input type=\"{$field->type}\" id=\"{$id}\" name=\"{$name}\"{$required}>"],
         };
 
-        return ["    <div data-field=\"{$field->name}\">", ...$control, '    </div>'];
+        $depends = $above === null ? '' : " data-atrium-depends=\"{$above}\"".($field->required ? ' data-atrium-required' : '');
+
+        return ["    <div data-field=\"{$field->name}\"{$depends}>", ...$control, '    </div>'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function each(FormField $field, string $line): array
+    {
+        return [
+            '            @foreach (\\'.Choices::class."::options('{$this->form->code}', '{$field->name}') as \$choice)",
+            "                {$line}",
+            '            @endforeach',
+        ];
+    }
+
+    /**
+     * @return array<string,Offer>
+     */
+    private function offers(): array
+    {
+        return once(fn (): array => app(Choices::class)->of($this->form, $this->locale));
     }
 
     private function captcha(): bool

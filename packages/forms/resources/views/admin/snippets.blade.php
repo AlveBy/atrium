@@ -20,6 +20,9 @@
         <h3 style="font-weight:600">{{ __('atrium-forms::forms.snippets.markup') }}</h3>
         <p style="{{ $note }}">{{ __('atrium-forms::forms.snippets.markup_note') }}</p>
         <pre tabindex="0" style="{{ $code }}" data-snippet="markup"><code>{{ $snippets->markup() }}</code></pre>
+        @if ($snippets->dependent())
+            <p style="{{ $note }}" data-snippet-depends>{{ __('atrium-forms::forms.snippets.depends_note') }}</p>
+        @endif
         <p style="{{ $note }}">{{ __('atrium-forms::forms.snippets.script_note') }}</p>
         <pre tabindex="0" style="{{ $code }}" data-snippet="script"><code>{{ $snippets->script() }}</code></pre>
     </section>

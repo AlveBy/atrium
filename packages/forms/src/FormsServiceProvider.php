@@ -11,6 +11,7 @@ namespace Atrium\Forms;
 
 use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Embeds\Embeds;
+use Atrium\Admin\Extensions\Event;
 use Atrium\Admin\Hooks\Hooks;
 use Atrium\Admin\Modules\Modules;
 use Atrium\Forms\Builder\FormBlock;
@@ -19,6 +20,7 @@ use Atrium\Forms\Http\Controllers\ScriptController;
 use Atrium\Forms\Http\Controllers\ShowController;
 use Atrium\Forms\Http\Controllers\SubmitController;
 use Atrium\Forms\Models\Form;
+use Atrium\Forms\Models\FormSubmission;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
@@ -56,6 +58,20 @@ final class FormsServiceProvider extends ServiceProvider
         $this->app->make(Hooks::class)->register(Embeds::REGISTRY, 'form', new FormEmbed);
         $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, 'form', new FormBlock, 70);
         Blade::directive('atriumForm', static fn (string $expression): string => "<?php echo \\Atrium\\Forms\\View\\Components\\Form::inline({$expression}); ?>");
+
+        // "A form sent on the site", for webhooks and rules.
+        $this->app->make(Hooks::class)->register('atrium.events', 'forms.submitted', Event::make('atrium.forms.submitted')
+            ->label('atrium-forms::forms.events.submitted')
+            ->subject(FormSubmission::class)
+            ->payload(static fn (FormSubmission $submission): array => [
+                'id' => $submission->id,
+                'form' => $submission->form?->code,
+                'form_name' => $submission->form_name,
+                'fields' => array_column($submission->data, 'value', 'name'),
+                'record' => $submission->record,
+                'locale' => $submission->locale,
+                'page_url' => $submission->page_url,
+            ]));
 
         RateLimiter::for('atrium-forms', function (Request $request): Limit {
             $code = $request->route('code');

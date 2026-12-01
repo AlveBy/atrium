@@ -10,11 +10,17 @@ declare(strict_types=1);
 namespace Atrium\Forms\Http\Controllers;
 
 use Atrium\Admin\Captcha\CaptchaManager;
+use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Support\ContentLanguages;
+use Atrium\Forms\Choices\Choices;
+use Atrium\Forms\Choices\Offer;
 use Atrium\Forms\Mail\SubmissionMail;
 use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormSubmission;
 use Atrium\Forms\Support\SpamGuard;
+use Atrium\Forms\Targets\NotSaved;
+use Atrium\Forms\Targets\RecordSaver;
+use Atrium\Forms\Targets\Target;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,13 +31,14 @@ use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
- * A visitor sends a form: anti-spam, the form's own rules, the submission is
- * stored and mailed. A browser goes back to the page, to the form; a request
+ * A visitor sends a form: anti-spam, the form's own rules, the record in the
+ * form's module when it has one, the submission is stored, mailed and told to
+ * the event catalogue. A browser goes back to the page, to the form; a request
  * that wants JSON gets JSON.
  */
 final class SubmitController
 {
-    public function __invoke(Request $request, ContentLanguages $languages): RedirectResponse|JsonResponse
+    public function __invoke(Request $request, ContentLanguages $languages, Choices $choices, RecordSaver $records): RedirectResponse|JsonResponse
     {
         $code = $request->route('code');
 
@@ -49,12 +56,23 @@ final class SubmitController
             throw self::failed($request, $form, ['form' => __('atrium-forms::forms.public.too_fast')]);
         }
 
+        $offers = $choices->of($form, app()->getLocale());
         $rules = [];
         $attributes = [];
+        $messages = [];
 
         foreach ($form->fields as $field) {
-            $rules["fields.{$field->name}"] = $field->publicRules();
+            $offer = $offers[$field->name] ?? null;
+            $above = $offer?->parent === null ? null : $request->input("fields.{$offer->parent}");
+
+            $rules["fields.{$field->name}"] = $field->publicRules($offer, $above);
             $attributes["fields.{$field->name}"] = mb_strtolower((string) $field->label);
+
+            if ($offer?->parent !== null) {
+                $messages["fields.{$field->name}.in"] = __('atrium-forms::forms.validation.not_under', [
+                    'parent' => $form->fields->pluck('label', 'name')[$offer->parent],
+                ]);
+            }
         }
 
         // The site's captcha (atrium.captcha.driver), when one is on.
@@ -62,32 +80,41 @@ final class SubmitController
             $rules = [...$rules, ...app(CaptchaManager::class)->rules()];
         }
 
-        $validator = Validator::make($request->all(), $rules, [], $attributes);
+        $validator = Validator::make($request->all(), $rules, $messages, $attributes);
 
         if ($validator->fails()) {
             throw self::failed($request, $form, $validator->errors()->toArray());
         }
 
         $default = $languages->default();
+        $values = [];
         $data = [];
 
         foreach ($form->fields as $field) {
             $value = $request->input("fields.{$field->name}");
+            $value = $field->type === 'checkbox' ? (bool) $value : (is_scalar($value) ? trim((string) $value) : null);
+            $values[$field->name] = $value;
 
             $data[] = [
                 'name' => $field->name,
                 'type' => $field->type,
                 // In the default language: the one the site's staff read.
                 'label' => $field->getTranslation('label', $default),
-                'value' => $field->type === 'checkbox' ? (bool) $value : (is_scalar($value) ? trim((string) $value) : null),
+                // A chosen record is kept by its name, not its number.
+                'value' => is_string($value) ? (($offers[$field->name] ?? null)?->label($value) ?? $value) : $value,
             ];
         }
+
+        // Before the submission: a value the module refuses sends the visitor
+        // back to the form, and nothing is kept.
+        $record = $this->record($request, $form, $records, $values, $offers);
 
         $submission = new FormSubmission;
         $submission->forceFill([
             'form_id' => $form->id,
             'form_name' => $form->name,
             'data' => $data,
+            'record' => $record,
             'locale' => app()->getLocale(),
             'page_url' => Str::limit((string) $request->headers->get('referer'), 2000, ''),
             'ip' => $request->ip(),
@@ -96,7 +123,39 @@ final class SubmitController
 
         self::mail($form, $submission);
 
+        // What listens to the catalogue (webhooks, rules) must not turn a
+        // stored submission into an error the visitor sends again.
+        rescue(static fn () => Hook::fire('atrium.forms.submitted', $submission));
+
         return self::sent($request, $form);
+    }
+
+    /**
+     * Writes the record of a form that has a module. When that fails for a
+     * reason the visitor cannot put right, the submission is kept all the
+     * same and says why.
+     *
+     * @param  array<string,mixed>  $values
+     * @param  array<string,Offer>  $offers
+     * @return array{module:string,id?:int|string,error?:string}|null
+     */
+    private function record(Request $request, Form $form, RecordSaver $records, array $values, array $offers): ?array
+    {
+        $target = Target::from($form->target);
+
+        if ($target === null) {
+            return null;
+        }
+
+        try {
+            return ['module' => $target->module, 'id' => $records->save($target, $values, $offers)->getKey()];
+        } catch (ValidationException $exception) {
+            throw self::failed($request, $form, $exception->errors());
+        } catch (NotSaved $exception) {
+            report($exception);
+
+            return ['module' => $target->module, 'error' => $exception->getMessage()];
+        }
     }
 
     /**

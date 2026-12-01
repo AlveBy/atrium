@@ -601,11 +601,11 @@ How it works:
 | S3 | The editor: drag and drop, settings, preview, draft, versions. **Built**: [the guide](site-builder.md#what-an-editor-does) | People build pages themselves |
 | S4 | Layout per width: phone, tablet, desktop. **Built**: [the guide](site-builder.md#desktop-tablet-and-phone) | Pages look right on a phone |
 | S5 | Data blocks: list, card and filter from entities. **Built for modules**: [the guide](site-builder.md#data-blocks-list-card-and-filter); the entity part waits for entities, [below](#data-blocks-modules-now-entities-later) | The builder's entities appear on the site without code |
-| S6 | Forms into entities and rules; dependent lists on the site | A request from the site lands in your own table and starts a rule |
+| S6 | Forms into entities and rules; dependent lists on the site. **Built for modules**: [the guide](forms.md#writing-into-a-module), [dependent lists](forms.md#lists-that-depend-on-one-another); the entity and rule parts wait for entities and rules, [below](#forms-modules-now-entities-later) | A request from the site lands in your own table and starts a rule |
 | S7 | Menus and SEO from the editor. **Built**: [the guide](site-builder.md#menus-and-seo-on-the-pages-screen) | One screen for a page |
 | S8 | Themes and site templates in the extension catalogue | A new look or a ready site in one click |
 
-S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). The entity part of S5, and S6, come after PR 12 (views) and PR 14 (rules).
+S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types for block settings). The entity parts of S5 and S6 come after PR 12 (views) and PR 14 (rules).
 
 ### Data blocks: modules now, entities later
 
@@ -619,6 +619,21 @@ S1 may start at once. S2 to S4 come after PR 6 (screens) and PR 8 (field types f
 | The editor offers what the administrator may view; visitors see active records of the current site and language only | Record and field permissions of an entity (PR 15) |
 | The narrowing and the order are chosen field by field in the block | Taking them from a saved view of an entity (PR 12), and a condition written as a formula |
 | A card is made of the parts the editor ticks | A card template an editor lays out |
+
+### Forms: modules now, entities later
+
+**Decided**: S6 was built before entities and rules exist, the way S5 was. A form writes into a module, through the same path as the module's own form (validation, custom fields, history, events), and the fields it offers are found the way the data blocks find them. An entity is a module of the panel, so it appears among the targets and the sources of lists with no change to stored forms.
+
+**Decided**: no actions are set up on a form besides the mail it already had. The seam for what comes after a submission is the [event catalogue](#the-event-catalogue): `forms.submitted` (the submission) and `{module}.created` (the record). Outgoing webhooks (PR 9) subscribe to them, and rules (PR 14) listen to `atrium.event.occurred`. A webhook address on each form would be a second place to set up, sign and watch the same calls, to be moved and removed once PR 9 is there. Until then an application listens itself and calls out through [integrations](integrations.md) ([example](forms.md#events-for-rules-and-other-systems)).
+
+**Decided**: a record from the site is never published by it, a module the form cannot write into never costs a submission, and a value the module refuses goes back to the visitor before anything is kept.
+
+| Built | Waits for entities and rules |
+|---|---|
+| A module as the form's target; its fields filled from the form's fields, custom fields included | An entity of the builder as the target (it is a module); links, table parts and roll-ups |
+| Lists that depend on one another: typed options, or records of a module filtered by one field | Conditional fields and conditions written as formulas (PR 7, PR 12) |
+| The events `forms.submitted` and `{module}.created` | A rule picked and set up in the admin (PR 14) and a signed webhook subscription (PR 9) |
+| Records arrive unpublished; choosing a module needs the right to create in it | A status the record starts in (PR 13), permissions on rows and fields (PR 15) |
 
 ## Importers make entities
 

@@ -52,9 +52,13 @@ The same in one line, for a page that is not a component:
 
 `ajax`, `modal`, `trigger` and `title` are the component's, the rest go to the `<form>` tag.
 
-Both bring a dependency-free script, `/forms/script.js?v=…` (8 KB, under 3 KB compressed, cached for a year by its version), added once per page however many forms there are. It can be put on a page by hand too: a `<form data-atrium-form>` is sent the same way, and an element with `data-atrium-form-open="contact"` opens `<dialog data-atrium-dialog="contact">`. The form says how it went with the `atrium-form:sent` (`detail.message`) and `atrium-form:failed` (`detail.status`, `detail.errors`) events, and `window.AtriumForms.open('contact')` opens a window from your own code.
+Both bring a dependency-free script, `/forms/script.js?v=…` (12 KB, under 4 KB compressed, cached for a year by its version), added once per page however many forms there are. It can be put on a page by hand too: a `<form data-atrium-form>` is sent the same way, and an element with `data-atrium-form-open="contact"` opens `<dialog data-atrium-dialog="contact">`. The form says how it went with the `atrium-form:sent` (`detail.message`) and `atrium-form:failed` (`detail.status`, `detail.errors`) events, and `window.AtriumForms.open('contact')` opens a window from your own code.
 
 A request that wants JSON gets, on success, `{"message": "…"}`, and on an error 422 `{"message": "…", "errors": {"fields.email": ["…"], …}}`; 429 when the limit is reached. With a captcha on, both answers carry `"captcha"`, the HTML of a new one.
+
+### Into a module, and lists that depend on one another
+
+A form can also add each submission to the table of a module of the panel, as a record that arrives unpublished and is checked the way the module's own form checks it. A list or radio buttons can depend on a list above, with typed options or the records of a module, and work without JavaScript too. A stored submission is told to the event catalogue as `forms.submitted`. [How](https://github.com/AlveBy/atrium/blob/main/docs/forms.md#writing-into-a-module).
 
 The form's page in the admin, at the bottom, has all this filled in with the form's code and fields: the Blade tags, markup of your own for a template, the script tag, a `fetch` example and the JSON answers. More in [docs/forms.md](https://github.com/AlveBy/atrium/blob/main/docs/forms.md).
 

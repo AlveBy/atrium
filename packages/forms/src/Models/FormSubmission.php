@@ -13,8 +13,10 @@ use Atrium\Admin\Columns\TextColumn;
 use Atrium\Admin\Contracts\Administrable;
 use Atrium\Admin\Fields\TextareaField;
 use Atrium\Admin\Fields\TextField;
+use Atrium\Admin\Resources\ResourceRegistry;
 use Atrium\Admin\Traits\BelongsToSite;
 use Atrium\Admin\Traits\InteractsWithAdmin;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Query\Builder as QueryBuilder;
@@ -31,6 +33,7 @@ use Illuminate\Support\Str;
  * @property int|null $form_id
  * @property string $form_name
  * @property array<int,array{name:string,type:string,label:string,value:mixed}> $data
+ * @property array{module:string,id?:int|string,error?:string}|null $record the record it made in a module, or why there is none
  * @property string|null $locale
  * @property string|null $page_url
  * @property string|null $ip
@@ -39,6 +42,7 @@ use Illuminate\Support\Str;
  * @property-read string $content
  * @property-read string $preview
  * @property-read string $submitted_at
+ * @property-read string $record_label
  */
 class FormSubmission extends Model implements Administrable
 {
@@ -50,11 +54,11 @@ class FormSubmission extends Model implements Administrable
     protected $guarded = ['*'];
 
     /** @var list<string> */
-    protected $appends = ['content', 'preview', 'submitted_at'];
+    protected $appends = ['content', 'preview', 'submitted_at', 'record_label'];
 
     protected function casts(): array
     {
-        return ['data' => 'array'];
+        return ['data' => 'array', 'record' => 'array'];
     }
 
     /**
@@ -108,6 +112,30 @@ class FormSubmission extends Model implements Administrable
         return (string) $this->created_at?->format('Y-m-d H:i:s');
     }
 
+    /**
+     * "Requests #12", why there is no record, or nothing for a form that
+     * only keeps its submissions.
+     *
+     * @return Attribute<string,never>
+     */
+    protected function recordLabel(): Attribute
+    {
+        return Attribute::get(function (): string {
+            $record = $this->record;
+
+            if ($record === null) {
+                return '';
+            }
+
+            $model = app(ResourceRegistry::class)->model($record['module']);
+            $module = $model === null ? $record['module'] : $model::getAdminLabel();
+
+            return isset($record['id'])
+                ? "{$module} #{$record['id']}"
+                : __('atrium-forms::forms.record.not_saved', ['module' => $module, 'reason' => $record['error'] ?? '']);
+        });
+    }
+
     public static function text(mixed $value): string
     {
         return match (true) {
@@ -144,6 +172,7 @@ class FormSubmission extends Model implements Administrable
             TextField::make('form_name')->label(__('atrium-forms::forms.fields.form'))->readonly()->hideOnCreate(),
             TextField::make('submitted_at')->label(__('atrium-forms::forms.fields.submitted_at'))->readonly()->hideOnCreate(),
             TextareaField::make('content')->label(__('atrium-forms::forms.fields.content'))->rows(10)->readonly()->hideOnCreate(),
+            TextField::make('record_label')->label(__('atrium-forms::forms.fields.record'))->readonly()->hideOnCreate(),
             TextField::make('page_url')->label(__('atrium-forms::forms.fields.page_url'))->readonly()->hideOnCreate(),
             TextField::make('locale')->label(__('atrium-forms::forms.fields.locale'))->readonly()->hideOnCreate(),
             TextField::make('ip')->label(__('atrium-forms::forms.fields.ip'))->readonly()->hideOnCreate(),
