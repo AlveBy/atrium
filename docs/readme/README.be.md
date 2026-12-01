@@ -142,6 +142,7 @@ php artisan atrium:bitrix:parity
 - [Меню: шапка і падвал, дрэва спасылак, пункты, якія разгортваюць модуль](../menus.md)
 - [Формы: канструктар у калонках, адпраўка без перазагрузкі, у акне, свая разметка і fetch](../forms.md)
 - [Канструктар сайта: старонкі з блокаў, фармат даных і свой тып блока](../site-builder.md)
+- [Галерэя: альбомы фота і відэа, праглядальнік на сайце, блок канструктара](../gallery.md)
 - [Устаўкі: форма або блок унутры тэксту і як модуль рэгіструе свой тып](../embeds.md)
 - [Блокі: тэлефон ці плашка, напісаныя адзін раз і паказаныя ў шаблонах і тэкстах](../blocks.md)
 - [Пошук: старонка вынікаў, радок у адмінцы, што і як шукаецца](../search.md)
@@ -189,6 +190,7 @@ php artisan atrium:bitrix:parity
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Крамы і офісы на карце |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Людзі, аддзелы і кантакты |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Пытанні і адказы |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Фота- і відэаальбомы |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Задачы і праекты для тых, хто працуе ў адмінцы |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Канструктар формаў і заяўкі |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Блокі: тэлефон ці плашка, напісаныя адзін раз і паказаныя дзе заўгодна |

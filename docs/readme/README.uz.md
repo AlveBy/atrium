@@ -142,6 +142,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 - [Menyular: sarlavha va pastki qism, havolalar daraxti, modulni ochadigan bandlar](../menus.md)
 - [Formalar: ustunlardagi konstruktor, sahifani qayta yuklamasdan yuborish, oynada, o‘z belgilashingiz va fetch](../forms.md)
 - [Sayt konstruktori: bloklardan tuzilgan sahifalar, ma’lumotlar formati va o‘z blok turingiz](../site-builder.md)
+- [Galereya: foto va video albomlar, saytdagi ko‘rish oynasi, sahifa konstruktori bloki](../gallery.md)
 - [Qo‘shimchalar: matn ichidagi forma yoki blok va modul o‘z turini qanday ro‘yxatdan o‘tkazadi](../embeds.md)
 - [Bloklar: bir marta yozilgan telefon yoki yozuv shablonlar va matnlarda ko‘rsatiladi](../blocks.md)
 - [Qidiruv: natijalar sahifasi, admin paneldagi qator, nima va qanday qidiriladi](../search.md)
@@ -189,6 +190,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Xaritadagi doʻkonlar va ofislar |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Odamlar, boʻlimlar va kontaktlar |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Savollar va javoblar |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Foto va video albomlar |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Admin panelida ishlovchilar uchun vazifalar va loyihalar |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Shakl konstruktori va arizalar |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloklar: bir marta yozilgan telefon yoki yozuv, istalgan joyda ko‘rsatiladi |

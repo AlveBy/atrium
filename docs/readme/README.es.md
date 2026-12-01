@@ -142,6 +142,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 - [Menús: cabecera y pie, un árbol de enlaces, elementos que despliegan un módulo](../menus.md)
 - [Formularios: un constructor en columnas, envío sin recargar la página, en una ventana, tu propio marcado y fetch](../forms.md)
 - [Constructor del sitio: páginas hechas de bloques, el formato de los datos, un tipo de bloque propio](../site-builder.md)
+- [Galería: álbumes de fotos y vídeos, un visor en el sitio, un bloque del constructor de páginas](../gallery.md)
 - [Inserciones: un formulario o un bloque dentro de un texto y cómo un módulo registra su propio tipo](../embeds.md)
 - [Bloques: un teléfono o un banner escrito una vez y mostrado en plantillas y textos](../blocks.md)
 - [Búsqueda: la página de resultados, el buscador del panel, qué se busca y cómo](../search.md)
@@ -189,6 +190,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 | [`alveby/atrium-stores`](../../packages/stores/README.md) | Tiendas y oficinas en un mapa |
 | [`alveby/atrium-team`](../../packages/team/README.md) | Personas, departamentos y contactos |
 | [`alveby/atrium-faq`](../../packages/faq/README.md) | Preguntas y respuestas |
+| [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Álbumes de fotos y vídeos |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Tareas y proyectos para quienes trabajan en el panel |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Constructor de formularios y envíos |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloques reutilizables: un teléfono o un banner escrito una vez y mostrado en cualquier lugar |
