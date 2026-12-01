@@ -423,6 +423,18 @@ final class UndoTest extends DesignTestCase
         $this->assertNull($this->skinOf($this->defaultSite()));
     }
 
+    public function test_a_look_worn_again_is_not_taken_off_while_a_later_install_builds_on_it(): void
+    {
+        $first = $this->install('clinic', Installer::THEME);
+        $this->install('travel', Installer::THEME);
+        $this->install('clinic', Installer::THEME);
+
+        // The site wears what the first one put on, and still it stays.
+        $this->assertSame('keep', $this->installer()->removal($first)['theme']['status']);
+        $this->installer()->undo($first);
+        $this->assertSame('clinic', $this->skinOf($this->defaultSite()));
+    }
+
     public function test_a_later_look_that_was_undone_counts_no_more(): void
     {
         $clinic = $this->install('clinic', Installer::THEME);

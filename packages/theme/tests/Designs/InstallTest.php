@@ -26,6 +26,7 @@ use Atrium\Theme\Designs\SiteWriter;
 use Atrium\Theme\Skins\Skins;
 use Atrium\Theme\Tests\Fixtures\Designs\Note;
 use Atrium\Theme\Tests\Fixtures\Designs\Tag;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -102,6 +103,26 @@ final class InstallTest extends DesignTestCase
 
         $this->installer()->plan(Installer::TEMPLATE, 'starter');
 
+        $this->assertSame([], $this->notes());
+    }
+
+    public function test_a_preview_that_fails_is_rolled_back_all_the_same(): void
+    {
+        $this->template(static function (): void {
+            Note::query()->create(['code' => 'rude', 'name' => 'Rude']);
+
+            throw new RuntimeException('Out of paper.');
+        });
+        $level = DB::transactionLevel();
+
+        try {
+            $this->installer()->plan(Installer::TEMPLATE, 'starter');
+            $this->fail('A failing template was previewed.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('Out of paper.', $e->getMessage());
+        }
+
+        $this->assertSame($level, DB::transactionLevel());
         $this->assertSame([], $this->notes());
     }
 
@@ -308,6 +329,24 @@ final class InstallTest extends DesignTestCase
         // Nobody picked a site: the default one is written, and the other
         // site's records are not taken for its own.
         $this->assertSame('new', $this->installer()->plan(Installer::TEMPLATE, 'starter')['records'][0]['status']);
+    }
+
+    public function test_an_install_on_a_site_that_was_not_picked_is_kept_apart_too(): void
+    {
+        $this->starter();
+        $second = $this->secondSite();
+        Note::query()->create(['code' => 'home', 'name' => 'Theirs', 'site_id' => $second->id]);
+        app(Sites::class)->forgetCurrent();
+
+        $install = $this->install();
+
+        $this->assertSame($this->defaultSite()->id, $install->site_id);
+        $this->assertSame(['home', 'home', 'about'], $this->notes());
+    }
+
+    public function test_the_site_of_an_install_is_read_as_a_number(): void
+    {
+        $this->assertSame(2, (new SiteInstall(['site_id' => '2']))->site_id);
     }
 
     public function test_a_record_somebody_threw_away_stays_in_the_trash(): void

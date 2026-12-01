@@ -17,6 +17,7 @@ use Atrium\Menus\Models\MenuItem;
 use Atrium\News\Models\News;
 use Atrium\Pages\Models\Page;
 use Atrium\Solutions\SolutionTemplate;
+use Atrium\Solutions\Tests\Support\Nameless;
 use Atrium\Stores\Models\Store;
 use Atrium\Team\Models\Department;
 use Atrium\Team\Models\Member;
@@ -25,6 +26,7 @@ use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
+use RuntimeException;
 
 /**
  * The menu of a solution put on a site from the panel, with the menus
@@ -223,6 +225,22 @@ final class TemplateMenuTest extends DesignsTestCase
 
         $this->assertSame(1, Menu::query()->count());
         $this->assertSame(0, MenuItem::query()->count());
+    }
+
+    public function test_the_panel_keeps_its_language_when_a_list_cannot_be_named(): void
+    {
+        $this->languages('de');
+        config(['atrium.public_urls.'.Nameless::class => ['prefix' => 'nameless']]);
+        PublicUrl::forgetPaths();
+
+        try {
+            $this->write([['module' => Nameless::class]]);
+            $this->fail('A list without a name got into the menu.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('No name.', $e->getMessage());
+        }
+
+        $this->assertSame('en', app()->getLocale());
     }
 
     /**

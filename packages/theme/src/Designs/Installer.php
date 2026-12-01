@@ -244,7 +244,7 @@ final class Installer
                     if (! $deleted) {
                         $kept++;
                     } elseif ($status === 'trash') {
-                        $trashed[] = (int) TrashedRecord::query()->where('module', $record::getAdminRoutePrefix())->where('record_id', $record->getKey())->valueOrFail('id');
+                        $trashed[] = TrashedRecord::query()->where('module', $record::getAdminRoutePrefix())->where('record_id', $record->getKey())->firstOrFail()->id;
                     }
                 }
             }

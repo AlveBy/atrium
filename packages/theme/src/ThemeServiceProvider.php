@@ -239,13 +239,10 @@ final class ThemeServiceProvider extends ServiceProvider
     private function admin(): void
     {
         $config = $this->app['config'];
-        $config->set('atrium.superadmin_routes', [...(array) $config->get('atrium.superadmin_routes', []), 'admin.designs.']);
+        $config->push('atrium.superadmin_routes', 'admin.designs.');
 
-        $menu = (array) $config->get('atrium.menu', []);
-
-        if (! in_array('admin.designs.index', array_column($menu, 'route'), true)) {
-            $menu[] = ['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'image'];
-            $config->set('atrium.menu', $menu);
+        if (! in_array('admin.designs.index', array_column($config->array('atrium.menu', []), 'route'), true)) {
+            $config->push('atrium.menu', ['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'image']);
         }
 
         $this->loadRoutesFrom(__DIR__.'/../routes/admin.php');

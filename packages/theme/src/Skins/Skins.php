@@ -99,7 +99,7 @@ final class Skins
     public function label(string $name): string
     {
         return $name === self::NEUTRAL
-            ? (string) __('atrium-theme::skins.neutral.label')
+            ? __('atrium-theme::skins.neutral.label')
             : ($this->find($name)?->label() ?? Str::headline($name));
     }
 

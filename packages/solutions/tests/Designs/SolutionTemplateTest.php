@@ -85,6 +85,14 @@ final class SolutionTemplateTest extends DesignsTestCase
         $this->assertSame($late, app(Installer::class)->templates()['law']);
     }
 
+    public function test_templates_of_other_packages_stay_beside_the_solutions(): void
+    {
+        $own = new SolutionTemplate($this->solution());
+        app(Hooks::class)->filter(SiteTemplate::REGISTRY, static fn (array $templates): array => [...$templates, 'own' => $own], 4);
+
+        $this->assertSame(['own', 'law'], array_keys(app(Installer::class)->templates()));
+    }
+
     public function test_it_tells_its_name_and_purpose_in_the_panel_s_language(): void
     {
         $template = new SolutionTemplate($this->law());

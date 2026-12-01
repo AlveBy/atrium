@@ -16,6 +16,7 @@ use Atrium\Admin\Modules\Modules;
 use Atrium\Admin\Support\Menu;
 use Atrium\Theme\Designs\Installer;
 use Atrium\Theme\Designs\SiteInstall;
+use Atrium\Theme\Http\Controllers\DesignController;
 use Atrium\Theme\Skins\Skin;
 use Atrium\Theme\Skins\Skins;
 use Atrium\Theme\Tests\Fixtures\Designs\Tag;
@@ -23,6 +24,7 @@ use Atrium\Theme\ThemeServiceProvider;
 use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionMethod;
 
 /**
  * The "Themes and templates" screen: who may open it, what it lists, and what
@@ -257,6 +259,16 @@ final class DesignScreenTest extends DesignTestCase
         });
     }
 
+    public function test_an_install_without_a_date_is_listed_all_the_same(): void
+    {
+        $install = $this->install('travel', Installer::THEME);
+        SiteInstall::query()->whereKey($install->id)->toBase()->update(['created_at' => null]);
+
+        $this->actingAs($this->superadmin(), 'admin')->get('/admin/designs')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('installs.0.id', $install->id)
+            ->where('installs.0.date', null));
+    }
+
     public function test_the_list_is_about_the_site_chosen_in_the_panel(): void
     {
         $this->starter();
@@ -452,6 +464,26 @@ final class DesignScreenTest extends DesignTestCase
 
         $this->assertNull($install->refresh()->undone_at);
         $this->assertSame(1, Tag::query()->count());
+    }
+
+    /**
+     * The router calls a controller without Laravel's callAction() from
+     * outside, so what a route calls is public.
+     */
+    public function test_every_action_of_the_screen_is_public(): void
+    {
+        $this->starter();
+        $this->actingAs($this->superadmin(), 'admin');
+        $this->get('/admin/designs')->assertOk();
+        $this->get('/admin/designs/template/starter')->assertOk();
+        $this->post('/admin/designs/template/starter', ['site_id' => $this->defaultSite()->id])->assertSessionHas('success');
+        $install = SiteInstall::query()->firstOrFail();
+        $this->get("/admin/designs/installs/{$install->id}")->assertOk();
+        $this->delete("/admin/designs/installs/{$install->id}")->assertSessionHas('success');
+
+        foreach (['index', 'show', 'install', 'removal', 'undo'] as $action) {
+            $this->assertTrue((new ReflectionMethod(DesignController::class, $action))->isPublic(), $action);
+        }
     }
 
     /** The install made before a refused request is as it was. */

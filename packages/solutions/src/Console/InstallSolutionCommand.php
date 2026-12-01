@@ -79,7 +79,7 @@ final class InstallSolutionCommand extends Command
                 // A theme picked for the site in the panel would win over the setting.
                 $site = app(Sites::class)->default();
 
-                if (($site->getAttributes()['skin'] ?? null) !== null) {
+                if (isset($site->getAttributes()['skin'])) {
                     $site->forceFill(['skin' => null])->save();
                 }
 

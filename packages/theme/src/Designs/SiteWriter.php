@@ -105,7 +105,7 @@ final class SiteWriter
      */
     public function create(Model $record, Builder $same, string $label, ?Closure $parts = null): ?Model
     {
-        $existing = (clone $same)->first();
+        $existing = $same->first();
 
         if ($existing !== null) {
             $this->note($record, $label, 'kept');
@@ -113,7 +113,7 @@ final class SiteWriter
             return $existing;
         }
 
-        $trashed = (clone $same)->withoutGlobalScope(TrashScope::class)->first();
+        $trashed = $same->withoutGlobalScope(TrashScope::class)->first();
 
         if ($trashed !== null) {
             $this->takeBack($trashed, $label);
@@ -217,7 +217,7 @@ final class SiteWriter
         $settings = [];
 
         foreach ($this->created as ['record' => $record, 'label' => $label]) {
-            $records[] = ['model' => $record::class, 'id' => (int) $record->getKey(), 'label' => $label, 'hash' => Fingerprint::of($record)];
+            $records[] = ['model' => $record::class, 'id' => $record->getKey(), 'label' => $label, 'hash' => Fingerprint::of($record)];
         }
 
         foreach ($this->set as $setting) {

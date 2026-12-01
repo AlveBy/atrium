@@ -140,9 +140,9 @@ final class DesignController extends Controller
         return [
             'name' => $name,
             'label' => $this->skins->label($name),
-            'description' => $skin === null ? (string) __('atrium-theme::skins.neutral.description') : $skin->description(),
+            'description' => $skin === null ? __('atrium-theme::skins.neutral.description') : $skin->description(),
             'picture' => $this->picture($skin === null ? dirname(__DIR__, 3).'/resources/skins/neutral/preview.svg' : $skin->picture()),
-            'brings' => $skin === null ? [(string) __('atrium-theme::designs.system_look')] : $this->brings($skin),
+            'brings' => $skin === null ? [__('atrium-theme::designs.system_look')] : $this->brings($skin),
         ];
     }
 
@@ -151,18 +151,18 @@ final class DesignController extends Controller
      */
     private function brings(Skin $skin): array
     {
-        $brings = [(string) __('atrium-theme::designs.'.$skin->scheme)];
+        $brings = [__('atrium-theme::designs.'.$skin->scheme)];
 
         if ($skin->fonts !== []) {
-            $brings[] = (string) __('atrium-theme::designs.fonts', ['fonts' => implode(', ', $skin->fontNames())]);
+            $brings[] = __('atrium-theme::designs.fonts', ['fonts' => implode(', ', $skin->fontNames())]);
         }
 
         if ($skin->hasView('home')) {
-            $brings[] = (string) __('atrium-theme::designs.own_home');
+            $brings[] = __('atrium-theme::designs.own_home');
         }
 
         if ($skin->hasView('list') || $skin->hasView('page')) {
-            $brings[] = (string) __('atrium-theme::designs.own_pages');
+            $brings[] = __('atrium-theme::designs.own_pages');
         }
 
         return $brings;
@@ -198,7 +198,7 @@ final class DesignController extends Controller
     private function entry(SiteInstall $install): array
     {
         return [
-            'id' => (int) $install->getKey(),
+            'id' => $install->id,
             'kind' => $install->kind,
             'title' => $install->title,
             'date' => $install->created_at?->toIso8601String(),

@@ -178,6 +178,16 @@ final class SeederWriterTest extends DesignsTestCase
         $this->assertSame(["{$label}: new"], $this->outcomes($writer->account()['records']));
     }
 
+    public function test_a_department_goes_by_its_name_in_the_main_language(): void
+    {
+        $this->languages('en', 'fr');
+        $writer = $this->writer(preview: true);
+
+        $this->probe($writer)->invoke('department', ['fr' => 'Associés', 'en' => 'Associates']);
+
+        $this->assertSame(['Associates: new'], $this->outcomes($writer->account()['records']));
+    }
+
     public function test_a_form_the_site_has_gets_no_new_fields(): void
     {
         Form::query()->create(['code' => 'contact', 'name' => 'Mine', 'active' => true]);
