@@ -43,6 +43,11 @@ return [
         'invalid_point' => 'Scrivi il luogo come latitudine e longitudine, per esempio 48.8584, 2.2945.',
         'open' => 'Apri la mappa',
         'title' => 'Mappa',
+        'source' => 'Luoghi da un modulo',
+        'source_hint' => 'Ogni record del modulo che ha un punto viene messo sulla mappa. Vuoto: un solo luogo, scritto qui sotto.',
+        'provider' => 'Fornitore della mappa',
+        'provider_hint' => 'Vuoto: il fornitore del sito, impostato nella schermata «Mappe».',
+        'limit' => 'Numero massimo di record',
     ],
     'data' => [
         'source' => 'Modulo',

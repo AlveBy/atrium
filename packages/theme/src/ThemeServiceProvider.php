@@ -70,7 +70,7 @@ final class ThemeServiceProvider extends ServiceProvider
 
         // The block types of the site builder that need no other module.
         foreach ([10 => ['text', TextBlock::class], 20 => ['picture', PictureBlock::class], 30 => ['gallery', GalleryBlock::class], 40 => ['button', ButtonBlock::class], 50 => ['map', MapBlock::class]] as $priority => [$key, $class]) {
-            $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, new $class, $priority);
+            $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, $this->app->make($class), $priority);
         }
 
         // The blocks that draw records of modules (Data\Sources), and the

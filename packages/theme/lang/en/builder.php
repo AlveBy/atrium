@@ -42,6 +42,11 @@ return [
         'invalid_point' => 'Write the place as latitude and longitude, for example 48.8584, 2.2945.',
         'open' => 'Open the map',
         'title' => 'Map',
+        'source' => 'Places from a module',
+        'source_hint' => 'Every record of the module that has a point is put on the map. Empty: one place, written below.',
+        'provider' => 'Map provider',
+        'provider_hint' => 'Empty: the provider of the site, set on the “Maps” screen.',
+        'limit' => 'Records at most',
     ],
     'data' => [
         'source' => 'Module',

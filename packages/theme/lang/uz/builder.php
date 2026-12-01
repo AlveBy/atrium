@@ -43,6 +43,11 @@ return [
         'invalid_point' => 'Joyni kenglik va uzunlik ko‘rinishida yozing, masalan 48.8584, 2.2945.',
         'open' => 'Xaritani ochish',
         'title' => 'Xarita',
+        'source' => 'Moduldagi joylar',
+        'source_hint' => 'Modulning nuqtasi bor har bir yozuvi xaritaga qoʻyiladi. Boʻsh boʻlsa: quyida yozilgan bitta joy.',
+        'provider' => 'Xarita provayderi',
+        'provider_hint' => 'Boʻsh boʻlsa: «Xaritalar» ekranida oʻrnatilgan sayt provayderi.',
+        'limit' => 'Yozuvlar soni koʻpi bilan',
     ],
     'data' => [
         'source' => 'Modul',

@@ -43,6 +43,11 @@ return [
         'invalid_point' => 'Geben Sie den Ort als Breiten- und Längengrad an, zum Beispiel 48.8584, 2.2945.',
         'open' => 'Karte öffnen',
         'title' => 'Karte',
+        'source' => 'Orte aus einem Modul',
+        'source_hint' => 'Jeder Datensatz des Moduls mit einem Punkt kommt auf die Karte. Leer: ein Ort, der unten angegeben wird.',
+        'provider' => 'Kartenanbieter',
+        'provider_hint' => 'Leer: der Anbieter der Website, eingestellt auf der Seite „Karten“.',
+        'limit' => 'Höchstens so viele Datensätze',
     ],
     'data' => [
         'source' => 'Modul',
