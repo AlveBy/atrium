@@ -92,6 +92,32 @@ final class ConditionTest extends TestCase
         Exceptions::assertNothingReported();
     }
 
+    public function test_the_conditions_of_every_section_and_column_are_asked(): void
+    {
+        $column = static fn (string $id, array ...$blocks): array => ['id' => $id, 'blocks' => $blocks];
+
+        $html = $this->app->make(LayoutRenderer::class)->render([
+            ['id' => 's1', 'columns' => [$column('c1', $this->block('first', 'FALSE')), $column('c2', $this->block('second', 'FALSE'))]],
+            ['id' => 's2', 'columns' => [$column('c3', $this->block('third', 'FALSE'), $this->block('fourth'))]],
+        ])->toHtml();
+
+        $this->assertStringContainsString('Text fourth', $html);
+        $this->assertStringNotContainsString('Text first', $html);
+        $this->assertStringNotContainsString('Text second', $html);
+        $this->assertStringNotContainsString('Text third', $html);
+    }
+
+    public function test_the_preview_keeps_the_styles_of_the_blocks_before_a_broken_one(): void
+    {
+        Exceptions::fake();
+        $this->preview();
+
+        $html = $this->render($this->block('fine'), $this->block('bad', '('));
+
+        $this->assertStringContainsString($this->probeCss(), $html);
+        $this->assertStringContainsString($this->errorCss(), $html);
+    }
+
     public function test_the_files_of_a_block_left_out_are_not_on_the_page(): void
     {
         $this->assertStringNotContainsString($this->probeCss(), $this->render($this->block('no', 'FALSE')));
@@ -149,11 +175,11 @@ final class ConditionTest extends TestCase
         Hook::register(BlockTypes::REGISTRY, 'counting', $type);
         Exceptions::fake();
 
-        $this->render($this->block('c', type: 'counting'), $this->block('plain'), $this->block('yes', 'TRUE'), $this->block('no', 'FALSE'), $this->block('broken', '('));
+        $this->render($this->block('c', type: 'counting'), $this->block('plain'), $this->block('yes', 'TRUE'), $this->block('no', 'FALSE'), $this->block('broken', '('), $this->block('last'));
         $this->preview();
         $this->render($this->block('c', type: 'counting'), $this->block('broken', '('));
 
-        $this->assertSame([['plain', 'yes'], []], $type->seen);
+        $this->assertSame([['plain', 'yes', 'last'], []], $type->seen);
     }
 
     /**

@@ -258,6 +258,7 @@ final class VisibilityTest extends TestCase
             'the address' => ['PARAM("a") = "1"', true, []],
             'cannot be read' => ['(', true, ['syntax.unexpected_end']],
             'an unknown field' => ['secret = 1', true, ['check.unknown_field']],
+            'everything that is wrong' => ['secret = 1 AND hidden = 2', true, ['check.unknown_field', 'check.unknown_field']],
             'not yes or no' => ['price + 1', true, ['check.condition']],
             'the problems of a check, and no more' => ['secret & title', true, ['check.unknown_field']],
             'a new record: its fields are not known yet' => ['secret = 1', false, []],

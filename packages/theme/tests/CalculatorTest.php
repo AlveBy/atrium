@@ -144,11 +144,78 @@ final class CalculatorTest extends TestCase
         }
 
         $this->assertSame([0.0, 20.0], [$fields['result1_decimals']['min'], $fields['result1_decimals']['max']]);
-        $this->assertSame(Calculator::translatable(), $this->type()->translatable());
-        $this->assertContains('input6_options', $this->type()->translatable());
-        $this->assertContains('result4_suffix', $this->type()->translatable());
-        $this->assertNotContains('result1_formula', $this->type()->translatable());
-        $this->assertNotContains('input1_default', $this->type()->translatable());
+        $translatable = [];
+
+        foreach (range(1, 6) as $number) {
+            array_push($translatable, "input{$number}_label", "input{$number}_options");
+        }
+
+        foreach (range(1, 4) as $number) {
+            array_push($translatable, "result{$number}_label", "result{$number}_suffix");
+        }
+
+        $this->assertSame($translatable, $this->type()->translatable());
+    }
+
+    public function test_every_setting_has_a_length_and_a_text_box_its_height(): void
+    {
+        $sizes = [];
+
+        foreach ($this->type()->fields() as $field) {
+            $props = $field->toArray();
+            $sizes[preg_replace('/^(input|result)\d_/', '$1 ', $field->getName())][] = [$props['maxLength'] ?? null, $props['rows'] ?? null];
+        }
+
+        $this->assertEquals([
+            'input name' => array_fill(0, 6, [64, null]),
+            'input label' => array_fill(0, 6, [255, null]),
+            'input type' => array_fill(0, 6, [null, null]),
+            'input default' => array_fill(0, 6, [62, null]),
+            'input min' => array_fill(0, 6, [62, null]),
+            'input max' => array_fill(0, 6, [62, null]),
+            'input options' => array_fill(0, 6, [4000, 4]),
+            'result label' => array_fill(0, 4, [255, null]),
+            'result formula' => array_fill(0, 4, [2000, 2]),
+            'result suffix' => array_fill(0, 4, [32, null]),
+            'result decimals' => array_fill(0, 4, [null, null]),
+        ], $sizes);
+    }
+
+    public function test_there_is_no_input_or_result_under_another_number(): void
+    {
+        $calculator = Calculator::of([
+            'input0_name' => 'a', 'input0_label' => 'A', 'input7_name' => 'b',
+            'result0_formula' => '1', 'result0_label' => 'A', 'result5_formula' => '2',
+        ]);
+
+        $this->assertSame([[], [], []], [$calculator->inputs, $calculator->results, $calculator->problems]);
+    }
+
+    public function test_the_inputs_after_one_with_a_taken_name_are_read(): void
+    {
+        $calculator = Calculator::of(['input1_name' => 'a', 'input2_name' => 'A', 'input3_name' => 'b']);
+
+        $this->assertSame([1, 3], array_column($calculator->inputs, 'number'));
+        $this->assertCount(1, $calculator->problems);
+    }
+
+    public function test_the_lines_of_a_choice_are_read_without_the_space_around_them(): void
+    {
+        $calculator = Calculator::of([
+            'input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => "  Red \r\n \t \r\n\tGreen ",
+            'input2_name' => 'b', 'input2_type' => 'choice', 'input2_options' => 'Dozen=12',
+        ]);
+
+        $this->assertSame([['label' => 'Red', 'value' => 'Red'], ['label' => 'Green', 'value' => 'Green']], $calculator->inputs[0]['options']);
+        $this->assertSame([['label' => 'Dozen', 'value' => '12']], $calculator->inputs[1]['options']);
+    }
+
+    public function test_a_choice_takes_as_many_options_as_it_may(): void
+    {
+        $calculator = Calculator::of(['input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => implode("\n", range(1, Calculator::OPTIONS))]);
+
+        $this->assertSame([], $calculator->problems);
+        $this->assertCount(50, $calculator->inputs[0]['options'] ?? []);
     }
 
     public function test_the_settings_describe_inputs_and_results(): void
@@ -379,7 +446,7 @@ final class CalculatorTest extends TestCase
         Carbon::setTestNow('2026-12-01 10:00:00');
         Exceptions::fake();
 
-        $html = $this->draw(self::stored(self::order() + ['result2_formula' => 'TODAY()', 'input4_name' => 'free']));
+        $html = $this->draw(self::stored(self::order() + ['result2_formula' => 'TODAY()', 'result2_suffix' => 'дн.', 'input4_name' => 'free']));
 
         $this->assertStringContainsString('<label for="calculator-b1-1">Price</label>', $html);
         $this->assertMatchesRegularExpression('/<input id="calculator-b1-1" type="text" inputmode="decimal" autocomplete="off" value="1250\.5" data-calculator-input="#1" aria-describedby="calculator-b1-1-hint">/', $html);
@@ -390,7 +457,9 @@ final class CalculatorTest extends TestCase
         $this->assertStringContainsString('<dt>Total</dt>', $html);
         $this->assertStringContainsString("<output data-calculator-result=\"0\">2,511\u{A0}EUR</output>", $html);
         $this->assertStringContainsString('<dt>Result</dt>', $html);
-        $this->assertStringContainsString('<output data-calculator-result="1">12/01/2026</output>', $html);
+        $this->assertStringContainsString("<output data-calculator-result=\"1\">12/01/2026\u{A0}дн.</output>", $html);
+        // The letters of every language reach the script as they are.
+        $this->assertStringContainsString('&quot;дн.&quot;', $html);
         $this->assertStringNotContainsString('b-calculator-problem', preg_replace('/<(style|script)>.*?<\/\1>/s', '', $html) ?? '');
         $this->assertStringContainsString((string) file_get_contents(__DIR__.'/../resources/css/builder/calculator.css'), $html);
 
@@ -410,7 +479,7 @@ final class CalculatorTest extends TestCase
             '#3' => ['type' => 'number', 'min' => null, 'max' => null],
             '#4' => ['type' => 'number', 'min' => null, 'max' => null],
         ], $config['inputs']);
-        $this->assertSame([['decimals' => 2, 'suffix' => 'EUR'], ['decimals' => 2, 'suffix' => '']], array_map(static fn (array $result): array => ['decimals' => $result['decimals'], 'suffix' => $result['suffix']], $config['results']));
+        $this->assertSame([['decimals' => 2, 'suffix' => 'EUR'], ['decimals' => 2, 'suffix' => 'дн.']], array_map(static fn (array $result): array => ['decimals' => $result['decimals'], 'suffix' => $result['suffix']], $config['results']));
         $this->assertSame(['node' => 'call', 'function' => 'TODAY', 'arguments' => []], $config['results'][1]['program']);
         $this->assertSame(Calculator::format(), $config['format']);
         $this->assertSame('2026-12-01', $config['today']);
@@ -549,11 +618,13 @@ final class CalculatorTest extends TestCase
         $settings = self::stored(self::order() + [
             'input4_name' => 'colour', 'input4_type' => 'choice',
             'input5_name' => 'size', 'input5_type' => 'choice',
+            'input6_name' => 'blank', 'input6_type' => 'choice',
         ]);
         // Other words, the same values; a language left empty takes the main one.
         $settings['input3_options']['de'] = "Kurier = 10\nAbholung = 0";
         $settings['input4_options'] = ['en' => 'Red = red', 'de' => ''];
         $settings['input5_options'] = ['en' => "S = 1,5\nM = 2", 'de' => "Klein = 1.5\nMittel = 2"];
+        $settings['input6_options'] = ['en' => 'A = a', 'de' => " \n "];
 
         $this->assertNull($this->publishing($settings));
     }
@@ -571,6 +642,8 @@ final class CalculatorTest extends TestCase
             'a choice written only in another language' => [['input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => ['de' => 'x'], 'result1_formula' => 'a'], 'Input 1: write at least one option.'],
             'other values in a language' => [['input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => ['en' => "A = 1\nB = 2", 'de' => "A = 2\nB = 1"], 'result1_formula' => 'a'], 'Input 1: the options in “de” must give the same values'],
             'a value missing in a language' => [['input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => ['en' => 'A = x', 'de' => 'A ='], 'result1_formula' => 'a'], 'Input 1: the options in “de” must give the same values'],
+            'in a language after an empty one' => [['input1_name' => 'a', 'input1_type' => 'choice', 'input1_options' => ['de' => '', 'en' => 'A = 1', 'fr' => 'A = 2'], 'result1_formula' => 'a'], 'Input 1: the options in “fr” must give the same values'],
+            'in a choice after a number' => [['input1_name' => 'n', 'input2_name' => 'a', 'input2_type' => 'choice', 'input2_options' => ['en' => 'A = 1', 'de' => 'A = 2'], 'result1_formula' => 'a'], 'Input 2: the options in “de” must give the same values'],
         ];
     }
 
@@ -580,7 +653,7 @@ final class CalculatorTest extends TestCase
     #[DataProvider('unpublished')]
     public function test_a_calculator_that_is_not_in_order_is_not_published(array $settings, string $message): void
     {
-        config()->set('atrium.content_locales', ['en', 'de']);
+        config()->set('atrium.content_locales', ['en', 'de', 'fr']);
 
         $problem = $this->publishing($settings);
 

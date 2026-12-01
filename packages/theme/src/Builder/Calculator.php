@@ -126,7 +126,7 @@ final class Calculator
                 continue;
             }
 
-            $names[Names::normalise($name)] = true;
+            $names[Names::normalise($name)] = $number;
             // The key is nothing a formula can name by chance: it names the input.
             $schema->field($input['key'], $input['type'] === 'number' ? Type::number() : Type::text(), $name);
             $inputs[] = $input;
@@ -212,7 +212,7 @@ final class Calculator
                 );
 
                 if ($values !== array_column($input['options'], 'value')) {
-                    return self::problem('input', $input['number'], 'option_values', ['language' => (string) $language])($locale);
+                    return self::problem('input', $input['number'], 'option_values', ['language' => $language])($locale);
                 }
             }
         }
@@ -246,8 +246,8 @@ final class Calculator
         $numbers = new NumberFormatter(app()->getLocale(), NumberFormatter::DECIMAL);
 
         return [
-            'decimal' => (string) $numbers->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL),
-            'group' => (string) $numbers->getSymbol(NumberFormatter::GROUPING_SEPARATOR_SYMBOL),
+            'decimal' => "{$numbers->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL)}",
+            'group' => "{$numbers->getSymbol(NumberFormatter::GROUPING_SEPARATOR_SYMBOL)}",
             'date' => __('atrium-theme::builder.calculator.date'),
             'yes' => __('atrium-theme::builder.calculator.yes'),
             'no' => __('atrium-theme::builder.calculator.no'),
@@ -287,7 +287,7 @@ final class Calculator
      *
      * @return list<array{label:string,value:string}>|null
      */
-    public static function options(string $text): ?array
+    private static function options(string $text): ?array
     {
         $options = [];
 
@@ -353,7 +353,7 @@ final class Calculator
             }
 
             if (count($options) > self::OPTIONS) {
-                return self::problem('input', $number, 'too_many_options', ['max' => (string) self::OPTIONS]);
+                return self::problem('input', $number, 'too_many_options', ['max' => self::OPTIONS]);
             }
 
             $numbers = array_map(static fn (array $option): ?string => self::number($option['value']), $options);
@@ -412,7 +412,7 @@ final class Calculator
 
     /**
      * @param  'input'|'result'  $place
-     * @param  array<string,string>  $params
+     * @param  array<array-key,int|string>  $params
      * @return Closure(string): string
      */
     private static function problem(string $place, int $number, string $code, array $params = []): Closure

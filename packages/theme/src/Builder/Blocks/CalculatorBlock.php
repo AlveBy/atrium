@@ -153,7 +153,7 @@ final class CalculatorBlock extends ThemeBlock
                 'options' => $input['options'],
                 'value' => $input['options'] === null ? $written($input['value']) : $input['value'],
                 // Under the field: its limits, or, once what is typed does not fit, what it has to be.
-                'hint' => __('atrium-theme::builder.calculator.expects.'.($limits ?? 'number'), array_filter($range, static fn (?string $end): bool => $end !== null)),
+                'hint' => __('atrium-theme::builder.calculator.expects.'.($limits ?? 'number'), $range),
                 'limited' => $limits !== null,
             ];
             $types[$input['key']] = ['type' => $input['type'], 'min' => $input['min'], 'max' => $input['max']];

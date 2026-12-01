@@ -63,7 +63,7 @@ final class Browser
         );
 
         return match (true) {
-            $node instanceof Literal => array_diff_key($node->toArray(), ['at' => true]),
+            $node instanceof Literal => array_diff_key($node->toArray(), ['at' => null]),
             $node instanceof Field => self::field($node, $schema),
             $node instanceof Operation => [
                 'node' => 'operation',
