@@ -1,0 +1,1 @@
+- A custom field of the type “Formula”: a read-only value counted from the other fields of the record when it is saved, shown in the form and the list and used by filters, sorting and the data blocks ([custom fields](docs/custom-fields.md#formula-fields)).
