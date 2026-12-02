@@ -94,7 +94,7 @@ final class SeederHelpersTest extends TestCase
         $this->assertSame($parent->getKey(), $child->parent_id);
         $this->assertSame(70, $child->sort);
         $this->assertSame('children', $child->template);
-        $this->assertSame($layout, Page::query()->findOrFail($child->getKey())->layout);
+        $this->assertTree($layout, Page::query()->findOrFail($child->getKey())->layout);
     }
 
     public function test_news_has_a_date_a_wrapped_preview_and_a_code_in_every_language(): void

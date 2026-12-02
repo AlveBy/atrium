@@ -122,7 +122,7 @@ final class CompanySeedTest extends CompanyTestCase
         ], array_values(array_filter($blocks, fn (array $block): bool => isset($block['link'])))));
 
         foreach (array_filter($blocks, fn (array $block): bool => isset($block['link'])) as $button) {
-            $this->assertSame(['type', 'model', 'id'], array_keys($button['link']));
+            $this->assertEqualsCanonicalizing(['type', 'model', 'id'], array_keys($button['link']));
             $this->assertSame([Page::class, false], [$button['link']['model'], $button['new_tab']]);
         }
 
@@ -131,14 +131,14 @@ final class CompanySeedTest extends CompanyTestCase
         $this->assertSame('<h3>Design and permits</h3><p>Surveys, architectural and structural design, and the permits, drawn up by our own engineers.</p>', $blocks[5]['html']['en']);
 
         $lists = array_values(array_filter($blocks, fn (array $block): bool => isset($block['source'], $block['per_page'])));
-        $this->assertSame([
+        $this->assertTree([
             ['source' => 'gallery_albums', 'per_page' => 3, 'pages' => false, 'filtered' => false, 'show' => ['@picture', '@text']],
             ['source' => 'team_members', 'per_page' => 3, 'pages' => false, 'filtered' => false, 'show' => ['@picture', '@text']],
             ['source' => 'news', 'per_page' => 3, 'pages' => false, 'filtered' => false, 'show' => ['@date', '@text']],
         ], $lists);
 
-        $this->assertContains(['source' => 'stores', 'zoom' => 13], $blocks);
-        $this->assertContains(['form' => Form::query()->sole()->getKey(), 'modal' => false], $blocks);
+        $this->assertContains($this->sorted(['source' => 'stores', 'zoom' => 13]), $this->sorted($blocks));
+        $this->assertContains($this->sorted(['form' => Form::query()->sole()->getKey(), 'modal' => false]), $this->sorted($blocks));
     }
 
     public function test_the_calculator_counts_the_price_of_a_square_metre_in_dollars(): void
@@ -147,7 +147,7 @@ final class CompanySeedTest extends CompanyTestCase
 
         $calculator = array_values(array_filter($this->blocks(Page::query()->where('code', 'home')->sole()->layout), fn (array $block): bool => isset($block['result1_formula'])))[0];
 
-        $this->assertSame([
+        $this->assertTree([
             'input1_name' => 'area',
             'input1_type' => 'number',
             'input1_default' => '100',

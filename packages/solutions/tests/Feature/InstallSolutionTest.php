@@ -45,6 +45,8 @@ final class InstallSolutionTest extends TestCase
         file_put_contents($this->root.'/.env', "APP_NAME=Laravel\nAPP_ENV=testing\n");
         $app->useConfigPath($this->root.'/config');
         $app->useEnvironmentPath($this->root);
+        // Wearing the skin publishes the theme's assets: into the copy too.
+        $app->usePublicPath($this->root.'/public');
 
         $app['config']->set('app.name', 'Laravel');
         // The project had the shop before; the law firm does without it.
