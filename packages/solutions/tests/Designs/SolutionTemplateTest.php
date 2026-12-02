@@ -56,7 +56,7 @@ final class SolutionTemplateTest extends DesignsTestCase
     {
         $templates = app(Installer::class)->templates();
 
-        $this->assertSame(['law'], array_keys($templates));
+        $this->assertSame(['company', 'law'], array_keys($templates));
         $this->assertInstanceOf(SolutionTemplate::class, $templates['law']);
     }
 
@@ -90,7 +90,7 @@ final class SolutionTemplateTest extends DesignsTestCase
         $own = new SolutionTemplate($this->solution());
         app(Hooks::class)->filter(SiteTemplate::REGISTRY, static fn (array $templates): array => [...$templates, 'own' => $own], 4);
 
-        $this->assertSame(['own', 'law'], array_keys(app(Installer::class)->templates()));
+        $this->assertSame(['own', 'company', 'law'], array_keys(app(Installer::class)->templates()));
     }
 
     public function test_it_tells_its_name_and_purpose_in_the_panel_s_language(): void

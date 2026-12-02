@@ -11,9 +11,12 @@ namespace Atrium\Solutions;
 
 use Atrium\Admin\Hooks\Hooks;
 use Atrium\Admin\Modules\Modules;
+use Atrium\Admin\Support\Sites;
 use Atrium\Solutions\Console\InstallSolutionCommand;
 use Atrium\Solutions\Console\ListSolutionsCommand;
 use Atrium\Theme\Designs\SiteTemplate;
+use Atrium\Theme\Skins\Skin;
+use Atrium\Theme\Skins\Skins;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\Translator;
@@ -35,6 +38,20 @@ final class SolutionsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // The skins of the solutions: views skins/{name}/…, texts skins.{name}.…
+        $this->loadViewsFrom(dirname(__DIR__).'/resources/views', 'atrium-solutions');
+        $this->loadTranslationsFrom(dirname(__DIR__).'/lang', 'atrium-solutions');
+        $this->app->make(Hooks::class)->register(Skins::REGISTRY, 'company', new Skin(
+            'company', ['manrope', 'inter'], path: dirname(__DIR__).'/resources', views: 'atrium-solutions',
+        ));
+
+        // The theme gives its own skins' home pages the site's name; the home
+        // page of a skin of this package is drawn before the layout, so it
+        // needs it too. The rest of a skin is drawn inside the layout.
+        View::composer('atrium-solutions::skins.*.home', function (\Illuminate\View\View $view): void {
+            $view->with('siteName', $this->app->make(Sites::class)->current()->name ?: config('app.name'));
+        });
+
         // Every solution is a site template of the panel. Added early, so a
         // package that registers a template of the same name replaces it.
         $this->app->make(Hooks::class)->filter(SiteTemplate::REGISTRY, function (array $templates): array {

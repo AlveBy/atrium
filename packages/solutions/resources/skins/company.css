@@ -1,0 +1,108 @@
+/*
+ * This file is part of Atrium (https://github.com/AlveBy/atrium).
+ * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
+ */
+
+/*
+ * Skin "company": an engineering and construction company. Steel blue on
+ * warm paper, Manrope headings over Inter. The yellow of a site's safety
+ * signs only marks the edge of the header: it says nothing a word does not.
+ * Text pairs keep at least 4.5:1, controls 3:1 (CompanySkinTest checks
+ * every pair).
+ */
+:root {
+    color-scheme: light;
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --text: #1d2430;
+    --muted: #4d5664;
+    --accent: #1f5f8b;
+    --control: #6b7480;
+    --line: #dcd8cf;
+    --focus: #1f5f8b;
+    --brand: #1f5f8b;
+    --on-brand: #ffffff;
+    --field: #ffffff;
+    --error: #a32a1c;
+    --soft: #fdebd8;
+    --soft-ink: #8a3a00;
+    --footer: #1d2430;
+    --on-footer: #ffffff;
+    --hazard: #f2b705;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #12161c;
+    --surface: #1b2129;
+    --text: #eceff3;
+    --muted: #b3bcc7;
+    --accent: #7fb6e0;
+    --control: #7d8794;
+    --line: #2c3440;
+    --focus: #7fb6e0;
+    --brand: #7fb6e0;
+    --on-brand: #12161c;
+    --field: #12161c;
+    --error: #ff9d8f;
+    --soft: #3a2a17;
+    --soft-ink: #ffc98f;
+    --footer: #1b2129;
+    --on-footer: #ffffff;
+    --hazard: #d9a404;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #12161c;
+        --surface: #1b2129;
+        --text: #eceff3;
+        --muted: #b3bcc7;
+        --accent: #7fb6e0;
+        --control: #7d8794;
+        --line: #2c3440;
+        --focus: #7fb6e0;
+        --brand: #7fb6e0;
+        --on-brand: #12161c;
+        --field: #12161c;
+        --error: #ff9d8f;
+        --soft: #3a2a17;
+        --soft-ink: #ffc98f;
+        --footer: #1b2129;
+        --on-footer: #ffffff;
+        --hazard: #d9a404;
+    }
+}
+
+:root[data-skin="company"] {
+    --heading: Manrope, var(--cjk), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --body: Inter, var(--cjk), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 6px;
+    --radius-control: 4px;
+}
+
+h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
+
+.site-header { background: var(--surface); border-top: 6px solid var(--hazard); border-bottom: 1px solid var(--line); }
+.site-name { font-size: 1.25rem; font-weight: 800; font-family: var(--heading); }
+.sk-logo { width: 38px; height: 38px; border-radius: var(--radius-control); background: var(--brand); color: var(--on-brand); display: inline-flex; align-items: center; justify-content: center; }
+.sk-contact { display: flex; flex-direction: column; margin-left: auto; font-size: .8125rem; color: var(--muted); }
+.sk-contact .sk-phone { font-size: 1.0625rem; }
+
+/* The home page from the builder: a bigger heading, sections a little apart. */
+.main-builder .page-home .b-section { padding-block: 2.5rem; }
+.page-home h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); line-height: 1.08; }
+.page-home h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.page-home .b-tone-tinted { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.sk-hero { padding-block: 40px; }
+.sk-hero h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); line-height: 1.08; }
+
+.site-footer { border-top: 0; background: var(--footer); color: var(--on-footer); }
+.site-footer a { color: var(--on-footer); }
+.site-footer :focus-visible { outline-color: var(--on-footer); }
+
+@media (max-width: 720px) {
+    .sk-contact { margin-left: 0; }
+}

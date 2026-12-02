@@ -181,6 +181,7 @@ final class RegistryTest extends TestCase
 
         $this->artisan('atrium:solution:list')
             ->expectsTable(['Name', 'Site', 'Modules', 'Ready'], [
+                ['company', 'Company website', 'pages, team, news, stores, forms, faq, reviews, gallery, menus', 'yes'],
                 ['law', 'Law firm', 'pages, team, news, stores, forms, faq, reviews', 'yes'],
                 ['probe', 'Probe site', 'pages, ghost, phantom', 'composer require alveby/atrium-ghost alveby/atrium-phantom'],
             ])
@@ -190,12 +191,10 @@ final class RegistryTest extends TestCase
     public function test_the_catalogue_marks_a_solution_that_is_ready(): void
     {
         $this->artisan('atrium:solution:list')
-            ->expectsTable(['Name', 'Site', 'Modules', 'Ready'], [[
-                'law',
-                'Law firm',
-                'pages, team, news, stores, forms, faq, reviews',
-                'yes',
-            ]])
+            ->expectsTable(['Name', 'Site', 'Modules', 'Ready'], [
+                ['company', 'Company website', 'pages, team, news, stores, forms, faq, reviews, gallery, menus', 'yes'],
+                ['law', 'Law firm', 'pages, team, news, stores, forms, faq, reviews', 'yes'],
+            ])
             ->assertSuccessful();
     }
 
@@ -218,8 +217,8 @@ final class RegistryTest extends TestCase
         $output = Artisan::output();
         $catalogue = json_decode($output, true);
 
-        $this->assertSame([0, 1], array_keys($catalogue));
-        $this->assertSame(['law', 'probe'], array_column($catalogue, 'name'));
+        $this->assertSame([0, 1, 2], array_keys($catalogue));
+        $this->assertSame(['company', 'law', 'probe'], array_column($catalogue, 'name'));
         $this->assertStringContainsString("\n    {\n        \"name\": \"law\"", $output, 'Indented for reading.');
         $this->assertStringContainsString('"en": "Law/Tax"', $output, 'A slash is not escaped.');
         $this->assertStringContainsString('"ru": "Юристы"', $output, 'A letter is not escaped.');

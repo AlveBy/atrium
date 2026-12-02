@@ -99,14 +99,22 @@ final class Country
      */
     public function money(float $usd): string
     {
-        $amount = $usd * $this->priceLevel;
-        $step = 10 ** max(0, strlen((string) (int) $amount) - 2);
-        $amount = round($amount / $step) * $step;
-
         $format = new NumberFormatter($this->intl, NumberFormatter::CURRENCY);
         $format->setAttribute(NumberFormatter::FRACTION_DIGITS, 0);
 
-        return (string) $format->formatCurrency($amount, $this->currency);
+        return (string) $format->formatCurrency($this->amount($usd), $this->currency);
+    }
+
+    /**
+     * The same price as a whole number of the country's currency, for what
+     * counts with it: 8300 for 150 US dollars in Russia.
+     */
+    public function amount(float $usd): int
+    {
+        $amount = $usd * $this->priceLevel;
+        $step = 10 ** max(0, strlen((string) (int) $amount) - 2);
+
+        return (int) (round($amount / $step) * $step);
     }
 
     /**
