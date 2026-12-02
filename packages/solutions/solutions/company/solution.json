@@ -1,0 +1,71 @@
+{
+    "name": "company",
+    "brand": "Corbel and Joist Builders",
+    "skin": "company",
+    "modules": [
+        "alveby/atrium-pages",
+        "alveby/atrium-team",
+        "alveby/atrium-news",
+        "alveby/atrium-stores",
+        "alveby/atrium-forms",
+        "alveby/atrium-faq",
+        "alveby/atrium-reviews",
+        "alveby/atrium-gallery",
+        "alveby/atrium-menus"
+    ],
+    "seeder": "Atrium\\Solutions\\Seeders\\CompanySeeder",
+    "urls": {
+        "Atrium\\Stores\\Models\\Store": "offices",
+        "Atrium\\Gallery\\Models\\Album": "projects"
+    },
+    "menu": [
+        {
+            "page": "services"
+        },
+        {
+            "module": "Atrium\\Gallery\\Models\\Album"
+        },
+        {
+            "module": "Atrium\\Team\\Models\\Member"
+        },
+        {
+            "module": "Atrium\\News\\Models\\News"
+        },
+        {
+            "page": "about"
+        },
+        {
+            "page": "contacts"
+        }
+    ],
+    "pages": [
+        "/",
+        "/services",
+        "/services/design",
+        "/projects",
+        "/projects/library",
+        "/team",
+        "/news",
+        "/offices",
+        "/contacts",
+        "/faq"
+    ],
+    "palette": {
+        "background": "#f7f5f0",
+        "text": "#1d2430",
+        "accent": "#1f5f8b"
+    },
+    "fonts": [
+        "Manrope",
+        "Inter"
+    ],
+    "screenshots": {
+        "desktop": "screenshot.png",
+        "mobile": "screenshot-mobile.png"
+    },
+    "tags": [
+        "services",
+        "b2b",
+        "portfolio"
+    ]
+}

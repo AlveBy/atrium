@@ -80,18 +80,21 @@ final class SeederHelpersTest extends TestCase
         $this->assertNull($page->parent_id);
         $this->assertSame(500, $page->sort);
         $this->assertSame('default', $page->template);
+        $this->assertNull($page->layout);
         $this->assertEquals(['en' => 'About', 'de' => 'Über uns'], $page->getTranslations('name'));
         $this->assertEquals(['en' => '<p>Us</p>', 'de' => '<p>Wir</p>'], $page->getTranslations('content'));
     }
 
-    public function test_a_page_can_have_a_parent_a_sort_and_a_template(): void
+    public function test_a_page_can_have_a_parent_a_sort_a_template_and_blocks(): void
     {
+        $layout = ['version' => 1, 'sections' => [['id' => 's1', 'settings' => ['width' => 'default', 'tone' => 'plain'], 'columns' => []]]];
         $parent = $this->probe()->invoke('page', 'practice', ['en' => ['Practice', '']]);
-        $child = $this->probe()->invoke('page', 'ip', ['en' => ['IP', '']], $parent, 70, 'children');
+        $child = $this->probe()->invoke('page', 'ip', ['en' => ['IP', '']], $parent, 70, 'children', $layout);
 
         $this->assertSame($parent->getKey(), $child->parent_id);
         $this->assertSame(70, $child->sort);
         $this->assertSame('children', $child->template);
+        $this->assertSame($layout, Page::query()->findOrFail($child->getKey())->layout);
     }
 
     public function test_news_has_a_date_a_wrapped_preview_and_a_code_in_every_language(): void

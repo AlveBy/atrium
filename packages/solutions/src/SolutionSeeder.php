@@ -63,6 +63,10 @@ abstract class SolutionSeeder extends DemoSeeder
 
     public const REVIEW = 'Atrium\Reviews\Models\Review';
 
+    public const ALBUM = 'Atrium\Gallery\Models\Album';
+
+    public const ALBUM_ITEM = 'Atrium\Gallery\Models\Item';
+
     protected Solution $solution;
 
     /** Set while the panel adds the content to a site. */
@@ -339,17 +343,20 @@ abstract class SolutionSeeder extends DemoSeeder
     }
 
     /**
-     * A page of the Pages module.
+     * A page of the Pages module, written as a text or put together from the
+     * site builder's blocks (`layout`, the tree of sections): then the text
+     * is what the page shows without them.
      *
      * @param  array<string,array{0:string,1:string}>  $texts  language => [name, content]
+     * @param  array<string,mixed>|null  $layout
      */
-    protected function page(string $code, array $texts, ?Model $parent = null, int $sort = 500, string $template = 'default'): ?Model
+    protected function page(string $code, array $texts, ?Model $parent = null, int $sort = 500, string $template = 'default', ?array $layout = null): ?Model
     {
         if (! Soft::available(self::PAGE)) {
             return null;
         }
 
-        $page = new (self::PAGE)(['parent_id' => $parent?->getKey(), 'code' => $code, 'sort' => $sort, 'template' => $template]);
+        $page = new (self::PAGE)(['parent_id' => $parent?->getKey(), 'code' => $code, 'sort' => $sort, 'template' => $template, 'layout' => $layout]);
 
         foreach ($texts as $language => [$name, $content]) {
             $page->setTranslation('name', $language, $name)->setTranslation('content', $language, $content);
@@ -519,6 +526,42 @@ abstract class SolutionSeeder extends DemoSeeder
 
             $this->save($question, (self::QUESTION)::query()->where('category_id', $group->getKey())->where('question->'.$language, $asked), $asked);
         }
+    }
+
+    /**
+     * An album of the gallery with its photos, the first one its cover.
+     *
+     * @param  array<string,array{0:string,1:string}>  $texts  language => [name, description]
+     * @param  array<int,string>  $photos  files of the solution's demo folder
+     * @param  array<string,array<int,string>>  $captions  language => the caption of each photo
+     */
+    protected function album(string $code, array $texts, array $photos, array $captions = [], int $sort = 500): ?Model
+    {
+        if (! Soft::available(self::ALBUM)) {
+            return null;
+        }
+
+        $album = new (self::ALBUM)(['active' => true, 'sort' => $sort, 'picture' => isset($photos[0]) ? $this->path($photos[0]) : null]);
+
+        foreach ($texts as $language => [$name, $description]) {
+            $album->setTranslation('name', $language, $name)
+                ->setTranslation('code', $language, $code)
+                ->setTranslation('description', $language, '<p>'.$description.'</p>');
+        }
+
+        return $this->save($album, (self::ALBUM)::query()->where('code->'.$this->language(), $code), $texts[$this->language()][0] ?? $code, function (Model $album) use ($photos, $captions): void {
+            foreach ($photos as $index => $photo) {
+                $item = new (self::ALBUM_ITEM)(['album_id' => $album->getKey(), 'image' => $this->path($photo), 'sort' => ($index + 1) * 10]);
+
+                foreach ($captions as $language => $texts) {
+                    if (isset($texts[$index])) {
+                        $item->setTranslation('caption', $language, $texts[$index]);
+                    }
+                }
+
+                $item->save();
+            }
+        });
     }
 
     /**

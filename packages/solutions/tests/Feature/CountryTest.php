@@ -231,6 +231,15 @@ final class CountryTest extends TestCase
         $this->assertStringContainsString($symbol, $price);
     }
 
+    public function test_an_amount_is_the_price_as_a_whole_number_of_the_currency(): void
+    {
+        $this->assertSame(8300, Country::for('ru')->amount(150));
+        $this->assertSame(14000000, Country::for('uz')->amount(2400));
+        $this->assertSame(2300, Country::for('de')->amount(2400));
+        $this->assertSame(5, Country::for('en')->amount(4.5));
+        $this->assertSame(0, Country::for('en')->amount(0));
+    }
+
     public function test_a_price_of_a_digit_is_rounded_to_a_whole_currency_unit_upwards_from_a_half(): void
     {
         $this->assertSame('$5', Country::for('en')->money(4.5));

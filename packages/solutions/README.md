@@ -5,6 +5,7 @@ Ready-made sites for [Atrium](https://github.com/AlveBy/atrium). A solution is a
 | Solution | Site | Modules |
 |---|---|---|
 | `law` | A business law firm: practice areas, lawyers by department, insights, offices, a consultation form, fees FAQ, client reviews | pages, team, news, stores, forms, faq, reviews |
+| `company` | An engineering and construction company: a home page from the site builder's blocks with a cost calculator, services as a tree of pages, finished projects with photos, the team, news, offices on the map, an estimate request, a prices FAQ, client reviews | pages, team, news, stores, forms, faq, reviews, gallery, menus |
 
 More are on the way; `php artisan atrium:solution:list` shows the ones your version has.
 
@@ -13,6 +14,13 @@ More are on the way; `php artisan atrium:solution:list` shows the ones your vers
 ```bash
 composer require alveby/atrium-solutions alveby/atrium-pages alveby/atrium-team alveby/atrium-news alveby/atrium-stores alveby/atrium-forms alveby/atrium-faq alveby/atrium-reviews
 php artisan atrium:solution:install law --locale=de
+```
+
+The company website needs the gallery and the menus as well:
+
+```bash
+composer require alveby/atrium-solutions alveby/atrium-pages alveby/atrium-team alveby/atrium-news alveby/atrium-stores alveby/atrium-forms alveby/atrium-faq alveby/atrium-reviews alveby/atrium-gallery alveby/atrium-menus
+php artisan atrium:solution:install company --locale=de
 ```
 
 `atrium:solution:list` prints every solution and the `composer require` line for the modules a solution still lacks. `atrium:solution:install NAME`:
@@ -33,13 +41,15 @@ Install a solution into a fresh project: one solution per installation. Everythi
 
 `--locale` (or `APP_LOCALE` when it is not given) says where the business is. `--locale=de` gives a German law firm: a German name, a Berlin address and phone numbers, prices in euros written the German way, and an Impressum and a Datenschutzerklärung; `--locale=ja` a firm in Fukuoka with prices in yen and a プライバシーポリシー; `--locale=pt_BR` one in Curitiba with a política de privacidade. The other 14 languages are translations of that same firm. A locale it does not know gives the American firm.
 
+The company website works the same way: `--locale=de` gives a Berlin building company with prices in euros and an Impressum, and its cost calculator counts the price of a square metre in the country's currency.
+
 Every name, address, phone number and register entry is made up: phone numbers come from ranges kept for fiction or unassigned, and the legal pages are marked as sample texts, not legal advice. Have your own written before the site goes live.
 
 The languages: en (United States, USD), ru (Russia, RUB), uk (Ukraine, UAH), be (Belarus, BYN), kk (Kazakhstan, KZT), uz (Uzbekistan, UZS), de (Germany, EUR), fr (France, EUR), es (Spain, EUR), pt_BR (Brazil, BRL), it (Italy, EUR), pl (Poland, PLN), tr (Türkiye, TRY), zh_CN (China, CNY), ja (Japan, JPY).
 
 ## What a solution changes
 
-A solution renames modules to fit the site ("Lawyers" for the team, "Insights" for the news, "Offices" for the stores), in the admin and on the site; moves their pages (`/lawyers`, `/insights`, `/offices`); and gives the site its own menu (practice areas, lawyers, insights, about, offices). All of it comes from the solution's `solution.json` while `ATRIUM_SOLUTION` names it; remove the variable and the modules are themselves again.
+A solution renames modules to fit the site ("Lawyers" for the team, "Insights" for the news, "Offices" for the stores), in the admin and on the site; moves their pages (`/lawyers`, `/insights`, `/offices`); and gives the site its own menu (practice areas, lawyers, insights, about, offices). The company website calls the stores "Offices" and the gallery "Projects", at `/offices` and `/projects`. All of it comes from the solution's `solution.json` while `ATRIUM_SOLUTION` names it; remove the variable and the modules are themselves again.
 
 ## The catalogue
 

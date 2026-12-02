@@ -240,7 +240,7 @@ final class InstallSolutionTest extends TestCase
     public function test_without_a_name_it_asks_which_site(): void
     {
         $this->artisan('atrium:solution:install')
-            ->expectsChoice('Which site?', 'law', ['law' => 'Law firm'])
+            ->expectsChoice('Which site?', 'law', ['company' => 'Company website', 'law' => 'Law firm'])
             ->expectsOutputToContain('Law firm is ready')
             ->assertSuccessful();
 
@@ -251,7 +251,7 @@ final class InstallSolutionTest extends TestCase
     {
         $this->artisan('atrium:solution:install', ['--no-interaction' => true])
             ->expectsOutputToContain('Name the solution.')
-            ->expectsOutputToContain('Solutions: law')
+            ->expectsOutputToContain('Solutions: company, law')
             ->assertFailed();
 
         $this->assertStringNotContainsString('ATRIUM_SOLUTION', $this->env());

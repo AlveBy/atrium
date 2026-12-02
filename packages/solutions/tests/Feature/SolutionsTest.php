@@ -13,7 +13,7 @@ use Atrium\Solutions\Solution;
 use Atrium\Solutions\Solutions;
 use Atrium\Solutions\SolutionSeeder;
 use Atrium\Solutions\Support\Country;
-use Atrium\Solutions\Tests\TestCase;
+use Atrium\Solutions\Tests\CompanyTestCase;
 use Illuminate\Support\Facades\Artisan;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The solutions this package ships and what it says about them.
  */
-final class SolutionsTest extends TestCase
+final class SolutionsTest extends CompanyTestCase
 {
     /**
      * @return array<string,array{string}>

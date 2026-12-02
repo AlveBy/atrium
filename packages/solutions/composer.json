@@ -28,6 +28,7 @@
         "alveby/atrium-catalog": "^0.4",
         "alveby/atrium-faq": "^0.4",
         "alveby/atrium-forms": "^0.4",
+        "alveby/atrium-gallery": "^0.4",
         "alveby/atrium-menus": "^0.4",
         "alveby/atrium-news": "^0.4",
         "alveby/atrium-pages": "^0.4",
@@ -41,6 +42,7 @@
         "alveby/atrium-pages": "Static pages of every solution",
         "alveby/atrium-news": "News of most solutions",
         "alveby/atrium-forms": "Contact and request forms",
+        "alveby/atrium-gallery": "Photos of finished projects",
         "alveby/atrium-menus": "The site's menu, installed from the panel",
         "alveby/atrium-team": "People: lawyers, designers, volunteers"
     },
