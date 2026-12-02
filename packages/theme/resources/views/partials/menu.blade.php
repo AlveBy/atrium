@@ -11,7 +11,7 @@
     <nav class="menu" aria-label="{{ __('atrium-theme::theme.menu') }}">
         <ul>
             @foreach ($menu as $item)
-                <li><a href="{{ $item['url'] }}" @if (request()->route('prefix') === $item['prefix']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+                <li><a href="{{ $item['url'] }}" @if ($item['prefix'] !== null && request()->route('prefix') === $item['prefix']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
             @endforeach
         </ul>
     </nav>
