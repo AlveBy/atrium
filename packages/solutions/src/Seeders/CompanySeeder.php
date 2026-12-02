@@ -181,7 +181,7 @@ final class CompanySeeder extends SolutionSeeder
 
             $this->album(
                 $code,
-                array_map(static fn (array $text): array => [$text[0], $text[1]], $texts),
+                $texts,
                 ["company-{$code}-1.svg", "company-{$code}-2.svg", "company-{$code}-3.svg"],
                 array_map(static fn (array $text): array => $text[2], $texts),
                 ($index + 1) * 10,
@@ -387,7 +387,7 @@ final class CompanySeeder extends SolutionSeeder
      */
     private function section(string $tone, array $columns): array
     {
-        return ['settings' => ['width' => 'default', 'tone' => $tone], 'columns' => $columns];
+        return ['settings' => ['tone' => $tone], 'columns' => $columns];
     }
 
     /**

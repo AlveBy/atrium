@@ -541,7 +541,7 @@ abstract class SolutionSeeder extends DemoSeeder
             return null;
         }
 
-        $album = new (self::ALBUM)(['active' => true, 'sort' => $sort, 'picture' => isset($photos[0]) ? $this->path($photos[0]) : null]);
+        $album = new (self::ALBUM)(['sort' => $sort, 'picture' => isset($photos[0]) ? $this->path($photos[0]) : null]);
 
         foreach ($texts as $language => [$name, $description]) {
             $album->setTranslation('name', $language, $name)

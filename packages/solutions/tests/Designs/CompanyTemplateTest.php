@@ -68,7 +68,17 @@ final class CompanyTemplateTest extends DesignsTestCase
             $this->assertSame(0, $model::query()->count(), $model);
         }
 
+        // A project is listed by its name.
+        $this->assertContains(['type' => Album::getAdminLabel(), 'label' => 'Library extension', 'status' => 'new'], $plan['records']);
         Storage::disk('public')->assertMissing('demo/company-hero.svg');
+    }
+
+    public function test_installing_once_more_has_nothing_to_add(): void
+    {
+        $this->install('company');
+
+        $this->assertSame(0, $this->plan('company')['changes']);
+        $this->assertSame(4, Album::query()->count());
     }
 
     public function test_installing_adds_the_company_and_undoing_takes_it_off(): void

@@ -70,6 +70,13 @@ final class AlbumHelperTest extends CompanyTestCase
         $this->assertSame(0, Item::query()->count());
     }
 
+    public function test_one_photo_is_the_cover(): void
+    {
+        $album = $this->probe()->invoke('album', 'single', ['en' => ['Single', 'One photo.']], ['single-1.svg']);
+
+        $this->assertSame('demo/single-1.svg', $album->picture);
+    }
+
     public function test_without_the_gallery_no_album_is_written(): void
     {
         config(['atrium.modules' => self::MODULES]);
