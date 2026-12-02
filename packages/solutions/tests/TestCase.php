@@ -91,4 +91,25 @@ abstract class TestCase extends Orchestra
         $this->withoutVite();
         PublicUrl::forgetPaths();
     }
+
+    /**
+     * The same tree, value for value and type for type, in whatever order the
+     * database gives the keys back (MySQL sorts those of a JSON column).
+     */
+    protected function assertTree(mixed $expected, mixed $stored): void
+    {
+        $this->assertSame($this->sorted($expected), $this->sorted($stored));
+    }
+
+    /** A tree with the keys of every map in it sorted; lists keep their order. */
+    protected function sorted(mixed $value): mixed
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+
+        ksort($value);
+
+        return array_map($this->sorted(...), $value);
+    }
 }
