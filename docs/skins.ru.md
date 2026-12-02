@@ -144,4 +144,6 @@ public function boot(): void
 
 Для экрана [Темы и шаблоны](themes.ru.md) добавьте ещё тексты `law.label` и `law.description` и картинку `resources/skins/law/preview.svg`. Имя состоит из букв, цифр, точек, дефисов и подчёркиваний; `neutral` занято.
 
+Так сделан скин `company` из [`alveby/atrium-solutions`](../packages/solutions/README.md), скин сайта компании: его главная рисует блоки страницы `home` из конструктора. Шаблон главной рисуется раньше макета, поэтому пакет, которому там нужно название сайта, передаёт его шаблону сам, как это делает `SolutionsServiceProvider`.
+
 Пожалуйста, оставьте в подвале ссылку «Made with Atrium», пока включён `config('atrium-theme.credit')`; как это сделать, видно по подвалам темы.

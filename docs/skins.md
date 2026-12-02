@@ -144,4 +144,6 @@ The arguments are the name (`ATRIUM_THEME_SKIN=law`), the theme's fonts it uses 
 
 For the [Themes and templates](themes.md) screen, give it also the texts `law.label` and `law.description` and a picture, `resources/skins/law/preview.svg`. The name is made of letters, digits, dots, dashes and underscores, and `neutral` is taken.
 
+The `company` skin of [`alveby/atrium-solutions`](../packages/solutions/README.md), the company website's, is made this way: its home page draws the blocks of the page `home` from the site builder. Its home view is drawn before the layout, so a package that needs the site's name there gives it to the view itself, as `SolutionsServiceProvider` does.
+
 Please keep the "Made with Atrium" link in the footer while `config('atrium-theme.credit')` is on; the theme's footers show how.

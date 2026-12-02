@@ -93,7 +93,7 @@ A ready-made site is a set of modules, theme settings and demo content installed
 | Real estate | Properties (sale, rent, new builds) with a filter by type, rooms, area, price and district, every property on a map, agents, viewing requests; export feeds for property portals |
 | Catalogue site | Products or services with sections and a filter, no cart: "request a price" and "order" buttons go to Forms. The shop's catalogue (0.7) without the rest of the shop |
 | Classifieds | The Classifieds module with a theme for it: rubrics, search, the author's account |
-| Company site | Pages, news, services, team, contacts with a map, forms |
+| Company site | ~~Pages, news, services, team, contacts with a map, forms~~ done: the `company` solution of `alveby/atrium-solutions` ([docs](packages/solutions/README.md)), an engineering and construction company with a home page from the site builder, a cost calculator, projects in the gallery and offices on the map |
 
 ## 0.3 — what every site needs, released
 
