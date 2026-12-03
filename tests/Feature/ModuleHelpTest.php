@@ -70,6 +70,22 @@ final class ModuleHelpTest extends TestCase
         }
     }
 
+    #[DataProvider('locales')]
+    public function test_every_group_of_the_menu_says_what_it_is_for(string $locale): void
+    {
+        app()->setLocale($locale);
+
+        foreach ($this->menuGroups() as $key) {
+            $this->assertNotSame('', app(Help::class)->group($key), "{$locale}: the group {$key} has no line");
+        }
+    }
+
+    #[DataProvider('files')]
+    public function test_a_help_file_writes_lines_only_for_groups_of_the_menu(string $english): void
+    {
+        $this->assertSame([], array_diff(array_keys((require $english)['groups'] ?? []), $this->menuGroups()));
+    }
+
     public function test_the_linked_sections_are_pages_of_the_panel(): void
     {
         $keys = array_map(static fn (string $route): string => explode('.', $route)[1], $this->routes());
@@ -106,6 +122,19 @@ final class ModuleHelpTest extends TestCase
                 $this->assertDoesNotMatchRegularExpression('/(?<!https):[a-z]/i', $line, "{$locale}: {$key}");
             }
         }
+    }
+
+    /**
+     * The keys of the menu's groups.
+     *
+     * @return list<string>
+     */
+    private function menuGroups(): array
+    {
+        $keys = array_column(array_filter(app(Menu::class)->items(), static fn (array $item): bool => isset($item['children'])), 'key');
+        $this->assertContains('site-health', $keys);
+
+        return $keys;
     }
 
     /**
