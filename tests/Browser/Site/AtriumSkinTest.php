@@ -87,6 +87,9 @@ final class AtriumSkinTest extends DuskTestCase
             $this->browse(function (Browser $browser): void {
                 $browser->resize(1440, 900)->visit('/catalog')->waitFor('@brand-filter');
                 $all = count($browser->elements('@product'));
+                // Right under the h1 the products are h2, under "Related" they are h3.
+                $this->assertCount($all, $browser->elements('[dusk="product"] h2'));
+                $this->assertCount(0, $browser->elements('[dusk="product"] h3'));
 
                 $browser->click('@brand-filter');
                 $shown = (int) $browser->script("return document.querySelectorAll('[dusk=\"product\"]:not([hidden])').length;")[0];
@@ -94,6 +97,8 @@ final class AtriumSkinTest extends DuskTestCase
                 $this->assertLessThan($all, $shown);
 
                 $browser->visit('/catalog/computers/laptops/aero-14')->waitFor('@gallery-main');
+                $this->assertNotEmpty($browser->elements('#at-related ~ ul [dusk="product"] h3'));
+                $this->assertCount(0, $browser->elements('[dusk="product"] h2'));
                 $before = $browser->attribute('@gallery-main', 'src');
                 $browser->elements('@gallery-thumb')[1]->click();
                 $browser->waitUntil("document.querySelector('[dusk=\"gallery-main\"]').getAttribute('src') !== ".json_encode($before));
