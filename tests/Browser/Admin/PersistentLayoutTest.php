@@ -25,8 +25,9 @@ final class PersistentLayoutTest extends AdminTestCase
         $admin = $this->admin();
 
         $this->browse(function (Browser $browser) use ($admin): void {
-            // Short, so that the menu has to scroll.
-            $browser->resize(1280, 420)
+            // Short, so that the menu has to scroll, but tall enough that the
+            // site card above it leaves the menu more than one entry of room.
+            $browser->resize(1280, 600)
                 ->loginAs($admin, 'admin')
                 ->visit('/admin')
                 ->waitFor('aside nav');
@@ -85,7 +86,7 @@ final class PersistentLayoutTest extends AdminTestCase
         });
     }
 
-    public function test_the_site_picked_in_the_header_stays_after_a_visit(): void
+    public function test_the_site_picked_in_the_sidebar_stays_after_a_visit(): void
     {
         $admin = $this->admin();
         $second = Site::query()->create(['name' => 'Second site', 'code' => 'second']);
@@ -99,7 +100,7 @@ final class PersistentLayoutTest extends AdminTestCase
 
             $this->openAnotherPage($browser);
 
-            $browser->assertSeeIn('header', 'Second site')
+            $browser->assertSeeIn('[data-site-name]', 'Second site')
                 ->assertScript('return document.querySelector("[data-site-switcher]").value;', (string) $second->id);
         });
     }

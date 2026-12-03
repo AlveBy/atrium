@@ -6,7 +6,7 @@ A map field in a module's form, a map of one record or of many on the site, and 
 
 ## The provider and the keys
 
-A superadmin opens **Maps** in the menu of the panel and chooses the provider. The screen is per site: choose another site in the header to give it a map and keys of its own.
+A superadmin opens **Maps** in the menu of the panel and chooses the provider. The screen is per site: choose another site at the top of the sidebar to give it a map and keys of its own.
 
 | Provider | What the key is | Where to get it |
 |---|---|---|

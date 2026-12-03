@@ -42,7 +42,7 @@ final class HeaderPhoneTest extends AdminTestCase
                 foreach ($locales as $locale) {
                     $admin->forceFill(['locale' => $locale])->save();
                     $this->phone($browser, 360);
-                    $browser->visit('/admin')->waitFor('[data-site-switcher]');
+                    $browser->visit('/admin')->waitFor('[data-locale-switcher]');
 
                     foreach ([320, 360, 375] as $width) {
                         $this->phone($browser, $width);
@@ -105,9 +105,9 @@ final class HeaderPhoneTest extends AdminTestCase
                 });
 
                 // The captions are the point: whole, and not taller than two lines.
-                const captions = [...document.querySelectorAll('[data-switcher-caption]')];
+                const captions = [...header.querySelectorAll('[data-switcher-caption]')];
 
-                if (captions.length < 2) {
+                if (captions.length < 1) {
                     problems.push('a caption is missing');
                 }
 

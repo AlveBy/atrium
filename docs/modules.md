@@ -319,7 +319,7 @@ CalendarView::make('starts_at')->until('ends_at')->title('title')
 
 The field is a `DateField` or a `DateTimeField` of the form (`until()` too). A record stands on the day its field says. The days are plain dates with no time zone, so a clock change never moves a record. With `until()` a record is drawn on every day it lasts, the days after the first dashed and with an arrow (not by colour alone). A record with no date is not on the calendar. News use it by the date they go live.
 
-The calendar has three modes, chosen with `?mode=` and kept when the day changes: **Month** (six weeks from the Monday before the 1st), **Week** and **List** (the records of the month, day by day). `?date=2026-12-15` picks the day, today by default; the buttons turn the page and go back to today. A range shows at most 500 records, and the page says when there are more: narrow the list with the search or a filter, which narrow the calendar exactly as they narrow the table, and so does the site in the header.
+The calendar has three modes, chosen with `?mode=` and kept when the day changes: **Month** (six weeks from the Monday before the 1st), **Week** and **List** (the records of the month, day by day). `?date=2026-12-15` picks the day, today by default; the buttons turn the page and go back to today. A range shows at most 500 records, and the page says when there are more: narrow the list with the search or a filter, which narrow the calendar exactly as they narrow the table, and so does the site chosen at the top of the sidebar.
 
 Dragging a record to another day saves **the way the form does**: `PATCH {module}/{id}/move` with `{"view": "calendar", "day": "2026-12-20"}` runs the module's own validation rules, `atrium.record.data` (a hook may refuse with `Refused`), `atrium.record.saved`, and the site and permission checks. The record keeps its time of day and its length: the start moves to the day and the end by the same number of days. Only the fields of the view are validated and written; the table, the form and `/api/v1` are unchanged. Without the `update` permission nothing is draggable and the server answers 403; a record with no date answers 422. In the list every record also has a date input (**Move to day**) for the keyboard and touch screens.
 
@@ -418,7 +418,7 @@ A name is `{section}.{action}`; a bare action belongs to the module's key (`refu
 
 ### Roles on one site
 
-With more than one site, a superadmin also gives an administrator roles on single sites, under **Roles on one site** on the administrator's form. Such a role counts only while its site is the one the panel works with, on top of the roles on every site: an editor of one site who only reads another has the role "Editor" on the first and "Reader" on the second. Switching the site in the header changes the menu, the buttons and what is allowed with it. An API call gets a site's roles when it names the site (`?site=de`); without it only the roles on every site count. A module needs nothing for this: `$user->hasAdminPermission()` already answers for the site the request works with.
+With more than one site, a superadmin also gives an administrator roles on single sites, under **Roles on one site** on the administrator's form. Such a role counts only while its site is the one the panel works with, on top of the roles on every site: an editor of one site who only reads another has the role "Editor" on the first and "Reader" on the second. Switching the site at the top of the sidebar changes the menu, the buttons and what is allowed with it. An API call gets a site's roles when it names the site (`?site=de`); without it only the roles on every site count. A module needs nothing for this: `$user->hasAdminPermission()` already answers for the site the request works with.
 
 ## Content languages and sites
 
@@ -782,7 +782,7 @@ Setting::all('shop');                       // every field by name
 
 A field nobody filled in gives its `default()`, then the second argument. A module that is not installed has no settings: `get()` gives the second argument. The values are kept in the `admin_module_settings` table and read once per request.
 
-`$perSite = true` keeps a set of values for every site, set on the screen of the site chosen in the panel's header; `false` (the default) is one set for all sites. `description()` returns a line shown under the screen's title.
+`$perSite = true` keeps a set of values for every site, set on the screen of the site chosen at the top of the panel's sidebar; `false` (the default) is one set for all sites. `description()` returns a line shown under the screen's title.
 
 The panel lists the installed modules under **Modules** in the menu, with a **Settings** button for those that have them. Settings need the `{key}.settings` permission (`shop.settings`), which the role form shows in the module's row; superadmins have it. `atrium:module:remove` takes it out of the roles and, when the data is dropped, drops the settings too.
 

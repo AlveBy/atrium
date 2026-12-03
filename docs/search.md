@@ -93,7 +93,7 @@ To put the box somewhere else, include its view:
 
 ## In the admin
 
-The box in the header finds records of every module the editor may see, the way each module's own list finds them (its searchable columns, every language, a number finds the id), inactive records too. A click opens the record's form. On a screen narrower than 1280px the box is a magnifier button that opens the field under the header, so the site and language switchers keep their room; phones do without it.
+The box in the header finds records of every module the editor may see, the way each module's own list finds them (its searchable columns, every language, a number finds the id), inactive records too. A click opens the record's form. On a screen narrower than 1280px the box is a magnifier button that opens the field under the header, so the language switch keeps its room; phones do without it.
 
 ## API and MCP
 
