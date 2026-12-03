@@ -24,6 +24,9 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - The theme's menu no longer marks every page item as the current page on the home page and the pages of the Pages module.
 - A record panel, an event or a module whose name matches the name of a translation file (`Orders` and `lang/en/orders.php`; on a disk that ignores case, as on macOS, the capital letter does not matter) now keeps that name. Before, the panel was missing from the record's page, `atrium:events` failed on such an event, and the screens that name such a module, the Modules screen among them, failed.
 
+### Security
+- Laravel updated to 13.45.0: an array element whose key is an empty string (`{"items": {"": {…}}}`) skipped the rules written for `items.*` (CVE-2026-142611).
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
