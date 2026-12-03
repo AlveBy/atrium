@@ -180,7 +180,7 @@ WCAG 2.2 contrast ratios. AA asks for 4.5 for text and 3 for borders and focus r
 | Theme | Text | Hints | Button text on button | Field border | Focus ring | Error text | Success mark |
 |---|---|---|---|---|---|---|---|
 | graphite | 17.7 | 7.6 | 5.2 | 3.7 | 5.2 | 5.7 | 5.0 |
-| day | 17.9 | 7.6 | 6.3 | 3.2 | 6.3 | 5.7 | 5.0 |
+| day | 17.9 | 6.6 | 7.5 | 3.6 | 7.5 | 6.6 | 5.8 |
 | night | 14.0 | 7.2 | 9.3 | 3.2 | 8.1 | 7.5 | 9.0 |
 | sand | 17.3 | 7.6 | 5.9 | 3.5 | 5.9 | 6.6 | 5.1 |
 | contrast | 21.0 | 15.1 | 10.6 | 21.0 | 10.6 | 7.3 | 6.7 |
