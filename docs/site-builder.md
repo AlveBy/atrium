@@ -164,12 +164,12 @@ Press a card (or reach it with **Tab** and press **Enter**). The section is **co
 
 | Category | Sections |
 |---|---|
-| **Cover** | Heading beside a picture; Heading in the middle; Wide picture and a heading |
-| **About** | Story with a picture; Story and numbers; What you believe in |
-| **Services** | Three services with signs; Heading and a list; Cards with pictures |
-| **Advantages** | Four reasons with signs; Picture and a list; Two by two |
-| **Steps of work** | Steps in a row; Timeline; Steps and a button |
-| **Prices** | Three plans; Two plans; Price list |
+| **Cover** | Heading beside a picture; Heading in the middle; Wide picture and a heading; Picture on the left; Heading, three pluses and two buttons; Event: date and place; Offer with a price; Heading and three pictures |
+| **About** | Story with a picture; Story and numbers; What you believe in; Our story by years; Mission and values; Story and photos |
+| **Services** | Three services with signs; Heading and a list; Cards with pictures; Services with prices; Services in two columns; Pictures left and right |
+| **Advantages** | Four reasons with signs; Picture and a list; Two by two; Numbered reasons; Us and the usual way |
+| **Steps of work** | Steps in a row; Timeline; Steps and a button; Heading beside the steps; Five steps and a button |
+| **Prices** | Three plans; Two plans; Price list; Menu with prices; Four plans; One offer |
 | **Team** | Four people; Three people and a word about each; A word from the founder |
 | **Reviews** | Three reviews; One review; Reviews with portraits |
 | **Questions** | Questions in one column; Heading beside the questions; Questions and a button |
