@@ -49,6 +49,7 @@
             "resources": [
                 "Atrium\\OneC\\Models\\Run"
             ],
+            "menu": {"icon": "refresh"},
             "migrations": "database/migrations"
         },
         "laravel": {

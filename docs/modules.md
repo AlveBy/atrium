@@ -698,7 +698,7 @@ Test it with Orchestra Testbench, as the modules in `packages/` do: list the mod
 
 ### The menu
 
-A module package with more than one model is one group of the sidebar, named by its `title`: "Tracker" holds the projects, the tasks, the statuses, the task types and the priorities. Its entries follow the order of `resources`, so list the main model first and the reference lists after it. The group sits where its first model would be; a package with one model is a plain entry. `menu.icon` is the icon of the group or of that entry, one of `home`, `users`, `settings`, `folder`, `document`, `file-text`, `chart`, `package`, `help-circle`, `briefcase`, `star`, `tool`, `info`, `image`, `inbox`, `shopping-cart`, `globe`, `shield`, `clock`, `trash`, `search`, `check-square`; without it, a folder.
+A module package with more than one model is one group of the sidebar, named by its `title`: "Tracker" holds the projects, the tasks, the statuses, the task types and the priorities. Its entries follow the order of `resources`, so list the main model first and the reference lists after it. The group sits where its first model would be; a package with one model is a plain entry. `menu.icon` is the icon of the group or of that entry, one of `home`, `users`, `settings`, `folder`, `document`, `file-text`, `chart`, `package`, `help-circle`, `briefcase`, `star`, `tool`, `info`, `image`, `inbox`, `shopping-cart`, `globe`, `shield`, `clock`, `trash`, `search`, `check-square`, `newspaper`, `tag`, `map-pin`, `layout`, `exchange`, `refresh`, `cloud`, `store`, `menu`, `window`, `translate`, `key`, `bolt`, `puzzle`, `swatch`, `lock`; without it, a folder. Pick one no other entry of the menu uses: the picture is what the eye finds an entry by.
 
 ```json
 "extra": {"atrium": {

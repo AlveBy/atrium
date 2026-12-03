@@ -48,6 +48,7 @@
             "resources": [
                 "Atrium\\Pages\\Models\\Page"
             ],
+            "menu": {"icon": "file-text"},
             "public_urls": {
                 "Atrium\\Pages\\Models\\Page": {
                     "prefix": "",

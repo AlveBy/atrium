@@ -46,6 +46,7 @@
             "resources": [
                 "Atrium\\Bitrix24\\Models\\FormLink"
             ],
+            "menu": {"icon": "cloud"},
             "migrations": "database/migrations"
         },
         "laravel": {

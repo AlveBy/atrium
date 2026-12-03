@@ -94,7 +94,7 @@ final class DesignScreenTest extends DesignTestCase
         $this->assertNotContains('admin.designs.index', $routes($editor));
 
         $entry = array_values(array_filter((array) config('atrium.menu'), static fn (array $item): bool => ($item['route'] ?? null) === 'admin.designs.index'));
-        $this->assertSame([['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'image']], $entry);
+        $this->assertSame([['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'swatch']], $entry);
     }
 
     public function test_an_application_that_lists_the_screen_itself_keeps_its_own_entry(): void

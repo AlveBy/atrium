@@ -1,0 +1,1 @@
+- Every entry of the sidebar has a picture of its own: news, pages, blocks, brands, albums, stores, reviews, menus and the 1C, Bitrix24 and exchange-log screens had the same folder, and API tokens, cache and modules the same gear. Sixteen new icons can be named in `menu.icon`; `tool` is now sliders, no longer a second gear. [The menu](docs/modules.md#the-menu).

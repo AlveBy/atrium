@@ -270,7 +270,7 @@ final class ThemeServiceProvider extends ServiceProvider
         $config->push('atrium.superadmin_routes', 'admin.designs.');
 
         if (! in_array('admin.designs.index', array_column($config->array('atrium.menu', []), 'route'), true)) {
-            $config->push('atrium.menu', ['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'image']);
+            $config->push('atrium.menu', ['label' => 'atrium-theme::designs.menu', 'route' => 'admin.designs.index', 'icon' => 'swatch']);
         }
 
         $this->loadRoutesFrom(__DIR__.'/../routes/admin.php');

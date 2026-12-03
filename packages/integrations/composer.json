@@ -43,6 +43,7 @@
             "resources": [
                 "Atrium\\Integrations\\Models\\ExchangeLog"
             ],
+            "menu": {"icon": "exchange"},
             "migrations": "database/migrations"
         },
         "laravel": {

@@ -40,6 +40,7 @@
             "resources": [
                 "Atrium\\Stores\\Models\\Store"
             ],
+            "menu": {"icon": "store"},
             "public_urls": {
                 "Atrium\\Stores\\Models\\Store": {
                     "prefix": "stores"
