@@ -1,1 +1,0 @@
-- The theme's menu no longer marks every page item as the current page on the home page and the pages of the Pages module.

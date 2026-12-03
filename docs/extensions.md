@@ -353,7 +353,7 @@ The API, MCP, import, export, search, reports and rules respect the same permiss
 
 ### Project templates
 
-A template is a project in one file. It holds entities, fields, links, views, statuses, formulas, rules, roles, print forms, dashboards, the menu, pages of the site and, if wanted, sample records. It also lists the plugins it needs (`"requires": {"alveby/atrium-tracker": "^0.4"}`), and has its texts in 15 languages.
+A template is a project in one file. It holds entities, fields, links, views, statuses, formulas, rules, roles, print forms, dashboards, the menu, pages of the site and, if wanted, sample records. It also lists the plugins it needs (`"requires": {"alveby/atrium-tracker": "^0.5"}`), and has its texts in 15 languages.
 
 - It is installed in one click, plugins and settings together.
 - A newer version shows what it will change before it does, and keeps the data.
@@ -515,7 +515,7 @@ public function boot(): void
 }
 ```
 
-- **The public API** is the contracts (`Atrium\Admin\Extensions\*`), the keys of the event catalogue and the IR. A plugin requires the version it was written for (`"alveby/atrium": "^0.4"`).
+- **The public API** is the contracts (`Atrium\Admin\Extensions\*`), the keys of the event catalogue and the IR. A plugin requires the version it was written for (`"alveby/atrium": "^0.5"`).
 - **Its interface** is HTML from Blade, or Vue components from its own prebuilt module (see [content](#points-in-the-panel)). A Vite preset builds such a module, with Vue and the admin left outside it.
 - **Tests**: it is tested with Orchestra Testbench, as Atrium's packages are, with the same gates.
 - **Trust**: a plugin in PHP is trusted code. It runs inside the site with the site's rights, and its manifest cannot be enforced at runtime. That is why:

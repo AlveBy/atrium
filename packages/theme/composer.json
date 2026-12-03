@@ -21,8 +21,8 @@
         "php": "^8.3",
         "ext-intl": "*",
         "illuminate/support": "^13.0",
-        "alveby/atrium": "^0.4",
-        "alveby/atrium-language": "^0.4",
+        "alveby/atrium": "^0.5",
+        "alveby/atrium-language": "^0.5",
         "brick/math": "^1.0"
     },
     "require-dev": {
@@ -46,7 +46,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     },
     "minimum-stability": "dev",
