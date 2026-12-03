@@ -190,4 +190,187 @@ return [
             'picture:portrait-4' => __DIR__.'/pictures/portrait-4.svg',
         ],
     ),
+    'reviews-rating' => new SectionTemplate(
+        category: 'reviews',
+        name: 'atrium-theme::sections.reviews-rating.name',
+        picture: __DIR__.'/previews/reviews-rating.svg',
+        description: 'atrium-theme::sections.reviews-rating.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 12],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.reviews-rating.score'],
+                            ],
+                            [
+                                'type' => 'button',
+                                'settings' => [
+                                    'label' => 'atrium-theme::sections.reviews-rating.leave',
+                                    'link' => ['type' => 'url', 'url' => 'mailto:hello@example.com'],
+                                    'style' => 'secondary',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_1'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_2'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
+    'reviews-cards' => new SectionTemplate(
+        category: 'reviews',
+        name: 'atrium-theme::sections.reviews-cards.name',
+        picture: __DIR__.'/previews/reviews-cards.svg',
+        description: 'atrium-theme::sections.reviews-cards.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'tinted'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.heading_reviews'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_1'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_2'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_3'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.review_4'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
+    'reviews-story' => new SectionTemplate(
+        category: 'reviews',
+        name: 'atrium-theme::sections.reviews-story.name',
+        picture: __DIR__.'/previews/reviews-story.svg',
+        description: 'atrium-theme::sections.reviews-story.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 12],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'picture',
+                                'settings' => [
+                                    'image' => 'picture:photo-3',
+                                    'alt' => 'atrium-theme::sections.reviews-story.alt',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 12],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.reviews-story.text'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        files: ['picture:photo-3' => __DIR__.'/pictures/photo-3.svg'],
+    ),
 ];

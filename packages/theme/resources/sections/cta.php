@@ -143,4 +143,116 @@ return [
             ],
         ],
     ),
+    'cta-picture' => new SectionTemplate(
+        category: 'cta',
+        name: 'atrium-theme::sections.cta-picture.name',
+        picture: __DIR__.'/previews/cta-picture.svg',
+        description: 'atrium-theme::sections.cta-picture.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'tinted'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 5],
+                        'screens' => [
+                            'tablet' => ['span' => 5],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'picture',
+                                'settings' => [
+                                    'image' => 'picture:storefront',
+                                    'alt' => 'atrium-theme::sections.cta-picture.alt',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 7],
+                        'screens' => [
+                            'tablet' => ['span' => 7],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.cta-picture.text'],
+                            ],
+                            [
+                                'type' => 'button',
+                                'settings' => [
+                                    'label' => 'atrium-theme::sections.common.request',
+                                    'link' => ['type' => 'url', 'url' => 'mailto:hello@example.com'],
+                                    'style' => 'primary',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        files: ['picture:storefront' => __DIR__.'/pictures/storefront.svg'],
+    ),
+    'cta-two-ways' => new SectionTemplate(
+        category: 'cta',
+        name: 'atrium-theme::sections.cta-two-ways.name',
+        picture: __DIR__.'/previews/cta-two-ways.svg',
+        description: 'atrium-theme::sections.cta-two-ways.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.cta-two-ways.people'],
+                            ],
+                            [
+                                'type' => 'button',
+                                'settings' => [
+                                    'label' => 'atrium-theme::sections.common.request',
+                                    'link' => ['type' => 'url', 'url' => 'mailto:hello@example.com'],
+                                    'style' => 'primary',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.cta-two-ways.companies'],
+                            ],
+                            [
+                                'type' => 'button',
+                                'settings' => [
+                                    'label' => 'atrium-theme::sections.common.write',
+                                    'link' => ['type' => 'url', 'url' => 'mailto:hello@example.com'],
+                                    'style' => 'secondary',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
 ];

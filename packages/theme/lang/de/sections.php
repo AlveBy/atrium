@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'Individuell',
         'plan_4_price' => 'Auf Anfrage',
         'plan_4_features' => "Alles aus dem Tarif Unternehmen\nKonditionen für Ihre Aufgabe\nEin eigener Vertrag",
+        'book' => 'Termin vereinbaren',
+        'review_4' => '<blockquote><p>„Freundliche Leute und ehrliche Beratung. Ich empfehle sie allen meinen Freunden.“</p></blockquote><p><strong>Kundenname</strong>, Stadt</p>',
     ],
     'hero-split' => [
         'name' => 'Überschrift neben einem Bild',
@@ -311,11 +313,38 @@ return [
         'description' => 'Ein großes Porträt und ein paar Worte der Person, die das Unternehmen führt.',
         'text' => '<h2>Ein Wort vom Gründer</h2><p>Erzählen Sie, warum Sie diese Arbeit machen und was Sie jedem Kunden versprechen. Schreiben Sie in der Ich-Form: Das wirkt wärmer.</p><p><strong>Vorname Nachname</strong>, Gründer</p>',
     ],
+    'team-list' => [
+        'name' => 'Personen untereinander',
+        'description' => 'Ein Porträt neben ein paar Zeilen über jede Person, eine unter der anderen.',
+        'member_1' => '<h3>Vorname Nachname</h3><p><strong>Gründung und Geschäftsführung</strong></p><p>Ein paar Zeilen zur Erfahrung, zu den Stärken und dazu, was die Person für Kunden tut.</p>',
+        'member_2' => '<h3>Vorname Nachname</h3><p><strong>Leitende Fachkraft</strong></p><p>Ein paar Zeilen zur Erfahrung, zu den Stärken und dazu, was die Person für Kunden tut.</p>',
+    ],
+    'team-specialist' => [
+        'name' => 'Eine Fachkraft',
+        'description' => 'Das Porträt eines Arztes, eines Meisters oder einer Lehrerin, was die Person kann, und eine Schaltfläche, um einen Termin zu vereinbaren.',
+        'text' => '<h2>Vorname Nachname</h2><p><strong>Fachkraft in Ihrem Bereich, 15 Jahre Praxis</strong></p><ul><li>Ausbildung und wo die Person studiert hat</li><li>Was die Person am besten kann</li><li>Kurse und Zertifikate</li></ul><p>Ein Satz in eigenen Worten dazu, wie die Person mit Menschen arbeitet.</p>',
+    ],
     'reviews-three' => ['name' => 'Drei Bewertungen', 'description' => 'Drei kurze Bewertungen in Spalten auf farbigem Hintergrund.'],
     'reviews-single' => ['name' => 'Eine Bewertung', 'description' => 'Eine Bewertung auf einer schmalen Seite, damit sie Raum hat.'],
     'reviews-portraits' => [
         'name' => 'Bewertungen mit Porträts',
         'description' => 'Zwei Bewertungen, jede neben einem Porträt der Kundin oder des Kunden.',
+    ],
+    'reviews-rating' => [
+        'name' => 'Durchschnittsnote und Bewertungen',
+        'description' => 'Die Durchschnittsnote in großen Ziffern neben zwei Bewertungen.',
+        'score' => '<h2>4,9 von 5</h2><p>Der Durchschnitt aus 230 Bewertungen unserer Kunden.</p>',
+        'leave' => 'Bewertung schreiben',
+    ],
+    'reviews-cards' => [
+        'name' => 'Vier Bewertungen',
+        'description' => 'Vier kurze Bewertungen, zwei mal zwei, auf farbigem Hintergrund.',
+    ],
+    'reviews-story' => [
+        'name' => 'Eine Kundengeschichte',
+        'description' => 'Ein Bild und die Geschichte eines Kunden: womit er kam, was Sie getan haben und was sich geändert hat.',
+        'text' => '<h2>Eine Kundengeschichte</h2><p><strong>Womit er kam.</strong> Ein Satz zur Aufgabe oder zum Problem.</p><p><strong>Was wir getan haben.</strong> Zwei Sätze zur Arbeit und dazu, wie lange sie gedauert hat.</p><p><strong>Was sich geändert hat.</strong> Das Ergebnis in Zahlen oder in den Worten des Kunden.</p>',
+        'alt' => 'Der Kunde mit unserem Team',
     ],
     'faq-single' => ['name' => 'Fragen in einer Spalte', 'description' => 'Eine Überschrift und Fragen, die sich einzeln öffnen.'],
     'faq-split' => [
@@ -326,6 +355,10 @@ return [
     'faq-tinted' => [
         'name' => 'Fragen und Schaltfläche',
         'description' => 'Vier Fragen, die erste geöffnet, und eine Schaltfläche für alle weiteren.',
+    ],
+    'faq-columns' => [
+        'name' => 'Fragen in zwei Spalten',
+        'description' => 'Eine Überschrift und fünf Fragen in zwei Spalten, damit die Seite kurz bleibt.',
     ],
     'cta-form' => [
         'name' => 'Anfrageformular',
@@ -342,6 +375,18 @@ return [
         'description' => 'Auf einer Seite eine Überschrift, auf der anderen Schaltflächen zum Anrufen und Schreiben.',
         'text' => '<h2>Haben Sie eine Frage?</h2><p>Rufen Sie an oder schreiben Sie: Ihnen antwortet ein Mensch, kein Roboter.</p>',
     ],
+    'cta-picture' => [
+        'name' => 'Bild, Überschrift und Schaltfläche',
+        'description' => 'Ein Bild neben einer kurzen Einladung und einer einzigen Schaltfläche.',
+        'text' => '<h2>Kommen Sie vorbei und überzeugen Sie sich selbst</h2><p>Wir haben jeden Tag geöffnet. Senden Sie eine Anfrage, und wir finden eine Zeit, die Ihnen passt.</p>',
+        'alt' => 'Unser Geschäft von der Straße aus',
+    ],
+    'cta-two-ways' => [
+        'name' => 'Für Privatkunden und Firmen',
+        'description' => 'Zwei Angebote nebeneinander, jedes mit eigener Schaltfläche.',
+        'people' => '<h2>Für Privatkunden</h2><p>Kommen Sie mit jeder Frage: Wir erklären alles und nennen sofort den Preis.</p>',
+        'companies' => '<h2>Für Firmen</h2><p>Ein Vertrag, alle Unterlagen und eine Ansprechperson für alle Ihre Aufträge.</p>',
+    ],
     'contacts-map' => ['name' => 'Adresse und Karte', 'description' => 'Auf einer Seite die Kontaktdaten, auf der anderen eine Karte.'],
     'contacts-wide' => [
         'name' => 'Karte über die ganze Seite',
@@ -357,6 +402,18 @@ return [
         'call' => '<h3>Anrufen</h3><p>Montag bis Freitag, 9:00–18:00</p>',
         'write' => '<h3>Schreiben</h3><p>Wir antworten innerhalb eines Werktags.</p>',
         'come' => '<h3>Vorbeikommen</h3><p>Straße und Hausnummer, PLZ Ort</p>',
+    ],
+    'contacts-branches' => [
+        'name' => 'Mehrere Standorte',
+        'description' => 'Drei Standorte, jeder mit Adresse, Telefon und Öffnungszeiten.',
+        'heading' => '<h2>Wo Sie uns finden</h2>',
+        'branch_1' => '<h3>Im Zentrum</h3><p>Straße und Hausnummer, PLZ Ort</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>Täglich, 9:00–21:00</p>',
+        'branch_2' => '<h3>Im Norden</h3><p>Straße und Hausnummer, PLZ Ort</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>Montag bis Samstag, 10:00–20:00</p>',
+        'branch_3' => '<h3>Im Süden</h3><p>Straße und Hausnummer, PLZ Ort</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>Montag bis Freitag, 9:00–18:00</p>',
+    ],
+    'contacts-form' => [
+        'name' => 'Kontakt und Formular',
+        'description' => 'Adresse, Telefon und Öffnungszeiten neben einem Formular, über das man Ihnen schreiben kann.',
     ],
     'footer-columns' => [
         'name' => 'Fußzeile mit vier Spalten',
@@ -377,5 +434,15 @@ return [
         'description' => 'Eine letzte Überschrift und eine Schaltfläche über den Kontaktdaten und dem Jahr.',
         'heading' => '<h2 style="text-align: center">Sprechen wir über Ihre Aufgabe</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 Firmenname</p>',
+    ],
+    'footer-social' => [
+        'name' => 'Fußzeile mit sozialen Netzwerken',
+        'description' => 'Name, ein Satz über Sie, Links zu Ihren Seiten in sozialen Netzwerken und das Jahr, in der Mitte.',
+        'text' => '<h3 style="text-align: center">Firmenname</h3><p style="text-align: center">Was Sie tun, in einem Satz.</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 Firmenname</p>',
+    ],
+    'footer-map' => [
+        'name' => 'Fußzeile mit Karte',
+        'description' => 'Kontaktdaten und das Jahr neben einer kleinen Karte.',
+        'text' => '<h3>Firmenname</h3><p>Straße und Hausnummer, PLZ Ort</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 Firmenname</p>',
     ],
 ];

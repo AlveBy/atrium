@@ -90,6 +90,8 @@ return [
         'plan_4_name' => '定制版',
         'plan_4_price' => '按需报价',
         'plan_4_features' => "包含企业版的全部内容\n根据您的任务定制条款\n专属合同",
+        'book' => '立即预约',
+        'review_4' => '<blockquote><p>“服务热情，建议实在。我把他们推荐给了身边所有的朋友。”</p></blockquote><p><strong>客户姓名</strong>，城市</p>',
     ],
     'hero-split' => [
         'name' => '图片旁的标题',
@@ -311,11 +313,35 @@ return [
         'description' => '一张大照片，加上公司负责人的几句话。',
         'text' => '<h2>创始人寄语</h2><p>讲讲您为什么做这份工作，以及对每位客户的承诺。用第一人称来写，读起来更亲切。</p><p><strong>张三</strong>，创始人</p>',
     ],
+    'team-list' => [
+        'name' => '列表式团队介绍',
+        'description' => '每人一张照片，旁边配几行介绍，依次上下排列。',
+        'member_1' => '<h3>张三</h3><p><strong>创始人兼总经理</strong></p><p>用几行介绍他的经验、擅长什么，以及能为客户做些什么。</p>',
+        'member_2' => '<h3>张三</h3><p><strong>首席专家</strong></p><p>用几行介绍他的经验、擅长什么，以及能为客户做些什么。</p>',
+    ],
+    'team-specialist' => [
+        'name' => '一位专家',
+        'description' => '医生、师傅或老师的照片，介绍他能做什么，并附预约按钮。',
+        'text' => '<h2>张三</h2><p><strong>您所在领域的专家，从业15年</strong></p><ul><li>教育背景和毕业院校</li><li>最擅长的工作</li><li>培训课程和证书</li></ul><p>用他自己的话说一句：他如何对待每一位客户。</p>',
+    ],
     'reviews-three' => ['name' => '三条评价', 'description' => '在浅色背景上分三列展示三条简短评价。'],
     'reviews-single' => ['name' => '一条评价', 'description' => '窄版页面上只放一条评价，给它足够的空间。'],
     'reviews-portraits' => [
         'name' => '带照片的评价',
         'description' => '两条评价，每条旁边配客户照片。',
+    ],
+    'reviews-rating' => [
+        'name' => '评分和评价',
+        'description' => '用大号数字展示平均评分，旁边是两条评价。',
+        'score' => '<h2>4.9 分（满分 5 分）</h2><p>来自 230 条客户评价的平均分。</p>',
+        'leave' => '写评价',
+    ],
+    'reviews-cards' => ['name' => '四条评价', 'description' => '在浅色背景上两两排列四条简短评价。'],
+    'reviews-story' => [
+        'name' => '客户故事',
+        'description' => '一张图片和一位客户的故事：带着什么需求而来、您做了什么、有了什么改变。',
+        'text' => '<h2>客户故事</h2><p><strong>客户的需求。</strong>用一句话说明任务或遇到的问题。</p><p><strong>我们做了什么。</strong>用两句话介绍工作内容和用时。</p><p><strong>带来了什么改变。</strong>用数字或客户自己的话说明成果。</p>',
+        'alt' => '客户和我们的团队',
     ],
     'faq-single' => ['name' => '单列问题', 'description' => '一个标题和可逐个展开的问题。'],
     'faq-split' => [
@@ -327,6 +353,7 @@ return [
         'name' => '问题和按钮',
         'description' => '四个问题，第一个默认展开，另有一个按钮查看其余问题。',
     ],
+    'faq-columns' => ['name' => '两列问题', 'description' => '一个标题和分两列排列的五个问题，让页面更紧凑。'],
     'cta-form' => [
         'name' => '申请表单',
         'description' => '在表单旁写明您的提议和接下来的流程。',
@@ -341,6 +368,18 @@ return [
         'name' => '来电或留言',
         'description' => '一侧是标题，另一侧是打电话和留言的按钮。',
         'text' => '<h2>有问题吗？</h2><p>来电或留言都可以：由真人答复，不是机器人。</p>',
+    ],
+    'cta-picture' => [
+        'name' => '图片、标题和按钮',
+        'description' => '图片旁是一句简短的邀请和一个按钮。',
+        'text' => '<h2>欢迎亲自来看看</h2><p>我们每天营业。提交申请，我们会为您安排合适的时间。</p>',
+        'alt' => '从街上看我们的店面',
+    ],
+    'cta-two-ways' => [
+        'name' => '个人与企业',
+        'description' => '两个方案并排展示，各带一个按钮。',
+        'people' => '<h2>个人客户</h2><p>有任何问题都可以来：我们讲清楚一切，当场报价。</p>',
+        'companies' => '<h2>企业客户</h2><p>签订合同、提供文件，由一位经理负责您的全部订单。</p>',
     ],
     'contacts-map' => ['name' => '地址和地图', 'description' => '一侧是联系方式，另一侧是地图。'],
     'contacts-wide' => [
@@ -358,6 +397,15 @@ return [
         'write' => '<h3>留言</h3><p>我们会在一个工作日内答复。</p>',
         'come' => '<h3>到访</h3><p>XX市XX区XX路XX号</p>',
     ],
+    'contacts-branches' => [
+        'name' => '多个地址',
+        'description' => '三个地点，各附地址、电话和营业时间。',
+        'heading' => '<h2>我们的地址</h2>',
+        'branch_1' => '<h3>市中心</h3><p>XX市XX区XX路XX号</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>每天 9:00–21:00</p>',
+        'branch_2' => '<h3>城北</h3><p>XX市XX区XX路XX号</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>周一至周六 10:00–20:00</p>',
+        'branch_3' => '<h3>城南</h3><p>XX市XX区XX路XX号</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>周一至周五 9:00–18:00</p>',
+    ],
+    'contacts-form' => ['name' => '联系方式和表单', 'description' => '地址、电话和营业时间，旁边是给您留言的表单。'],
     'footer-columns' => [
         'name' => '四列页脚',
         'description' => '公司介绍、页面、联系方式和营业时间，以及一行年份信息。',
@@ -377,5 +425,15 @@ return [
         'description' => '在联系方式和年份上方放一个结束标题和一个按钮。',
         'heading' => '<h2 style="text-align: center">聊聊您的任务吧</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 公司名称</p>',
+    ],
+    'footer-social' => [
+        'name' => '带社交媒体的页脚',
+        'description' => '名称、一句介绍、社交媒体主页链接和年份，居中排列。',
+        'text' => '<h3 style="text-align: center">公司名称</h3><p style="text-align: center">用一句话说明您做什么。</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 公司名称</p>',
+    ],
+    'footer-map' => [
+        'name' => '带地图的页脚',
+        'description' => '联系方式和年份，旁边是一张小地图。',
+        'text' => '<h3>公司名称</h3><p>XX市XX区XX路XX号</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 公司名称</p>',
     ],
 ];

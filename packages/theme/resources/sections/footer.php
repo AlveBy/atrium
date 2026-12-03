@@ -153,4 +153,77 @@ return [
             ],
         ],
     ),
+    'footer-social' => new SectionTemplate(
+        category: 'footer',
+        name: 'atrium-theme::sections.footer-social.name',
+        picture: __DIR__.'/previews/footer-social.svg',
+        description: 'atrium-theme::sections.footer-social.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'tinted'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.footer-social.text'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
+    'footer-map' => new SectionTemplate(
+        category: 'footer',
+        name: 'atrium-theme::sections.footer-map.name',
+        picture: __DIR__.'/previews/footer-map.svg',
+        description: 'atrium-theme::sections.footer-map.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'tinted'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.footer-map.text'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 8],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'map',
+                                'settings' => [
+                                    'point' => '51.4779, -0.0015',
+                                    'zoom' => 15,
+                                    'address' => 'atrium-theme::sections.common.address',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
 ];

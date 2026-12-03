@@ -203,4 +203,109 @@ return [
             ],
         ],
     ),
+    'contacts-branches' => new SectionTemplate(
+        category: 'contacts',
+        name: 'atrium-theme::sections.contacts-branches.name',
+        picture: __DIR__.'/previews/contacts-branches.svg',
+        description: 'atrium-theme::sections.contacts-branches.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.contacts-branches.heading'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 4],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.contacts-branches.branch_1'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 4],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.contacts-branches.branch_2'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 4],
+                        'screens' => [
+                            'tablet' => ['span' => 4],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.contacts-branches.branch_3'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
+    'contacts-form' => new SectionTemplate(
+        category: 'contacts',
+        name: 'atrium-theme::sections.contacts-form.name',
+        picture: __DIR__.'/previews/contacts-form.svg',
+        description: 'atrium-theme::sections.contacts-form.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'tinted'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 12],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.contacts'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 12],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'form',
+                                'settings' => [],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
 ];

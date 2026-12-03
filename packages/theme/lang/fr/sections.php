@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'Sur mesure',
         'plan_4_price' => 'Sur demande',
         'plan_4_features' => "Tout ce que comprend la formule Entreprise\nDes conditions adaptées à votre besoin\nUn contrat sur mesure",
+        'book' => 'Prendre rendez-vous',
+        'review_4' => '<blockquote><p>« Des gens aimables et des conseils honnêtes. Je les recommande à tous mes amis. »</p></blockquote><p><strong>Nom du client</strong>, ville</p>',
     ],
     'hero-split' => [
         'name' => 'Titre à côté d’une image',
@@ -311,11 +313,38 @@ return [
         'description' => 'Un grand portrait et quelques mots de la personne qui dirige l’entreprise.',
         'text' => '<h2>Le mot du fondateur</h2><p>Dites pourquoi vous faites ce métier et ce que vous promettez à chaque client. Écrivez à la première personne : c’est plus chaleureux.</p><p><strong>Prénom Nom</strong>, fondateur</p>',
     ],
+    'team-list' => [
+        'name' => 'Personnes en liste',
+        'description' => 'Un portrait à côté de quelques lignes sur chaque personne, l’une sous l’autre.',
+        'member_1' => '<h3>Prénom Nom</h3><p><strong>Fondateur et directeur</strong></p><p>Quelques lignes sur son expérience, ses points forts et ce qu’il fait pour les clients.</p>',
+        'member_2' => '<h3>Prénom Nom</h3><p><strong>Spécialiste principal</strong></p><p>Quelques lignes sur son expérience, ses points forts et ce qu’il fait pour les clients.</p>',
+    ],
+    'team-specialist' => [
+        'name' => 'Un spécialiste',
+        'description' => 'Le portrait d’un médecin, d’un artisan ou d’un enseignant, ce qu’il sait faire et un bouton pour prendre rendez-vous.',
+        'text' => '<h2>Prénom Nom</h2><p><strong>Spécialiste de votre domaine, 15 ans de pratique</strong></p><ul><li>Formation et lieu d’études</li><li>Ce qu’il fait le mieux</li><li>Cours et certificats</li></ul><p>Une phrase, avec ses propres mots, sur sa façon de travailler avec les gens.</p>',
+    ],
     'reviews-three' => ['name' => 'Trois avis', 'description' => 'Trois avis courts en colonnes, sur un fond teinté.'],
     'reviews-single' => ['name' => 'Un seul avis', 'description' => 'Un avis sur une page étroite, pour lui laisser de la place.'],
     'reviews-portraits' => [
         'name' => 'Avis avec portraits',
         'description' => 'Deux avis, chacun à côté d’un portrait du client.',
+    ],
+    'reviews-rating' => [
+        'name' => 'Note et avis',
+        'description' => 'La note moyenne en grands chiffres à côté de deux avis.',
+        'score' => '<h2>4,9 sur 5</h2><p>La moyenne de 230 avis de nos clients.</p>',
+        'leave' => 'Laisser un avis',
+    ],
+    'reviews-cards' => [
+        'name' => 'Quatre avis',
+        'description' => 'Quatre avis courts, deux par deux, sur un fond teinté.',
+    ],
+    'reviews-story' => [
+        'name' => 'L’histoire d’un client',
+        'description' => 'Une image et l’histoire d’un client : ce qui l’amenait, ce que vous avez fait et ce qui a changé.',
+        'text' => '<h2>L’histoire d’un client</h2><p><strong>Ce qui l’amenait.</strong> Une phrase sur la tâche ou le problème.</p><p><strong>Ce que nous avons fait.</strong> Deux phrases sur le travail et sa durée.</p><p><strong>Ce qui a changé.</strong> Le résultat en chiffres ou avec les mots du client.</p>',
+        'alt' => 'Le client avec notre équipe',
     ],
     'faq-single' => ['name' => 'Questions sur une colonne', 'description' => 'Un titre et des questions qui s’ouvrent une à une.'],
     'faq-split' => [
@@ -326,6 +355,10 @@ return [
     'faq-tinted' => [
         'name' => 'Questions et bouton',
         'description' => 'Quatre questions, la première ouverte, et un bouton pour les autres.',
+    ],
+    'faq-columns' => [
+        'name' => 'Questions sur deux colonnes',
+        'description' => 'Un titre et cinq questions sur deux colonnes, pour garder la page courte.',
     ],
     'cta-form' => [
         'name' => 'Formulaire de demande',
@@ -342,6 +375,18 @@ return [
         'description' => 'Un titre d’un côté, des boutons pour appeler et pour écrire de l’autre.',
         'text' => '<h2>Une question ?</h2><p>Appelez ou écrivez : c’est une personne qui vous répond, pas un robot.</p>',
     ],
+    'cta-picture' => [
+        'name' => 'Image, titre et bouton',
+        'description' => 'Une image à côté d’une courte invitation et d’un seul bouton.',
+        'text' => '<h2>Venez voir par vous-même</h2><p>Nous sommes ouverts tous les jours. Envoyez une demande, et nous trouverons un moment qui vous convient.</p>',
+        'alt' => 'Notre établissement vu de la rue',
+    ],
+    'cta-two-ways' => [
+        'name' => 'Particuliers et entreprises',
+        'description' => 'Deux offres côte à côte, chacune avec son propre bouton.',
+        'people' => '<h2>Pour les particuliers</h2><p>Venez avec n’importe quelle question : nous vous expliquons tout et annonçons le prix tout de suite.</p>',
+        'companies' => '<h2>Pour les entreprises</h2><p>Un contrat, les documents et un seul interlocuteur pour toutes vos commandes.</p>',
+    ],
     'contacts-map' => ['name' => 'Adresse et carte', 'description' => 'Les coordonnées d’un côté, une carte de l’autre.'],
     'contacts-wide' => [
         'name' => 'Carte sur toute la largeur',
@@ -357,6 +402,18 @@ return [
         'call' => '<h3>Appelez</h3><p>Du lundi au vendredi, 9:00–18:00</p>',
         'write' => '<h3>Écrivez</h3><p>Nous répondons sous un jour ouvré.</p>',
         'come' => '<h3>Venez</h3><p>Numéro et rue, ville</p>',
+    ],
+    'contacts-branches' => [
+        'name' => 'Plusieurs adresses',
+        'description' => 'Trois lieux, chacun avec son adresse, son téléphone et ses horaires.',
+        'heading' => '<h2>Où nous trouver</h2>',
+        'branch_1' => '<h3>Dans le centre</h3><p>Numéro et rue, ville</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>Tous les jours, 9:00–21:00</p>',
+        'branch_2' => '<h3>Au nord</h3><p>Numéro et rue, ville</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>Du lundi au samedi, 10:00–20:00</p>',
+        'branch_3' => '<h3>Au sud</h3><p>Numéro et rue, ville</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>Du lundi au vendredi, 9:00–18:00</p>',
+    ],
+    'contacts-form' => [
+        'name' => 'Coordonnées et formulaire',
+        'description' => 'L’adresse, le téléphone et les horaires à côté d’un formulaire pour vous écrire.',
     ],
     'footer-columns' => [
         'name' => 'Pied de page en quatre colonnes',
@@ -377,5 +434,15 @@ return [
         'description' => 'Un dernier titre et un bouton au-dessus des coordonnées et de l’année.',
         'heading' => '<h2 style="text-align: center">Parlons de votre projet</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 Nom de l’entreprise</p>',
+    ],
+    'footer-social' => [
+        'name' => 'Pied de page avec réseaux sociaux',
+        'description' => 'Le nom, une phrase sur vous, des liens vers vos pages sur les réseaux sociaux et l’année, au centre.',
+        'text' => '<h3 style="text-align: center">Nom de l’entreprise</h3><p style="text-align: center">Ce que vous faites, en une phrase.</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 Nom de l’entreprise</p>',
+    ],
+    'footer-map' => [
+        'name' => 'Pied de page avec carte',
+        'description' => 'Les coordonnées et l’année à côté d’une petite carte.',
+        'text' => '<h3>Nom de l’entreprise</h3><p>Numéro et rue, ville</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 Nom de l’entreprise</p>',
     ],
 ];

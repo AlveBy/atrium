@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'Individual',
         'plan_4_price' => 'Soʻrov boʻyicha',
         'plan_4_features' => "“Kompaniya” tarifidagi hamma narsa\nVazifangizga moslangan shartlar\nAlohida shartnoma",
+        'book' => 'Qabulga yozilish',
+        'review_4' => '<blockquote><p>“Xushmuomala odamlar va halol maslahat. Ularni barcha doʻstlarimga tavsiya qilaman.”</p></blockquote><p><strong>Mijoz ismi</strong>, shahar</p>',
     ],
     'hero-split' => [
         'name' => 'Rasm yonida sarlavha',
@@ -311,11 +313,38 @@ return [
         'description' => 'Bitta katta portret va kompaniyani boshqaradigan insondan bir necha soʻz.',
         'text' => '<h2>Asoschidan bir soʻz</h2><p>Bu ishni nega qilishingizni va har bir mijozga nimani vaʼda qilishingizni ayting. Birinchi shaxsda yozing: shunday samimiyroq oʻqiladi.</p><p><strong>Ism Familiya</strong>, asoschi</p>',
     ],
+    'team-list' => [
+        'name' => 'Odamlar roʻyxati',
+        'description' => 'Har bir inson portreti va u haqida bir necha qator, biri ostida boshqasi.',
+        'member_1' => '<h3>Ism Familiya</h3><p><strong>Asoschi va direktor</strong></p><p>Uning tajribasi, nimada kuchli ekani va mijozlar uchun nima qilishi haqida bir necha qator.</p>',
+        'member_2' => '<h3>Ism Familiya</h3><p><strong>Yetakchi mutaxassis</strong></p><p>Uning tajribasi, nimada kuchli ekani va mijozlar uchun nima qilishi haqida bir necha qator.</p>',
+    ],
+    'team-specialist' => [
+        'name' => 'Bitta mutaxassis',
+        'description' => 'Shifokor, usta yoki oʻqituvchi portreti, u nima qila olishi va yozilish tugmasi.',
+        'text' => '<h2>Ism Familiya</h2><p><strong>Sizning sohangizdagi mutaxassis, 15 yillik tajriba</strong></p><ul><li>Maʼlumoti va qayerda oʻqigani</li><li>Eng yaxshi qiladigan ishi</li><li>Kurslar va sertifikatlar</li></ul><p>Odamlar bilan qanday ishlashi haqida oʻz soʻzlari bilan bir qator.</p>',
+    ],
     'reviews-three' => ['name' => 'Uchta fikr', 'description' => 'Rangli fonda ustunlarda uchta qisqa fikr.'],
     'reviews-single' => ['name' => 'Bitta fikr', 'description' => 'Tor sahifada bitta fikr, unga keng joy berish uchun.'],
     'reviews-portraits' => [
         'name' => 'Portretli fikrlar',
         'description' => 'Ikkita fikr, har biri mijoz portreti yonida.',
+    ],
+    'reviews-rating' => [
+        'name' => 'Reyting va fikrlar',
+        'description' => 'Ikkita fikr yonida yirik raqamlar bilan oʻrtacha baho.',
+        'score' => '<h2>5 balldan 4,9</h2><p>Mijozlarimizning 230 ta fikri boʻyicha oʻrtacha baho.</p>',
+        'leave' => 'Fikr qoldirish',
+    ],
+    'reviews-cards' => [
+        'name' => 'Toʻrtta fikr',
+        'description' => 'Rangli fonda ikkitadan joylashgan toʻrtta qisqa fikr.',
+    ],
+    'reviews-story' => [
+        'name' => 'Mijoz hikoyasi',
+        'description' => 'Rasm va bitta mijozning hikoyasi: nima bilan kelgani, siz nima qilganingiz va nima oʻzgargani.',
+        'text' => '<h2>Mijoz hikoyasi</h2><p><strong>Nima bilan keldi.</strong> Vazifa yoki muammo haqida bir qator.</p><p><strong>Biz nima qildik.</strong> Ish va u qancha vaqt olgani haqida ikki qator.</p><p><strong>Nima oʻzgardi.</strong> Raqamlarda yoki mijoz soʻzlari bilan natija.</p>',
+        'alt' => 'Mijoz bizning jamoamiz bilan',
     ],
     'faq-single' => ['name' => 'Bir ustunda savollar', 'description' => 'Sarlavha va birma-bir ochiladigan savollar.'],
     'faq-split' => [
@@ -326,6 +355,10 @@ return [
     'faq-tinted' => [
         'name' => 'Savollar va tugma',
         'description' => 'Toʻrtta savol, birinchisi ochiq, qolganlari uchun esa tugma.',
+    ],
+    'faq-columns' => [
+        'name' => 'Ikki ustunda savollar',
+        'description' => 'Sahifa qisqaroq boʻlishi uchun sarlavha va ikki ustunda beshta savol.',
     ],
     'cta-form' => [
         'name' => 'Ariza shakli',
@@ -342,6 +375,18 @@ return [
         'description' => 'Bir tomonda sarlavha, boshqa tomonda qoʻngʻiroq qilish va yozish tugmalari.',
         'text' => '<h2>Savolingiz bormi?</h2><p>Qoʻngʻiroq qiling yoki yozing: robot emas, inson javob beradi.</p>',
     ],
+    'cta-picture' => [
+        'name' => 'Rasm, sarlavha va tugma',
+        'description' => 'Qisqa taklif va bitta tugma yonida rasm.',
+        'text' => '<h2>Kelib, oʻzingiz koʻring</h2><p>Har kuni ishlaymiz. Ariza qoldiring, sizga qulay vaqtni topamiz.</p>',
+        'alt' => 'Bizning joyimiz koʻchadan',
+    ],
+    'cta-two-ways' => [
+        'name' => 'Jismoniy shaxslar va kompaniyalar uchun',
+        'description' => 'Yonma-yon ikkita taklif, har birining oʻz tugmasi bor.',
+        'people' => '<h2>Jismoniy shaxslar uchun</h2><p>Istalgan savol bilan keling: hammasini tushuntiramiz va narxini darhol aytamiz.</p>',
+        'companies' => '<h2>Kompaniyalar uchun</h2><p>Shartnoma, hujjatlar va barcha buyurtmalaringiz uchun bitta menejer.</p>',
+    ],
     'contacts-map' => ['name' => 'Manzil va xarita', 'description' => 'Bir tomonda aloqa maʼlumotlari, boshqa tomonda xarita.'],
     'contacts-wide' => [
         'name' => 'Sahifa boʻylab xarita',
@@ -357,6 +402,18 @@ return [
         'call' => '<h3>Qoʻngʻiroq qiling</h3><p>Dushanbadan jumagacha, 9:00–18:00</p>',
         'write' => '<h3>Yozing</h3><p>Bir ish kuni ichida javob beramiz.</p>',
         'come' => '<h3>Keling</h3><p>Koʻcha va uy raqami, shahar</p>',
+    ],
+    'contacts-branches' => [
+        'name' => 'Bir nechta manzil',
+        'description' => 'Uchta joy, har birining manzili, telefoni va ish vaqti bor.',
+        'heading' => '<h2>Bizni qayerdan topish mumkin</h2>',
+        'branch_1' => '<h3>Markazda</h3><p>Koʻcha va uy raqami, shahar</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>Har kuni, 9:00–21:00</p>',
+        'branch_2' => '<h3>Shimolda</h3><p>Koʻcha va uy raqami, shahar</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>Dushanbadan shanbagacha, 10:00–20:00</p>',
+        'branch_3' => '<h3>Janubda</h3><p>Koʻcha va uy raqami, shahar</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>Dushanbadan jumagacha, 9:00–18:00</p>',
+    ],
+    'contacts-form' => [
+        'name' => 'Aloqa va shakl',
+        'description' => 'Sizga yozish uchun shakl yonida manzil, telefon va ish vaqti.',
     ],
     'footer-columns' => [
         'name' => 'Toʻrt ustunli pastki qism',
@@ -377,5 +434,15 @@ return [
         'description' => 'Aloqa maʼlumotlari va yil ustida soʻnggi sarlavha va tugma.',
         'heading' => '<h2 style="text-align: center">Vazifangiz haqida gaplashaylik</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 Kompaniya nomi</p>',
+    ],
+    'footer-social' => [
+        'name' => 'Ijtimoiy tarmoqlar bilan pastki qism',
+        'description' => 'Oʻrtada nom, siz haqingizda bir qator, ijtimoiy tarmoqlardagi sahifalaringizga havolalar va yil.',
+        'text' => '<h3 style="text-align: center">Kompaniya nomi</h3><p style="text-align: center">Nima qilishingiz — bitta qatorda.</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 Kompaniya nomi</p>',
+    ],
+    'footer-map' => [
+        'name' => 'Xaritali pastki qism',
+        'description' => 'Kichik xarita yonida aloqa maʼlumotlari va yil.',
+        'text' => '<h3>Kompaniya nomi</h3><p>Koʻcha va uy raqami, shahar</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 Kompaniya nomi</p>',
     ],
 ];
