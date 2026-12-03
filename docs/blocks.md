@@ -6,7 +6,7 @@ The shared snippets module (`alveby/atrium-blocks`) keeps small pieces of text o
 
 A shared snippet is not a block of the [page editor](site-builder.md): those are the sections a page is built from (a heading, a gallery, a form), each set up on its own page. A snippet is one text that many pages and templates show. The page editor has a block that shows a snippet, "Shared snippet".
 
-Up to version 0.4.0 the module was called "Blocks" in the panel. Only the name changed: the package, its table, `@block()`, `atrium_block()`, the codes and the addresses are the same, so templates and texts that use them need no change.
+Up to and including version 0.5.0, the module was called "Blocks" in the panel. Only the name changed: the package, its table, `@block()`, `atrium_block()`, the codes and the addresses are the same, so templates and texts that use them need no change.
 
 ## Install
 
