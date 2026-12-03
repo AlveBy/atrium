@@ -20,7 +20,7 @@ php artisan atrium:module:install alveby/atrium-blocks
 {!! atrium_block('footer-note') !!}
 ```
 
-In a text, **+** → **Shared snippet** → pick one. Not to be confused with the blocks of the page editor: a snippet is one text shown in many places. Up to 0.4.0 the module was called "Blocks"; only the name changed. See [docs/blocks.md](../../docs/blocks.md) and [docs/embeds.md](../../docs/embeds.md).
+In a text, **+** → **Shared snippet** → pick one. Not to be confused with the blocks of the page editor: a snippet is one text shown in many places. Up to and including 0.5.0, the module was called "Blocks"; only the name changed. See [docs/blocks.md](../../docs/blocks.md) and [docs/embeds.md](../../docs/embeds.md).
 
 ## Tests
 
