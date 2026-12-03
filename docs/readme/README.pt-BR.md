@@ -146,7 +146,7 @@ O banco de dados do Bitrix é apenas lido. As abas, a ordem dos campos e as colu
 - [Temas e modelos de site: instalação em um clique com pré-visualização e opção de desfazer, seus próprios temas e modelos](../themes.md)
 - [Mapas: OpenStreetMap, Yandex ou Google, um ponto e uma área em um formulário, um mapa de registros no site](../maps.md)
 - [Incorporações: um formulário ou bloco dentro de um texto e como um módulo registra o seu próprio tipo](../embeds.md)
-- [Blocos: um telefone ou banner escrito uma vez e exibido em modelos e textos](../blocks.md)
+- [Trechos compartilhados: um telefone ou banner escrito uma vez e exibido em modelos e textos](../blocks.md)
 - [Busca: a página de resultados, a caixa do painel, o que é buscado e como](../search.md)
 - [Seu próprio módulo: campos, colunas, abas, permissões, idiomas, testes, pacote](../modules.md)
 - [Extensões: o projeto da plataforma — construtor sem código, fórmulas, plugins, apps externos, o plano](../extensions.md)

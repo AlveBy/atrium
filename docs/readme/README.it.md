@@ -146,7 +146,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 - [Temi e modelli di sito: installazione in un clic con anteprima e annullamento, temi e modelli propri](../themes.md)
 - [Mappe: OpenStreetMap, Yandex o Google, un punto e un’area in un modulo, una mappa dei record sul sito](../maps.md)
 - [Incorporamenti: un modulo o un blocco dentro un testo e come un modulo registra un proprio tipo](../embeds.md)
-- [Blocchi: un telefono o un banner scritto una volta e mostrato in modelli e testi](../blocks.md)
+- [Frammenti condivisi: un telefono o un banner scritto una volta e mostrato in modelli e testi](../blocks.md)
 - [Ricerca: la pagina dei risultati, il campo nel pannello, cosa si cerca e come](../search.md)
 - [Il tuo modulo: campi, colonne, schede, permessi, lingue, test, pacchetto](../modules.md)
 - [Estensioni: il progetto della piattaforma — costruttore senza codice, formule, plugin, app esterne, il piano](../extensions.md)

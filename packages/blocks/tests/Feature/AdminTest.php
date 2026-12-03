@@ -28,7 +28,7 @@ final class AdminTest extends TestCase
         $this->actingAs($this->admin(), 'admin')
             ->get('/admin/blocks')
             ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page->where('title', 'Blocks'));
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('title', 'Shared snippets'));
     }
 
     public function test_a_block_is_created_and_the_site_shows_it_at_once(): void

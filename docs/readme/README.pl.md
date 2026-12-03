@@ -146,7 +146,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Motywy i szablony witryn: instalacja jednym kliknięciem z podglądem i cofaniem, własne motywy i szablony](../themes.md)
 - [Mapy: OpenStreetMap, Yandex lub Google, punkt i obszar w formularzu, mapa rekordów na stronie](../maps.md)
 - [Osadzenia: formularz lub blok w tekście i jak moduł rejestruje własny typ](../embeds.md)
-- [Bloki: telefon lub baner napisany raz i pokazywany w szablonach i tekstach](../blocks.md)
+- [Wspólne fragmenty: telefon lub baner napisany raz i pokazywany w szablonach i tekstach](../blocks.md)
 - [Wyszukiwanie: strona wyników, pole w panelu, co i jak jest wyszukiwane](../search.md)
 - [Własny moduł: pola, kolumny, zakładki, uprawnienia, języki, testy, pakiet](../modules.md)
 - [Rozszerzenia: projekt platformy — kreator bez kodu, formuły, wtyczki, zewnętrzne aplikacje, plan](../extensions.md)

@@ -1,18 +1,18 @@
-# Embeds: a form or a block inside a text
+# Embeds: a form or a snippet inside a text
 
 [Русский](embeds.ru.md)
 
-An embed is something an editor puts into the text of a page and the site draws in its place: a contact form, a block with the phone number, later a list of products. The text keeps only a placeholder, so what the visitor sees is always the current form or block, even when the page itself is cached.
+An embed is something an editor puts into the text of a page and the site draws in its place: a contact form, a snippet with the phone number, later a list of products. The text keeps only a placeholder, so what the visitor sees is always the current form or snippet, even when the page itself is cached.
 
 ## What an editor does
 
-In every visual editor (the content of a page, the text of a news item, a product description, a repeatable text) the toolbar has a **+** button, "Insert form or block".
+In every visual editor (the content of a page, the text of a news item, a product description, a repeatable text) the toolbar has a **+** button, "Insert a form or a snippet".
 
 1. Put the caret where the embed should go.
-2. Click the button and choose a type: **Form**, **Block** (with [the blocks module](blocks.md)) and so on. Only the types of installed modules, and only those the editor may see, are offered.
+2. Click the button and choose a type: **Form**, **Shared snippet** (with [the shared snippets module](blocks.md)) and so on. Only the types of installed modules, and only those the editor may see, are offered.
 3. Type a part of the name to narrow the list and click the item.
 
-The editor shows a labelled chip, `Form: Contact us`, in the text. It moves, copies and deletes like a picture; the Delete key removes it. Save the form as usual. If the form or block is later switched off or deleted, the page simply shows nothing in its place: no error, no empty box.
+The editor shows a labelled chip, `Form: Contact us`, in the text. It moves, copies and deletes like a picture; the Delete key removes it. Save the form as usual. If the form or snippet is later switched off or deleted, the page simply shows nothing in its place: no error, no empty box.
 
 In the **HTML** mode of a content field the same thing is one line, and typing it by hand works as well:
 
@@ -81,4 +81,4 @@ The picker is served at `GET /admin/embeds/{type}?q=…` (and `?ids=1,2` for the
 - The placeholder is plain HTML, so it survives export, import, the API and a Bitrix or WordPress migration like any other text. The editor stores it as `<div data-atrium-embed="form" data-id="3"></div>`; spelling with single quotes or another case is read too.
 - Texts are cached with the placeholder in them, not with the form: a form always carries a fresh CSRF and spam-protection token.
 - `Embeds::render()` is the one entry point; call it from PHP when you build HTML yourself.
-- `Embeds::strip()` takes the placeholders out and draws nothing, for a reader that cannot use a form or a block. The [FAQ](../packages/faq/README.md) does so for its structured data.
+- `Embeds::strip()` takes the placeholders out and draws nothing, for a reader that cannot use a form or a snippet. The [FAQ](../packages/faq/README.md) does so for its structured data.

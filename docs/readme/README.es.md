@@ -146,7 +146,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 - [Temas y plantillas de sitio: instalación en un clic con vista previa y deshacer, sus propios temas y plantillas](../themes.md)
 - [Mapas: OpenStreetMap, Yandex o Google, un punto y una zona en un formulario, un mapa de registros en el sitio](../maps.md)
 - [Inserciones: un formulario o un bloque dentro de un texto y cómo un módulo registra su propio tipo](../embeds.md)
-- [Bloques: un teléfono o un banner escrito una vez y mostrado en plantillas y textos](../blocks.md)
+- [Fragmentos compartidos: un teléfono o un banner escrito una vez y mostrado en plantillas y textos](../blocks.md)
 - [Búsqueda: la página de resultados, el buscador del panel, qué se busca y cómo](../search.md)
 - [Tu propio módulo: campos, columnas, pestañas, permisos, idiomas, pruebas, paquete](../modules.md)
 - [Extensiones: el diseño de la plataforma — constructor sin código, fórmulas, plugins, apps externas, el plan](../extensions.md)

@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\File;
 use Laravel\Dusk\Browser;
 
 /**
- * The "Insert form or block" button in the visual editor: pick a type, pick an
+ * The "Insert a form or a snippet" button in the visual editor: pick a type, pick an
  * item (searching by name), and the editor holds a chip that is saved as
  * <div data-atrium-embed="form" data-id="…"></div>, at the caret and not at the
  * start of the field.

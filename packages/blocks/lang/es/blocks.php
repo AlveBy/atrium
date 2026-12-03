@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Bloques',
+        'blocks' => 'Fragmentos compartidos',
     ],
     'create' => [
-        'block' => 'Añadir un bloque',
+        'block' => 'Añadir un fragmento',
     ],
     'fields' => [
         'name' => 'Nombre',
         'content' => 'Contenido',
         'updated' => 'Modificado',
-        'code_hint' => 'Corto, en letras latinas. Una plantilla muestra el bloque con @block(\'código\'), un texto con el botón + del editor.',
+        'code_hint' => 'Corto, en letras latinas. Una plantilla muestra el fragmento con @block(\'código\'), un texto con el botón + del editor.',
     ],
-    'embed' => 'Bloque',
+    'embed' => 'Fragmento compartido',
     'builder' => [
-        'label' => 'Bloque reutilizable',
+        'label' => 'Fragmento compartido',
     ],
 ];

@@ -146,7 +146,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 - [Themes und Website-Vorlagen: Installation mit einem Klick, mit Vorschau und Rückgängig, eigene Themes und Vorlagen](../themes.md)
 - [Karten: OpenStreetMap, Yandex oder Google, Punkt und Gebiet im Formular, eine Karte der Einträge auf der Website](../maps.md)
 - [Einbettungen: ein Formular oder Block im Text und wie ein Modul einen eigenen Typ registriert](../embeds.md)
-- [Blöcke: eine Telefonnummer oder ein Banner, einmal geschrieben und in Vorlagen und Texten gezeigt](../blocks.md)
+- [Gemeinsame Textbausteine: eine Telefonnummer oder ein Banner, einmal geschrieben und in Vorlagen und Texten gezeigt](../blocks.md)
 - [Suche: die Ergebnisseite, das Suchfeld im Admin-Bereich, was und wie gesucht wird](../search.md)
 - [Eigenes Modul: Felder, Spalten, Tabs, Rechte, Sprachen, Tests, als Paket](../modules.md)
 - [Erweiterungen: Entwurf der Plattform — Baukasten ohne Code, Formeln, Plugins, externe Apps, der Plan](../extensions.md)

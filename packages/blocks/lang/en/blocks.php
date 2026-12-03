@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Blocks',
+        'blocks' => 'Shared snippets',
     ],
     'create' => [
-        'block' => 'Add a block',
+        'block' => 'Add a snippet',
     ],
     'fields' => [
         'name' => 'Name',
         'content' => 'Content',
         'updated' => 'Changed',
-        'code_hint' => 'Short, in Latin letters. A template shows the block with @block(\'code\'), a text with the + button of the editor.',
+        'code_hint' => 'Short, in Latin letters. A template shows the snippet with @block(\'code\'), a text with the + button of the editor.',
     ],
-    'embed' => 'Block',
+    'embed' => 'Shared snippet',
     'builder' => [
-        'label' => 'Reusable block',
+        'label' => 'Shared snippet',
     ],
 ];

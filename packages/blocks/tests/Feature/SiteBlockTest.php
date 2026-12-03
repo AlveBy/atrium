@@ -64,12 +64,12 @@ final class SiteBlockTest extends TestCase
         $zeta = $this->block('zeta', '<p>Z</p>');
         $alpha = $this->block('alpha', '<p>A</p>');
 
-        $this->assertSame('Reusable block', $this->type()->label());
+        $this->assertSame('Shared snippet', $this->type()->label());
         $this->assertSame([], $this->type()->translatable());
 
         $fields = array_map(static fn (Field $field): array => $field->toArray(), $this->type()->fields());
         $this->assertCount(1, $fields);
-        $this->assertSame(['block', 'select', 'Block', true], [$fields[0]['name'], $fields[0]['type'], $fields[0]['label'], $fields[0]['required']]);
+        $this->assertSame(['block', 'select', 'Shared snippet', true], [$fields[0]['name'], $fields[0]['type'], $fields[0]['label'], $fields[0]['required']]);
         $this->assertSame([[$alpha->id, 'Alpha'], [$zeta->id, 'Zeta']], array_map(static fn (array $option): array => [$option['value'], $option['label']], $fields[0]['options']));
 
         $this->assertTrue($this->accepts($alpha->id));

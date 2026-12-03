@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'ブロック',
+        'blocks' => '共通パーツ',
     ],
     'create' => [
-        'block' => 'ブロックを追加',
+        'block' => 'パーツを追加',
     ],
     'fields' => [
         'name' => '名前',
         'content' => '内容',
         'updated' => '変更日',
-        'code_hint' => '短く、ラテン文字で。テンプレートでは @block(\'コード\') で、テキストではエディターの + ボタンで表示します。',
+        'code_hint' => '短く、ラテン文字で。テンプレートでは @block(\'コード\') で、テキストではエディターの + ボタンでパーツを表示します。',
     ],
-    'embed' => 'ブロック',
+    'embed' => '共通パーツ',
     'builder' => [
-        'label' => '再利用ブロック',
+        'label' => '共通パーツ',
     ],
 ];

@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Blocs',
+        'blocks' => 'Fragments partagés',
     ],
     'create' => [
-        'block' => 'Ajouter un bloc',
+        'block' => 'Ajouter un fragment',
     ],
     'fields' => [
         'name' => 'Nom',
         'content' => 'Contenu',
         'updated' => 'Modifié',
-        'code_hint' => 'Court, en lettres latines. Un modèle affiche le bloc avec @block(\'code\'), un texte avec le bouton + de l’éditeur.',
+        'code_hint' => 'Court, en lettres latines. Un modèle affiche le fragment avec @block(\'code\'), un texte avec le bouton + de l’éditeur.',
     ],
-    'embed' => 'Bloc',
+    'embed' => 'Fragment partagé',
     'builder' => [
-        'label' => 'Bloc réutilisable',
+        'label' => 'Fragment partagé',
     ],
 ];

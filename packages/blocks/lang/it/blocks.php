@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Blocchi',
+        'blocks' => 'Frammenti condivisi',
     ],
     'create' => [
-        'block' => 'Aggiungi un blocco',
+        'block' => 'Aggiungi un frammento',
     ],
     'fields' => [
         'name' => 'Nome',
         'content' => 'Contenuto',
         'updated' => 'Modificato',
-        'code_hint' => 'Breve, in lettere latine. Un modello mostra il blocco con @block(\'codice\'), un testo con il pulsante + dell’editor.',
+        'code_hint' => 'Breve, in lettere latine. Un modello mostra il frammento con @block(\'codice\'), un testo con il pulsante + dell’editor.',
     ],
-    'embed' => 'Blocco',
+    'embed' => 'Frammento condiviso',
     'builder' => [
-        'label' => 'Blocco riutilizzabile',
+        'label' => 'Frammento condiviso',
     ],
 ];

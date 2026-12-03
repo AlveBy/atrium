@@ -13,6 +13,7 @@ A module is an Eloquent model that describes its admin form and list. Listed in 
 - [Content languages and sites](#content-languages-and-sites)
 - [Pages on the site](#pages-on-the-site)
 - [Interface translations](#interface-translations)
+- [Built-in help](#built-in-help)
 - [Tests](#tests)
 - [A module as a package](#a-module-as-a-package)
 - [Links to other modules](#links-to-other-modules)
@@ -516,6 +517,10 @@ Public pages draw records from the record cache. Add `implements Cacheable` and 
 ## Interface translations
 
 Labels may be plain text or translation keys. For a module that is used in more than one language, keep them in `lang/{language}/admin.php` and write `->label(__('admin.articles.name'))`.
+
+## Built-in help
+
+A line under the title of each page, a "Help" panel with what the section is for, its linked sections and first steps, and a hint on an empty list: one translation file, `lang/{language}/help.php`, and no code. How to write it: [module-help.md](module-help.md).
 
 ## The frame of the panel
 

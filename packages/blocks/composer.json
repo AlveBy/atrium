@@ -1,6 +1,6 @@
 {
     "name": "alveby/atrium-blocks",
-    "description": "Reusable blocks for Atrium: a phone number, an address, a banner text written once and shown wherever it is put, in a template or inside any text",
+    "description": "Shared snippets for Atrium: a phone number, an address, a banner text written once and shown wherever it is put, in a template or inside any text",
     "type": "atrium-module",
     "license": "MIT",
     "homepage": "https://github.com/AlveBy/atrium",
@@ -45,6 +45,7 @@
     },
     "extra": {
         "atrium": {
+            "title": "atrium-blocks::blocks.modules.blocks",
             "resources": [
                 "Atrium\\Blocks\\Models\\Block"
             ],

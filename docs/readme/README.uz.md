@@ -146,7 +146,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 - [Mavzular va sayt andozalari: oldindan ko‘rish va bekor qilish bilan bir bosishda o‘rnatish, o‘z mavzu va andozalaringiz](../themes.md)
 - [Xaritalar: OpenStreetMap, Yandex yoki Google, formadagi nuqta va hudud, saytdagi yozuvlar xaritasi](../maps.md)
 - [Qo‘shimchalar: matn ichidagi forma yoki blok va modul o‘z turini qanday ro‘yxatdan o‘tkazadi](../embeds.md)
-- [Bloklar: bir marta yozilgan telefon yoki yozuv shablonlar va matnlarda ko‘rsatiladi](../blocks.md)
+- [Umumiy parchalar: bir marta yozilgan telefon yoki yozuv shablonlar va matnlarda ko‘rsatiladi](../blocks.md)
 - [Qidiruv: natijalar sahifasi, admin paneldagi qator, nima va qanday qidiriladi](../search.md)
 - [Oʻz modulingiz: maydonlar, ustunlar, yorliqlar, huquqlar, tillar, testlar, paket](../modules.md)
 - [Kengaytmalar: platforma loyihasi — kodsiz konstruktor, formulalar, plaginlar, tashqi ilovalar, reja](../extensions.md)

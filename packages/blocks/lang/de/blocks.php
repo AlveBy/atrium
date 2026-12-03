@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Blöcke',
+        'blocks' => 'Gemeinsame Textbausteine',
     ],
     'create' => [
-        'block' => 'Block hinzufügen',
+        'block' => 'Textbaustein hinzufügen',
     ],
     'fields' => [
         'name' => 'Name',
         'content' => 'Inhalt',
         'updated' => 'Geändert',
-        'code_hint' => 'Kurz, in lateinischen Buchstaben. Eine Vorlage zeigt den Block mit @block(\'code\'), ein Text mit der +-Taste des Editors.',
+        'code_hint' => 'Kurz, in lateinischen Buchstaben. Eine Vorlage zeigt den Textbaustein mit @block(\'code\'), ein Text mit der +-Taste des Editors.',
     ],
-    'embed' => 'Block',
+    'embed' => 'Gemeinsamer Textbaustein',
     'builder' => [
-        'label' => 'Wiederverwendbarer Block',
+        'label' => 'Gemeinsamer Textbaustein',
     ],
 ];

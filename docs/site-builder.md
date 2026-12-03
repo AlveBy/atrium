@@ -301,7 +301,7 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 | Plans and prices | `pricing` | up to 4 plans, each `planN_name` ⇄ (the first *), `planN_price` ⇄ as it is read (`$29`, `from €90`), `planN_period` ⇄, `planN_features` ⇄ one per line, `planN_badge` ⇄ (a plan with one is marked by a frame and its words), `planN_button` ⇄ with `planN_link`: both or neither | theme |
 | Questions and answers | `faq` | `open` (the first answer shown open); up to 10 items, each `itemN_question` ⇄ and `itemN_answer` ⇄ (the first two *; a question needs its answer and an answer its question). Each is the browser's own `<details>`: it opens and closes without scripts, from the keyboard too | theme |
 | Calculator | `calculator` | numbers and choices of a visitor, and results counted by formulas: [calculator](#calculator) | theme |
-| Reusable block | `block` | `block` *: the id of a [block](blocks.md) | `alveby/atrium-blocks` |
+| Shared snippet | `block` | `block` *: the id of a [shared snippet](blocks.md) | `alveby/atrium-blocks` |
 | Form | `form` | `form` *: the id of a [form](forms.md); `modal`: a button that opens it in a window | `alveby/atrium-forms` |
 | Menu | `menu` | `menu` *: the code of a [menu](menus.md), so each language shows its own menu of that code | `alveby/atrium-menus` |
 

@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Bloklar',
+        'blocks' => 'Umumiy parchalar',
     ],
     'create' => [
-        'block' => 'Blok qo‘shish',
+        'block' => 'Parcha qo‘shish',
     ],
     'fields' => [
         'name' => 'Nomi',
         'content' => 'Mazmuni',
         'updated' => 'O‘zgartirilgan',
-        'code_hint' => 'Qisqa, lotin harflarida. Shablon blokni @block(\'kod\') orqali, matn muharrirdagi + tugmasi orqali ko‘rsatadi.',
+        'code_hint' => 'Qisqa, lotin harflarida. Shablon parchani @block(\'kod\') orqali, matn muharrirdagi + tugmasi orqali ko‘rsatadi.',
     ],
-    'embed' => 'Blok',
+    'embed' => 'Umumiy parcha',
     'builder' => [
-        'label' => 'Qayta ishlatiladigan blok',
+        'label' => 'Umumiy parcha',
     ],
 ];
