@@ -647,7 +647,7 @@ The `composer.json` says what the module brings, in `extra.atrium`:
 
 | Key | What it is |
 |---|---|
-| `resources` | The module's models, in menu order: the same as lines in `atrium.resources` |
+| `resources` | The module's models, in menu order (the main one first, reference lists after it): the same as lines in `atrium.resources` |
 | `public_urls` | Their pages on the site, as in `atrium.public_urls`; a rule the site sets for the same model wins |
 | `migrations` | A folder (or a list of them) relative to the package |
 | `search` | What the search module (`alveby/atrium-search`) reads in the models: `{"Vendor\\Reviews\\Review": {"title": "name", "content": ["text"]}}`, or `false` to leave a model out. Without it, a model with pages is found by `name` and the text fields of its form |
@@ -656,6 +656,7 @@ The `composer.json` says what the module brings, in `extra.atrium`:
 | `settings` | Its settings class (see "Module settings") |
 | `permissions` | Its own permissions beyond view, create, update and delete (see "Permissions") |
 | `submodules`, `parent` | The submodules it lists, or the module it is a submodule of (see "Submodules") |
+| `menu` | `{"icon": "check-square"}`: the icon of its group or entry in the menu; `false` leaves its entries apart (see "The menu") |
 
 Every key is optional. A record's page, whichever module draws it, is `app(Atrium\Admin\Support\RecordUrls::class)->url($record, 'de')` (`null` if it has none); the theme answers for `public_urls`, and a module that draws pages of its own adds an answer with `RecordUrls::extend()`. Menus and search link to records through it. `suggest` lists the modules this one links to softly (see below); their demo content is filled in first.
 
@@ -685,6 +686,22 @@ public function boot(): void
 Leave the migrations to the manifest: loaded with `loadMigrationsFrom()`, they would run for a module that is not installed and bring back the tables of a removed one. Cached config and routes are rebuilt by both commands.
 
 Test it with Orchestra Testbench, as the modules in `packages/` do: list the module in `atrium.modules` in `defineEnvironment()`, and its models, migrations and pages are there as on a site.
+
+### The menu
+
+A module package with more than one model is one group of the sidebar, named by its `title`: "Tracker" holds the projects, the tasks, the statuses, the task types and the priorities. Its entries follow the order of `resources`, so list the main model first and the reference lists after it. The group sits where its first model would be; a package with one model is a plain entry. `menu.icon` is the icon of the group or of that entry, one of `home`, `users`, `settings`, `folder`, `document`, `file-text`, `chart`, `package`, `help-circle`, `briefcase`, `star`, `tool`, `info`, `image`, `inbox`, `shopping-cart`, `globe`, `shield`, `clock`, `trash`, `search`, `check-square`; without it, a folder.
+
+```json
+"extra": {"atrium": {
+    "title": "atrium-tracker::tracker.title",
+    "menu": {"icon": "check-square"},
+    "resources": ["Atrium\\Tracker\\Models\\Project", "Atrium\\Tracker\\Models\\Task", "Atrium\\Tracker\\Models\\Status"]
+}}
+```
+
+A model listed in `atrium.menu` stays where the config puts it, and the group keeps the others. `"menu": false` leaves the entries apart, for a module that places them itself with the `atrium.admin.menu` hook: the monitoring module puts its lists into "Site health".
+
+In the panel a group opens by itself on a page inside it, and otherwise stays open or closed as the administrator left it, in that browser. In the narrow sidebar (icons only) its button opens the entries beside it; Escape, a click elsewhere or a visit closes them. The button says whether the group is open (`aria-expanded`), and the group of the current page is marked by weight and the bar on the left, not by colour alone.
 
 ### Submodules
 
@@ -829,7 +846,7 @@ The core fires these:
 | `atrium.record.saved` | action | `Model $record`, `string $context` | After it is saved, its relations synced and `afterAdminSave()` run, once the transaction is committed |
 | `atrium.record.deleting` | action | `Model $record` | Before a record is deleted in the panel, through the API, MCP or the bulk **Delete**, inside the transaction and before `beforeAdminDelete()`; throw `Refused` to keep it |
 | `atrium.record.deleted` | action | `Model $record` | After a record is deleted in the panel or through the API, once the transaction is committed |
-| `atrium.admin.menu` | filter | `array $items`, `?AdminUser $user` | The panel's menu is built; an item is `['label' => ..., 'route' => ..., 'icon' => ...]`, and items the user may not open are dropped afterwards |
+| `atrium.admin.menu` | filter | `array $items`, `?AdminUser $user` | The panel's menu is built; an item is `['label' => ..., 'route' => ..., 'icon' => ...]`, a group `['key' => ..., 'label' => ..., 'icon' => ..., 'children' => [...]]` (a module package's group has its key), and items the user may not open are dropped afterwards |
 | `atrium.record.present` | filter | `array $data`, `Model $record`, `string $context` (`form` or `list`) | A record is handed to the edit form or to a list row, the API's included |
 | `atrium.module.fields` | filter | `array $fields`, `string $model` | A module's form fields are read: the form, validation, the API and its documentation, MCP |
 | `atrium.seo.preview` | filter | `array $preview`, `?string $model` | A `SeoPreviewField` is drawn: change the title and description patterns (`titlePattern`, or `patterns` per language), `titleSuffix`, the default `image` and the limits |
