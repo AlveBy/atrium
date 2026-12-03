@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 return [
+    'module' => 'Katalog',
     'modules' => [
         'products' => 'Produkty',
         'sections' => 'Działy katalogu',

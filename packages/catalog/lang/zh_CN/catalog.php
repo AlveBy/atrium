@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 return [
+    'module' => '商品目录',
     'modules' => [
         'products' => '商品',
         'sections' => '目录分区',

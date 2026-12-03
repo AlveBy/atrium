@@ -42,6 +42,8 @@
     },
     "extra": {
         "atrium": {
+            "title": "atrium-faq::faq.title",
+            "menu": {"icon": "help-circle"},
             "resources": [
                 "Atrium\\Faq\\Models\\Category",
                 "Atrium\\Faq\\Models\\Question"

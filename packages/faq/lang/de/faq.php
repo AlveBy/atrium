@@ -12,7 +12,7 @@ return [
         'categories' => 'FAQ-Bereiche',
         'questions' => 'FAQ-Fragen',
     ],
-    // What a visitor reads over the FAQ page; the admin's own name of the module is above.
+    // What a visitor reads over the FAQ page, and the module's name in the panel.
     'title' => 'FAQ',
     'create' => [
         'category' => 'Kategorie hinzufügen',

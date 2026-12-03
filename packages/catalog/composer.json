@@ -45,6 +45,8 @@
     },
     "extra": {
         "atrium": {
+            "title": "atrium-catalog::catalog.module",
+            "menu": {"icon": "shopping-cart"},
             "resources": [
                 "Atrium\\Catalog\\Models\\Product",
                 "Atrium\\Catalog\\Models\\CatalogSection"
