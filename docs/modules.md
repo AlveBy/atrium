@@ -519,7 +519,7 @@ Labels may be plain text or translation keys. For a module that is used in more 
 
 ## The frame of the panel
 
-Sidebar, header, flash messages and the AI helper are the layout of every admin page (`Layouts/AdminShell.vue`, set once as the default `layout` of the app). Inertia builds it once and keeps it between visits, so the menu keeps its scroll and its open groups, the helper its open chat, the header its site and language. A page is only its own content and its title:
+Sidebar, header, the message of the last action and the AI helper are the layout of every admin page (`Layouts/AdminShell.vue`, set once as the default `layout` of the app). Inertia builds it once and keeps it between visits, so the menu keeps its scroll and its open groups, the helper its open chat, the header its site and language. A page is only its own content and its title:
 
 ```vue
 <script setup>
@@ -531,6 +531,8 @@ import { Head } from '@inertiajs/vue3'
     <h1>{{ title }}</h1>
 </template>
 ```
+
+A controller answers an action with `->with('success', …)` or `->with('error', …)`, and the frame shows the words in a card at the bottom of the screen, with an icon and a close button. A success goes away after six seconds, but not while the pointer or the keyboard is on it; an error stays until it is closed.
 
 The pages under `Pages/Admin/Auth/` (signing in) have no frame. Any other page can choose its own with `defineOptions({ layout: … })`, or none with `layout: false`.
 
