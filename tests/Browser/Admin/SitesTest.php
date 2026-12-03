@@ -33,7 +33,7 @@ final class SitesTest extends AdminTestCase
         $german = str_replace('127.0.0.1', 'localhost', $main);
 
         $this->browse(function (Browser $browser) use ($admin, $main, $german): void {
-            // One site: no switcher in the header.
+            // One site: nothing to switch.
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/sites')
                 ->waitFor('[data-action="create"]')

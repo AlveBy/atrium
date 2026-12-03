@@ -172,7 +172,7 @@ final class DesignsTest extends AdminTestCase
                 $browser->visit('/admin')
                     ->waitFor('[data-site-switcher]')
                     ->select('[data-site-switcher]', (string) $second->id)
-                    ->waitForTextIn('header', 'Second site');
+                    ->waitForTextIn('[data-site-name]', 'Second site');
             } finally {
                 $browser->driver->close();
                 $browser->driver->switchTo()->window($first);

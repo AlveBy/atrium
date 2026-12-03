@@ -28,7 +28,7 @@ final class HeaderTest extends AdminTestCase
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin')
                 ->waitFor('[data-site-switcher]')
-                ->assertSeeIn('header', __('atrium::layout.site', [], 'en'))
+                ->assertSeeIn('aside [data-site-card]', __('atrium::layout.site', [], 'en'))
                 ->assertSeeIn('header', __('atrium::layout.admin_language', [], 'en'))
                 ->assertSeeIn('header', 'English')
                 ->assertAttribute('[data-site-switcher]', 'aria-label', __('atrium::layout.site', [], 'en'))
@@ -47,7 +47,7 @@ final class HeaderTest extends AdminTestCase
             $this->phone($browser, true);
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin')
-                ->waitFor('[data-site-switcher]');
+                ->waitFor('[data-locale-switcher]');
 
             // A header wider than the screen made the phone zoom the whole page out.
             [$page, $screen] = $browser->script([
@@ -58,12 +58,11 @@ final class HeaderTest extends AdminTestCase
 
             // The captions stay on a phone, whole: they are the point.
             $cut = $browser->script(
-                'return [...document.querySelectorAll("[data-switcher-caption]")]'
+                'return [...document.querySelectorAll("header [data-switcher-caption]")]'
                 .'.filter(c => !c.offsetParent || c.scrollWidth > c.clientWidth).map(c => c.textContent);'
             )[0];
             $this->assertSame([], $cut);
-            $browser->assertSeeIn('header', __('atrium::layout.site', [], 'en'))
-                ->assertSeeIn('header', __('atrium::layout.admin_language', [], 'en'))
+            $browser->assertSeeIn('header', __('atrium::layout.admin_language', [], 'en'))
                 // The language itself is shown by its code.
                 ->assertSeeIn('header', 'EN');
             $this->phone($browser, false);

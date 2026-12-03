@@ -16,7 +16,7 @@ php artisan migrate
 - **Site templates**: with a picture, the name, a description, the modules the template fills (a missing one says **not installed**) and its theme. A template already on the site is marked **✓ Added to this site**.
 - **Installed on this site**: what was installed from this screen, when and by whom, each with **Undo**.
 
-With [several sites](modules.md#content-languages-and-sites), everything on the screen is about the site chosen in the header, and nothing else is touched. If another site was chosen in another tab after the preview was opened, the install is refused and asks to look at the preview again.
+With [several sites](modules.md#content-languages-and-sites), everything on the screen is about the site chosen at the top of the sidebar, and nothing else is touched. If another site was chosen in another tab after the preview was opened, the install is refused and asks to look at the preview again.
 
 ## Installing
 

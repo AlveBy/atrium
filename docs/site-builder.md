@@ -331,7 +331,7 @@ A **Map** block shows one place, or every place of a module.
 
 Three blocks put the records of your modules on a page: a **List** of cards, one chosen record as a **Card**, and a **Filter** that visitors narrow a list with. They work with every module whose records have [pages on the site](modules.md#pages-on-the-site) (`public_urls` in `config/atrium.php`), and with [sources of your own](#a-data-source-of-your-own). Without such a module they are not offered.
 
-Choose the **Module** first: the other settings are made from its form. The editor offers the modules you may view (`{module}.view`), and a data block of a module you may not view cannot be added or changed. The preview shows the real records of the site chosen in the header of the panel, in the language of the preview.
+Choose the **Module** first: the other settings are made from its form. The editor offers the modules you may view (`{module}.view`), and a data block of a module you may not view cannot be added or changed. The preview shows the real records of the site chosen at the top of the panel's sidebar, in the language of the preview.
 
 ### What visitors see
 
