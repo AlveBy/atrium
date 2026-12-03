@@ -83,7 +83,7 @@
                 @endif
                 <ul class="at-products" role="list" dusk="products">
                     @foreach ($records as $product)
-                        @include('atrium-theme::skins.atrium.product-card', ['product' => $product])
+                        @include('atrium-theme::skins.atrium.product-card', ['product' => $product, 'heading' => 'h2'])
                     @endforeach
                 </ul>
                 <p class="at-empty" data-none hidden>{{ $skin->text('filter_none') }}</p>

@@ -234,12 +234,12 @@ main.sk-home { padding: 0; }
 .at-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--amber); color: var(--on-amber); font-size: .82rem; font-weight: 800; line-height: 1.2; }
 .at-badge svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
 .at-product__brand { margin: 14px 0 2px; color: var(--muted); font-size: .85rem; font-weight: 600; }
-.at-product h3 { margin: 0; font-size: 1.1rem; }
-.at-product h3 a { color: var(--text); text-decoration: none; }
-.at-product h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
-.at-product h3 a:hover { text-decoration: underline; }
-.at-product h3 a:focus-visible { outline: none; }
-.at-product h3 a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 4px; }
+.at-product :is(h2, h3) { margin: 0; font-size: 1.1rem; }
+.at-product :is(h2, h3) a { color: var(--text); text-decoration: none; }
+.at-product :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.at-product :is(h2, h3) a:hover { text-decoration: underline; }
+.at-product :is(h2, h3) a:focus-visible { outline: none; }
+.at-product :is(h2, h3) a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 4px; }
 .at-product__teaser { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
 .at-product__teaser > * { margin: 0; }
 .at-product__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: auto; padding-top: 12px; }
@@ -465,7 +465,7 @@ main.sk-home { padding: 0; }
     .at-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
     .at-product__teaser { display: none; }
     .at-product__foot { flex-direction: column; align-items: flex-start; gap: 4px; }
-    .at-product h3 { overflow-wrap: anywhere; hyphens: auto; font-size: 1.05rem; }
+    .at-product :is(h2, h3) { overflow-wrap: anywhere; hyphens: auto; font-size: 1.05rem; }
     .at-bento { grid-auto-rows: 150px; }
     .at-bento li:first-child { grid-column: span 2; grid-row: span 1; }
     .at-bento li:first-child .at-bento__title { font-size: 1.4rem; }
