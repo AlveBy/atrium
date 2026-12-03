@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Eski yozuvlar har kecha o‘chiriladi.',
     ],
 
+    'events' => [
+        'failed' => 'Integratsiya almashuvni bajara olmadi',
+    ],
+
     'alert' => [
         'subject' => ':site: :integration integratsiyasida nosozlik',
         'what' => ':integration integratsiyasi :action amalini bajara olmadi va urinishni to‘xtatdi.',

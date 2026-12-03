@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Las entradas más antiguas se eliminan cada noche.',
     ],
 
+    'events' => [
+        'failed' => 'Una integración no pudo completar el intercambio',
+    ],
+
     'alert' => [
         'subject' => ':site: la integración :integration ha fallado',
         'what' => 'La integración :integration no pudo realizar la acción :action y ha dejado de intentarlo.',

@@ -29,6 +29,8 @@ use Atrium\Menus\Models\Menu;
 use Atrium\Monitoring\Models\Incident;
 use Atrium\Monitoring\Models\UptimeCheck;
 use Atrium\News\Models\News;
+use Atrium\Notifications\Models\Channel;
+use Atrium\Notifications\Models\Rule;
 use Atrium\Pages\Models\Page;
 use Atrium\Reviews\Models\Review;
 use Atrium\Seo\Models\Issue;
@@ -60,6 +62,7 @@ final class CustomFieldModulesTest extends TestCase
     private const SERVICE = [
         Language::class, CustomField::class, CustomFieldTab::class, Issue::class, NotFound::class, RedirectImport::class, Redirect::class,
         PageMeta::class, Template::class, Incident::class, UptimeCheck::class, FormSubmission::class, Comment::class,
+        Channel::class, Rule::class,
     ];
 
     public function test_the_select_lists_the_content_modules(): void

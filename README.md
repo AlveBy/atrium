@@ -157,6 +157,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 - [Errors: PHP, queue and JavaScript errors in the site's database, alerts, Sentry and your own drivers](docs/errors.md)
 - [Speed and uptime: server timings, visitors' Web Vitals, uptime checks with alerts](docs/monitoring.md)
 - [Integrations: the base of the 1C and Bitrix24 connectors, a queue with retries, an exchange log, alerts to administrators](docs/integrations.md)
+- [Notifications: Telegram, Slack and WhatsApp messages about forms, downtime and failed exchanges, by rules](docs/notifications.md)
 - [Bitrix24: form submissions become leads or deals, the chat widget on the site, one pasted webhook](docs/bitrix24.md)
 - [1C: the catalogue from 1C:Enterprise over the standard CommerceML exchange, an exchange screen](docs/1c.md)
 - [CDN: pictures, resized copies and WebP/AVIF, cache purge, uploads to S3](docs/cdn.md)
@@ -179,6 +180,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 | [`alveby/atrium-errors`](packages/errors/README.md) | Error tracking in the site's database, alerts, Sentry |
 | [`alveby/atrium-monitoring`](packages/monitoring/README.md) | Server and visitor speed, uptime and alerts, with no outside service |
 | [`alveby/atrium-integrations`](packages/integrations/README.md) | The base of the connectors: a queue with retries, an exchange log, an alert on failure |
+| [`alveby/atrium-notifications`](packages/notifications/README.md) | Messages to Telegram, Slack and WhatsApp about events of the site, by rules |
 | [`alveby/atrium-bitrix24`](packages/bitrix24/README.md) | Form submissions to Bitrix24 as leads or deals, the chat widget |
 | [`alveby/atrium-1c`](packages/onec/README.md) | Products, prices and stock from 1C over CommerceML |
 | [`alveby/atrium-news`](packages/news/README.md) | News |

@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Starsze wpisy są usuwane każdej nocy.',
     ],
 
+    'events' => [
+        'failed' => 'Integracja nie zdołała przeprowadzić wymiany',
+    ],
+
     'alert' => [
         'subject' => ':site: błąd integracji :integration',
         'what' => 'Integracja :integration nie mogła wykonać działania :action i przestała próbować.',

@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Daha eski kayıtlar her gece silinir.',
     ],
 
+    'events' => [
+        'failed' => 'Bir entegrasyon değişimi tamamlayamadı',
+    ],
+
     'alert' => [
         'subject' => ':site: :integration entegrasyonu başarısız oldu',
         'what' => ':integration entegrasyonu :action işlemini yapamadı ve denemeyi bıraktı.',

@@ -1,0 +1,62 @@
+{
+    "name": "alveby/atrium-notifications",
+    "description": "Notifications from Atrium to Telegram, Slack and WhatsApp: rules pick events of the catalogue (a form sent, an address down) and the channels that hear about them",
+    "type": "atrium-module",
+    "license": "MIT",
+    "homepage": "https://github.com/AlveBy/atrium",
+    "support": {
+        "issues": "https://github.com/AlveBy/atrium/issues",
+        "source": "https://github.com/AlveBy/atrium"
+    },
+    "keywords": [
+        "laravel",
+        "admin",
+        "cms",
+        "notifications",
+        "telegram",
+        "slack",
+        "whatsapp"
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0",
+        "alveby/atrium": "^0.5",
+        "alveby/atrium-integrations": "^0.5"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Atrium\\Notifications\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Atrium\\Notifications\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "atrium": {
+            "key": "notifications",
+            "title": "atrium-notifications::notifications.title",
+            "resources": [
+                "Atrium\\Notifications\\Models\\Channel",
+                "Atrium\\Notifications\\Models\\Rule"
+            ],
+            "menu": {"icon": "bell"},
+            "migrations": "database/migrations"
+        },
+        "laravel": {
+            "providers": [
+                "Atrium\\Notifications\\NotificationsServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.5.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

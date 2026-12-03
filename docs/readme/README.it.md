@@ -161,6 +161,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 - [Errori: errori PHP, delle code e JavaScript nel database del sito, avvisi, Sentry e driver propri](../errors.md)
 - [Velocità e disponibilità: tempi del server, Web Vitals dei visitatori, controlli di disponibilità con avvisi](../monitoring.md)
 - [Integrazioni: la base dei connettori per 1C e Bitrix24, coda con tentativi ripetuti, registro degli scambi, avvisi agli amministratori](../integrations.md)
+- [Notifiche: messaggi a Telegram, Slack e WhatsApp su moduli, interruzioni e scambi falliti, secondo regole](../notifications.md)
 - [Bitrix24: gli invii dei moduli diventano lead o trattative, il widget della chat sul sito, un solo webhook incollato](../bitrix24.md)
 - [1C: il catalogo di 1C:Enterprise tramite lo scambio standard CommerceML, una schermata di scambio](../1c.md)
 - [CDN: immagini, copie ridimensionate e WebP/AVIF, svuotamento della cache, caricamenti su S3](../cdn.md)
@@ -183,6 +184,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Tracciamento degli errori nel database del sito, avvisi, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Velocità del server e dei visitatori, disponibilità e avvisi, senza servizi esterni |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | La base dei connettori: coda con tentativi ripetuti, registro degli scambi, avviso in caso di errore |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Messaggi a Telegram, Slack e WhatsApp sugli eventi del sito, secondo regole |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Invii dei moduli a Bitrix24 come lead o trattative, il widget della chat |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Prodotti, prezzi e giacenze da 1C tramite CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Notizie |

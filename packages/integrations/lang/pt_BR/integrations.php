@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Entradas mais antigas são excluídas toda noite.',
     ],
 
+    'events' => [
+        'failed' => 'Uma integração não conseguiu concluir a troca',
+    ],
+
     'alert' => [
         'subject' => ':site: a integração :integration falhou',
         'what' => 'A integração :integration não conseguiu executar a ação :action e parou de tentar.',

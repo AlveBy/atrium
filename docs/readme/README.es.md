@@ -161,6 +161,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 - [Errores: errores de PHP, de colas y de JavaScript en la base de datos del sitio, alertas, Sentry y controladores propios](../errors.md)
 - [Velocidad y disponibilidad: tiempos del servidor, Web Vitals de los visitantes, comprobaciones de disponibilidad con avisos](../monitoring.md)
 - [Integraciones: la base de los conectores de 1C y Bitrix24, cola con reintentos, registro de intercambio, avisos a los administradores](../integrations.md)
+- [Notificaciones: mensajes a Telegram, Slack y WhatsApp sobre formularios, caídas y fallos de intercambio, según reglas](../notifications.md)
 - [Bitrix24: los envíos de formularios se convierten en leads o negocios, el widget de chat en el sitio, un único webhook pegado](../bitrix24.md)
 - [1C: el catálogo de 1C:Enterprise mediante el intercambio estándar CommerceML, una pantalla de intercambio](../1c.md)
 - [CDN: imágenes, copias redimensionadas y WebP/AVIF, purga de caché, subidas a S3](../cdn.md)
@@ -183,6 +184,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Registro de errores en la base de datos del sitio, alertas, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Velocidad del servidor y de los visitantes, disponibilidad y avisos, sin servicios externos |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | La base de los conectores: cola con reintentos, registro de intercambio, aviso en caso de fallo |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Mensajes a Telegram, Slack y WhatsApp sobre los eventos del sitio, según reglas |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Envíos de formularios a Bitrix24 como leads o negocios, el widget de chat |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Productos, precios y existencias desde 1C mediante CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Noticias |

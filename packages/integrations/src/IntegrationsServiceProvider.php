@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace Atrium\Integrations;
 
+use Atrium\Admin\Extensions\Event;
+use Atrium\Admin\Facades\Hook;
 use Atrium\Integrations\Console\PruneCommand;
+use Atrium\Integrations\Models\ExchangeLog;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
 
@@ -37,6 +40,18 @@ final class IntegrationsServiceProvider extends ServiceProvider
         ], 'atrium-integrations-config');
 
         $this->commands([PruneCommand::class]);
+
+        // "A connector gave up", for rules, webhooks and notifications.
+        Hook::register('atrium.events', 'integrations.exchange.failed', Event::make('atrium.integrations.failed')
+            ->label('atrium-integrations::integrations.events.failed')
+            ->subject(ExchangeLog::class)
+            ->payload(static fn (ExchangeLog $entry): array => [
+                'integration' => $entry->integration,
+                'action' => $entry->action,
+                'subject' => $entry->subject,
+                'error' => $entry->error,
+                'attempt' => $entry->attempt,
+            ]));
 
         if (! config('atrium-integrations.schedule', true)) {
             return;

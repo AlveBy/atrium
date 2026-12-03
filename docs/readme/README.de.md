@@ -161,6 +161,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 - [Fehler: PHP-, Warteschlangen- und JavaScript-Fehler in der Datenbank der Website, Benachrichtigungen, Sentry und eigene Treiber](../errors.md)
 - [Geschwindigkeit und Erreichbarkeit: Server-Timings, Web Vitals der Besucher, Erreichbarkeitsprüfungen mit Benachrichtigungen](../monitoring.md)
 - [Integrationen: Basis der Konnektoren für 1C und Bitrix24, Warteschlange mit Wiederholungen, Austauschprotokoll, Benachrichtigungen an Administratoren](../integrations.md)
+- [Benachrichtigungen: Nachrichten an Telegram, Slack und WhatsApp zu Formularen, Ausfällen und fehlgeschlagenen Austauschen, nach Regeln](../notifications.md)
 - [Bitrix24: Formularanfragen werden zu Leads oder Deals, das Chat-Widget auf der Website, ein einziger eingefügter Webhook](../bitrix24.md)
 - [1C: der Katalog aus 1C:Enterprise über den Standardaustausch CommerceML, ein Austauschbildschirm](../1c.md)
 - [CDN: Bilder, verkleinerte Kopien und WebP/AVIF, Cache leeren, Uploads zu S3](../cdn.md)
@@ -183,6 +184,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Fehlererfassung in der Datenbank der Website, Benachrichtigungen, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Geschwindigkeit von Server und Besuchern, Erreichbarkeit und Benachrichtigungen, ohne externe Dienste |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Basis der Konnektoren: Warteschlange mit Wiederholungen, Austauschprotokoll, Benachrichtigung bei Fehlern |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Nachrichten an Telegram, Slack und WhatsApp zu Ereignissen der Website, nach Regeln |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Formularanfragen als Leads oder Deals in Bitrix24, das Chat-Widget |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Produkte, Preise und Bestände aus 1C über CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Neuigkeiten |

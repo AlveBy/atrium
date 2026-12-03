@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Le voci più vecchie vengono eliminate ogni notte.',
     ],
 
+    'events' => [
+        'failed' => 'Un’integrazione non è riuscita a completare lo scambio',
+    ],
+
     'alert' => [
         'subject' => ':site: integrazione :integration non riuscita',
         'what' => 'L\'integrazione :integration non è riuscita a eseguire l\'azione :action e ha smesso di provare.',

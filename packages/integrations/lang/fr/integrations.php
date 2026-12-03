@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Les entrées plus anciennes sont supprimées chaque nuit.',
     ],
 
+    'events' => [
+        'failed' => 'Une intégration n’a pas pu terminer l’échange',
+    ],
+
     'alert' => [
         'subject' => ':site : échec de l\'intégration :integration',
         'what' => 'L\'intégration :integration n\'a pas pu effectuer l\'action :action et a cessé d\'essayer.',
