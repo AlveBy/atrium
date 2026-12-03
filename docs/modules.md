@@ -541,6 +541,10 @@ The pages under `Pages/Admin/Auth/` (signing in) have no frame. Any other page c
 
 **Upgrading.** A page that still wraps itself in `<AdminLayout :title="…">…</AdminLayout>` needs no change: inside the frame `AdminLayout` only sets the title, so there is one frame, not two. Nothing is rebuilt around it; only the thin wrapper itself is. Move the title into `<Head>` and drop the wrapper when you next touch the page. `AdminLayout` stays for compatibility; a page that opted out of the default layout and wraps itself still gets a whole frame from it.
 
+### Go to anything: ⌘K
+
+⌘K on a Mac, Ctrl+K elsewhere, or the **Go to…** button at the top of the menu opens one field to get anywhere. Empty, it lists every section of the menu the administrator may open, a group's entries named with their group; a few letters narrow the list. With the [search module](search.md#in-the-admin) installed, two letters or more also find records of every module, under **Records**. ↑ and ↓ choose a line, Enter opens it, Esc or a click beside the field closes it. The chosen line is marked with an arrow as well as its colour. The keys are matched by the K key itself, so they work on any keyboard layout: on a Russian one the key says «л».
+
 ## Dashboard tiles
 
 The start page of the panel is a set of tiles. Each one is a class extending `Atrium\Admin\Dashboard\Gadget`, registered by key in `atrium.ui.gadgets`: the panel registers its own there (`site-speed`, `performance`, `recent`), and so do the errors and monitoring modules (`errors`, `monitoring`). A module adds its tile the same way, in `boot()`:

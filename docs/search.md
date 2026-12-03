@@ -95,6 +95,8 @@ To put the box somewhere else, include its view:
 
 The box in the header finds records of every module the editor may see, the way each module's own list finds them (its searchable columns, every language, a number finds the id), inactive records too. A click opens the record's form. On a screen narrower than 1280px the box is a magnifier button that opens the field under the header, so the site and language switchers keep their room; phones do without it.
 
+The same records are found by the [⌘K palette](modules.md#go-to-anything-k), together with the sections of the menu, on any screen.
+
 ## API and MCP
 
 `GET /api/v1/site-search?q=…` finds what a visitor would find, in the modules the token may read (`{module}:read`):
