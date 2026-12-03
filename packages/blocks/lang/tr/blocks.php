@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Bloklar',
+        'blocks' => 'Ortak parçalar',
     ],
     'create' => [
-        'block' => 'Blok ekle',
+        'block' => 'Parça ekle',
     ],
     'fields' => [
         'name' => 'Ad',
         'content' => 'İçerik',
         'updated' => 'Değiştirildi',
-        'code_hint' => 'Kısa, Latin harfleriyle. Şablon bloğu @block(\'kod\') ile, metin ise düzenleyicideki + düğmesiyle gösterir.',
+        'code_hint' => 'Kısa, Latin harfleriyle. Şablon parçayı @block(\'kod\') ile, metin ise düzenleyicideki + düğmesiyle gösterir.',
     ],
-    'embed' => 'Blok',
+    'embed' => 'Ortak parça',
     'builder' => [
-        'label' => 'Yeniden kullanılabilir blok',
+        'label' => 'Ortak parça',
     ],
 ];

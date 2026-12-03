@@ -9,19 +9,19 @@ declare(strict_types=1);
 
 return [
     'modules' => [
-        'blocks' => 'Bloki',
+        'blocks' => 'Wspólne fragmenty',
     ],
     'create' => [
-        'block' => 'Dodaj blok',
+        'block' => 'Dodaj fragment',
     ],
     'fields' => [
         'name' => 'Nazwa',
         'content' => 'Treść',
         'updated' => 'Zmieniono',
-        'code_hint' => 'Krótko, łacińskimi literami. Szablon pokazuje blok przez @block(\'kod\'), tekst — przyciskiem + w edytorze.',
+        'code_hint' => 'Krótko, łacińskimi literami. Szablon pokazuje fragment przez @block(\'kod\'), tekst — przyciskiem + w edytorze.',
     ],
-    'embed' => 'Blok',
+    'embed' => 'Wspólny fragment',
     'builder' => [
-        'label' => 'Blok wielokrotnego użytku',
+        'label' => 'Wspólny fragment',
     ],
 ];

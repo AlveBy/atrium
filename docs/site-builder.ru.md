@@ -301,7 +301,7 @@ $hooks->register(SectionLibrary::REGISTRY, 'courses-schedule', new SectionTempla
 | Тарифы и цены | `pricing` | до 4 тарифов, у каждого `planN_name` ⇄ (у первого *), `planN_price` ⇄ так, как читается (`$29`, `от 900 ₽`), `planN_period` ⇄, `planN_features` ⇄ по одному в строке, `planN_badge` ⇄ (тариф с отметкой выделен рамкой и её словами), `planN_button` ⇄ вместе с `planN_link`: оба или ни одного | тема |
 | Вопросы и ответы | `faq` | `open` (первый ответ открыт); до 10 пунктов, у каждого `itemN_question` ⇄ и `itemN_answer` ⇄ (первые два *; у вопроса должен быть ответ, у ответа — вопрос). Каждый пункт — собственный `<details>` браузера: открывается и закрывается без скриптов, с клавиатуры тоже | тема |
 | Калькулятор | `calculator` | числа и варианты, которые задаёт посетитель, и результаты по формулам: [калькулятор](#калькулятор) | тема |
-| Переиспользуемый блок | `block` | `block` *: id [блока](blocks.ru.md) | `alveby/atrium-blocks` |
+| Общий фрагмент | `block` | `block` *: id [общего фрагмента](blocks.ru.md) | `alveby/atrium-blocks` |
 | Форма | `form` | `form` *: id [формы](forms.ru.md); `modal`: кнопка, открывающая форму в окне | `alveby/atrium-forms` |
 | Меню | `menu` | `menu` *: код [меню](menus.ru.md), поэтому на каждом языке показывается своё меню с этим кодом | `alveby/atrium-menus` |
 

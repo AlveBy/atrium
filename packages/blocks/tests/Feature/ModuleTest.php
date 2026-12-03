@@ -29,7 +29,7 @@ final class ModuleTest extends TestCase
         $this->assertSame([
             ['active', 'checkbox', 'Active', false, null, true],
             ['name', 'text', 'Name', true, null, null],
-            ['code', 'slug', 'Code', false, 'Short, in Latin letters. A template shows the block with @block(\'code\'), a text with the + button of the editor.', null],
+            ['code', 'slug', 'Code', false, 'Short, in Latin letters. A template shows the snippet with @block(\'code\'), a text with the + button of the editor.', null],
             ['content', 'content', 'Content', false, null, null],
         ], array_map(function (Field $field): array {
             $array = $field->toArray();

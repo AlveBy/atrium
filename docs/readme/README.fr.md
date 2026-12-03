@@ -146,7 +146,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 - [Thèmes et modèles de site : installation en un clic avec aperçu et annulation, vos propres thèmes et modèles](../themes.md)
 - [Cartes : OpenStreetMap, Yandex ou Google, un point et une zone dans un formulaire, une carte des enregistrements sur le site](../maps.md)
 - [Intégrations : un formulaire ou un bloc dans un texte, et comment un module enregistre son propre type](../embeds.md)
-- [Blocs : un numéro ou un bandeau écrit une fois et affiché dans les modèles et les textes](../blocks.md)
+- [Fragments partagés : un numéro ou un bandeau écrit une fois et affiché dans les modèles et les textes](../blocks.md)
 - [Recherche : la page de résultats, le champ de l'administration, ce qui est cherché et comment](../search.md)
 - [Votre module : champs, colonnes, onglets, droits, langues, tests, paquet](../modules.md)
 - [Extensions : la conception de la plateforme — constructeur sans code, formules, plugins, applications externes, le plan](../extensions.md)

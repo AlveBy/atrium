@@ -1,6 +1,6 @@
-# Atrium Blocks
+# Atrium Shared snippets
 
-Reusable blocks for [Atrium](https://github.com/AlveBy/atrium): a phone number, an address or a banner text written once and shown wherever it is put, in a template with `@block('phone')` or inside any text with the editor's **+** button. Per content language and per site, cached and refreshed on save.
+Shared snippets for [Atrium](https://github.com/AlveBy/atrium): a phone number, an address or a banner text written once and shown wherever it is put, in a template with `@block('phone')` or inside any text with the editor's **+** button. Per content language and per site, cached and refreshed on save.
 
 ## Install
 
@@ -9,9 +9,9 @@ composer require alveby/atrium-blocks
 php artisan atrium:module:install alveby/atrium-blocks
 ```
 
-`atrium:module:install` creates the table and turns the module on; `atrium:module:remove alveby/atrium-blocks` turns it off and asks whether to keep the blocks.
+`atrium:module:install` creates the table and turns the module on; `atrium:module:remove alveby/atrium-blocks` turns it off and asks whether to keep the snippets.
 
-**Blocks** appears in the admin menu: name, code (what a template asks for), content (a `ContentField`, per language) and active.
+**Shared snippets** appears in the admin menu: name, code (what a template asks for), content (a `ContentField`, per language) and active.
 
 ## Use
 
@@ -20,7 +20,7 @@ php artisan atrium:module:install alveby/atrium-blocks
 {!! atrium_block('footer-note') !!}
 ```
 
-In a text, **+** → **Block** → pick one. See [docs/blocks.md](../../docs/blocks.md) and [docs/embeds.md](../../docs/embeds.md).
+In a text, **+** → **Shared snippet** → pick one. Not to be confused with the blocks of the page editor: a snippet is one text shown in many places. Up to 0.4.0 the module was called "Blocks"; only the name changed. See [docs/blocks.md](../../docs/blocks.md) and [docs/embeds.md](../../docs/embeds.md).
 
 ## Tests
 

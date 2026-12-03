@@ -31,7 +31,7 @@ final class BlockEmbedTest extends TestCase
         $this->assertSame(
             [
                 ['type' => 'form', 'label' => 'Form', 'url' => '/admin/embeds/form'],
-                ['type' => 'block', 'label' => 'Block', 'url' => '/admin/embeds/block'],
+                ['type' => 'block', 'label' => 'Shared snippet', 'url' => '/admin/embeds/block'],
             ],
             $this->embeds()->types($this->admin()),
         );
