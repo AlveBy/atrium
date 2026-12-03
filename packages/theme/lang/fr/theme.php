@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => 'Aller au contenu',
     'menu' => 'Menu principal',
+    'open_menu' => 'Menu',
     'language' => 'Langue',
     'breadcrumbs' => 'Vous êtes ici',
     'dark' => 'Thème sombre',

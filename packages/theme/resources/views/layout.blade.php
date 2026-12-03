@@ -67,14 +67,38 @@
             <a class="site-name" href="{{ $homeUrl }}">{{ $siteName }}</a>
             @endif
 
-            @include((string) (config('atrium-theme.header_menu') ?: 'atrium-theme::partials.menu'))
+            {{-- On a phone the menu, the search, the language and the theme
+                 fold behind one button; without the script they stay open. --}}
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>{{ __('atrium-theme::theme.open_menu') }}</span>
+            </button>
+            <script>
+            (function () {
+                var button = document.currentScript.previousElementSibling;
+                var header = button.closest('.site-header');
+                function set(open) {
+                    header.dataset.nav = open ? 'open' : 'closed';
+                    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                }
+                button.hidden = false;
+                set(false);
+                button.addEventListener('click', function () { set(header.dataset.nav !== 'open'); });
+                header.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && header.dataset.nav === 'open') { set(false); button.focus(); }
+                });
+            })();
+            </script>
+            <div class="site-nav" id="site-nav">
+                @include((string) (config('atrium-theme.header_menu') ?: 'atrium-theme::partials.menu'))
 
-            @foreach ((array) config('atrium-theme.header_views', []) as $headerView)
-                @include($headerView)
-            @endforeach
+                @foreach ((array) config('atrium-theme.header_views', []) as $headerView)
+                    @include($headerView)
+                @endforeach
 
-            <x-atrium-theme::language-switcher :urls="$switch ?? []" />
-            <x-atrium-theme::theme-toggle />
+                <x-atrium-theme::language-switcher :urls="$switch ?? []" />
+                <x-atrium-theme::theme-toggle />
+            </div>
             @if ($skin)
                 @includeIf($skin->view('actions'))
             @endif
