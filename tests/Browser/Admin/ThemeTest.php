@@ -22,7 +22,7 @@ final class ThemeTest extends AdminTestCase
 {
     /** The page background each theme paints, as the browser reports it. */
     private const PAGE = [
-        'graphite' => 'rgb(243, 244, 246)',
+        'day' => 'rgb(245, 246, 248)',
         'night' => 'rgb(15, 20, 27)',
     ];
 
@@ -35,12 +35,12 @@ final class ThemeTest extends AdminTestCase
                 ->visit('/admin')
                 ->waitFor('[data-action="user-menu"]');
 
-            $this->assertSame('graphite', $this->theme($browser));
-            $this->assertSame(self::PAGE['graphite'], $this->pageColour($browser));
+            $this->assertSame('day', $this->theme($browser));
+            $this->assertSame(self::PAGE['day'], $this->pageColour($browser));
 
             $browser->click('[data-action="user-menu"]')
                 ->waitFor('[data-theme-option="night"]')
-                ->assertAttribute('[data-theme-option="graphite"]', 'aria-checked', 'true')
+                ->assertAttribute('[data-theme-option="day"]', 'aria-checked', 'true')
                 ->click('[data-theme-option="night"]')
                 ->waitUntil('document.documentElement.dataset.theme === "night"')
                 ->waitUntil('document.querySelector(\'[data-theme-option="night"]\')?.getAttribute("aria-checked") === "true"');
@@ -51,6 +51,31 @@ final class ThemeTest extends AdminTestCase
 
             $this->assertSame('night', $this->theme($browser));
             $this->assertSame(self::PAGE['night'], $this->pageColour($browser));
+        });
+    }
+
+    public function test_the_panel_writes_in_the_inter_it_ships_with(): void
+    {
+        $admin = $this->admin();
+
+        $this->browse(function (Browser $browser) use ($admin): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit('/admin')
+                ->waitFor('[data-action="user-menu"]')
+                ->waitUntil('document.fonts.status === "loaded"');
+
+            $font = $browser->script(<<<'JS'
+                const faces = [...document.fonts].filter((face) => face.family.replaceAll('"', '') === 'Inter Variable');
+                return {
+                    body: getComputedStyle(document.body).fontFamily,
+                    loaded: faces.filter((face) => face.status === 'loaded').length,
+                    remote: faces.filter((face) => /fonts\.(googleapis|gstatic)\.com/.test(face.src ?? '')).length,
+                };
+            JS)[0];
+
+            $this->assertStringStartsWith('"Inter Variable"', $font['body']);
+            $this->assertGreaterThan(0, $font['loaded'], 'Inter is drawn from the panel\'s own files');
+            $this->assertSame(0, $font['remote']);
         });
     }
 
