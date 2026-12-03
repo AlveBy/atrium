@@ -143,7 +143,7 @@ final class ReadySectionsTest extends TestCase
     {
         $files = self::files();
 
-        $this->assertCount(36, $files);
+        $this->assertCount(54, $files);
         $this->assertSame(array_keys($files), array_keys($this->app->make(Hooks::class)->registered(SectionLibrary::REGISTRY)));
 
         foreach (array_keys(self::CATEGORIES) as $category) {
@@ -335,5 +335,34 @@ final class ReadySectionsTest extends TestCase
         foreach (Storage::disk('public')->allFiles('landing') as $file) {
             $this->assertStringContainsString("/storage/{$file}", $html);
         }
+    }
+
+    /**
+     * The sections that make a page of a small business: a cover with three
+     * pictures, a story in years, four plans, a timeline of five steps, a
+     * table and a menu, each drawn with what it brings.
+     */
+    public function test_the_sections_of_a_small_business_are_drawn_with_what_they_bring(): void
+    {
+        Storage::fake('public');
+        Language::query()->updateOrCreate(['code' => 'en'], ['name' => 'English', 'active' => true, 'is_default' => true]);
+        $copy = $this->app->make(LandingTemplateCopy::class);
+        $render = function (string $key) use ($copy): string {
+            $section = $this->section($key);
+
+            return $this->app->make(LayoutRenderer::class)->render(Layout::sections(['version' => Layout::VERSION, 'sections' => $copy->sections($section->sections, $section->files)]))->toHtml();
+        };
+
+        $this->assertSame(3, substr_count($render('hero-trio'), 'class="b-picture"'));
+        $this->assertSame(3, substr_count($render('about-gallery'), '<img '));
+        $this->assertSame(4, substr_count($render('about-history'), 'class="b-step"'));
+        $this->assertSame(5, substr_count($html = $render('steps-detailed'), 'class="b-step"'));
+        $this->assertStringContainsString(__('atrium-theme::sections.common.step_5_title'), $html);
+        $this->assertSame(4, substr_count($html = $render('prices-four'), '<article class="b-plan'));
+        $this->assertStringContainsString('On request', $html);
+        $this->assertSame(1, substr_count($render('prices-single'), '<article class="b-plan b-plan-marked"'));
+        $this->assertStringContainsString('<th>Usually</th>', $render('advantages-compare'));
+        $this->assertStringContainsString('Item name · $18', $render('prices-menu'));
+        $this->assertStringContainsString('12 March, 18:00', $render('hero-event'));
     }
 }
