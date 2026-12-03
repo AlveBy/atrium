@@ -1,0 +1,19 @@
+/*
+ * This file is part of Atrium (https://github.com/AlveBy/atrium).
+ * Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
+ */
+
+/* Plans side by side, as many in a row as fit. A marked plan has its words and a thicker frame. */
+.b-pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; align-items: stretch; }
+.b-plan { display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: 1.5rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--bg); color: var(--text); }
+.b-plan-marked { border: 3px solid var(--accent); }
+.b-plan-badge { align-self: flex-start; margin: 0; padding: .2rem .6rem; border: 1px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.b-plan-name { margin: 0; font-size: 1.25rem; }
+.b-plan-price { margin: 0; }
+.b-plan-price strong { font-size: 2rem; line-height: 1.1; }
+.b-plan-price span { color: var(--muted); }
+.b-plan-features { flex: 1; margin: 0; padding: 0; list-style: none; }
+.b-plan-features li { position: relative; padding: .3rem 0 .3rem 1.6rem; }
+.b-plan-features li::before { content: "\2713"; position: absolute; left: 0; font-weight: 700; }
+.b-plan-action { margin: .5rem 0 0; }
+.b-plan-action .b-button-link { display: block; text-align: center; }

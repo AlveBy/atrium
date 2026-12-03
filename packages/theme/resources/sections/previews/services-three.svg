@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect x="0" y="0" width="400" height="300" fill="#ffffff"/>
+  <g transform="translate(0.0 86.5) scale(1.000)">
+    <rect x="0" y="0" width="400" height="127" rx="0" fill="#ffffff"/>
+    <rect x="18" y="18" width="142" height="11" rx="3" fill="#334155"/>
+    <circle cx="28" cy="57" r="10" fill="#93c5fd"/>
+    <rect x="18" y="73" width="65" height="8" rx="3" fill="#334155"/>
+    <rect x="18" y="89" width="111" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="18" y="97" width="39" height="4" rx="2" fill="#94a3b8"/>
+    <circle cx="149" cy="57" r="10" fill="#93c5fd"/>
+    <rect x="139" y="73" width="70" height="8" rx="3" fill="#334155"/>
+    <rect x="139" y="89" width="111" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="139" y="97" width="39" height="4" rx="2" fill="#94a3b8"/>
+    <circle cx="271" cy="57" r="10" fill="#93c5fd"/>
+    <rect x="261" y="73" width="65" height="8" rx="3" fill="#334155"/>
+    <rect x="261" y="89" width="111" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="261" y="97" width="39" height="4" rx="2" fill="#94a3b8"/>
+  </g>
+</svg>

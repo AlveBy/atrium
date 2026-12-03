@@ -26,7 +26,7 @@ final class TranslationsTest extends TestCase
      */
     public static function files(): array
     {
-        return ['skins' => ['skins'], 'theme' => ['theme'], 'errors' => ['errors'], 'landing' => ['landing'], 'builder' => ['builder'], 'designs' => ['designs']];
+        return ['skins' => ['skins'], 'theme' => ['theme'], 'errors' => ['errors'], 'landing' => ['landing'], 'builder' => ['builder'], 'designs' => ['designs'], 'sections' => ['sections']];
     }
 
     #[DataProvider('files')]

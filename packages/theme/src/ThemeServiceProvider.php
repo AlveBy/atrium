@@ -11,6 +11,7 @@ namespace Atrium\Theme;
 
 use Atrium\Admin\Builder\BlockTypes;
 use Atrium\Admin\Builder\LandingTemplates;
+use Atrium\Admin\Builder\SectionLibrary;
 use Atrium\Admin\Cache\RecordCache;
 use Atrium\Admin\Contracts\Sitemapable;
 use Atrium\Admin\Fields\Field;
@@ -24,11 +25,14 @@ use Atrium\Admin\Templates\Templates;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
 use Atrium\Theme\Builder\Blocks\CalculatorBlock;
 use Atrium\Theme\Builder\Blocks\CardBlock;
+use Atrium\Theme\Builder\Blocks\FaqBlock;
 use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
 use Atrium\Theme\Builder\Blocks\ListBlock;
 use Atrium\Theme\Builder\Blocks\MapBlock;
 use Atrium\Theme\Builder\Blocks\PictureBlock;
+use Atrium\Theme\Builder\Blocks\PricingBlock;
+use Atrium\Theme\Builder\Blocks\StepsBlock;
 use Atrium\Theme\Builder\Blocks\TextBlock;
 use Atrium\Theme\Builder\ConditionField;
 use Atrium\Theme\Builder\Visibility;
@@ -80,9 +84,10 @@ final class ThemeServiceProvider extends ServiceProvider
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $key, $this->app->make($class), $priority);
         }
 
-        // The blocks that draw records of modules (Data\Sources), and the
-        // calculator, which needs the application to be made.
-        foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class, 58 => CalculatorBlock::class] as $priority => $class) {
+        // The blocks that draw records of modules (Data\Sources), the
+        // calculator and the blocks of ready sections (steps, plans,
+        // questions), which need the application to be made.
+        foreach ([52 => ListBlock::class, 54 => CardBlock::class, 56 => FilterBlock::class, 58 => CalculatorBlock::class, 60 => StepsBlock::class, 62 => PricingBlock::class, 64 => FaqBlock::class] as $priority => $class) {
             $this->app->make(Hooks::class)->register(BlockTypes::REGISTRY, $class::KEY, $this->app->make($class), $priority);
         }
 
@@ -97,6 +102,17 @@ final class ThemeServiceProvider extends ServiceProvider
         // block of a module that is not installed (the form) is not offered.
         foreach ([10 => 'product', 20 => 'event', 30 => 'business', 40 => 'lead'] as $priority => $key) {
             $this->app->make(Hooks::class)->register(LandingTemplates::REGISTRY, $key, require __DIR__."/../resources/landing/{$key}.php", $priority);
+        }
+
+        // The ready sections an editor puts into a page, by category, in the
+        // order of their files. One with a block of a module that is not
+        // installed (the form) is not offered.
+        foreach ([10 => 'hero', 20 => 'about', 30 => 'services', 40 => 'advantages', 50 => 'steps', 60 => 'prices', 70 => 'team', 80 => 'reviews', 90 => 'faq', 100 => 'cta', 110 => 'contacts', 120 => 'footer'] as $priority => $category) {
+            $this->app->make(Hooks::class)->register(SectionLibrary::CATEGORIES, $category, "atrium-theme::sections.categories.{$category}", $priority);
+
+            foreach (require __DIR__."/../resources/sections/{$category}.php" as $key => $section) {
+                $this->app->make(Hooks::class)->register(SectionLibrary::REGISTRY, $key, $section, $priority);
+            }
         }
 
         View::composer(['atrium-theme::layout', 'atrium-theme::home', 'atrium-theme::list', 'atrium-theme::page', 'atrium-theme::skins.*'], function (\Illuminate\View\View $view): void {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect x="0" y="0" width="400" height="300" fill="#ffffff"/>
+  <g transform="translate(0.0 63.5) scale(1.000)">
+    <rect x="0" y="0" width="400" height="173" rx="0" fill="#ffffff"/>
+    <rect x="124" y="18" width="142" height="11" rx="3" fill="#334155"/>
+    <rect x="133" y="37" width="124" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="19" y="50" width="108" height="96" rx="6" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="28" y="61" width="47" height="6" rx="3" fill="#334155"/>
+    <rect x="28" y="75" width="35" height="12" rx="3" fill="#334155"/>
+    <rect x="28" y="95" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="28" y="104" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="28" y="113" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="28" y="125" width="88" height="12" rx="6" fill="#94a3b8"/>
+    <rect x="137" y="50" width="108" height="96" rx="6" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <rect x="146" y="61" width="47" height="6" rx="3" fill="#334155"/>
+    <rect x="146" y="75" width="35" height="12" rx="3" fill="#334155"/>
+    <rect x="146" y="95" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="146" y="104" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="146" y="113" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="146" y="125" width="88" height="12" rx="6" fill="#1d4ed8"/>
+    <rect x="255" y="50" width="108" height="96" rx="6" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="264" y="61" width="47" height="6" rx="3" fill="#334155"/>
+    <rect x="264" y="75" width="35" height="12" rx="3" fill="#334155"/>
+    <rect x="264" y="95" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="264" y="104" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="264" y="113" width="65" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="264" y="125" width="88" height="12" rx="6" fill="#94a3b8"/>
+  </g>
+</svg>
