@@ -8,11 +8,11 @@ An existing site gets the new column with `php artisan migrate`. Pages without b
 
 ## What an editor does
 
-A saved page has **Sections and blocks** under the text, with a line saying what the page holds and the button **Open the page editor**. The editor needs the right to change the page (`pages.update`). While a page is being created, the same blocks are put together right on the form, without a preview. An empty page may [start from a landing template](#landing-templates).
+A saved page has **Sections and blocks** under the text, with a line saying what the page holds and the button **Open the page editor**. The editor needs the right to change the page (`pages.update`). While a page is being created, the same blocks are put together right on the form, without a preview. An empty page may [start from a landing template](#landing-templates), and any page takes [ready sections](#ready-sections).
 
 The editor has three parts: the blocks there are and the **page structure** on the left, the **preview** in the middle, the **settings** of what is selected on the right (on a narrower screen, under the structure).
 
-1. **Add section**. It comes with one column over the whole width.
+1. **Add section**. It comes with one column over the whole width. Or **Ready section**: one already filled in, from [the library](#ready-sections).
 2. **Add column** if you want two or three side by side: they share the row equally. The width of a column is a number of twelfths (6 is a half) and can be changed.
 3. Drag a block from the list into a column, or press it: it goes after the selected block, into the selected column, or to the end of the page, in a new section when the page has no column.
 4. Select a block, a column or a section, in the structure or by clicking it in the preview, and fill in its settings.
@@ -149,6 +149,92 @@ There is nothing to migrate or configure.
 - Give pictures and texts that you may share: whoever uses the template publishes them. Keep the contrast of text to its background at 4.5:1 or more, and say nothing with a colour alone.
 - Test it the way the theme tests its own: make the copy with `app(LandingTemplateCopy::class)->of($template)` and check it with `app(LayoutValidator::class)->problem($tree)`, which returns `null` for a tree that can be published.
 
+## Ready sections
+
+A ready section is a part of a page that is already filled in: a cover, prices, a team, questions, a footer. Take one, put it where you need it, change the texts and the pictures.
+
+**Ready section** stands under the page structure, beside **Add section**. It opens the library:
+
+- the **categories** on the left, each with the number of its sections; **All** shows every one;
+- a card for each section: a picture of it, its name, its category and a line about it;
+- **Search** finds a section by the words of its name, its line and its category; capitals and accents do not matter;
+- **Put it** says where it goes: at the top of the page, after a section or at the end. It starts after the section of what is selected, at the end when nothing is.
+
+Press a card (or reach it with **Tab** and press **Enter**). The section is **copied** into the page as ordinary sections and blocks, selected, and screen readers are told what was added. From here it is an ordinary change of the page: edit it, move it, delete it, save a draft or publish. The library closes with **Esc** and changes nothing.
+
+| Category | Sections |
+|---|---|
+| **Cover** | Heading beside a picture; Heading in the middle; Wide picture and a heading |
+| **About** | Story with a picture; Story and numbers; What you believe in |
+| **Services** | Three services with signs; Heading and a list; Cards with pictures |
+| **Advantages** | Four reasons with signs; Picture and a list; Two by two |
+| **Steps of work** | Steps in a row; Timeline; Steps and a button |
+| **Prices** | Three plans; Two plans; Price list |
+| **Team** | Four people; Three people and a word about each; A word from the founder |
+| **Reviews** | Three reviews; One review; Reviews with portraits |
+| **Questions** | Questions in one column; Heading beside the questions; Questions and a button |
+| **Call to action** | Request form (with `alveby/atrium-forms`); Heading and a button; Call or write |
+| **Contacts** | Address and map; Map across the page; Call, write or come |
+| **Footer** | Footer in four columns; One line; Footer with a last word |
+
+- **The look comes from the site.** A section sets only its width, its tone (plain or tinted), its spacing and where things stand. It has no colours or fonts of its own: it takes those of the [theme](themes.md) and its light or dark mode.
+- **Every screen is set up.** Each section says how its columns stand on a tablet and on a phone: four cards go two by two, a picture and its text one under the other, a small sign stays beside its words. Check it with **Tablet** and **Phone** above the preview.
+- **Texts** are written in every [content language](#the-data-format) of the site among the 15 of the admin; the others show the default language. The prices, names, numbers, addresses (`hello@example.com`, `+1 555 0100`) and the point of a map are samples: replace them with your own.
+- **Pictures** are drawings of the project, free to keep. They are copied to the uploads disk (the folder `landing`) when the section is taken.
+- **Request form**: choose your [form](forms.md) in its **Form** block; publishing asks for it.
+- A cover brings a main heading: on a page that shows its name above the blocks, pick the page template **Full width, no heading**, or change the cover's heading to a smaller one.
+- A page takes as many sections as its [limit](#the-data-format); when it is full the library says so and adds nothing.
+
+Taking a section needs a role that may change something, as uploading a file does.
+
+### Adding your own sections and categories
+
+A ready section is data, as a [landing template](#adding-your-own-template) is: the sections of the [tree](#the-data-format) without ids, a name, a picture and its category. A module or the application registers it when it boots, with a category of its own or one of the theme's:
+
+```php
+use Atrium\Admin\Builder\SectionLibrary;
+use Atrium\Admin\Builder\SectionTemplate;
+use Atrium\Admin\Hooks\Hooks;
+
+$hooks = $this->app->make(Hooks::class);
+
+$hooks->register(SectionLibrary::CATEGORIES, 'courses', 'acme-course::sections.courses', 130);
+
+$hooks->register(SectionLibrary::REGISTRY, 'courses-schedule', new SectionTemplate(
+    category: 'courses',
+    name: 'acme-course::sections.schedule.name',
+    picture: __DIR__.'/../resources/sections/schedule.svg',
+    sections: [
+        [
+            'settings' => ['width' => 'default', 'tone' => 'plain'],
+            'screens' => ['phone' => ['padding' => 'medium']],
+            'columns' => [
+                ['settings' => ['span' => 12], 'blocks' => [
+                    ['type' => 'text', 'settings' => ['html' => 'acme-course::sections.schedule.text']],
+                    ['type' => 'steps', 'settings' => [
+                        'layout' => 'column',
+                        'step1_title' => 'acme-course::sections.schedule.first',
+                    ]],
+                ]],
+            ],
+        ],
+    ],
+    description: 'acme-course::sections.schedule.description',
+    files: [],
+), 130);
+```
+
+| Argument | What it holds |
+|---|---|
+| `category` | The key of a category registered in `SectionLibrary::CATEGORIES`. A section of a category that is not registered is not offered |
+| `name`, `picture`, `sections`, `description`, `files` | As in [a landing template](#adding-your-own-template): the picture is 4:3; `sections` may hold several sections, all put in one after another |
+
+- **A category** is a key and a name (a translation key, or the text itself). The library shows the categories that have a section on offer, in the order of their priority. The theme's take 10 to 120, in steps of 10: `hero`, `about`, `services`, `advantages`, `steps`, `prices`, `team`, `reviews`, `faq`, `cta`, `contacts`, `footer`.
+- **The key** of a section (`courses-schedule`) is what the editor asks for. The theme's begin with their category (`prices-three`). Registering one of them with the same priority from the application, or a higher one, replaces it and keeps its place.
+- **The priority** orders the cards: the theme gives each section the priority of its category, so the cards follow the categories.
+- **Blocks.** A section is offered only while all its block types work, as a template is.
+- The rules of templates hold here too: texts as translation keys, values in the shape the fields keep, pictures that you may share, contrast of 4.5:1 or more, nothing said with a colour alone, and the same test: `app(LandingTemplateCopy::class)->sections($section->sections, $section->files)` makes the copy.
+
 ## Menus and SEO on the page's screen
 
 A landing page is made and put on the site from its own form. Besides **General** it has the tabs **Menus** and **SEO**, and one **Save** writes everything together: when one value is refused, nothing is saved.
@@ -206,11 +292,14 @@ The [API](configuration.md) reads and writes them as `menu_places` and `old_addr
 | Text | `text` | `html` *⇄: visual editor or HTML. [Embeds](embeds.md) in it are drawn | theme |
 | Picture | `picture` | `image` *, `alt` ⇄, `caption` ⇄, `link` | theme |
 | Gallery | `gallery` | `images` *; with the [gallery module](gallery.md#in-the-page-builder), an `album` can be shown instead | theme |
-| Button | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `new_tab` | theme |
+| Button | `button` | `label` *⇄, `link` *, `style` (`primary`, `secondary`), `align` (`start`, `center`), `new_tab` | theme |
 | Map | `map` | `source` or `point` * (`"48.8584, 2.2945"`) with `address` ⇄; `provider`, `zoom` (0–19, 15 by default): [the map block](#the-map-block) | theme |
 | List | `list` | `source` *, how many, in what order, what a card shows: [data blocks](#data-blocks-list-card-and-filter) | theme |
 | Card | `card` | `source` *, `record` *, `show` | theme |
 | Filter | `filter` | `source` *, `facets` * | theme |
+| Steps | `steps` | `layout` (`row`, `column`: a row of numbered steps or a timeline); up to 6 steps, each `stepN_title` ⇄ (the first *) and `stepN_text` ⇄ | theme |
+| Plans and prices | `pricing` | up to 4 plans, each `planN_name` ⇄ (the first *), `planN_price` ⇄ as it is read (`$29`, `from €90`), `planN_period` ⇄, `planN_features` ⇄ one per line, `planN_badge` ⇄ (a plan with one is marked by a frame and its words), `planN_button` ⇄ with `planN_link`: both or neither | theme |
+| Questions and answers | `faq` | `open` (the first answer shown open); up to 10 items, each `itemN_question` ⇄ and `itemN_answer` ⇄ (the first two *; a question needs its answer and an answer its question). Each is the browser's own `<details>`: it opens and closes without scripts, from the keyboard too | theme |
 | Calculator | `calculator` | numbers and choices of a visitor, and results counted by formulas: [calculator](#calculator) | theme |
 | Reusable block | `block` | `block` *: the id of a [block](blocks.md) | `alveby/atrium-blocks` |
 | Form | `form` | `form` *: the id of a [form](forms.md); `modal`: a button that opens it in a window | `alveby/atrium-forms` |
@@ -650,6 +739,7 @@ The admin field describes itself to the screen that edits it. `LayoutField` give
 | `screenFields` | What may be set per screen: `{"desktop": {"section": […], "column": […], "block": […]}, "tablet": …, "phone": …}`, as fields |
 | `maxSections`, `maxColumns`, `maxBlocks`, `version` | The limits and the format version |
 | `landingTemplates` | `[{template, name, description, picture}]`: the [landing templates](#landing-templates) on offer; `picture` is a `data:` address |
+| `sectionLibrary` | `{categories: [{category, name}], sections: [{section, category, name, description, picture}]}`: the [ready sections](#ready-sections) on offer and the categories that have one, in order; `picture` is a `data:` address |
 
 The editor takes a tree and sends back the whole tree. Everything it may rely on is the format above; the screens (`Pages/Admin/Builder/Editor.vue` and `Components/Admin/Builder`) can be replaced without touching the stored pages or the block types.
 
@@ -666,5 +756,7 @@ It talks to the panel with these routes, all under `/admin/{module}/{id}/builder
 `GET /admin/site-builder/records` with `type`, `source`, `q` and `page` searches the records a block setting chooses from; it answers 404 for a source the user may not see.
 
 `POST /admin/site-builder/template` with `template` (the key) answers `{"tree": …}`, the copy for the page; it saves nothing of a page. A template that is not on offer answers 404, and it asks for a role that may write something.
+
+`POST /admin/site-builder/section` with `section` (the key) answers `{"sections": […]}`, the copy of a ready section with new ids, for the editor to put where it was asked to; it saves nothing of a page. A section that is not on offer answers 404, and it asks for a role that may write something.
 
 A draft is a row of `admin_revisions` marked with the name of the field. It is not a version: the history, the API and the count of versions kept leave it out. A record in the [trash](history.md#trash) keeps it, and it goes when the record is deleted for good. It is kept for modules that keep no versions too.
