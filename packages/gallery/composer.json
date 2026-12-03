@@ -47,6 +47,7 @@
             "resources": [
                 "Atrium\\Gallery\\Models\\Album"
             ],
+            "menu": {"icon": "image"},
             "public_urls": {
                 "Atrium\\Gallery\\Models\\Album": {
                     "prefix": "gallery"

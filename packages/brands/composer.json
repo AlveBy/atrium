@@ -39,6 +39,7 @@
             "resources": [
                 "Atrium\\Brands\\Models\\Brand"
             ],
+            "menu": {"icon": "tag"},
             "migrations": "database/migrations",
             "demo": "Atrium\\Brands\\Database\\BrandsDemoSeeder"
         },

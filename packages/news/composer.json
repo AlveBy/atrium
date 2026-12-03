@@ -41,6 +41,7 @@
             "resources": [
                 "Atrium\\News\\Models\\News"
             ],
+            "menu": {"icon": "newspaper"},
             "public_urls": {
                 "Atrium\\News\\Models\\News": {
                     "prefix": "news"

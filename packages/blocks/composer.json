@@ -49,6 +49,7 @@
             "resources": [
                 "Atrium\\Blocks\\Models\\Block"
             ],
+            "menu": {"icon": "layout"},
             "migrations": "database/migrations"
         },
         "laravel": {

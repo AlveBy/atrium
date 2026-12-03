@@ -653,7 +653,7 @@ public function boot(): void
 
 ### Меню
 
-Пакет модуля с несколькими моделями — одна группа боковой панели с его названием (`title`): в «Трекере» проекты, задачи, статусы, типы задач и приоритеты. Пункты идут в порядке `resources`, поэтому главную модель ставьте первой, справочники — после неё. Группа стоит там, где был бы пункт её первой модели; пакет с одной моделью — обычный пункт. `menu.icon` — значок группы или этого пункта, один из `home`, `users`, `settings`, `folder`, `document`, `file-text`, `chart`, `package`, `help-circle`, `briefcase`, `star`, `tool`, `info`, `image`, `inbox`, `shopping-cart`, `globe`, `shield`, `clock`, `trash`, `search`, `check-square`; без него — папка.
+Пакет модуля с несколькими моделями — одна группа боковой панели с его названием (`title`): в «Трекере» проекты, задачи, статусы, типы задач и приоритеты. Пункты идут в порядке `resources`, поэтому главную модель ставьте первой, справочники — после неё. Группа стоит там, где был бы пункт её первой модели; пакет с одной моделью — обычный пункт. `menu.icon` — значок группы или этого пункта, один из `home`, `users`, `settings`, `folder`, `document`, `file-text`, `chart`, `package`, `help-circle`, `briefcase`, `star`, `tool`, `info`, `image`, `inbox`, `shopping-cart`, `globe`, `shield`, `clock`, `trash`, `search`, `check-square`, `newspaper`, `tag`, `map-pin`, `layout`, `exchange`, `refresh`, `cloud`, `store`, `menu`, `window`, `translate`, `key`, `bolt`, `puzzle`, `swatch`, `lock`; без него — папка. Выбирайте значок, которого нет у других пунктов меню: по картинке глаз и находит пункт.
 
 ```json
 "extra": {"atrium": {
