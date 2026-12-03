@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'Size özel',
         'plan_4_price' => 'Talep üzerine',
         'plan_4_features' => "Kurumsal paketteki her şey\nİşinize göre belirlenen koşullar\nSize özel bir sözleşme",
+        'book' => 'Randevu alın',
+        'review_4' => '<blockquote><p>“Güler yüzlü insanlar ve dürüst tavsiyeler. Tüm arkadaşlarıma öneriyorum.”</p></blockquote><p><strong>Müşteri adı</strong>, şehir</p>',
     ],
     'hero-split' => [
         'name' => 'Görselin yanında başlık',
@@ -311,11 +313,38 @@ return [
         'description' => 'Büyük bir portre ve şirketi yöneten kişiden birkaç söz.',
         'text' => '<h2>Kurucudan bir söz</h2><p>Bu işi neden yaptığınızı ve her müşteriye ne söz verdiğinizi anlatın. Birinci ağızdan yazın: daha sıcak okunur.</p><p><strong>Ad Soyad</strong>, kurucu</p>',
     ],
+    'team-list' => [
+        'name' => 'Liste hâlinde ekip',
+        'description' => 'Her kişi için bir portre ve yanında birkaç satır, alt alta.',
+        'member_1' => '<h3>Ad Soyad</h3><p><strong>Kurucu ve müdür</strong></p><p>Deneyimi, en iyi yaptığı işler ve müşteriler için neler yaptığı hakkında birkaç satır.</p>',
+        'member_2' => '<h3>Ad Soyad</h3><p><strong>Baş uzman</strong></p><p>Deneyimi, en iyi yaptığı işler ve müşteriler için neler yaptığı hakkında birkaç satır.</p>',
+    ],
+    'team-specialist' => [
+        'name' => 'Tek uzman',
+        'description' => 'Bir doktorun, ustanın veya öğretmenin portresi, neler yapabildiği ve randevu düğmesi.',
+        'text' => '<h2>Ad Soyad</h2><p><strong>Alanında uzman, 15 yıllık deneyim</strong></p><ul><li>Eğitimi ve nerede okuduğu</li><li>En iyi yaptığı iş</li><li>Kurslar ve sertifikalar</li></ul><p>İnsanlarla nasıl çalıştığına dair, kendi sözleriyle bir satır.</p>',
+    ],
     'reviews-three' => ['name' => 'Üç yorum', 'description' => 'Renkli bir arka plan üzerinde sütunlarda üç kısa yorum.'],
     'reviews-single' => ['name' => 'Tek yorum', 'description' => 'Dar bir sayfada, kendine yer açan tek bir yorum.'],
     'reviews-portraits' => [
         'name' => 'Portreli yorumlar',
         'description' => 'İki yorum, her biri müşterinin portresinin yanında.',
+    ],
+    'reviews-rating' => [
+        'name' => 'Puan ve yorumlar',
+        'description' => 'Büyük rakamlarla ortalama puan ve yanında iki yorum.',
+        'score' => '<h2>5 üzerinden 4,9</h2><p>Müşterilerimizin 230 yorumunun ortalaması.</p>',
+        'leave' => 'Yorum bırakın',
+    ],
+    'reviews-cards' => [
+        'name' => 'Dört yorum',
+        'description' => 'Renkli bir arka plan üzerinde ikişer ikişer dört kısa yorum.',
+    ],
+    'reviews-story' => [
+        'name' => 'Bir müşterinin hikâyesi',
+        'description' => 'Bir görsel ve bir müşterinin hikâyesi: neyle geldiği, sizin ne yaptığınız ve neyin değiştiği.',
+        'text' => '<h2>Bir müşterinin hikâyesi</h2><p><strong>Neyle geldi.</strong> İş veya sorun hakkında bir satır.</p><p><strong>Ne yaptık.</strong> Yapılan iş ve ne kadar sürdüğü hakkında iki satır.</p><p><strong>Ne değişti.</strong> Rakamlarla ya da müşterinin kendi sözleriyle sonuç.</p>',
+        'alt' => 'Müşteri, ekibimizle birlikte',
     ],
     'faq-single' => ['name' => 'Tek sütunda sorular', 'description' => 'Bir başlık ve tek tek açılan sorular.'],
     'faq-split' => [
@@ -326,6 +355,10 @@ return [
     'faq-tinted' => [
         'name' => 'Sorular ve düğme',
         'description' => 'İlki açık dört soru ve geri kalanlar için bir düğme.',
+    ],
+    'faq-columns' => [
+        'name' => 'İki sütunda sorular',
+        'description' => 'Sayfa kısa kalsın diye bir başlık ve iki sütunda beş soru.',
     ],
     'cta-form' => [
         'name' => 'Talep formu',
@@ -342,6 +375,18 @@ return [
         'description' => 'Bir yanda başlık, diğer yanda arama ve yazma düğmeleri.',
         'text' => '<h2>Sorunuz mu var?</h2><p>Arayın veya yazın: karşınızda robot değil, bir insan olacak.</p>',
     ],
+    'cta-picture' => [
+        'name' => 'Görsel, başlık ve düğme',
+        'description' => 'Bir görselin yanında kısa bir davet ve tek bir düğme.',
+        'text' => '<h2>Gelin, kendiniz görün</h2><p>Her gün açığız. Talep bırakın, size uygun bir zaman bulalım.</p>',
+        'alt' => 'Sokaktan görünen mekânımız',
+    ],
+    'cta-two-ways' => [
+        'name' => 'Bireyler ve şirketler için',
+        'description' => 'Yan yana iki teklif, her birinin kendi düğmesi var.',
+        'people' => '<h2>Bireysel müşteriler için</h2><p>Her türlü sorunuzla gelin: her şeyi açıklar, fiyatı hemen söyleriz.</p>',
+        'companies' => '<h2>Şirketler için</h2><p>Sözleşme, belgeler ve tüm siparişleriniz için tek bir yönetici.</p>',
+    ],
     'contacts-map' => ['name' => 'Adres ve harita', 'description' => 'Bir yanda iletişim bilgileri, diğer yanda harita.'],
     'contacts-wide' => [
         'name' => 'Sayfa boyunca harita',
@@ -357,6 +402,18 @@ return [
         'call' => '<h3>Arayın</h3><p>Pazartesi–Cuma, 9:00–18:00</p>',
         'write' => '<h3>Yazın</h3><p>Bir iş günü içinde yanıt veririz.</p>',
         'come' => '<h3>Gelin</h3><p>Sokak ve kapı numarası, şehir</p>',
+    ],
+    'contacts-branches' => [
+        'name' => 'Birkaç adres',
+        'description' => 'Her biri adresi, telefonu ve çalışma saatleriyle üç yer.',
+        'heading' => '<h2>Bizi nerede bulabilirsiniz</h2>',
+        'branch_1' => '<h3>Merkezde</h3><p>Sokak ve kapı numarası, şehir</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>Her gün, 9:00–21:00</p>',
+        'branch_2' => '<h3>Kuzeyde</h3><p>Sokak ve kapı numarası, şehir</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>Pazartesi–Cumartesi, 10:00–20:00</p>',
+        'branch_3' => '<h3>Güneyde</h3><p>Sokak ve kapı numarası, şehir</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>Pazartesi–Cuma, 9:00–18:00</p>',
+    ],
+    'contacts-form' => [
+        'name' => 'İletişim bilgileri ve form',
+        'description' => 'Adres, telefon ve çalışma saatleri, yanında size yazmak için bir form.',
     ],
     'footer-columns' => [
         'name' => 'Dört sütunlu alt bilgi',
@@ -377,5 +434,15 @@ return [
         'description' => 'İletişim bilgileri ve yılın üstünde son bir başlık ve bir düğme.',
         'heading' => '<h2 style="text-align: center">İşiniz hakkında konuşalım</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 Şirket adı</p>',
+    ],
+    'footer-social' => [
+        'name' => 'Sosyal medyalı alt bilgi',
+        'description' => 'Ortada ad, sizin hakkınızda bir satır, sosyal medya sayfalarınızın bağlantıları ve yıl.',
+        'text' => '<h3 style="text-align: center">Şirket adı</h3><p style="text-align: center">Ne yaptığınız, tek satırda.</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 Şirket adı</p>',
+    ],
+    'footer-map' => [
+        'name' => 'Haritalı alt bilgi',
+        'description' => 'Küçük bir haritanın yanında iletişim bilgileri ve yıl.',
+        'text' => '<h3>Şirket adı</h3><p>Sokak ve kapı numarası, şehir</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 Şirket adı</p>',
     ],
 ];

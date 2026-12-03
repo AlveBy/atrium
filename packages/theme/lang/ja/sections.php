@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'オーダーメイド',
         'plan_4_price' => 'お見積り',
         'plan_4_features' => "カンパニーの内容すべて\nご依頼に合わせた条件\n個別のご契約",
+        'book' => '予約する',
+        'review_4' => '<blockquote><p>「親切なスタッフと、正直なアドバイス。友人みんなにすすめています。」</p></blockquote><p><strong>お客様名</strong>、地域</p>',
     ],
     'hero-split' => [
         'name' => '画像の横に見出し',
@@ -311,11 +313,35 @@ return [
         'description' => '大きな写真1枚と、会社の代表からのひとこと。',
         'text' => '<h2>創業者からのごあいさつ</h2><p>なぜこの仕事をしているのか、すべてのお客様に何を約束するのかを書きましょう。一人称で書くと、温かみが伝わります。</p><p>創業者 <strong>山田 太郎</strong></p>',
     ],
+    'team-list' => [
+        'name' => 'リスト形式のスタッフ紹介',
+        'description' => '一人ずつ縦に並べ、写真の横に数行の紹介を添えます。',
+        'member_1' => '<h3>山田 太郎</h3><p><strong>創業者・代表</strong></p><p>経験、得意なこと、お客様のためにしていることを数行で。</p>',
+        'member_2' => '<h3>山田 太郎</h3><p><strong>主任担当者</strong></p><p>経験、得意なこと、お客様のためにしていることを数行で。</p>',
+    ],
+    'team-specialist' => [
+        'name' => '1人の専門家',
+        'description' => '医師、職人、講師などの写真と、できること、予約のボタン。',
+        'text' => '<h2>山田 太郎</h2><p><strong>あなたの分野の専門家、経験15年</strong></p><ul><li>学歴と出身校</li><li>いちばん得意なこと</li><li>受講した講座と資格</li></ul><p>お客様とどう向き合っているのかを、本人の言葉で一行。</p>',
+    ],
     'reviews-three' => ['name' => '3件のお客様の声', 'description' => '色付きの背景に、短い声を3件、列で並べます。'],
     'reviews-single' => ['name' => '1件のお客様の声', 'description' => '幅の狭いページに1件だけ、ゆったりと。'],
     'reviews-portraits' => [
         'name' => '写真付きのお客様の声',
         'description' => '2件の声を、それぞれお客様の写真の横に。',
+    ],
+    'reviews-rating' => [
+        'name' => '評価とお客様の声',
+        'description' => '平均評価を大きな数字で、その横に2件の声。',
+        'score' => '<h2>5点中4.9点</h2><p>お客様からいただいた230件の評価の平均です。</p>',
+        'leave' => 'レビューを書く',
+    ],
+    'reviews-cards' => ['name' => '4件のお客様の声', 'description' => '色付きの背景に、短い声を4件、2件ずつ並べます。'],
+    'reviews-story' => [
+        'name' => 'お客様のストーリー',
+        'description' => '画像と、1人のお客様のストーリー：ご相談の内容、あなたがしたこと、何が変わったか。',
+        'text' => '<h2>お客様のストーリー</h2><p><strong>ご相談の内容。</strong>課題やお困りごとを一行で。</p><p><strong>私たちがしたこと。</strong>作業の内容とかかった期間を2行で。</p><p><strong>変わったこと。</strong>数字やお客様の言葉で伝える成果。</p>',
+        'alt' => 'お客様と私たちのスタッフ',
     ],
     'faq-single' => ['name' => '1列の質問', 'description' => '見出しと、ひとつずつ開く質問。'],
     'faq-split' => [
@@ -327,6 +353,7 @@ return [
         'name' => '質問とボタン',
         'description' => '4つの質問（最初のひとつは開いた状態）と、ほかの質問のためのボタン。',
     ],
+    'faq-columns' => ['name' => '2列の質問', 'description' => '見出しと5つの質問を2列に。ページを短くまとめられます。'],
     'cta-form' => [
         'name' => '申し込みフォーム',
         'description' => 'ご提案とその後の流れを、フォームの横に。',
@@ -341,6 +368,18 @@ return [
         'name' => '電話またはメッセージ',
         'description' => '片側に見出し、もう片側に電話とメッセージのボタン。',
         'text' => '<h2>ご質問はありますか？</h2><p>お電話でもメッセージでもどうぞ。ロボットではなく、人がお答えします。</p>',
+    ],
+    'cta-picture' => [
+        'name' => '画像、見出し、ボタン',
+        'description' => '画像の横に、短いお誘いとボタンひとつ。',
+        'text' => '<h2>ぜひ一度お越しください</h2><p>毎日営業しています。お申し込みいただければ、ご都合のよい時間をご提案します。</p>',
+        'alt' => '通りから見た私たちのお店',
+    ],
+    'cta-two-ways' => [
+        'name' => '個人向けと法人向け',
+        'description' => '2つのご提案を横に並べ、それぞれにボタン。',
+        'people' => '<h2>個人のお客様へ</h2><p>どんなご質問でもどうぞ。すべてご説明し、料金もその場でお伝えします。</p>',
+        'companies' => '<h2>法人のお客様へ</h2><p>契約書と書類をご用意し、すべてのご注文を1人の担当者がお受けします。</p>',
     ],
     'contacts-map' => ['name' => '住所と地図', 'description' => '片側に連絡先、もう片側に地図。'],
     'contacts-wide' => [
@@ -358,6 +397,15 @@ return [
         'write' => '<h3>メッセージ</h3><p>1営業日以内にお返事します。</p>',
         'come' => '<h3>ご来店</h3><p>〇〇県〇〇市〇〇町1-2-3</p>',
     ],
+    'contacts-branches' => [
+        'name' => '複数の拠点',
+        'description' => '3つの拠点を、それぞれ住所・電話・営業時間付きで。',
+        'heading' => '<h2>拠点のご案内</h2>',
+        'branch_1' => '<h3>中心部</h3><p>〇〇県〇〇市〇〇町1-2-3</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>毎日 9:00–21:00</p>',
+        'branch_2' => '<h3>北部</h3><p>〇〇県〇〇市〇〇町1-2-3</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>月曜〜土曜 10:00–20:00</p>',
+        'branch_3' => '<h3>南部</h3><p>〇〇県〇〇市〇〇町1-2-3</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>月曜〜金曜 9:00–18:00</p>',
+    ],
+    'contacts-form' => ['name' => '連絡先とフォーム', 'description' => '住所・電話・営業時間を、メッセージを送るフォームの横に。'],
     'footer-columns' => [
         'name' => '4列のフッター',
         'description' => '会社紹介、ページ、連絡先、営業時間と、年を記した一行。',
@@ -377,5 +425,15 @@ return [
         'description' => '連絡先と年の上に、最後の見出しとボタン。',
         'heading' => '<h2 style="text-align: center">ご相談をお待ちしています</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 会社名</p>',
+    ],
+    'footer-social' => [
+        'name' => 'SNS付きのフッター',
+        'description' => '会社名、ひとこと紹介、SNSページへのリンク、年を中央に。',
+        'text' => '<h3 style="text-align: center">会社名</h3><p style="text-align: center">事業内容を一行で。</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 会社名</p>',
+    ],
+    'footer-map' => [
+        'name' => '地図付きのフッター',
+        'description' => '小さな地図の横に、連絡先と年。',
+        'text' => '<h3>会社名</h3><p>〇〇県〇〇市〇〇町1-2-3</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 会社名</p>',
     ],
 ];

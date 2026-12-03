@@ -90,6 +90,8 @@ return [
         'plan_4_name' => 'Made for you',
         'plan_4_price' => 'On request',
         'plan_4_features' => "Everything in Company\nTerms made for your task\nA contract of your own",
+        'book' => 'Book a visit',
+        'review_4' => '<blockquote><p>“Friendly people and honest advice. I recommend them to all my friends.”</p></blockquote><p><strong>Client name</strong>, city</p>',
     ],
     'hero-split' => [
         'name' => 'Heading beside a picture',
@@ -311,11 +313,38 @@ return [
         'description' => 'One large portrait and a few words from the person who leads the company.',
         'text' => '<h2>A word from the founder</h2><p>Tell why you do this work and what you promise every client. Write in the first person: it reads warmer.</p><p><strong>Name Surname</strong>, founder</p>',
     ],
+    'team-list' => [
+        'name' => 'People in a list',
+        'description' => 'A portrait beside a few lines about each person, one under another.',
+        'member_1' => '<h3>Name Surname</h3><p><strong>Founder and director</strong></p><p>A few lines about their experience, what they are good at and what they do for clients.</p>',
+        'member_2' => '<h3>Name Surname</h3><p><strong>Lead specialist</strong></p><p>A few lines about their experience, what they are good at and what they do for clients.</p>',
+    ],
+    'team-specialist' => [
+        'name' => 'One specialist',
+        'description' => 'A portrait of a doctor, a master or a teacher, what they can do and a button to book a visit.',
+        'text' => '<h2>Name Surname</h2><p><strong>Specialist in your field, 15 years of practice</strong></p><ul><li>Education and where they studied</li><li>What they do best</li><li>Courses and certificates</li></ul><p>A line in their own words about how they work with people.</p>',
+    ],
     'reviews-three' => ['name' => 'Three reviews', 'description' => 'Three short reviews in columns on a tinted background.'],
     'reviews-single' => ['name' => 'One review', 'description' => 'One review on a narrow page, to give it room.'],
     'reviews-portraits' => [
         'name' => 'Reviews with portraits',
         'description' => 'Two reviews, each beside a portrait of the client.',
+    ],
+    'reviews-rating' => [
+        'name' => 'Rating and reviews',
+        'description' => 'The average rating in large figures beside two reviews.',
+        'score' => '<h2>4.9 out of 5</h2><p>The average of 230 reviews of our clients.</p>',
+        'leave' => 'Leave a review',
+    ],
+    'reviews-cards' => [
+        'name' => 'Four reviews',
+        'description' => 'Four short reviews, two by two, on a tinted background.',
+    ],
+    'reviews-story' => [
+        'name' => 'A client’s story',
+        'description' => 'A picture and the story of one client: what they came with, what you did and what changed.',
+        'text' => '<h2>A client’s story</h2><p><strong>What they came with.</strong> A line about the task or the trouble.</p><p><strong>What we did.</strong> Two lines about the work and how long it took.</p><p><strong>What changed.</strong> The result in numbers or in the client’s words.</p>',
+        'alt' => 'The client with our team',
     ],
     'faq-single' => ['name' => 'Questions in one column', 'description' => 'A heading and questions that open one by one.'],
     'faq-split' => [
@@ -326,6 +355,10 @@ return [
     'faq-tinted' => [
         'name' => 'Questions and a button',
         'description' => 'Four questions, the first one open, and a button for the rest.',
+    ],
+    'faq-columns' => [
+        'name' => 'Questions in two columns',
+        'description' => 'A heading and five questions in two columns, to keep the page short.',
     ],
     'cta-form' => [
         'name' => 'Request form',
@@ -342,6 +375,18 @@ return [
         'description' => 'A heading on one side, buttons to call and to write on the other.',
         'text' => '<h2>Have a question?</h2><p>Call or write: a person answers, not a robot.</p>',
     ],
+    'cta-picture' => [
+        'name' => 'Picture, heading and a button',
+        'description' => 'A picture beside a short invitation and one button.',
+        'text' => '<h2>Come and see for yourself</h2><p>We are open every day. Leave a request, and we will find a time that suits you.</p>',
+        'alt' => 'Our place from the street',
+    ],
+    'cta-two-ways' => [
+        'name' => 'For people and for companies',
+        'description' => 'Two offers side by side, each with its own button.',
+        'people' => '<h2>For people</h2><p>Come with any question: we explain everything and name the price at once.</p>',
+        'companies' => '<h2>For companies</h2><p>A contract, documents and one manager for all your orders.</p>',
+    ],
     'contacts-map' => ['name' => 'Address and map', 'description' => 'The contacts on one side, a map on the other.'],
     'contacts-wide' => [
         'name' => 'Map across the page',
@@ -357,6 +402,18 @@ return [
         'call' => '<h3>Call</h3><p>Monday to Friday, 9:00–18:00</p>',
         'write' => '<h3>Write</h3><p>We answer within one working day.</p>',
         'come' => '<h3>Come</h3><p>Street and house number, city</p>',
+    ],
+    'contacts-branches' => [
+        'name' => 'Several addresses',
+        'description' => 'Three places, each with its address, phone and opening hours.',
+        'heading' => '<h2>Where to find us</h2>',
+        'branch_1' => '<h3>In the centre</h3><p>Street and house number, city</p><p><a href="tel:+15550100">+1 555 0100</a></p><p>Every day, 9:00–21:00</p>',
+        'branch_2' => '<h3>In the north</h3><p>Street and house number, city</p><p><a href="tel:+15550101">+1 555 0101</a></p><p>Monday to Saturday, 10:00–20:00</p>',
+        'branch_3' => '<h3>In the south</h3><p>Street and house number, city</p><p><a href="tel:+15550102">+1 555 0102</a></p><p>Monday to Friday, 9:00–18:00</p>',
+    ],
+    'contacts-form' => [
+        'name' => 'Contacts and a form',
+        'description' => 'The address, phone and hours beside a form to write to you.',
     ],
     'footer-columns' => [
         'name' => 'Footer in four columns',
@@ -377,5 +434,15 @@ return [
         'description' => 'A last heading and a button above the contacts and the year.',
         'heading' => '<h2 style="text-align: center">Let us talk about your task</h2>',
         'text' => '<p style="text-align: center"><a href="tel:+15550100">+1 555 0100</a> · <a href="mailto:hello@example.com">hello@example.com</a><br>© 2026 Company name</p>',
+    ],
+    'footer-social' => [
+        'name' => 'Footer with social networks',
+        'description' => 'The name, a line about you, links to your pages in social networks and the year, in the middle.',
+        'text' => '<h3 style="text-align: center">Company name</h3><p style="text-align: center">What you do, in one line.</p><p style="text-align: center"><a href="https://t.me/">Telegram</a> · <a href="https://vk.com/">VK</a> · <a href="https://www.youtube.com/">YouTube</a></p><p style="text-align: center">© 2026 Company name</p>',
+    ],
+    'footer-map' => [
+        'name' => 'Footer with a map',
+        'description' => 'The contacts and the year beside a small map.',
+        'text' => '<h3>Company name</h3><p>Street and house number, city</p><p><a href="tel:+15550100">+1 555 0100</a><br><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 Company name</p>',
     ],
 ];

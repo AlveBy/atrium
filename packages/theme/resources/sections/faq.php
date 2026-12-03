@@ -166,4 +166,69 @@ return [
             ],
         ],
     ),
+    'faq-columns' => new SectionTemplate(
+        category: 'faq',
+        name: 'atrium-theme::sections.faq-columns.name',
+        picture: __DIR__.'/previews/faq-columns.svg',
+        description: 'atrium-theme::sections.faq-columns.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.common.heading_faq'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'faq',
+                                'settings' => [
+                                    'open' => false,
+                                    'item1_question' => 'atrium-theme::sections.common.question_1',
+                                    'item1_answer' => 'atrium-theme::sections.common.answer_1',
+                                    'item2_question' => 'atrium-theme::sections.common.question_2',
+                                    'item2_answer' => 'atrium-theme::sections.common.answer_2',
+                                    'item3_question' => 'atrium-theme::sections.common.question_3',
+                                    'item3_answer' => 'atrium-theme::sections.common.answer_3',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 6],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'faq',
+                                'settings' => [
+                                    'open' => false,
+                                    'item1_question' => 'atrium-theme::sections.common.question_4',
+                                    'item1_answer' => 'atrium-theme::sections.common.answer_4',
+                                    'item2_question' => 'atrium-theme::sections.common.question_5',
+                                    'item2_answer' => 'atrium-theme::sections.common.answer_5',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
 ];
