@@ -18,11 +18,14 @@ use Atrium\Theme\Builder\BlockLinks;
 use Atrium\Theme\Builder\Blocks\ButtonBlock;
 use Atrium\Theme\Builder\Blocks\CalculatorBlock;
 use Atrium\Theme\Builder\Blocks\CardBlock;
+use Atrium\Theme\Builder\Blocks\FaqBlock;
 use Atrium\Theme\Builder\Blocks\FilterBlock;
 use Atrium\Theme\Builder\Blocks\GalleryBlock;
 use Atrium\Theme\Builder\Blocks\ListBlock;
 use Atrium\Theme\Builder\Blocks\MapBlock;
 use Atrium\Theme\Builder\Blocks\PictureBlock;
+use Atrium\Theme\Builder\Blocks\PricingBlock;
+use Atrium\Theme\Builder\Blocks\StepsBlock;
 use Atrium\Theme\Builder\Blocks\TextBlock;
 use Atrium\Theme\Builder\LayoutRenderer;
 use Atrium\Theme\Tests\Fixtures\LinkedStory;
@@ -36,7 +39,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The block types that come with the theme: text, picture, gallery, button
  * and map — what they ask for, what they draw and what they refuse to. The
  * data blocks (list, card, filter) have DataBlocksTest of their own, the
- * calculator CalculatorTest.
+ * calculator CalculatorTest, the blocks of ready sections (steps, plans,
+ * questions) ReadyBlocksTest.
  */
 final class BuiltInBlocksTest extends TestCase
 {
@@ -50,6 +54,9 @@ final class BuiltInBlocksTest extends TestCase
         'card' => [CardBlock::class, 54],
         'filter' => [FilterBlock::class, 56],
         'calculator' => [CalculatorBlock::class, 58],
+        'steps' => [StepsBlock::class, 60],
+        'pricing' => [PricingBlock::class, 62],
+        'faq' => [FaqBlock::class, 64],
     ];
 
     protected function defineEnvironment($app): void
@@ -164,7 +171,7 @@ final class BuiltInBlocksTest extends TestCase
     {
         $labels = fn (): array => array_map(static fn (BlockType $type): string => $type->label(), $this->app->make(BlockTypes::class)->all());
 
-        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map', 'list' => 'List', 'card' => 'Card', 'filter' => 'Filter', 'calculator' => 'Calculator'], $labels());
+        $this->assertSame(['text' => 'Text', 'picture' => 'Picture', 'gallery' => 'Gallery', 'button' => 'Button', 'map' => 'Map', 'list' => 'List', 'card' => 'Card', 'filter' => 'Filter', 'calculator' => 'Calculator', 'steps' => 'Steps', 'pricing' => 'Plans and prices', 'faq' => 'Questions and answers'], $labels());
 
         $this->app->setLocale('de');
 
@@ -190,6 +197,7 @@ final class BuiltInBlocksTest extends TestCase
                 'label' => ['text', 'Button text', true],
                 'link' => ['link', 'Link', true],
                 'style' => ['select', 'Look', false],
+                'align' => ['select', 'Place in the column', false],
                 'new_tab' => ['checkbox', 'Open in a new tab', false],
             ], ['label']],
             'map' => ['map', [
@@ -235,6 +243,9 @@ final class BuiltInBlocksTest extends TestCase
         $this->assertSame(['primary' => 'Filled', 'secondary' => 'Outlined'], array_column($style['options'], 'label', 'value'));
         $this->assertSame('primary', $style['default']);
         $this->assertFalse($this->field('button', 'new_tab')['default']);
+        $align = $this->field('button', 'align');
+        $this->assertSame(['start' => 'At the start', 'center' => 'In the middle'], array_column($align['options'], 'label', 'value'));
+        $this->assertSame('start', $align['default']);
 
         $zoom = $this->field('map', 'zoom');
         $this->assertSame([0.0, 19.0, 15], [$zoom['min'], $zoom['max'], $zoom['default']]);
@@ -539,15 +550,17 @@ final class BuiltInBlocksTest extends TestCase
         $link = ['type' => 'url', 'url' => '/contacts'];
 
         $this->assertSame(
-            ['label' => 'Write to us', 'href' => '/contacts', 'style' => 'primary', 'newTab' => false],
+            ['label' => 'Write to us', 'href' => '/contacts', 'style' => 'primary', 'align' => 'start', 'newTab' => false],
             $this->data('button', ['label' => ' Write to us ', 'link' => $link]),
         );
         $this->assertSame(
-            ['label' => 'Go', 'href' => '/contacts', 'style' => 'secondary', 'newTab' => true],
-            $this->data('button', ['label' => 'Go', 'link' => $link, 'style' => 'secondary', 'new_tab' => '1']),
+            ['label' => 'Go', 'href' => '/contacts', 'style' => 'secondary', 'align' => 'center', 'newTab' => true],
+            $this->data('button', ['label' => 'Go', 'link' => $link, 'style' => 'secondary', 'align' => 'center', 'new_tab' => '1']),
         );
         $this->assertSame('primary', $this->data('button', ['label' => 'Go', 'link' => $link, 'style' => 'neon'])['style']);
         $this->assertSame('primary', $this->data('button', ['label' => 'Go', 'link' => $link, 'style' => ['secondary']])['style']);
+        $this->assertSame('start', $this->data('button', ['label' => 'Go', 'link' => $link, 'align' => 'right'])['align']);
+        $this->assertSame('start', $this->data('button', ['label' => 'Go', 'link' => $link, 'align' => ['center']])['align']);
         $this->assertFalse($this->data('button', ['label' => 'Go', 'link' => $link, 'new_tab' => '0'])['newTab']);
     }
 
@@ -556,10 +569,13 @@ final class BuiltInBlocksTest extends TestCase
         $settings = ['label' => ['en' => '<b>Go</b>'], 'link' => ['type' => 'url', 'url' => '/contacts']];
 
         $same = $this->draw('button', $settings);
-        $new = $this->draw('button', [...$settings, 'new_tab' => true, 'style' => 'secondary']);
+        $new = $this->draw('button', [...$settings, 'new_tab' => true, 'style' => 'secondary', 'align' => 'center']);
 
         $this->assertStringContainsString('<a class="b-button-link b-button-primary" href="/contacts" >&lt;b&gt;Go&lt;/b&gt;</a>', $same);
         $this->assertStringNotContainsString('target=', $same);
+        $this->assertStringContainsString('<p class="b-button b-button-start">', $same);
+        $this->assertStringContainsString('<p class="b-button b-button-center">', $new);
+        $this->assertStringContainsString('.b-button-center { text-align: center; }', $this->css('button'));
         $this->assertStringContainsString('<a class="b-button-link b-button-secondary" href="/contacts"  target="_blank" rel="noopener" >', $new);
         $this->assertStringContainsString($this->css('button'), $new);
     }
