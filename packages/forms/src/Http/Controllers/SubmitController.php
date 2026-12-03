@@ -75,8 +75,8 @@ final class SubmitController
             }
         }
 
-        // The site's captcha (atrium.captcha.driver), when one is on.
-        if (config('atrium-forms.captcha', true)) {
+        // The site's captcha, when one is on and the form asks it.
+        if ($form->usesCaptcha()) {
             $rules = [...$rules, ...app(CaptchaManager::class)->rules()];
         }
 
@@ -188,7 +188,7 @@ final class SubmitController
         $message = filled($form->success_message) ? $form->success_message : __('atrium-forms::forms.public.sent');
 
         if ($request->expectsJson()) {
-            return response()->json(['message' => $message, ...self::captcha()]);
+            return response()->json(['message' => $message, ...self::captcha($form)]);
         }
 
         return back()->with('atrium-forms.sent', $form->code)->withFragment('form-'.$form->code);
@@ -207,7 +207,7 @@ final class SubmitController
         $exception = ValidationException::withMessages($errors)->errorBag(self::errorBag($code));
 
         $exception->response = $request->expectsJson()
-            ? response()->json(['message' => $exception->getMessage(), 'errors' => $exception->errors(), ...self::captcha()], 422)
+            ? response()->json(['message' => $exception->getMessage(), 'errors' => $exception->errors(), ...self::captcha($form)], 422)
             : redirect()->to(url()->previous().'#form-'.$code)
                 ->withErrors($exception->errors(), self::errorBag($code))
                 ->withInput($request->except([SpamGuard::TIME_FIELD, ...CaptchaManager::INPUTS]));
@@ -221,10 +221,10 @@ final class SubmitController
      *
      * @return array{captcha?:string}
      */
-    private static function captcha(): array
+    private static function captcha(Form|string $form): array
     {
         $captcha = app(CaptchaManager::class);
 
-        return config('atrium-forms.captcha', true) && $captcha->enabled() ? ['captcha' => (string) $captcha->widget()] : [];
+        return $form instanceof Form && $form->usesCaptcha() && $captcha->enabled() ? ['captcha' => (string) $captcha->widget()] : [];
     }
 }

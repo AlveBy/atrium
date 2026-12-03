@@ -180,6 +180,8 @@ One captcha guards the public forms of every module that asks for it (the review
 
 A question of the built-in captcha is answered once, right or wrong: a wrong answer brings a new picture. With reCAPTCHA the visitor's browser loads Google's script, so mention it in the site's privacy policy.
 
+With the `alveby/atrium-captcha` module installed, each site chooses its captcha on the **Captcha** screen of the panel (a check without keys, Cloudflare Turnstile, reCAPTCHA v2 and v3, hCaptcha, Yandex SmartCaptcha) and these settings are no longer read: [Captcha](captcha.md).
+
 ## "Made with Atrium" and the licence
 
 The public theme puts a small "Made with Atrium" link in the footer of every page, in the visitor's language, and `<meta name="generator" content="Atrium">` in its head.

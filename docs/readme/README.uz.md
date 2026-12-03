@@ -141,6 +141,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 - [SEO: sarlavhalar, hreflang, sayt xaritalari, schema.org, yoʻnaltirishlar, SEO tekshiruvi](../seo.md)
 - [Menyular: sarlavha va pastki qism, havolalar daraxti, modulni ochadigan bandlar](../menus.md)
 - [Formalar: ustunlardagi konstruktor, sahifani qayta yuklamasdan yuborish, oynada, o‘z belgilashingiz va fetch](../forms.md)
+- [Captcha: kalitsiz o‘rnatilgan tekshiruv, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, har bir sayt uchun tanlanadi](../captcha.md)
 - [Sayt konstruktori: bloklardan tuzilgan sahifalar, ma’lumotlar formati va o‘z blok turingiz](../site-builder.md)
 - [Galereya: foto va video albomlar, saytdagi ko‘rish oynasi, sahifa konstruktori bloki](../gallery.md)
 - [Mavzular va sayt andozalari: oldindan ko‘rish va bekor qilish bilan bir bosishda o‘rnatish, o‘z mavzu va andozalaringiz](../themes.md)
@@ -195,6 +196,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Foto va video albomlar |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Admin panelida ishlovchilar uchun vazifalar va loyihalar |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Shakl konstruktori va arizalar |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Ochiq formalar uchun captcha, har bir sayt uchun tanlanadi |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloklar: bir marta yozilgan telefon yoki yozuv, istalgan joyda ko‘rsatiladi |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Moderatsiyali sharhlar va baholar |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Ikki bosqichli va parolsiz kirish |

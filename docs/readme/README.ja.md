@@ -141,6 +141,7 @@ Bitrix のデータベースは読み取るだけです。タブ、フィール�
 - [SEO：タイトル、hreflang、サイトマップ、schema.org、リダイレクト、SEOチェック](../seo.md)
 - [メニュー：ヘッダーとフッター、リンクのツリー、モジュールを展開する項目](../menus.md)
 - [フォーム：列で組み立てるビルダー、ページを再読み込みせずに送信、ウィンドウで表示、独自のマークアップと fetch](../forms.md)
+- [キャプチャ：キー不要の組み込みチェック、Turnstile、reCAPTCHA、hCaptcha、SmartCaptcha をサイトごとに選択](../captcha.md)
 - [サイトビルダー：ブロックで作るページ、データ形式、独自のブロックの種類](../site-builder.md)
 - [ギャラリー：写真と動画のアルバム、サイト上のビューア、ページビルダーのブロック](../gallery.md)
 - [テーマとサイトテンプレート：プレビューと取り消しに対応したワンクリックインストール、独自のテーマとテンプレート](../themes.md)
@@ -195,6 +196,7 @@ Bitrix のデータベースは読み取るだけです。タブ、フィール�
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | 写真と動画のアルバム |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | 管理画面で働く人のためのタスクとプロジェクト |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | フォームビルダーと送信データ |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | 公開フォームのキャプチャ（サイトごとに選択） |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | 再利用ブロック：電話番号やバナーを一度書けば、どこにでも表示 |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | 承認制のレビューと評価 |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | 二要素認証とパスワードレスのサインイン |

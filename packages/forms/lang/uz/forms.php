@@ -17,6 +17,7 @@ return [
         'builder' => 'Maydonlar',
         'id' => 'ID',
         'active' => 'Faol',
+        'captcha' => 'Kapcha',
         'name' => 'Nomi',
         'code' => 'Kod',
         'recipients' => 'Arizalar qayerga yuborilsin',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Maydon 1 dan 12 gacha ustun egallaydi; yonma-yon sig\'adigan maydonlar bir qatorga turadi. Telefonda har bir maydon butun qatorni egallaydi.',
+        'captcha' => 'Arizani saqlashdan oldin sayt kapchasini so‘rash. Qaysi kapcha ekani butun sayt uchun «Kapcha» ekranida tanlanadi.',
         'code' => 'Lotin harflari, raqamlar, «-» va «_». Sahifada: <x-atrium-forms::form code="contact" />',
         'recipients' => 'Pochta manzillari, har qatorda bittadan yoki vergul bilan. Bo‘sh bo‘lsa — arizalar faqat shu yerda saqlanadi.',
         'target' => 'Har bir ariza shu modulga yangi yozuv bo‘lib qo‘shiladi. Arizaning o‘zi har holda saqlanadi.',

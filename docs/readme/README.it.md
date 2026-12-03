@@ -141,6 +141,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 - [SEO: titoli, hreflang, sitemap, schema.org, reindirizzamenti, il controllo SEO](../seo.md)
 - [Menu: intestazione e piè di pagina, un albero di link, voci che espandono un modulo](../menus.md)
 - [Moduli: un costruttore a colonne, invio senza ricaricare la pagina, in una finestra, il tuo markup e fetch](../forms.md)
+- [Captcha: un controllo integrato senza chiavi, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, scelto per sito](../captcha.md)
 - [Costruttore del sito: pagine fatte di blocchi, il formato dei dati, un tipo di blocco proprio](../site-builder.md)
 - [Galleria: album di foto e video, un visualizzatore sul sito, un blocco del costruttore di pagine](../gallery.md)
 - [Temi e modelli di sito: installazione in un clic con anteprima e annullamento, temi e modelli propri](../themes.md)
@@ -195,6 +196,7 @@ Il database di Bitrix viene solo letto. Le schede, l'ordine dei campi e le colon
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Album di foto e video |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Attività e progetti per chi lavora nel pannello |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Generatore di moduli e invii |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Un captcha per i moduli pubblici, scelto per sito |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Blocchi riutilizzabili: un telefono o un banner scritto una volta e mostrato ovunque |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Recensioni e valutazioni con moderazione |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Accesso a due fattori e senza password |

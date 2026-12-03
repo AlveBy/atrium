@@ -202,8 +202,14 @@ form.addEventListener('submit', async (event) => {
 With a captcha on, every answer uses it up and brings a new one; the snippet on the form's page then adds
 
 ```js
-form.querySelector('.atrium-captcha').innerHTML = data.captcha;
+const captcha = form.querySelector('.atrium-captcha');
+
+if (captcha.dispatchEvent(new CustomEvent('atrium-captcha:reset', { cancelable: true }))) {
+    captcha.innerHTML = data.captcha;
+}
 ```
+
+The widget of a captcha service ([Captcha](captcha.md)) resets itself on that event and cancels it; the others are replaced by the new one.
 
 ## The answers
 
@@ -257,7 +263,7 @@ document.addEventListener('atrium-form:failed', (event) => {
 - A trap field people never see. A submission with it filled is answered as sent and dropped.
 - The time the form was drawn, encrypted with the app key. Sooner than `min_seconds` (3), or without it: refused.
 - At most `per_minute` (5) submissions of one form from one IP address a minute; then `429`.
-- The site's captcha (`ATRIUM_CAPTCHA`: `image` built in, `recaptcha`), on every form unless `captcha => false` in `config/atrium-forms.php`.
+- The site's captcha, on every form whose **Captcha** box is ticked (it is by default), unless `captcha => false` in `config/atrium-forms.php`. With the [Captcha](captcha.md) module each site chooses it on the **Captcha** screen; without it, `ATRIUM_CAPTCHA` (`image` built in, `recaptcha`).
 
 `php artisan vendor:publish --tag=atrium-forms-config` copies the config; `ATRIUM_FORMS_MIN_SECONDS` and `ATRIUM_FORMS_PER_MINUTE` work without it. To change the component's markup, `php artisan vendor:publish --tag=atrium-forms-views`.
 

@@ -1,0 +1,57 @@
+{
+    "name": "alveby/atrium-captcha",
+    "description": "Captcha for Atrium's public forms: a built-in check with no keys, or Cloudflare Turnstile, Google reCAPTCHA v3 and v2, hCaptcha and Yandex SmartCaptcha, chosen per site with the keys kept encrypted",
+    "type": "atrium-module",
+    "license": "MIT",
+    "homepage": "https://github.com/AlveBy/atrium",
+    "support": {
+        "issues": "https://github.com/AlveBy/atrium/issues",
+        "source": "https://github.com/AlveBy/atrium"
+    },
+    "keywords": [
+        "laravel",
+        "cms",
+        "captcha",
+        "anti-spam",
+        "turnstile",
+        "recaptcha",
+        "hcaptcha",
+        "smartcaptcha"
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0",
+        "alveby/atrium": "^0.5"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Atrium\\Captcha\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Atrium\\Captcha\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "atrium": {
+            "key": "captcha",
+            "title": "atrium-captcha::captcha.title",
+            "settings": "Atrium\\Captcha\\CaptchaSettings"
+        },
+        "laravel": {
+            "providers": [
+                "Atrium\\Captcha\\CaptchaServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.5.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
