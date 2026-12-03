@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => '跳到内容',
     'menu' => '主菜单',
+    'open_menu' => '菜单',
     'language' => '语言',
     'breadcrumbs' => '当前位置',
     'dark' => '深色主题',

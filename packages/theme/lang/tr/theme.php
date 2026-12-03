@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => 'İçeriğe geç',
     'menu' => 'Ana menü',
+    'open_menu' => 'Menü',
     'language' => 'Dil',
     'breadcrumbs' => 'Buradasınız',
     'dark' => 'Koyu tema',

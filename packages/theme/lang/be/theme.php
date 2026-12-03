@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => 'Перайсці да зместу',
     'menu' => 'Галоўнае меню',
+    'open_menu' => 'Меню',
     'language' => 'Мова',
     'breadcrumbs' => 'Вы тут',
     'dark' => 'Цёмная тэма',

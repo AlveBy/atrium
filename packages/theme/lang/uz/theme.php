@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => 'Tarkibga o‘tish',
     'menu' => 'Asosiy menyu',
+    'open_menu' => 'Menyu',
     'language' => 'Til',
     'breadcrumbs' => 'Siz shu yerdasiz',
     'dark' => 'Qorong‘i mavzu',

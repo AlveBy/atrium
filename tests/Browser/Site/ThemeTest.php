@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Browser\Site;
 
 use App\Models\Article;
+use Atrium\Admin\Models\Language;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
@@ -54,8 +55,9 @@ final class ThemeTest extends DuskTestCase
             $this->assertSame(self::BACKGROUND[$system], $this->background($browser));
 
             $other = $system === 'dark' ? 'light' : 'dark';
+            // An icon: its words are the tooltip and what a screen reader says.
             $browser->click('[data-theme-toggle]')
-                ->assertSee($other === 'dark' ? 'Light theme' : 'Dark theme')
+                ->assertAttribute('[data-theme-toggle]', 'title', $other === 'dark' ? 'Light theme' : 'Dark theme')
                 ->assertAttribute('[data-theme-toggle]', 'aria-pressed', $other === 'dark' ? 'true' : 'false');
             $this->assertSame($other, $this->theme($browser));
             $this->assertSame(self::BACKGROUND[$other], $this->background($browser));
@@ -67,6 +69,57 @@ final class ThemeTest extends DuskTestCase
 
             $browser->click('[data-theme-toggle]');
             $this->assertSame(self::BACKGROUND[$system], $this->background($browser));
+        });
+    }
+
+    public function test_on_a_phone_the_menu_folds_behind_one_button(): void
+    {
+        Article::query()->create(['name' => 'Hello world', 'code' => 'hello-world', 'active' => true]);
+
+        $this->browse(function (Browser $browser): void {
+            $browser->resize(390, 844)->visit('/')
+                ->assertVisible('.nav-toggle')
+                ->assertMissing('#site-nav [data-theme-toggle]')
+                ->assertAttribute('.nav-toggle', 'aria-expanded', 'false')
+                ->click('.nav-toggle')
+                ->assertAttribute('.nav-toggle', 'aria-expanded', 'true')
+                ->assertVisible('#site-nav [data-theme-toggle]')
+                ->assertSeeIn('#site-nav .menu', 'Articles');
+
+            // Escape folds it again and gives the focus back to the button.
+            $browser->keys('#site-nav [data-theme-toggle]', '{escape}')
+                ->assertMissing('#site-nav [data-theme-toggle]')
+                ->assertAttribute('.nav-toggle', 'aria-expanded', 'false');
+            $this->assertTrue($browser->script("return document.activeElement.classList.contains('nav-toggle');")[0]);
+
+            // On a wide screen there is nothing to fold.
+            $browser->resize(1440, 900)
+                ->assertMissing('.nav-toggle')
+                ->assertVisible('#site-nav [data-theme-toggle]');
+        });
+    }
+
+    public function test_the_language_is_one_menu_that_closes_on_a_click_outside_and_on_escape(): void
+    {
+        Language::query()->create(['code' => 'de', 'name' => 'Deutsch']);
+
+        $this->browse(function (Browser $browser): void {
+            $browser->resize(1440, 900)->visit('/')
+                ->assertSeeIn('.languages-menu summary', 'EN')
+                ->assertMissing('.languages-menu ul')
+                ->click('.languages-menu summary')
+                ->assertVisible('.languages-menu ul')
+                ->click('main h1')
+                ->assertMissing('.languages-menu ul')
+                ->click('.languages-menu summary')
+                ->keys('.languages-menu summary', '{escape}')
+                ->assertMissing('.languages-menu ul');
+
+            // A click inside the menu does not close it before the link works.
+            $browser->click('.languages-menu summary')
+                ->clickLink('Deutsch')
+                ->assertPathIs('/de')
+                ->assertSeeIn('.languages-menu summary', 'DE');
         });
     }
 

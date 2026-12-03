@@ -10,6 +10,7 @@ declare(strict_types=1);
 return [
     'skip' => 'Мазмұнға өту',
     'menu' => 'Басты мәзір',
+    'open_menu' => 'Мәзір',
     'language' => 'Тіл',
     'breadcrumbs' => 'Сіз осындасыз',
     'dark' => 'Қараңғы тақырып',
