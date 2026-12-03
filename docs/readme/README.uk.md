@@ -207,7 +207,7 @@ php artisan atrium:bitrix:parity
 Пакети вже на Packagist, але доки 0.1 не позначено тегом — лише як версія для розробки, тож вкажіть її:
 
 ```bash
-composer require alveby/atrium:^0.4
+composer require alveby/atrium:^0.5
 php artisan atrium:install
 ```
 

@@ -110,7 +110,7 @@ A landing page without knowing a programming language. The builder is the site p
 - **Ready landing templates**: take one, change the texts and the pictures, publish ([the guide](docs/site-builder.md#landing-templates)).
 - **Fast by construction**: a page loads the styles and scripts of the blocks it has, pictures in webp at the size they are shown.
 
-## 0.5 — data and logic without code
+## 0.5 — data and logic without code, released
 
 - **Your own data on the page**: a list, a card and a filter from any module or entity, set up in the builder (S5). **Built for modules** ([the guide](docs/site-builder.md#data-blocks-list-card-and-filter)); entities follow when the builder has them.
 - **Forms into your own tables**, with dependent lists, and a rule started by a submission (S6). **Built for modules** ([the guide](docs/forms.md#writing-into-a-module)): a submission also becomes a record, and is an event of the catalogue; rules plug into that event once they exist, and entities once the builder has them.

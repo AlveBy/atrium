@@ -624,7 +624,7 @@ The `composer.json` says what the module brings, in `extra.atrium`:
     "type": "atrium-module",
     "require": {
         "php": "^8.3",
-        "alveby/atrium": "^0.4"
+        "alveby/atrium": "^0.5"
     },
     "suggest": {
         "alveby/atrium-catalog": "Reviews of products"
