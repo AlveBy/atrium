@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => '古い記録は毎晩削除されます。',
     ],
 
+    'events' => [
+        'failed' => '連携が交換を完了できませんでした',
+    ],
+
     'alert' => [
         'subject' => ':site:連携 :integration が失敗しました',
         'what' => '連携 :integration は :action を実行できず、再試行を終了しました。',

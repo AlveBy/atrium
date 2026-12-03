@@ -161,6 +161,7 @@ php artisan atrium:bitrix:parity
 - [Қателер: PHP, кезек және JavaScript қателері сайт дерекқорында, хабарламалар, Sentry және өз драйверлеріңіз](../errors.md)
 - [Жылдамдық пен қолжетімділік: сервер уақыттары, келушілердің Web Vitals көрсеткіштері, хабарламалары бар қолжетімділік тексерулері](../monitoring.md)
 - [Интеграциялар: 1C және Bitrix24 коннекторларының негізі, қайталаулары бар кезек, алмасу журналы, әкімшілерге хабарламалар](../integrations.md)
+- [Хабарламалар: өтінімдер, сайттың істен шығуы және алмасу ақаулары туралы Telegram, Slack және WhatsApp-қа хабарлар, ережелер бойынша](../notifications.md)
 - [Bitrix24: формалардан келген өтінімдер лидтерге немесе мәмілелерге айналады, сайттағы чат виджеті, бір қойылған вебхук](../bitrix24.md)
 - [1C: 1C:Кәсіпорыннан каталог стандартты CommerceML алмасуы арқылы, алмасу экраны](../1c.md)
 - [CDN: суреттер, кішірейтілген көшірмелер және WebP/AVIF, кэшті тазалау, S3-ке жүктеу](../cdn.md)
@@ -183,6 +184,7 @@ php artisan atrium:bitrix:parity
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Сайт дерекқорындағы қателер есебі, хабарламалар, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Сервер мен келушілердің жылдамдығы, қолжетімділік пен хабарламалар, сыртқы қызметтерсіз |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Коннекторлардың негізі: қайталаулары бар кезек, алмасу журналы, ақау туралы хабарлама |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Сайт оқиғалары туралы Telegram, Slack және WhatsApp-қа хабарлар, ережелер бойынша |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Формалардан Bitrix24-ке лид немесе мәміле ретінде түсетін өтінімдер, чат виджеті |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | CommerceML арқылы 1C-тен тауарлар, бағалар және қалдықтар |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Жаңалықтар |

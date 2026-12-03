@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Older lines are deleted every night.',
     ],
 
+    'events' => [
+        'failed' => 'An integration gave up',
+    ],
+
     'alert' => [
         'subject' => ':site: integration :integration failed',
         'what' => 'Integration :integration could not do :action and has stopped trying.',

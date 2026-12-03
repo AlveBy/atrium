@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Ältere Einträge werden jede Nacht gelöscht.',
     ],
 
+    'events' => [
+        'failed' => 'Eine Integration konnte den Austausch nicht abschließen',
+    ],
+
     'alert' => [
         'subject' => ':site: Integration :integration fehlgeschlagen',
         'what' => 'Integration :integration konnte die Aktion :action nicht ausführen und versucht es nicht mehr.',

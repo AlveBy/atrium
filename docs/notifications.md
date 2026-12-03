@@ -2,7 +2,7 @@
 
 [English](notifications.md) · [Русский](notifications.ru.md)
 
-> **Status: design.** This page is the plan of `alveby/atrium-notifications` and of how it works with the [site chat](chat.md) and the AI agents for visitors. Each part is marked **built** with its pull request when it lands; until then the page says what will be built, not what works.
+> **Status: channels, rules, the three drivers and sending are built; replies from a messenger are a plan.** This page is `alveby/atrium-notifications` and how it works with the [site chat](chat.md) and the AI agents for visitors. Each part is marked **built** or **plan**; a plan says what will be built, not what works.
 
 Atrium already knows when something happens on a site: a form is sent, a record is created, an uptime check fails, an integration gives up. Each of these is an event in the [event catalogue](modules.md#the-event-catalogue). This package sends the events the owner picks to **Telegram**, **Slack** and **WhatsApp**, on the site's own server, with no outside service between the site and the messenger.
 
@@ -57,13 +57,15 @@ They meet only at hooks named by strings, so each works without the others:
 
 ## Channels
 
-A channel is one place messages go to. **Modules → Notifications → Channels**, per site (a channel may also be for all sites).
+**Built.** A channel is one place messages go to. **Modules → Notifications → Channels**, each site has its own.
 
 | Driver | What the owner fills in | How it sends |
 |---|---|---|
-| Telegram | Bot token (from @BotFather), chat id (`-1001234567890`, `@channel` or a person's id) | `sendMessage` of the Bot API, HTML parse mode, the text escaped |
-| Slack | Either an **incoming webhook** address (send only), or a **bot token** with the channel id and the **signing secret** (needed for replies in threads) | `POST` to the webhook, or `chat.postMessage`; mrkdwn, `&`, `<`, `>` escaped |
-| WhatsApp | WhatsApp Cloud API: phone number id, access token, the recipients' numbers, the name and language of an approved message template | `POST /{phone-number-id}/messages`, a template message with the text as its parameter |
+| Telegram | **Token**: the bot token from @BotFather. **Recipients**: chat ids (`-1001234567890`, `@channel` or a person's id), one per line | `sendMessage` of the Bot API, HTML parse mode, the text escaped, cut at 3800 characters |
+| Slack | **Token**: either an **incoming webhook** address (recipients left empty), or a **bot token** (`xoxb-…`) with the channel ids as recipients | `POST` to the webhook, or `chat.postMessage` per channel; mrkdwn, `&`, `<`, `>` escaped; an answer without `ok` is a failure |
+| WhatsApp | **Token**: the access token of the Cloud API. **Sender**: the phone number id. **Recipients**: phone numbers. **Template**: an approved template as `name` or `name:language` (`alert:ru`; `en_US` when no language is given) | `POST /v21.0/{phone-number-id}/messages`, a template message per number with the text as its one parameter, cut at 1000 characters |
+
+The form checks what it can without calling the messenger: the shape of a Telegram token, a webhook address or a bot token for Slack, digits for WhatsApp's sender and numbers, the template's name. A channel that is switched off sends nothing.
 
 WhatsApp lets a business start a conversation only with an approved template, so the owner creates one template once in Meta's manager (a body like `{{1}}`) and names it here. Free text is allowed only within 24 hours of the recipient's last message; the channel says so in its hint, and the design does not rely on it.
 
@@ -73,18 +75,20 @@ The drivers are a registry, `atrium.notifications.drivers`, so another messenger
 Hook::register('atrium.notifications.drivers', 'mattermost', Mattermost::class);
 ```
 
-A driver says which fields it needs (the panel's own field classes, as module settings do), which of them are secrets, how it sends a `Message`, and whether it takes replies.
+A driver (`Atrium\Notifications\Drivers\Driver`) has a label, checks the channel's fields (`check()` returns the errors by column), and sends a `Message`, returning a line for the exchange log. The fields are the same for every driver: token, recipients, sender, template; each driver uses the ones it needs.
 
 The monitoring and error-log modules keep their own Telegram alerts as they are today, so nobody's alerts stop on an upgrade. Their docs will suggest a rule instead, which also reaches Slack and WhatsApp and keeps the token encrypted (their own settings keep it in plain text today, a fix of its own).
 
 ## Rules: which event goes where
 
-**Modules → Notifications → Rules**. A rule has:
+**Built.** **Modules → Notifications → Rules**. A rule has:
 
 - **events**: one or more keys of the catalogue, picked from the list `atrium:events` prints, by label (`Form sent on the site`, `Record created in News`, `Uptime incident opened`);
 - **channels**: one or more;
 - **a template**, optional: the text with placeholders of the event's data (`New request from {fields.name}, {fields.phone}`); empty means the default text (below);
-- **active**, and the site it works on.
+- **active**, and the site it works on (the site picked in the panel's header when it is saved). Only channels of that site may be picked.
+
+An event of a site goes to the rules of that site; an event with no site (an integration of the whole installation) goes to the rules of every site.
 
 A condition on the event's data (`form = "callback"`, `total > 1000`) comes after the first release of the package, in the [formula language](language.md) the rest of Atrium uses, not in a new one: it needs a typed schema of each event's data, which the catalogue does not describe yet.
 
@@ -92,26 +96,32 @@ The list of events offered is the catalogue, so a module that declares its event
 
 ## The message
 
-A `Message` is plain data that every driver turns into its own format:
+**Built.** A `Message` is plain data that every driver turns into its own format:
 
 - the **title**: the event's label in the site's main language («Form sent on the site»);
 - the **lines**: the template, or by default the event's data as «name: value» lines, nested data flattened (`fields.phone`), long values cut at 500 characters, at most 30 lines;
-- the **link**: the record in the panel, when the subject is a module record and the panel's address is known;
-- the **reference**: an opaque string the sender may set (`chat:conversation:42`) so that a reply can be matched back.
+- the **link**: the record's form in the panel, when the subject is a record of a module whose screens are registered;
+- the **reference** (plan, with the chat): an opaque string the sender may set (`chat:conversation:42`) so that a reply can be matched back.
+
+In a template, `{path}` takes a value of the event's data by its dotted path (`{fields.name}`), and `{event}` the event's key; a line left empty after filling is dropped. The limits are `atrium-notifications.value_length` and `atrium-notifications.lines` in the config.
 
 Messages never carry a model, a password or a token: only the event's payload, which the catalogue already requires to be free of secrets.
 
 ## Sending
 
-- A listener of `atrium.event.occurred` finds the active rules of the event's site and key (cached until a rule changes) and for every channel dispatches a `SendNotification` job, after the transaction commits.
-- `SendNotification` is an `IntegrationJob` of `alveby/atrium-integrations`: five attempts with growing pauses, a line in the exchange log for each, the secrets masked there, and an e-mail to the administrators when it gives up. The integration's name in the log is the driver (`telegram`, `slack`, `whatsapp`).
+**Built.**
+
+- A listener of `atrium.event.occurred` finds the active rules of the event's site whose events include its key and whose author may see it (below), and for every active channel of those rules dispatches a `SendNotification` job. A record's events of the panel fire after its transaction commits, so a message never tells of a save that was rolled back.
+- `SendNotification` is an `IntegrationJob` of `alveby/atrium-integrations`: five attempts with growing pauses, a line in the exchange log for each, the secrets masked there, and an e-mail to the administrators when it gives up. In the log the integration is `notifications`, the action is the driver (`telegram`, `slack`, `whatsapp`), and the subject names the channel and the event.
+- A failure of the job is itself the event `integrations.exchange.failed`; the router never sends a failure of `notifications` on, so a broken channel cannot loop.
 - **No worker needed.** Atrium promises a site that runs on shared hosting with no daemon. By default the job runs in the same PHP process after the answer has gone to the browser (as the AI module does), so the visitor never waits for Telegram; it then has one attempt, and a failure is logged and alerted. With `ATRIUM_NOTIFICATIONS_QUEUE=database` (or redis) and a worker or cron running `queue:work`, the five attempts apply.
-- A messenger's own limits are respected: Telegram's 429 answer carries `retry_after`, which becomes the pause of the next attempt; Slack's `Retry-After` the same.
-- One event never sends the same message twice to one channel: the job's key is the occurrence id and the channel id.
+- A messenger's 429 answer is a failed attempt like any other: the next one waits the integrations' growing pause. Following Telegram's `retry_after` exactly is a plan.
+- One event never sends twice to one channel: when several rules of the event share a channel, it gets one message, with the text of the first rule (by id).
+- Without a worker, the send runs with errors kept out of the application log (the exchange log has them, masked), so a messenger's error that quotes the token never reaches `laravel.log`.
 
 ## Replies from a messenger
 
-Only for drivers that take replies: Telegram and Slack (bot token mode). This is what lets operators answer the site chat from their phone.
+**Plan**, with the chat. Only for drivers that take replies: Telegram and Slack (bot token mode). This is what lets operators answer the site chat from their phone.
 
 - **Telegram.** The channel's **Connect replies** button calls `setWebhook` with the site's address `POST /atrium/notifications/telegram/{channel}` and a random `secret_token`; Telegram sends it back in `X-Telegram-Bot-Api-Secret-Token`, and a request without it is refused. A reply is a message that answers (`reply_to_message`) a message the bot sent.
 - **Slack.** The Events API sends to `POST /atrium/notifications/slack/{channel}`; every request is checked against the signing secret and a timestamp no older than five minutes. A reply is a message in the thread (`thread_ts`) of a message the bot posted.
@@ -125,30 +135,33 @@ Both webhooks are plain HTTPS requests to the site, so they work on shared hosti
 
 | Table | Columns |
 |---|---|
-| `notification_channels` | `id`, `site_id` (null: every site), `name`, `driver`, `settings` (JSON, secrets encrypted inside it), `webhook_secret` (encrypted), `active`, `last_error_at`, timestamps |
-| `notification_rules` | `id`, `site_id`, `name`, `events` (JSON list of keys), `template` (text, nullable), `active`, timestamps |
+| `notification_channels` | `id`, `site_id`, `name`, `driver`, `token` (encrypted), `recipient`, `sender`, `template`, `active`, timestamps |
+| `notification_rules` | `id`, `site_id`, `name`, `events` (JSON list of keys), `template` (text, nullable), `active`, `created_by` (the author, null when the administrator is deleted), timestamps |
 | `notification_rule_channel` | `notification_rule_id`, `notification_channel_id` |
-| `notification_threads` | `id`, `notification_channel_id`, `external_id`, `reference`, `created_at`; pruned after 30 days |
-| `notification_identities` | `id`, `admin_user_id`, `driver`, `external_id` (the Telegram or Slack user), `created_at`; unique per driver and external id |
+| `notification_threads` (plan) | `id`, `notification_channel_id`, `external_id`, `reference`, `created_at`; pruned after 30 days |
+| `notification_identities` (plan) | `id`, `admin_user_id`, `driver`, `external_id` (the Telegram or Slack user), `created_at`; unique per driver and external id |
+
+The signing secret of Slack and the webhook secret of Telegram come with replies, encrypted like the token.
 
 Channels and rules are ordinary modules of the panel (`Administrable`), so they get the list, the form, permissions, history, the API and MCP, per site, without screens of their own.
 
 ## Secrets
 
-- Bot tokens, webhook addresses, access tokens and signing secrets are kept **encrypted** with the application key, in the channel's `settings`; the form never sends them back (an empty field keeps what is saved, a mask is shown), the same as [module settings](modules.md#module-settings).
-- They are hidden from the API's and MCP's answers and from the record history.
+- Bot tokens, webhook addresses and access tokens are kept **encrypted** with the application key, in the channel's `token`; the form never sends them back (an empty field keeps what is saved), the same as [module settings](modules.md#module-settings).
+- They are hidden from the record's answers in the panel, the API and MCP.
+- The **Send a test message** button sends at once, even when the channel is switched off, and shows the messenger's error with the token replaced by `***`.
 - They are named as secrets of the job, so the exchange log replaces them by `***` in every error a messenger returns (Telegram puts the token in the URL).
 - A token is never written to the application log. Tests use `Http::fake()` only; no real token is ever needed to run them.
 
 ## Permissions
 
 - `notifications.view`, `create`, `update`, `delete` on channels and rules, as for any module; superadmins have them.
-- A rule sends an event only if the person who saved it may view the event's module (the subject's module): an editor of news cannot route the CRM's deals to their own chat. Checked when the rule is saved and again when it sends, against the rule's author.
-- `notifications.reply`: may link a messenger account. The chat adds its own check (may answer chats) on top.
+- A rule sends an event only if the person who saved it may view the event's module (the subject's module): an editor of news cannot route the CRM's deals to their own chat. Checked when it sends, against the rule's author (who created it; editing it later does not change the author), so a rule stops the day its author loses the right or is switched off or deleted. An event of no module goes only by rules of a superadmin.
+- `notifications.reply` (plan): may link a messenger account. The chat adds its own check (may answer chats) on top.
 
 ## Events it brings to the catalogue
 
-The package also declares the events that exist as hooks today but are not yet in the catalogue, in their own packages, so they can be routed:
+**Built.** The package also declares the events that exist as hooks today but are not yet in the catalogue, in their own packages, so they can be routed:
 
 | Key | Hook | Package |
 |---|---|---|
@@ -170,6 +183,6 @@ The package also declares the events that exist as hooks today but are not yet i
 | # | Pull request | Useful at once because |
 |---|---|---|
 | 1 | This design, with [chat.md](chat.md) | Everyone builds against one plan |
-| 2 | `alveby/atrium-notifications`: channels, rules, Telegram, Slack and WhatsApp drivers, sending through integrations, the test button, the monitoring and integrations events in the catalogue | Form submissions and incidents reach the team's messenger |
+| 2 | **Built.** `alveby/atrium-notifications`: channels, rules, Telegram, Slack and WhatsApp drivers, sending through integrations, the test button, the monitoring and integrations events in the catalogue | Form submissions and incidents reach the team's messenger |
 | 3 | `alveby/atrium-chat` with replies from Telegram and Slack ([chat.md](chat.md#stages-and-pull-requests)) | Visitors talk to the team from the site |
 | 4 | The AI agent for visitors in `alveby/atrium-ai` | The site answers at night and hands over to a person in the morning |

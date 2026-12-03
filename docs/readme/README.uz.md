@@ -161,6 +161,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 - [Xatolar: PHP, navbat va JavaScript xatolari sayt bazasida, ogohlantirishlar, Sentry va oʻz drayverlaringiz](../errors.md)
 - [Tezlik va mavjudlik: server o‘lchovlari, tashrifchilarning Web Vitals ko‘rsatkichlari, xabarnomali mavjudlik tekshiruvlari](../monitoring.md)
 - [Integratsiyalar: 1C va Bitrix24 konnektorlarining asosi, qayta urinishli navbat, almashinuv jurnali, administratorlarga xabarnomalar](../integrations.md)
+- [Bildirishnomalar: arizalar, sayt ishlamay qolishi va almashinuv nosozliklari haqida Telegram, Slack va WhatsApp xabarlari, qoidalar bo‘yicha](../notifications.md)
 - [Bitrix24: formalardan kelgan arizalar lidlar yoki bitimlarga aylanadi, saytdagi chat vidjeti, bitta qo'yilgan vebxuk](../bitrix24.md)
 - [1C: 1C:Enterprise katalogi standart CommerceML almashinuvi orqali, almashinuv ekrani](../1c.md)
 - [CDN: rasmlar, kichraytirilgan nusxalar va WebP/AVIF, keshni tozalash, S3 ga yuklash](../cdn.md)
@@ -183,6 +184,7 @@ Bitrix maʼlumotlar bazasi faqat oʻqiladi. Yorliqlar, maydonlar tartibi va roʻ
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Sayt bazasida xatolar hisobi, ogohlantirishlar, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Server va tashrifchilar tezligi, mavjudlik va xabarnomalar, tashqi xizmatlarsiz |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Konnektorlar asosi: qayta urinishli navbat, almashinuv jurnali, nosozlik haqida xabarnoma |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Sayt hodisalari haqida Telegram, Slack va WhatsApp xabarlari, qoidalar bo‘yicha |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Formalardan Bitrix24 ga lid yoki bitim sifatida arizalar, chat vidjeti |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | CommerceML orqali 1C dan mahsulotlar, narxlar va qoldiqlar |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Yangiliklar |

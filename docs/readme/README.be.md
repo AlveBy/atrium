@@ -161,6 +161,7 @@ php artisan atrium:bitrix:parity
 - [Памылкі: памылкі PHP, чэргаў і JavaScript у базе сайта, абвесткі, Sentry і свае драйверы](../errors.md)
 - [Хуткасць і даступнасць: таймінгі сервера, Web Vitals наведвальнікаў, праверкі даступнасці з абвесткамі](../monitoring.md)
 - [Інтэграцыі: аснова канектараў 1C і Bitrix24, чарга з паўторамі, журнал абмену, абвесткі адміністратарам](../integrations.md)
+- [Апавяшчэнні: паведамленні ў Telegram, Slack і WhatsApp пра заяўкі, падзенні сайта і збоі абмену, па правілах](../notifications.md)
 - [Bitrix24: заяўкі з форм становяцца лідамі або здзелкамі, віджэт чата на сайце, адзін устаўлены вэбхук](../bitrix24.md)
 - [1С: каталог з 1С:Прадпрыемства па стандартным абмене CommerceML, экран абмену](../1c.md)
 - [CDN: выявы, паменшаныя копіі і WebP/AVIF, ачыстка кэша, загрузкі ў S3](../cdn.md)
@@ -183,6 +184,7 @@ php artisan atrium:bitrix:parity
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Улік памылак у базе сайта, абвесткі, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Хуткасць сервера і наведвальнікаў, даступнасць і абвесткі, без вонкавых сэрвісаў |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Аснова канектараў: чарга з паўторамі, журнал абмену, абвестка пра збой |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Паведамленні ў Telegram, Slack і WhatsApp пра падзеі сайта, па правілах |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Заяўкі з форм у Bitrix24 лідамі або здзелкамі, віджэт чата |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Тавары, цэны і астаткі з 1С па CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Навіны |

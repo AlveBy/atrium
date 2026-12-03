@@ -161,6 +161,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Błędy: błędy PHP, kolejek i JavaScriptu w bazie strony, powiadomienia, Sentry i własne sterowniki](../errors.md)
 - [Szybkość i dostępność: czasy serwera, Web Vitals odwiedzających, kontrole dostępności z powiadomieniami](../monitoring.md)
 - [Integracje: baza konektorów 1C i Bitrix24, kolejka z ponowieniami, dziennik wymiany, powiadomienia dla administratorów](../integrations.md)
+- [Powiadomienia: wiadomości do Telegrama, Slacka i WhatsAppa o formularzach, awariach i nieudanych wymianach, według reguł](../notifications.md)
 - [Bitrix24: zgłoszenia z formularzy stają się leadami lub transakcjami, widżet czatu na stronie, jeden wklejony webhook](../bitrix24.md)
 - [1C: katalog z 1C:Enterprise przez standardową wymianę CommerceML, ekran wymiany](../1c.md)
 - [CDN: obrazy, pomniejszone kopie i WebP/AVIF, czyszczenie pamięci podręcznej, przesyłanie do S3](../cdn.md)
@@ -183,6 +184,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Rejestr błędów w bazie strony, powiadomienia, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Szybkość serwera i odwiedzających, dostępność i powiadomienia, bez zewnętrznych usług |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Baza konektorów: kolejka z ponowieniami, dziennik wymiany, powiadomienie o awarii |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Wiadomości do Telegrama, Slacka i WhatsAppa o zdarzeniach witryny, według reguł |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Zgłoszenia z formularzy do Bitrix24 jako leady lub transakcje, widżet czatu |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Produkty, ceny i stany z 1C przez CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Aktualności |

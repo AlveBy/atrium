@@ -161,6 +161,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 - [Erreurs : erreurs PHP, de file d'attente et JavaScript dans la base du site, alertes, Sentry et vos propres pilotes](../errors.md)
 - [Vitesse et disponibilité : temps du serveur, Web Vitals des visiteurs, contrôles de disponibilité avec alertes](../monitoring.md)
 - [Intégrations : socle des connecteurs 1C et Bitrix24, file d'attente avec reprises, journal des échanges, alertes aux administrateurs](../integrations.md)
+- [Notifications : messages vers Telegram, Slack et WhatsApp sur les formulaires, les pannes et les échanges échoués, selon des règles](../notifications.md)
 - [Bitrix24 : les envois de formulaires deviennent des leads ou des affaires, le widget de chat sur le site, un seul webhook collé](../bitrix24.md)
 - [1C : le catalogue de 1C:Enterprise par l'échange standard CommerceML, un écran d'échange](../1c.md)
 - [CDN : images, copies redimensionnées et WebP/AVIF, purge du cache, envois vers S3](../cdn.md)
@@ -183,6 +184,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 | [`alveby/atrium-errors`](../../packages/errors/README.md) | Suivi des erreurs dans la base du site, alertes, Sentry |
 | [`alveby/atrium-monitoring`](../../packages/monitoring/README.md) | Vitesse du serveur et des visiteurs, disponibilité et alertes, sans service externe |
 | [`alveby/atrium-integrations`](../../packages/integrations/README.md) | Socle des connecteurs : file d'attente avec reprises, journal des échanges, alerte en cas d'échec |
+| [`alveby/atrium-notifications`](../../packages/notifications/README.md) | Messages vers Telegram, Slack et WhatsApp sur les événements du site, selon des règles |
 | [`alveby/atrium-bitrix24`](../../packages/bitrix24/README.md) | Envois de formulaires vers Bitrix24 en leads ou en affaires, le widget de chat |
 | [`alveby/atrium-1c`](../../packages/onec/README.md) | Produits, prix et stocks depuis 1C par CommerceML |
 | [`alveby/atrium-news`](../../packages/news/README.md) | Actualités |

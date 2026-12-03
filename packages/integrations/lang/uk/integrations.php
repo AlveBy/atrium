@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => 'Старі записи видаляються щоночі.',
     ],
 
+    'events' => [
+        'failed' => 'Інтеграція не змогла виконати обмін',
+    ],
+
     'alert' => [
         'subject' => ':site: збій інтеграції :integration',
         'what' => 'Інтеграція :integration не змогла виконати дію :action і припинила спроби.',

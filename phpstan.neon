@@ -36,6 +36,7 @@ parameters:
         - packages/menus/src
         - packages/search/src
         - packages/news/src
+        - packages/notifications/src
         - packages/pages/src
         - packages/reviews/src
         - packages/seo/src
@@ -60,6 +61,7 @@ parameters:
         - packages/gallery/config
         - packages/integrations/config
         - packages/monitoring/config
+        - packages/notifications/config
         - packages/seo/config
         - packages/solutions/config
         - packages/two-factor/config
@@ -86,6 +88,7 @@ parameters:
         - packages/menus/database/migrations
         - packages/search/database/migrations
         - packages/news/database/migrations
+        - packages/notifications/database/migrations
         - packages/pages/database/migrations
         - packages/reviews/database/migrations
         - packages/seo/database/migrations

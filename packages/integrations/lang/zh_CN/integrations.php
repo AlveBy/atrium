@@ -41,6 +41,10 @@ return [
         'retention_days_hint' => '较早的记录每晚删除。',
     ],
 
+    'events' => [
+        'failed' => '某个集成未能完成交换',
+    ],
+
     'alert' => [
         'subject' => ':site:集成 :integration 失败',
         'what' => '集成 :integration 无法执行 :action,已停止重试。',
