@@ -11,6 +11,7 @@ declare(strict_types=1);
  * The catalog module: products and their sections.
  */
 return [
+    'module' => 'Catalog',
     'modules' => [
         'products' => 'Products',
         'sections' => 'Catalog sections',

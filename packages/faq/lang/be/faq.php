@@ -12,7 +12,7 @@ return [
         'categories' => 'Раздзелы FAQ',
         'questions' => 'Пытанні FAQ',
     ],
-    // What a visitor reads over the FAQ page; the admin's own name of the module is above.
+    // What a visitor reads over the FAQ page, and the module's name in the panel.
     'title' => 'Пытанні і адказы',
     'create' => [
         'category' => 'Дадаць раздзел',

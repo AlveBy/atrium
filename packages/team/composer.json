@@ -42,6 +42,8 @@
     },
     "extra": {
         "atrium": {
+            "title": "atrium-team::team.modules.members",
+            "menu": {"icon": "users"},
             "resources": [
                 "Atrium\\Team\\Models\\Member",
                 "Atrium\\Team\\Models\\Department"

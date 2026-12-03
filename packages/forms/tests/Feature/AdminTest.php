@@ -28,12 +28,13 @@ final class AdminTest extends TestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Admin/Resource/Index')
                 ->where('title', 'Forms')
+                // One "Forms" group: the forms, then what visitors sent.
                 ->where('menu', function ($menu): bool {
-                    $routes = collect($menu)->pluck('route');
+                    $group = collect($menu)->firstWhere('key', 'forms');
 
-                    return $routes->contains('admin.forms.index')
-                        && $routes->contains('admin.form_submissions.index')
-                        && ! $routes->contains('admin.form_fields.index');
+                    return $group['label'] === 'Forms'
+                        && $group['icon'] === 'inbox'
+                        && array_column($group['children'], 'route') === ['admin.forms.index', 'admin.form_submissions.index'];
                 }));
 
         // The fields are edited on the form's page: no list of their own.

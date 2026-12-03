@@ -37,6 +37,8 @@
     },
     "extra": {
         "atrium": {
+            "title": "atrium-forms::forms.modules.forms",
+            "menu": {"icon": "inbox"},
             "resources": [
                 "Atrium\\Forms\\Models\\Form",
                 "Atrium\\Forms\\Models\\FormSubmission"

@@ -38,6 +38,7 @@
     },
     "extra": {
         "atrium": {
+            "menu": {"icon": "check-square"},
             "key": "tracker",
             "title": "atrium-tracker::tracker.title",
             "settings": "Atrium\\Tracker\\TrackerSettings",
