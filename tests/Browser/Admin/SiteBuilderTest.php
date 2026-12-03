@@ -91,7 +91,7 @@ final class SiteBuilderTest extends AdminTestCase
                 ->assertMissing('@builder-outline')
                 ->click('@layout-open-editor')
                 ->waitForLocation("/admin/pages/{$page->id}/builder/layout")
-                ->waitFor('@builder-outline')
+                ->waitFor('[dusk="builder-workspace"][data-view="canvas"]')
                 ->tap($this->toTop(...))->click('@builder-back')
                 ->waitForLocation("/admin/pages/{$page->id}/edit")
                 ->waitFor('#name');

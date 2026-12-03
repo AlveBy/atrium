@@ -198,7 +198,8 @@ final class PageEditorTest extends AdminTestCase
             $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Text)')
                 ->assertAttribute('@layout-block-toggle-0-0-0', 'aria-current', 'true');
             $browser->withinFrame('@builder-frame', function (Browser $frame): void {
-                $frame->waitFor('[data-block-id="b1"][data-builder-selected="Selected: Section 1, column 1, block 1 (Text)"]')
+                $frame->waitFor('[data-block-id="b1"][data-builder-selected="Selected: Text"]')
+                    ->assertPresent('[data-section-id="s1"][data-builder-parent="Section 1"]')
                     // The page's own scripts do not run in the editor.
                     ->assertMissing('body[data-ran]');
             });
