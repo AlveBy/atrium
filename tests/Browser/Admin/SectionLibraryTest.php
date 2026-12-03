@@ -65,7 +65,7 @@ final class SectionLibraryTest extends AdminTestCase
                 ->assertSeeIn('@builder-section-hero-split', 'Heading beside a picture')
                 // The forms module is installed here.
                 ->assertPresent('@builder-section-cta-form');
-            $this->pictured($browser, '[dusk="builder-sections"] img', 36)->screenshot('site-builder/sections');
+            $this->pictured($browser, '[dusk="builder-sections"] img', 54)->screenshot('site-builder/sections');
 
             // One category.
             $browser->click('@builder-sections-category-prices')
@@ -143,6 +143,61 @@ final class SectionLibraryTest extends AdminTestCase
         $this->assertCount(3, $sections);
         $this->assertSame('pricing', $sections[2]['columns'][0]['blocks'][1]['type']);
         $this->assertStringStartsWith('/storage/landing/', $sections[0]['columns'][1]['blocks'][0]['settings']['image']);
+    }
+
+    /**
+     * A small business page made of ready sections only: the date and place
+     * of an event and a menu with prices, published and read on a phone,
+     * where the two groups of the menu stand one under the other.
+     */
+    public function test_a_page_of_ready_sections_is_read_on_a_phone(): void
+    {
+        $admin = $this->admin();
+        $page = Page::query()->create(['name' => 'Bakery', 'code' => 'bakery', 'template' => 'landing', 'layout' => $this->layoutOf([[[$this->textBlock('b1', 'Our own words')]]])]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin');
+            $this->openEditor($browser, $page);
+            $this->openLibrary($browser)
+                ->clear('@builder-sections-search')
+                ->click('@builder-sections-category-hero')
+                ->assertVisible('@builder-section-hero-event')
+                ->assertVisible('@builder-section-hero-trio')
+                ->select('@builder-sections-where', '-1')
+                ->click('@builder-section-hero-event')
+                ->waitUntilMissing('@builder-sections');
+            $this->said($browser, 'Added the section: Event: date and place');
+
+            $this->openLibrary($browser)
+                ->click('@builder-sections-category-all')
+                ->type('@builder-sections-search', 'menu')
+                ->assertVisible('@builder-section-prices-menu')
+                ->assertMissing('@builder-section-prices-four')
+                ->select('@builder-sections-where', '1')
+                ->click('@builder-section-prices-menu')
+                ->waitUntilMissing('@builder-sections');
+            $this->said($browser, 'Added the section: Menu with prices');
+            $this->assertCount(3, $this->sections($browser));
+
+            $this->drawn($browser)->tap($this->toTop(...))->click('@builder-publish');
+            $this->editorIs($browser, 'published');
+
+            $browser->visit('/bakery')
+                ->assertSeeIn('main h1', 'The name of your event')
+                ->assertSee('12 March, 18:00')
+                ->assertSee('Our own words')
+                ->assertSee('Item name · $18');
+            $browser->resize(375, 812);
+            $columns = '[...document.querySelectorAll(".b-section:last-child .b-column")].map((column) => column.getBoundingClientRect())';
+            $browser->waitUntil("{$columns}.length === 3 && {$columns}[2].top >= {$columns}[1].bottom")
+                ->screenshot('site-builder/sections-small-business-phone');
+            $browser->resize(1920, 1080);
+        });
+
+        $sections = $page->fresh()->layout['sections'];
+        $this->assertCount(3, $sections);
+        $this->assertSame('button', $sections[0]['columns'][0]['blocks'][1]['type']);
+        $this->assertSame('text', $sections[2]['columns'][2]['blocks'][0]['type']);
     }
 
     public function test_a_section_that_cannot_be_had_is_said_and_nothing_changes(): void
