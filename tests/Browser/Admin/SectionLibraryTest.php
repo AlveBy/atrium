@@ -65,7 +65,7 @@ final class SectionLibraryTest extends AdminTestCase
                 ->assertSeeIn('@builder-section-hero-split', 'Heading beside a picture')
                 // The forms module is installed here.
                 ->assertPresent('@builder-section-cta-form');
-            $this->pictured($browser, '[dusk="builder-sections"] img', 54)->screenshot('site-builder/sections');
+            $this->pictured($browser, '[dusk="builder-sections"] img', 66)->screenshot('site-builder/sections');
 
             // One category.
             $browser->click('@builder-sections-category-prices')
@@ -198,6 +198,62 @@ final class SectionLibraryTest extends AdminTestCase
         $this->assertCount(3, $sections);
         $this->assertSame('button', $sections[0]['columns'][0]['blocks'][1]['type']);
         $this->assertSame('text', $sections[2]['columns'][2]['blocks'][0]['type']);
+    }
+
+    /**
+     * Questions in two columns and a footer with social networks: on a phone
+     * the two columns of questions stand one under the other, and a question
+     * opens its answer when it is clicked.
+     */
+    public function test_questions_in_two_columns_stand_one_under_the_other_on_a_phone(): void
+    {
+        $admin = $this->admin();
+        $page = Page::query()->create(['name' => 'Salon', 'code' => 'salon', 'template' => 'landing', 'layout' => $this->layoutOf([[[$this->textBlock('b1', 'Our own words')]]])]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin');
+            $this->openEditor($browser, $page);
+            $this->openLibrary($browser)
+                ->clear('@builder-sections-search')
+                ->click('@builder-sections-category-faq')
+                ->select('@builder-sections-where', '0')
+                ->click('@builder-section-faq-columns')
+                ->waitUntilMissing('@builder-sections');
+            $this->said($browser, 'Added the section: Questions in two columns');
+
+            $this->openLibrary($browser)
+                ->clear('@builder-sections-search')
+                ->click('@builder-sections-category-footer')
+                ->assertVisible('@builder-section-footer-map')
+                ->select('@builder-sections-where', '1')
+                ->click('@builder-section-footer-social')
+                ->waitUntilMissing('@builder-sections');
+            $this->said($browser, 'Added the section: Footer with social networks');
+            $this->assertCount(3, $this->sections($browser));
+
+            $this->drawn($browser)->tap($this->toTop(...))->click('@builder-publish');
+            $this->editorIs($browser, 'published');
+
+            $browser->visit('/salon')
+                ->assertSee('Our own words')
+                ->assertSeeIn('main h2', 'Questions and answers')
+                ->assertSeeLink('Telegram')
+                ->assertCount('.b-faq-item', 5)
+                ->assertCount('.b-faq-item[open]', 0)
+                ->resize(375, 812);
+            $columns = '[...document.querySelectorAll(".b-section:nth-of-type(2) .b-column")].map((column) => column.getBoundingClientRect())';
+            $browser->waitUntil("{$columns}.length === 3 && {$columns}[2].top >= {$columns}[1].bottom")
+                ->click('.b-faq-item:first-child .b-faq-question')
+                ->waitUntil('document.querySelector(".b-faq-item").open')
+                ->assertVisible('.b-faq-item:first-child .b-faq-answer')
+                ->screenshot('site-builder/sections-questions-phone');
+            $browser->resize(1920, 1080);
+        });
+
+        $sections = $page->fresh()->layout['sections'];
+        $this->assertCount(3, $sections);
+        $this->assertSame('faq', $sections[1]['columns'][1]['blocks'][0]['type']);
+        $this->assertSame('text', $sections[2]['columns'][0]['blocks'][0]['type']);
     }
 
     public function test_a_section_that_cannot_be_had_is_said_and_nothing_changes(): void
