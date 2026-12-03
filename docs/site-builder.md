@@ -10,7 +10,9 @@ An existing site gets the new column with `php artisan migrate`. Pages without b
 
 A saved page has **Sections and blocks** under the text, with a line saying what the page holds and the button **Open the page editor**. The editor needs the right to change the page (`pages.update`). While a page is being created, the same blocks are put together right on the form, without a preview. An empty page may [start from a landing template](#landing-templates), and any page takes [ready sections](#ready-sections).
 
-The editor has three parts: the blocks there are and the **page structure** on the left, the **preview** in the middle, the **settings** of what is selected on the right (on a narrower screen, under the structure).
+The editor opens on the **Canvas**: the page as the site draws it, wide, with the **settings** of what is selected on the right. Point at a part of the page to see what it is, click it to select it; **Add section** and **Ready section** stand above it. [More about the canvas](#canvas).
+
+**Structure**, next to **Canvas** at the top, shows the editor in three parts: the blocks there are and the **page structure** on the left, the **preview** in the middle, the **settings** on the right (on a narrower screen, under the structure). The steps below are done there. The view chosen last opens next time. A record without a [preview](#how-a-page-is-drawn) has the structure only.
 
 1. **Add section**. It comes with one column over the whole width. Or **Ready section**: one already filled in, from [the library](#ready-sections).
 2. **Add column** if you want two or three side by side: they share the row equally. The width of a column is a number of twelfths (6 is a half) and can be changed.
@@ -27,6 +29,12 @@ Everything the mouse does has a button, so the editor works from the keyboard al
 ### Preview
 
 The preview is the page itself, drawn on the server by the theme and the template of the page, with what is in the editor now, saved or not. It is drawn again a moment after each change, in the language chosen in the language switch. A click in it selects the block, column or section under the pointer; links and forms do nothing there, and the scripts of the page do not run. It is as wide as the [screen chosen](#desktop-tablet-and-phone): a desktop page is at least 1100 pixels wide, a tablet 768, a phone 375, and a frame narrower than that shows the page scaled down. A block that the page does not show yet (nothing to show in it, or its module is gone) is marked **Not shown on the page yet** in the structure.
+
+### Canvas
+
+The canvas is the same page as the preview, larger, with the structure and the list of blocks put away. The part under the pointer gets a dashed frame and its name above it: **Section 2 · Fresh bread every morning** for a section (its number and the start of its first heading), the type for a block (**Text**, **Button**), the place for a column. A click selects it: the frame turns solid and the name reads **✓ Selected: Text**; when a block or a column is selected, the section around it gets a dotted frame with its name. The names of blocks and columns stand above them on the left, those of sections on the right, so they cover neither the page nor each other. Each frame has a white ring on both sides, so it is seen on a white page, a dark section and a button of the site's own blue alike, and every mark says in words what it is: none is told by colour alone.
+
+A page with no sections says so above the canvas. **Add section** puts a section at the end of the page and selects it; **Ready section** opens [the library](#ready-sections).
 
 ### Desktop, tablet and phone
 

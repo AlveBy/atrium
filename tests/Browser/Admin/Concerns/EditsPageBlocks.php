@@ -68,9 +68,13 @@ trait EditsPageBlocks
         ]];
     }
 
+    /** The editor of the page, in its structure view. */
     private function openEditor(Browser $browser, Page $page): Browser
     {
-        $browser->visit("/admin/pages/{$page->id}/builder/layout")->waitFor('@builder-outline');
+        $browser->visit("/admin/pages/{$page->id}/builder/layout")
+            ->waitFor('@builder-view-outline')
+            ->click('@builder-view-outline')
+            ->waitFor('@builder-outline');
 
         return $this->drawn($browser);
     }
@@ -102,7 +106,17 @@ trait EditsPageBlocks
      * Clicks a part of the page in the preview with the pointer. The frame may
      * be scaled down, which the driver's own click inside a frame leaves out.
      */
-    private function clickInPreview(Browser $browser, string $selector): void
+    private function clickInPreview(Browser $browser, string $selector, ?int $fromTop = null): void
+    {
+        $this->pointInPreview($browser, $selector, $fromTop);
+        $browser->driver->action()->click()->perform();
+    }
+
+    /**
+     * Puts the pointer on a part of the page in the preview: in its middle,
+     * or this many pixels of the page below its top edge.
+     */
+    private function pointInPreview(Browser $browser, string $selector, ?int $fromTop = null): void
     {
         $this->toTop($browser);
 
@@ -110,14 +124,14 @@ trait EditsPageBlocks
             'const frame = document.querySelector(\'[dusk="builder-frame"]\');'
             .'const outer = frame.getBoundingClientRect(), scale = outer.width / frame.offsetWidth;'
             .'const node = frame.contentDocument.querySelector('.json_encode($selector).').getBoundingClientRect();'
+            .'const y = '.($fromTop === null ? 'node.y + node.height / 2' : 'node.y + '.$fromTop).';'
             // The pointer is placed from the middle of the part of the frame that is in the window.
             .'return [Math.round((node.x + node.width / 2) * scale - outer.width / 2),'
-            .'Math.round(outer.top + (node.y + node.height / 2) * scale - (Math.max(outer.top, 0) + Math.min(outer.bottom, innerHeight)) / 2)];'
+            .'Math.round(outer.top + y * scale - (Math.max(outer.top, 0) + Math.min(outer.bottom, innerHeight)) / 2)];'
         )[0];
 
         $browser->driver->action()
             ->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="builder-frame"]')), $right, $down)
-            ->click()
             ->perform();
     }
 
