@@ -166,4 +166,44 @@ final class MenuGroupsTest extends AdminTestCase
                 ->assertMissing('[data-menu-flyout="tracker"]');
         });
     }
+
+    public function test_a_group_says_what_its_module_is_for(): void
+    {
+        $admin = $this->admin();
+        $line = __('atrium-tracker::help.groups.tracker');
+        $about = '#menu-group-tracker-about';
+
+        $this->browse(function (Browser $browser) use ($admin, $line, $about): void {
+            $browser->resize(1440, 1000)
+                ->loginAs($admin, 'admin')
+                ->visit('/admin/tracker_statuses')
+                ->waitFor(self::TRACKER);
+            $browser->script('localStorage.removeItem("atrium.menu.groups");');
+
+            // Under the open group, read out with its button, and readable.
+            $browser->assertSeeIn($about, $line)
+                ->assertAttribute(self::TRACKER, 'aria-describedby', 'menu-group-tracker-about')
+                ->assertAttribute(self::TRACKER, 'title', $line);
+            $this->assertGreaterThanOrEqual(4.5, $browser->script(self::LOOK.'return look(\''.$about.'\').contrast;')[0]);
+
+            // A closed group keeps it out of sight, but still in its tooltip.
+            $browser->assertMissing('#menu-group-catalog-about')
+                ->assertAttribute(self::CATALOG, 'title', __('atrium-catalog::help.groups.catalog'))
+                ->click(self::TRACKER)
+                ->waitUntilMissing($about);
+
+            // The narrow sidebar: under the group's name, beside the sidebar.
+            $browser->click('[data-action="collapse-sidebar"]')
+                ->waitUntil('document.querySelector("aside").getBoundingClientRect().width === 80')
+                ->assertAttribute(self::TRACKER, 'title', 'Tracker')
+                ->click(self::TRACKER)
+                ->waitFor('[data-menu-flyout="tracker"]')
+                ->assertSeeIn('[data-menu-flyout="tracker"] '.$about, $line)
+                ->assertAttribute(self::TRACKER, 'aria-describedby', 'menu-group-tracker-about');
+            $this->assertGreaterThanOrEqual(4.5, $browser->script(self::LOOK.'return look(\'[data-menu-flyout="tracker"] '.$about.'\').contrast;')[0]);
+
+            $browser->click('[data-action="collapse-sidebar"]')
+                ->waitUntil('document.querySelector("aside").getBoundingClientRect().width === 256');
+        });
+    }
 }

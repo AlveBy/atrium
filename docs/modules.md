@@ -706,7 +706,7 @@ A module package with more than one model is one group of the sidebar, named by 
 
 A model listed in `atrium.menu` stays where the config puts it, and the group keeps the others. `"menu": false` leaves the entries apart, for a module that places them itself with the `atrium.admin.menu` hook: the monitoring module puts its lists into "Site health".
 
-In the panel a group opens by itself on a page inside it, and otherwise stays open or closed as the administrator left it, in that browser. In the narrow sidebar (icons only) its button opens the entries beside it; Escape, a click elsewhere or a visit closes them. The button says whether the group is open (`aria-expanded`), and the group of the current page is marked by weight and the bar on the left, not by colour alone.
+In the panel a group opens by itself on a page inside it, and otherwise stays open or closed as the administrator left it, in that browser. In the narrow sidebar (icons only) its button opens the entries beside it; Escape, a click elsewhere or a visit closes them. The button says whether the group is open (`aria-expanded`), and the group of the current page is marked by weight and the bar on the left, not by colour alone. A line under the open group says what its module is for; it comes from the `groups` of the module's help file (see [Built-in help](#built-in-help)).
 
 ### Submodules
 
