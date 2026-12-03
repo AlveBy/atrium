@@ -178,12 +178,12 @@ Press a card (or reach it with **Tab** and press **Enter**). The section is **co
 | **Advantages** | Four reasons with signs; Picture and a list; Two by two; Numbered reasons; Us and the usual way |
 | **Steps of work** | Steps in a row; Timeline; Steps and a button; Heading beside the steps; Five steps and a button |
 | **Prices** | Three plans; Two plans; Price list; Menu with prices; Four plans; One offer |
-| **Team** | Four people; Three people and a word about each; A word from the founder |
-| **Reviews** | Three reviews; One review; Reviews with portraits |
-| **Questions** | Questions in one column; Heading beside the questions; Questions and a button |
-| **Call to action** | Request form (with `alveby/atrium-forms`); Heading and a button; Call or write |
-| **Contacts** | Address and map; Map across the page; Call, write or come |
-| **Footer** | Footer in four columns; One line; Footer with a last word |
+| **Team** | Four people; Three people and a word about each; A word from the founder; People in a list; One specialist |
+| **Reviews** | Three reviews; One review; Reviews with portraits; Rating and reviews; Four reviews; A client’s story |
+| **Questions** | Questions in one column; Heading beside the questions; Questions and a button; Questions in two columns |
+| **Call to action** | Request form (with `alveby/atrium-forms`); Heading and a button; Call or write; Picture, heading and a button; For people and for companies |
+| **Contacts** | Address and map; Map across the page; Call, write or come; Several addresses; Contacts and a form (with `alveby/atrium-forms`) |
+| **Footer** | Footer in four columns; One line; Footer with a last word; Footer with social networks; Footer with a map |
 
 - **The look comes from the site.** A section sets only its width, its tone (plain or tinted), its spacing and where things stand. It has no colours or fonts of its own: it takes those of the [theme](themes.md) and its light or dark mode.
 - **Every screen is set up.** Each section says how its columns stand on a tablet and on a phone: four cards go two by two, a picture and its text one under the other, a small sign stays beside its words. Check it with **Tablet** and **Phone** above the preview.
