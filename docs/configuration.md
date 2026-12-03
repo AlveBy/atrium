@@ -22,7 +22,7 @@ After changing either on a live site, run `php artisan config:cache` again.
 | `prefix` | config | `admin` | The admin's address: `/admin` |
 | `resources` | config | `[]` | The modules: Eloquent models that implement `Administrable`. See [Your own module](modules.md) |
 | `modules` | config | `[]` | The installed module packages, in menu order. `atrium:module:install` and `atrium:module:remove` edit it. See [A module as a package](modules.md#a-module-as-a-package) |
-| `menu` | config | dashboard, administrators, roles, sites, languages, API tokens | Fixed menu entries; modules not listed here are added after the first entry. A label may be a translation key |
+| `menu` | config | dashboard, administrators, roles, sites, languages, API tokens | Fixed menu entries; modules not listed here are added after the first entry, those of one module package as one group named after it (see [The menu](modules.md#the-menu)). A label may be a translation key; an item with `children` is a group |
 | `ATRIUM_NAME`, `ATRIUM_LOGO`, `ATRIUM_FAVICON` | .env | `Atrium` | The name and pictures in the admin's header and tab. Without a logo the admin shows the Atrium arch; without a favicon, the Atrium icon |
 | `ATRIUM_ADMIN_THEME` | .env | `graphite` | The admin's colours until an administrator picks their own. See [Colour themes](#colour-themes) |
 | `ATRIUM_LOCALE` | .env | `en` | The admin's language for guests whose browser language is not in `locales`; each administrator picks their own in the header |
