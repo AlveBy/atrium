@@ -237,4 +237,114 @@ return [
             ],
         ],
     ),
+    'advantages-numbered' => new SectionTemplate(
+        category: 'advantages',
+        name: 'atrium-theme::sections.advantages-numbered.name',
+        picture: __DIR__.'/previews/advantages-numbered.svg',
+        description: 'atrium-theme::sections.advantages-numbered.description',
+        sections: [
+            [
+                'settings' => ['width' => 'default', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-numbered.heading'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 3],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-numbered.reason_1'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 3],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-numbered.reason_2'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 3],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-numbered.reason_3'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'settings' => ['span' => 3],
+                        'screens' => [
+                            'tablet' => ['span' => 6],
+                        ],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-numbered.reason_4'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
+    'advantages-compare' => new SectionTemplate(
+        category: 'advantages',
+        name: 'atrium-theme::sections.advantages-compare.name',
+        picture: __DIR__.'/previews/advantages-compare.svg',
+        description: 'atrium-theme::sections.advantages-compare.description',
+        sections: [
+            [
+                'settings' => ['width' => 'narrow', 'tone' => 'plain'],
+                'screens' => [
+                    'desktop' => ['padding' => 'large'],
+                    'tablet' => ['padding' => 'medium'],
+                    'phone' => ['padding' => 'medium'],
+                ],
+                'columns' => [
+                    [
+                        'settings' => ['span' => 12],
+                        'blocks' => [
+                            [
+                                'type' => 'text',
+                                'settings' => ['html' => 'atrium-theme::sections.advantages-compare.text'],
+                            ],
+                            [
+                                'type' => 'button',
+                                'settings' => [
+                                    'label' => 'atrium-theme::sections.common.request',
+                                    'link' => ['type' => 'url', 'url' => 'mailto:hello@example.com'],
+                                    'style' => 'primary',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ),
 ];
