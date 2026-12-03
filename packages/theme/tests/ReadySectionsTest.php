@@ -143,7 +143,7 @@ final class ReadySectionsTest extends TestCase
     {
         $files = self::files();
 
-        $this->assertCount(54, $files);
+        $this->assertCount(66, $files);
         $this->assertSame(array_keys($files), array_keys($this->app->make(Hooks::class)->registered(SectionLibrary::REGISTRY)));
 
         foreach (array_keys(self::CATEGORIES) as $category) {
@@ -154,8 +154,8 @@ final class ReadySectionsTest extends TestCase
             $this->assertStringStartsWith("{$section->category}-", $key);
         }
 
-        // No forms module here: the section with a form is not offered.
-        $this->assertSame(array_values(array_diff(array_keys($files), ['cta-form'])), array_keys($this->app->make(SectionLibrary::class)->all()));
+        // No forms module here: the sections with a form are not offered.
+        $this->assertSame(array_values(array_diff(array_keys($files), ['cta-form', 'contacts-form'])), array_keys($this->app->make(SectionLibrary::class)->all()));
         $this->forms();
         $this->assertSame(array_keys($files), array_keys($this->app->make(SectionLibrary::class)->all()));
     }
@@ -364,5 +364,34 @@ final class ReadySectionsTest extends TestCase
         $this->assertStringContainsString('<th>Usually</th>', $render('advantages-compare'));
         $this->assertStringContainsString('Item name · $18', $render('prices-menu'));
         $this->assertStringContainsString('12 March, 18:00', $render('hero-event'));
+    }
+
+    /**
+     * People, reviews, questions, invitations, addresses and footers: each
+     * drawn with what it brings.
+     */
+    public function test_the_sections_of_people_reviews_and_contacts_are_drawn_with_what_they_bring(): void
+    {
+        Storage::fake('public');
+        Language::query()->updateOrCreate(['code' => 'en'], ['name' => 'English', 'active' => true, 'is_default' => true]);
+        $copy = $this->app->make(LandingTemplateCopy::class);
+        $render = function (string $key) use ($copy): string {
+            $section = $this->section($key);
+
+            return $this->app->make(LayoutRenderer::class)->render(Layout::sections(['version' => Layout::VERSION, 'sections' => $copy->sections($section->sections, $section->files)]))->toHtml();
+        };
+
+        $this->assertSame(2, substr_count($render('team-list'), 'class="b-picture"'));
+        $this->assertStringContainsString('Book a visit', $render('team-specialist'));
+        $this->assertSame(4, substr_count($render('reviews-cards'), '<blockquote>'));
+        $this->assertStringContainsString('4.9 out of 5', $render('reviews-rating'));
+        $html = $render('faq-columns');
+        $this->assertSame(2, substr_count($html, 'class="b-faq"'));
+        $this->assertSame(5, substr_count($html, 'class="b-faq-item"'));
+        $this->assertStringNotContainsString(' open ', $html);
+        $this->assertSame(3, substr_count($render('contacts-branches'), 'href="tel:'));
+        $this->assertSame('form', $this->section('contacts-form')->sections[0]['columns'][1]['blocks'][0]['type']);
+        $this->assertStringContainsString('href="https://t.me/"', $render('footer-social'));
+        $this->assertStringContainsString('class="b-map"', $render('footer-map'));
     }
 }
