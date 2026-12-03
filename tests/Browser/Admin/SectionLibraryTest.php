@@ -42,7 +42,9 @@ final class SectionLibraryTest extends AdminTestCase
     {
         return $browser->click('@layout-add-ready-section')
             ->waitFor('@builder-sections')
-            ->waitUntil('document.activeElement.getAttribute("dusk") === "builder-sections-search"');
+            ->waitUntil('document.activeElement.getAttribute("dusk") === "builder-sections-search"')
+            // The window has stopped moving in: a card is clicked where it stands.
+            ->waitUntil('document.getAnimations().every((animation) => animation.playState !== "running")');
     }
 
     public function test_ready_sections_are_found_put_where_asked_and_published(): void
@@ -133,6 +135,8 @@ final class SectionLibraryTest extends AdminTestCase
             $this->pictured($browser, '.atrium-layout img', 1)->screenshot('site-builder/sections-site');
             $browser->resize(375, 812);
             $this->pictured($browser, '.atrium-layout img', 1)->screenshot('site-builder/sections-site-phone');
+            // The browser is kept for the next test.
+            $browser->resize(1920, 1080);
         });
 
         $sections = $page->fresh()->layout['sections'];
