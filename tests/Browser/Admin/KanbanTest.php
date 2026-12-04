@@ -177,7 +177,6 @@ final class KanbanTest extends AdminTestCase
                 ->visit('/admin/reviews?view=kanban')
                 ->waitFor("[data-card=\"{$boris->id}\"]")
                 ->type('[data-search-input]', 'Anna')
-                ->click('[data-action="search"]')
                 ->waitUntilMissing("[data-card=\"{$boris->id}\"]")
                 ->assertPresent("[data-card=\"{$anna->id}\"]")
                 ->assertQueryStringHas('search', 'Anna')

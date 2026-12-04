@@ -52,8 +52,10 @@ final class ImportExportTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $file): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/catalog_products')
-                ->waitFor('[data-action="import"]')
-                ->click('[data-action="import"]')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
+                ->waitFor('[data-menu] [data-action="import"]')
+                ->click('[data-menu] [data-action="import"]')
                 ->waitForLocation('/admin/catalog_products/import')
                 ->attach('@import-file', $file)
                 ->press('@import-submit')
@@ -95,6 +97,8 @@ final class ImportExportTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $path): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/news')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-action="export-csv"]')
                 ->assertPresent('[data-action="export-xlsx"]')
                 ->visit('/admin/news/import')
@@ -122,9 +126,13 @@ final class ImportExportTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/pages')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-action="export-csv"]')
                 ->assertPresent('[data-action="import"]')
                 ->visit('/admin/sites')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-action="export-csv"]')
                 ->assertMissing('[data-action="import"]');
         });

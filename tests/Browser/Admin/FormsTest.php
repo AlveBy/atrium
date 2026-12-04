@@ -52,7 +52,9 @@ final class FormsTest extends AdminTestCase
 
             $browser->visit('/admin/form_submissions')
                 ->waitForText('Ann')
-                ->click('[data-action="delete"]')
+                ->click('[data-action="row-menu"]')
+                ->waitFor('[data-menu] [data-action="delete"]')
+                ->click('[data-menu] [data-action="delete"]')
                 ->waitFor('[data-action="delete-confirm"]')
                 ->click('[data-action="delete-confirm"]')
                 ->waitUntil('document.querySelectorAll("tbody tr").length === 1');

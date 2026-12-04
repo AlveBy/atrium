@@ -28,7 +28,9 @@ final class TrashTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $article): void {
             $delete = static fn (Browser $browser) => $browser->visit('/admin/articles')
                 ->waitForText('Binned news')
-                ->click('[data-action="delete"]')
+                ->click('[data-action="row-menu"]')
+                ->waitFor('[data-menu] [data-action="delete"]')
+                ->click('[data-menu] [data-action="delete"]')
                 ->waitFor('[data-action="delete-confirm"]')
                 ->click('[data-action="delete-confirm"]')
                 ->waitUntilMissingText('Binned news');
