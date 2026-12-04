@@ -155,7 +155,8 @@ final class BaseComponentsTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/pages')
-                ->waitFor('[data-search-input]');
+                // The table itself, not only the search above it: the script reads its style.
+                ->waitFor('[dusk="data-table"]');
 
             $card = $browser->script(<<<'JS'
                 const table = document.querySelector('[dusk="data-table"]');
