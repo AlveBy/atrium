@@ -31,6 +31,8 @@ final class ArticleCrudTest extends AdminTestCase
                 ->waitFor('#name')
                 ->type('#name', 'Hello, Atrium')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/articles')
                 ->waitForText('Hello, Atrium');
 
@@ -47,11 +49,17 @@ final class ArticleCrudTest extends AdminTestCase
                 ->clear('#name')
                 ->type('#name', 'Renamed')
                 ->press('[data-action="save"]')
-                ->waitForText('Renamed');
+                ->waitFor('[data-flash="success"]')
+                // Saving keeps the form open; the list is one click away.
+                ->assertPathIs("/admin/articles/{$article->id}/edit")
+                ->assertInputValue('#name', 'Renamed');
 
             $this->assertSame('Renamed', $article->fresh()->name);
 
-            $browser->click('[data-action="delete"]')
+            $browser->click('[data-action="cancel"]')
+                ->waitForLocation('/admin/articles')
+                ->waitFor('[data-action="delete"]')
+                ->click('[data-action="delete"]')
                 ->waitFor('[data-action="delete-confirm"]')
                 ->click('[data-action="delete-confirm"]')
                 ->waitUntilMissingText('Renamed');

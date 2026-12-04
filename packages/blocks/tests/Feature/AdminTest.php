@@ -36,7 +36,7 @@ final class AdminTest extends TestCase
         $this->actingAs($this->admin(), 'admin')
             ->post('/admin/blocks', ['name' => 'Phone', 'code' => 'phone', 'content' => ['en' => '+1 00'], 'active' => true])
             ->assertSessionDoesntHaveErrors()
-            ->assertRedirect(route('admin.blocks.index'));
+            ->assertRedirect(route('admin.blocks.edit', Block::query()->sole()));
 
         $block = Block::query()->sole();
         $this->assertNotNull($block->site_id);

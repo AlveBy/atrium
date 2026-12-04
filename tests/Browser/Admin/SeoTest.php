@@ -41,6 +41,8 @@ final class SeoTest extends AdminTestCase
                 ->assertInputValue('#source', '/old-lamp')
                 ->type('#target', '/catalog')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/seo_redirects')
                 ->waitForText('/old-lamp')
                 ->screenshot('seo-redirects');

@@ -12,6 +12,7 @@ namespace Tests\Browser\Admin;
 use Atrium\Admin\Models\AdminUser;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
+use Tests\Browser\AdminBrowser;
 use Tests\DuskTestCase;
 
 abstract class AdminTestCase extends DuskTestCase
@@ -30,6 +31,14 @@ abstract class AdminTestCase extends DuskTestCase
         foreach (static::$browsers as $browser) {
             $browser->driver->manage()->deleteAllCookies();
         }
+    }
+
+    /**
+     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
+     */
+    protected function newBrowser($driver): AdminBrowser
+    {
+        return new AdminBrowser($driver);
     }
 
     /**

@@ -376,3 +376,10 @@
 select:not([multiple]):not([size]) {
     padding-right: 2rem;
 }
+
+/* A record form keeps its save bar at the foot of the window: whatever is
+   scrolled into view there (a field reached with Tab, a link of the error
+   summary) stops above the bar instead of under it. */
+html:has([data-save-bar]) {
+    scroll-padding-bottom: 6rem;
+}

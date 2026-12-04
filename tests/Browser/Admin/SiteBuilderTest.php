@@ -60,7 +60,7 @@ final class SiteBuilderTest extends AdminTestCase
                 ->select('@layout-setting-tone select', 'tinted')
                 ->screenshot('site-builder/form')
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
         });
 
         $page = Page::query()->where('name->en', 'Camp')->firstOrFail();
@@ -102,7 +102,7 @@ final class SiteBuilderTest extends AdminTestCase
             $browser->clear('#name')
                 ->type('#name', 'Spring camp')
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
         });
 
         $this->assertSame('Spring camp', $page->fresh()->name);

@@ -32,6 +32,8 @@ final class FolderSitesTest extends AdminTestCase
                 ->type('#code', 'second')
                 ->type('#folder', '/site2/')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/sites')
                 ->waitForText('Second site');
 
@@ -48,6 +50,8 @@ final class FolderSitesTest extends AdminTestCase
                 ->type('#name', 'Folder news')
                 ->waitUsing(5, 100, fn () => $browser->value('[data-field="code"] input') === 'folder-news')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/articles')
                 ->waitForText('Folder news');
 

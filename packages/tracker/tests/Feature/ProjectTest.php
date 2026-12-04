@@ -37,7 +37,7 @@ final class ProjectTest extends TestCase
 
         $this->get('/admin/tracker_projects/create')->assertOk();
         $this->post('/admin/tracker_projects', $this->form(['lead_id' => $lead->id, 'members' => [$member->id], 'description' => 'The site']))
-            ->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.tracker_projects.index'));
+            ->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.tracker_projects.edit', Project::query()->sole()));
 
         $project = Project::query()->sole();
         $this->assertSame(['WEB', 'Website', $lead->id, 0], [$project->key, $project->name, $project->lead_id, $project->task_counter]);

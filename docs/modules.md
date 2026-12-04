@@ -7,6 +7,7 @@ A module is an Eloquent model that describes its admin form and list. Listed in 
 - [Start](#start)
 - [Fields](#fields)
 - [List columns](#list-columns)
+- [The record form](#the-record-form)
 - [Tabs](#tabs)
 - [Validation and hooks](#validation-and-hooks)
 - [Permissions](#permissions)
@@ -324,6 +325,18 @@ The calendar has three modes, chosen with `?mode=` and kept when the day changes
 Dragging a record to another day saves **the way the form does**: `PATCH {module}/{id}/move` with `{"view": "calendar", "day": "2026-12-20"}` runs the module's own validation rules, `atrium.record.data` (a hook may refuse with `Refused`), `atrium.record.saved`, and the site and permission checks. The record keeps its time of day and its length: the start moves to the day and the end by the same number of days. Only the fields of the view are validated and written; the table, the form and `/api/v1` are unchanged. Without the `update` permission nothing is draggable and the server answers 403; a record with no date answers 422. In the list every record also has a date input (**Move to day**) for the keyboard and touch screens.
 
 A click on a day opens the create form of the module with the day already in the field (`?active_from=2026-12-20`; a field with a time gets 09:00). Only the field of a calendar view of the module is filled from the address, and only with a real day. Without the `create` permission the days are not links.
+
+## The record form
+
+Every module gets the same form for a record, built from its fields:
+
+- **Saving keeps the form open.** "Save" writes the record and stays on it, with a message that it is saved; a new record opens on its own form once created. "Back to list" leads to the list.
+- **The bar at the foot stays in sight** while the form scrolls. It says, in words and with an icon, whether there are unsaved changes, everything is saved, or the last save did not pass. ⌘S (Ctrl+S) saves from anywhere on the page.
+- **Unsaved changes ask before they are lost.** Leaving the form by a link of the panel, or closing the tab, asks first while something is not saved.
+- **A save that does not pass says what to fix.** Above the form, "Not saved: fix 2 fields." lists the fields, each a link that opens its tab, switches to the language of the error and puts the cursor in the field. The error under a field, and the number on a tab with such fields, carry a warning sign as well as their colour.
+- **The server checks the fields**, not the browser: no browser bubble stops a save, and every field that does not pass is listed above the form in the language of the panel.
+- **A field of your own that shapes its value when it opens** (keys to drag items by, an empty list of children) does it when it mounts, and again when its value comes back without that shape after a save: the form takes what it holds once its fields are set up as saved, so opening a record is not an edit.
+- **Beside the form**, on a wide screen, a card shows the record's number and when it was created and last changed, above the panels other modules put there ([Panels on a record](#panels-on-a-record)).
 
 ## Tabs
 

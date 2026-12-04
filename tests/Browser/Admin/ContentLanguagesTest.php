@@ -33,6 +33,8 @@ final class ContentLanguagesTest extends AdminTestCase
                 ->type('#name', 'Deutsch')
                 ->type('#code', 'de')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/languages')
                 ->waitForText('Deutsch');
 
@@ -58,6 +60,8 @@ final class ContentLanguagesTest extends AdminTestCase
                 ->waitFor('[data-content-locale-field="en"]')
                 ->assertValue('#name', 'Good morning')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/articles')
                 ->waitForText('Good morning');
 

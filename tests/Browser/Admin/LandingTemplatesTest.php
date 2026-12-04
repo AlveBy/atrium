@@ -164,7 +164,7 @@ final class LandingTemplatesTest extends AdminTestCase
                 ->waitFor('@layout-setting-form select')
                 ->select('@layout-setting-form select', (string) $form->id)
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
         });
 
         $page = Page::query()->where('name->en', 'Consultation')->firstOrFail();
