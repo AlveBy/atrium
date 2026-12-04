@@ -151,6 +151,8 @@ final class BaseComponentsTest extends AdminTestCase
     public function test_a_card_is_outlined_in_the_line_colour_of_the_theme(): void
     {
         $admin = $this->admin();
+        // One page, so the list is a table and not the card of an empty list.
+        Page::query()->create(['name' => 'About us', 'code' => 'about']);
 
         $this->browse(function (Browser $browser) use ($admin): void {
             $browser->loginAs($admin, 'admin')
