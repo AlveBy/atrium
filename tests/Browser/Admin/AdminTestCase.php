@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Browser\Admin;
 
 use Atrium\Admin\Models\AdminUser;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use Tests\Browser\AdminBrowser;
@@ -34,7 +35,7 @@ abstract class AdminTestCase extends DuskTestCase
     }
 
     /**
-     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
+     * @param  RemoteWebDriver  $driver
      */
     protected function newBrowser($driver): AdminBrowser
     {
