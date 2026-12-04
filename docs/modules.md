@@ -126,6 +126,15 @@ The panel does the rest as for any field: validation, the API and MCP, the activ
 
 `TextColumn`, `BooleanColumn`, `DateColumn` and `ImageColumn`, each with `label()`, `sortable()`, `searchable()`, `width()` and `alignRight()`. The search box looks in every `searchable()` column.
 
+How the list reads:
+
+- **The name opens the record.** The first text column after `id` is the name of the row and a link to its form; the number is written under it (No. 118) instead of a column of its own. Put the column that names a record first after `id`.
+- **One menu per row.** The **⋯** button at the end of a row holds Edit, the module's [record buttons](#buttons-on-a-record-and-over-selected-records) and, last and apart, **Delete…**. ↑ and ↓ move in it, Esc closes it and returns to the button.
+- **Numbers on the right.** A column whose every value on the page is a number (a price, a sort, a count) lines up on the right in figures of one width and is written in the panel's language: 12 990 in Russian, 12,990 in English, with the cents on the whole column when one value has them. `alignRight()` does the same for a column of any kind.
+- **Search as you type.** The list follows the search box a moment after the typing stops, Enter at once; the cross or Esc clears it. A search or a filter that leaves nothing says **Nothing found** with what was looked for and one button that resets the search and the filters; a module with no records at all still shows its own empty text and **Create the first one**.
+- **"More" for the rare buttons.** Import, export to Excel and CSV and the links that packages add (custom fields) wait under **More** next to the one primary button, which says what the module adds: its `getAdminCreateLabel()` ("Add product"), **Create** without one.
+- **The delete question names the record** ("Delete “Coat”?") and says where it goes: to the [trash](history.md#trash) for `atrium.trash.days` days, to the trash until it is emptied when that is `0`, or for good in a module without a trash (`isContentModule()` false).
+
 The default order:
 
 ```php

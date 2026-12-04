@@ -30,6 +30,8 @@ final class CustomFieldsTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $product): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/catalog_products')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-link="custom-fields"]')
                 ->click('[data-link="custom-fields"]')
                 ->waitForLocation('/admin/custom_fields')
@@ -115,6 +117,8 @@ final class CustomFieldsTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $product): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/catalog_products')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-link="custom-field-tabs"]')
                 ->click('[data-link="custom-field-tabs"]')
                 ->waitForLocation('/admin/custom_field_tabs')
@@ -134,6 +138,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->waitFor('[data-tab="params"]')
                 ->assertMissing('[data-tab="delivery"]')
                 ->visit('/admin/catalog_products')
+                ->waitFor('[data-action="more"]')
+                ->click('[data-action="more"]')
                 ->waitFor('[data-link="custom-fields"]')
                 ->click('[data-link="custom-fields"]')
                 ->waitForLocation('/admin/custom_fields')

@@ -29,8 +29,10 @@ final class RecordActionsTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $about): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/pages')
-                ->waitFor("[data-row-id=\"{$about->id}\"] [data-action=\"add-to-header-menu\"]")
-                ->click("[data-row-id=\"{$about->id}\"] [data-action=\"add-to-header-menu\"]")
+                ->waitFor("[data-row-id=\"{$about->id}\"] [data-action=\"row-menu\"]")
+                ->click("[data-row-id=\"{$about->id}\"] [data-action=\"row-menu\"]")
+                ->waitFor('[data-menu] [data-action="add-to-header-menu"]')
+                ->click('[data-menu] [data-action="add-to-header-menu"]')
                 ->waitFor('[data-flash="success"]')
                 ->assertSeeIn('[data-flash="success"]', '“About us” is added to the end of the header menu.')
                 ->assertPathIs('/admin/pages');

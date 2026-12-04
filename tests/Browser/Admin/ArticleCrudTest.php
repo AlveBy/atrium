@@ -40,9 +40,12 @@ final class ArticleCrudTest extends AdminTestCase
             $this->assertSame(500, $article->sort);
 
             $browser->type('[data-search-input]', 'Atrium')
-                ->click('[data-action="search"]')
+                // The list follows the field by itself, without a button.
+                ->waitUntil('new URLSearchParams(location.search).get("search") === "Atrium"')
                 ->waitForText('Hello, Atrium')
-                ->click('[data-action="edit"]')
+                ->click('[data-action="row-menu"]')
+                ->waitFor('[data-menu] [data-action="edit"]')
+                ->click('[data-menu] [data-action="edit"]')
                 ->waitForLocation("/admin/articles/{$article->id}/edit")
                 ->clear('#name')
                 ->type('#name', 'Renamed')
@@ -51,7 +54,9 @@ final class ArticleCrudTest extends AdminTestCase
 
             $this->assertSame('Renamed', $article->fresh()->name);
 
-            $browser->click('[data-action="delete"]')
+            $browser->click('[data-action="row-menu"]')
+                ->waitFor('[data-menu] [data-action="delete"]')
+                ->click('[data-menu] [data-action="delete"]')
                 ->waitFor('[data-action="delete-confirm"]')
                 ->click('[data-action="delete-confirm"]')
                 ->waitUntilMissingText('Renamed');

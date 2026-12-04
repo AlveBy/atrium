@@ -139,8 +139,10 @@ final class ModuleHelpTest extends AdminTestCase
                 ->waitForText('Acme')
                 ->assertMissing('[data-empty-hint]')
                 ->visit('/admin/brands?search=nothing-like-it')
-                ->waitFor('[data-page-content] table')
-                ->assertMissing('[data-empty-hint]');
+                // It says nothing was found, not what will be here one day.
+                ->waitFor('[data-nothing-found]')
+                ->assertMissing('[data-empty-hint]')
+                ->assertMissing('[data-action="create-first"]');
         });
     }
 }

@@ -26,8 +26,10 @@ final class SubpageTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $about): void {
             $browser->loginAs($admin, 'admin')
                 ->visit('/admin/pages')
-                ->waitFor("[data-row-id=\"{$about->id}\"] [data-action=\"subpage\"]")
-                ->click("[data-row-id=\"{$about->id}\"] [data-action=\"subpage\"]")
+                ->waitFor("[data-row-id=\"{$about->id}\"] [data-action=\"row-menu\"]")
+                ->click("[data-row-id=\"{$about->id}\"] [data-action=\"row-menu\"]")
+                ->waitFor('[data-menu] [data-action="subpage"]')
+                ->click('[data-menu] [data-action="subpage"]')
                 ->waitForLocation('/admin/pages/create')
                 ->waitFor('#name')
                 ->type('#name', 'Team')
