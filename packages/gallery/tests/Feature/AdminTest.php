@@ -124,7 +124,7 @@ final class AdminTest extends TestCase
                 ],
             ]))
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.gallery_albums.index'));
+            ->assertRedirect(route('admin.gallery_albums.edit', Album::query()->sole()));
 
         $album = Album::query()->sole();
         $this->assertSame('Harbour', $album->name);

@@ -52,6 +52,8 @@ final class SitesTest extends AdminTestCase
                 ->waitFor('[data-multiselect="languages"] [data-selected-value="de"]')
                 ->keys('#languages', '{escape}')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/sites')
                 ->waitForText('Deutschland');
 
@@ -71,6 +73,8 @@ final class SitesTest extends AdminTestCase
                 ->type('#name', 'Hallo Welt')
                 ->waitUsing(5, 100, fn () => $browser->value('[data-field="code"] input') === 'hallo-welt')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/articles')
                 ->waitForText('Hallo Welt');
 
@@ -84,6 +88,8 @@ final class SitesTest extends AdminTestCase
                 ->type('#name', 'Hello world')
                 ->waitUsing(5, 100, fn () => $browser->value('[data-field="code"] input') === 'hello-world')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/articles')
                 ->waitForText('Hello world')
                 ->assertDontSee('Hallo Welt');

@@ -83,7 +83,7 @@ final class MapFieldTest extends AdminTestCase
                     ->screenshot('maps/field');
                 $this->assertSame(3, $before);
 
-                $browser->press('[data-action="save"]')->waitForLocation('/admin/stores');
+                $browser->press('[data-action="save"]')->waitFor('[data-flash="success"]');
 
                 $location = $store->fresh()->location;
                 $this->assertSame([59.9386, 30.3141], [$location['lat'], $location['lng']]);
@@ -102,7 +102,7 @@ final class MapFieldTest extends AdminTestCase
                     ->assertInputValue('[data-map-value]', '')
                     ->waitUntilMissing('.atrium-map-pin')
                     ->press('[data-action="save"]')
-                    ->waitForLocation('/admin/stores');
+                    ->waitFor('[data-flash="success"]');
                 $this->assertEmpty($store->fresh()->location);
             });
         });
@@ -222,7 +222,7 @@ final class MapFieldTest extends AdminTestCase
                     ->assertAttribute('.fake-polygon', 'data-corners', '3')
                     ->screenshot("maps/field-{$provider}")
                     ->press('[data-action="save"]')
-                    ->waitForLocation('/admin/stores');
+                    ->waitFor('[data-flash="success"]');
 
                 $location = $store->fresh()->location;
                 $this->assertSame($found, "{$location['lat']},{$location['lng']}");
@@ -282,7 +282,7 @@ final class MapFieldTest extends AdminTestCase
                     ->type('[data-map-value]', '53.9, 27.56')
                     ->assertInputValue('[data-map-lat]', '53.9')
                     ->press('[data-action="save"]')
-                    ->waitForLocation('/admin/stores');
+                    ->waitFor('[data-flash="success"]');
             });
 
             $this->assertSame('53.9,27.56', $store->fresh()->location);

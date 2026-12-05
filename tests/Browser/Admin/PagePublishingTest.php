@@ -76,7 +76,7 @@ final class PagePublishingTest extends AdminTestCase
                 ->select('[data-menu-place="0"] [data-place-position]', '1')
                 ->screenshot('page-publishing/menus')
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
 
             $browser->visit('/sale')
                 ->assertPathIs('/summer-offer')
@@ -116,7 +116,7 @@ final class PagePublishingTest extends AdminTestCase
                 ->assertSeeIn('[data-seo-title]', 'Camp | Atrium')
                 ->assertValue('[data-old-address="0"] [data-address-source]', '/old-camp')
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
 
             // Saved without touching the lists: the rename added its own.
             $this->assertSame(
@@ -153,7 +153,7 @@ final class PagePublishingTest extends AdminTestCase
                 ->click('[data-menu-place="0"] [data-action="place-remove"]')
                 ->waitFor('[data-menu-places-empty]')
                 ->press(self::SAVE)
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
         });
 
         $this->assertSame(0, Redirect::query()->count());

@@ -55,6 +55,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->waitFor('#colour')
                 ->select('#colour', 'blue')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/catalog_products')
                 ->waitForText('Blue');
         });
@@ -100,6 +102,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->clear('#price')
                 ->type('#price', '40')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/catalog_products')
                 ->waitForTextIn('table', '80');
         });
@@ -128,6 +132,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->type('#label', 'Delivery')
                 ->type('#code', 'delivery')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/custom_field_tabs')
                 ->waitForText('Delivery');
 
@@ -161,7 +167,7 @@ final class CustomFieldsTest extends AdminTestCase
                 ->waitFor('#courier')
                 ->type('#courier', 'DHL')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/catalog_products');
+                ->waitFor('[data-flash="success"]');
         });
 
         app(CustomFields::class)->flush();

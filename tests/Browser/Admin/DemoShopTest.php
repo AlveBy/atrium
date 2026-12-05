@@ -51,7 +51,7 @@ final class DemoShopTest extends AdminTestCase
                 ->clear('#price')
                 ->type('#price', '1099')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/catalog_products');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertSame('1099.00', $product->fresh()?->price);
 

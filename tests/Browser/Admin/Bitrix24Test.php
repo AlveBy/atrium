@@ -78,6 +78,8 @@ final class Bitrix24Test extends AdminTestCase
                 ->press('[data-action="save"]')
                 // The form to create has both texts among its options, so the
                 // list is waited for by its address first.
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/bitrix24_forms')
                 ->waitForText('Callback')
                 ->assertSee('Deal with a contact')
