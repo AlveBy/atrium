@@ -6,7 +6,10 @@
  * framework. The conversation's token lives in localStorage and goes in
  * the X-Atrium-Chat header; no cookie is set. News is fetched by polling:
  * every 3 seconds while the panel is open and the conversation lively,
- * then 15 and 60, paused while the tab is hidden.
+ * then 15 and 60, paused while the tab is hidden. When the site has a
+ * WebSocket server (Reverb, Pusher), the socket only says that there is
+ * news and polling slows down to a check every minute; the news itself is
+ * still fetched over HTTPS.
  */
 (function () {
     'use strict'
@@ -104,6 +107,9 @@
     var blocked = false
     var lastActivity = 0
     var timer = null
+    var socket = null
+    var live = false
+    var retries = 0
     var unread = 0
     var shown = {}
 
@@ -244,6 +250,7 @@
     }
 
     function reset() {
+        hangUp()
         store = {}
         save()
         closedState = false
@@ -263,6 +270,7 @@
     }
 
     function delay() {
+        if (live) return 60000
         if (document.hidden) return null
         var quiet = Date.now() - lastActivity
         if (opened && quiet < 60000) return 3000
@@ -288,6 +296,47 @@
             })
             .catch(function () { /* the next poll tries again */ })
             .then(schedule)
+    }
+
+    // The Pusher protocol, as Reverb speaks it too: the server gives the
+    // socket an id, the site signs the conversation's channel for it, and
+    // each event on the channel means "poll now".
+    function connect() {
+        if (!config.socket || !store.conversation || socket || !window.WebSocket) return
+        var ws = socket = new WebSocket(config.socket)
+        var say = function (event, data) { ws.send(JSON.stringify({ event: event, data: data })) }
+        ws.onmessage = function (frame) {
+            var message
+            try { message = JSON.parse(frame.data) } catch (e) { return }
+            if (message.event === 'pusher:connection_established') {
+                fetch(url('/' + store.conversation + '/socket'), { method: 'POST', headers: headers(true), body: JSON.stringify({ socket_id: JSON.parse(message.data).socket_id }) })
+                    .then(function (response) { return response.ok ? response.json() : Promise.reject(response) })
+                    .then(function (auth) { say('pusher:subscribe', { channel: auth.channel, auth: auth.auth }) })
+                    .catch(function () { ws.close() })
+            } else if (message.event === 'pusher_internal:subscription_succeeded') {
+                live = true
+                retries = 0
+                schedule()
+            } else if (message.event === 'pusher:ping') {
+                say('pusher:pong', {})
+            } else if (message.event === 'message') {
+                poll()
+            }
+        }
+        ws.onclose = function () {
+            if (socket !== ws) return
+            socket = null
+            live = false
+            schedule()
+            setTimeout(connect, Math.min(60000, 2000 * Math.pow(2, retries++)))
+        }
+    }
+
+    function hangUp() {
+        var ws = socket
+        socket = null
+        live = false
+        if (ws) ws.close()
     }
 
     // The captcha's HTML may carry scripts (reCAPTCHA): innerHTML does not
@@ -380,6 +429,7 @@
                         store.token = result.json.token
                         contactBox.hidden = true
                         captcha('')
+                        connect()
                     }
                     if (result.json.message) result.json.messages = [result.json.message]
                     lastActivity = Date.now()
@@ -447,5 +497,6 @@
     if (store.conversation) {
         store.last = 0
         poll()
+        connect()
     }
 })()

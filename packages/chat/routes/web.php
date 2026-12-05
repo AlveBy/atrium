@@ -19,5 +19,6 @@ Route::prefix('atrium/chat')->middleware('atrium.site')->group(function (): void
     Route::post('/', [VisitorController::class, 'start'])->name('atrium-chat.start');
     Route::get('{uuid}/messages', [VisitorController::class, 'messages'])->whereUuid('uuid')->name('atrium-chat.messages');
     Route::post('{uuid}/messages', [VisitorController::class, 'post'])->whereUuid('uuid')->name('atrium-chat.post');
+    Route::post('{uuid}/socket', [VisitorController::class, 'socket'])->whereUuid('uuid')->name('atrium-chat.socket');
     Route::delete('{uuid}', [VisitorController::class, 'forget'])->whereUuid('uuid')->name('atrium-chat.forget');
 });

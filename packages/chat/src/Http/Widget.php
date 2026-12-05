@@ -12,6 +12,7 @@ namespace Atrium\Chat\Http;
 use Atrium\Admin\Facades\Setting;
 use Atrium\Chat\ChatSettings;
 use Atrium\Chat\Models\Message;
+use Atrium\Chat\Realtime;
 use Illuminate\Support\Js;
 
 /**
@@ -50,6 +51,7 @@ final class Widget
             'offline' => $setting('offline_text') !== '' ? $setting('offline_text') : __('atrium-chat::chat.widget.offline'),
             'privacy' => $setting('privacy'),
             'max' => Message::MAX_LENGTH,
+            'socket' => app(Realtime::class)->server()['socket'] ?? null,
             't' => trans('atrium-chat::chat.widget'),
         ];
     }

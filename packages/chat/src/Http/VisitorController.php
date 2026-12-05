@@ -16,6 +16,7 @@ use Atrium\Chat\Chat;
 use Atrium\Chat\ChatSettings;
 use Atrium\Chat\Models\Conversation;
 use Atrium\Chat\Models\Message;
+use Atrium\Chat\Realtime;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -122,6 +123,22 @@ final class VisitorController
     }
 
     /** "Forget me": the conversation and its messages are deleted at once. */
+    /**
+     * Lets the visitor's socket listen to their own conversation, and to
+     * nothing else: the channel is the one of the conversation the token
+     * opens.
+     */
+    public function socket(Request $request, string $uuid, Realtime $realtime): JsonResponse
+    {
+        $this->enabled();
+        $conversation = $this->conversation($request, $uuid);
+        $data = $request->validate(['socket_id' => ['required', 'string', 'regex:'.Realtime::SOCKET]]);
+        $auth = $realtime->auth($conversation->site_id, Realtime::conversationChannel($conversation->uuid), $data['socket_id']);
+        abort_if($auth === null, 404);
+
+        return new JsonResponse($auth);
+    }
+
     public function forget(Request $request, string $uuid): Response
     {
         $this->chat->forget($this->conversation($request, $uuid));
