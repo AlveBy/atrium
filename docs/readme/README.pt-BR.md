@@ -141,6 +141,7 @@ O banco de dados do Bitrix é apenas lido. As abas, a ordem dos campos e as colu
 - [SEO: títulos, hreflang, sitemaps, schema.org, redirecionamentos, a verificação de SEO](../seo.md)
 - [Menus: cabeçalho e rodapé, uma árvore de links, itens que expandem um módulo](../menus.md)
 - [Formulários: um construtor em colunas, envio sem recarregar a página, em uma janela, sua própria marcação e fetch](../forms.md)
+- [Chat do site: um botão em cada página, os operadores respondem no painel, sem serviços externos, funciona em hospedagem compartilhada](../chat.md)
 - [Construtor de sites: páginas feitas de blocos, o formato dos dados e um tipo de bloco próprio](../site-builder.md)
 - [Galeria: álbuns de fotos e vídeos, um visualizador no site, um bloco do construtor de páginas](../gallery.md)
 - [Temas e modelos de site: instalação em um clique com pré-visualização e opção de desfazer, seus próprios temas e modelos](../themes.md)
@@ -197,6 +198,7 @@ O banco de dados do Bitrix é apenas lido. As abas, a ordem dos campos e as colu
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Álbuns de fotos e vídeos |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Tarefas e projetos para quem trabalha no painel |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Construtor de formulários e envios |
+| [`alveby/atrium-chat`](../../packages/chat/README.md) | Chat do site: um widget em cada página e a tela dos operadores, em qualquer hospedagem |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Blocos reutilizáveis: um telefone ou banner escrito uma vez e exibido em qualquer lugar |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Avaliações e notas com moderação |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Acesso em duas etapas e sem senha |

@@ -141,6 +141,7 @@ Bitrix veritabanından yalnızca okuma yapılır. Sekmeler, alan sırası ve lis
 - [SEO: başlıklar, hreflang, site haritaları, schema.org, yönlendirmeler, SEO denetimi](../seo.md)
 - [Menüler: üst ve alt bilgi, bağlantı ağacı, bir modülü açan öğeler](../menus.md)
 - [Formlar: sütunlu bir oluşturucu, sayfayı yenilemeden gönderme, pencerede, kendi işaretlemeniz ve fetch](../forms.md)
+- [Site sohbeti: her sayfada bir düğme, operatörler panelden yanıtlar, dış hizmet yok, paylaşımlı hostingde çalışır](../chat.md)
 - [Site oluşturucu: bloklardan oluşan sayfalar, veri biçimi ve kendi blok türünüz](../site-builder.md)
 - [Galeri: fotoğraf ve video albümleri, sitede görüntüleyici, sayfa oluşturucuda bir blok](../gallery.md)
 - [Temalar ve site şablonları: önizleme ve geri alma ile tek tıkla kurulum, kendi temalarınız ve şablonlarınız](../themes.md)
@@ -197,6 +198,7 @@ Bitrix veritabanından yalnızca okuma yapılır. Sekmeler, alan sırası ve lis
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Fotoğraf ve video albümleri |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Yönetim panelinde çalışanlar için görevler ve projeler |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Form oluşturucu ve gönderiler |
+| [`alveby/atrium-chat`](../../packages/chat/README.md) | Site sohbeti: her sayfada bir widget ve operatör ekranı, her hostingde |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Yeniden kullanılabilir bloklar: bir kez yazılan telefon veya afiş, her yerde gösterilir |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Moderasyonlu yorumlar ve puanlar |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | İki adımlı ve parolasız giriş |

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "29eb5705cfd8505d472dbd842fb15a01",
+    "content-hash": "25e99075c13402f1a148b303245968d1",
     "packages": [
         {
             "name": "alveby/atrium",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/admin",
-                "reference": "4861c6fd9d7fbd647ae39bd309dae6d24381d177"
+                "reference": "af623e92d9e2829dece404daa7d40d454ec80251"
             },
             "require": {
                 "illuminate/database": "^13.0",
@@ -80,7 +80,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/onec",
-                "reference": "8912594c70996d1becad6e6ccaebe03e7110db16"
+                "reference": "af1b289e60a7754778ac477e32246e171f5c231f"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -158,7 +158,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/two-factor",
-                "reference": "8be1bd0a7ac99b80e96c8864d98acc6e0240c5c6"
+                "reference": "90aa3f91210d58adf5b48f61b67ece042205c474"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -231,7 +231,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/ai",
-                "reference": "74675a44613f299cc7ac1b8b96bfe9374af89d83"
+                "reference": "034a2920343388f710d4a63b60b07579c3c3da08"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -300,7 +300,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/backup",
-                "reference": "566bfcd872d159c9ac886aa098f474e587be6529"
+                "reference": "295b5f88322c90a928d35cd07910b17d219ba30d"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -374,7 +374,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/bitrix24",
-                "reference": "a8fbcdac2d1f9ffba953c7dd5d4c21e8c353bba0"
+                "reference": "0a4cb734f7f033ee48408eacc89a4dfac4c314bc"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -449,7 +449,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/blocks",
-                "reference": "81a16a5159318a2ecfce19d81246f3f7704db2ad"
+                "reference": "26f581c8088827d0f028e39e9509d024b5a86a56"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -527,7 +527,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/brands",
-                "reference": "fa0a560ec5df884eccf5859398257d3928272de2"
+                "reference": "8ec06184560e6786b8df0ec92f7feb3f8cc83133"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -596,7 +596,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/catalog",
-                "reference": "3d26320ff3e681ea04f75d450aa1b3d41b6b916c"
+                "reference": "dacd9955062ed58ee651c4bff8e30abfb77122dd"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -684,12 +684,83 @@
             }
         },
         {
+            "name": "alveby/atrium-chat",
+            "version": "0.5.x-dev",
+            "dist": {
+                "type": "path",
+                "url": "packages/chat",
+                "reference": "fb1b5d728008491b541922086bc8e9e1310c461f"
+            },
+            "require": {
+                "alveby/atrium": "^0.5",
+                "illuminate/support": "^13.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^11.0",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "atrium-module",
+            "extra": {
+                "atrium": {
+                    "key": "chat",
+                    "title": "atrium-chat::chat.title",
+                    "menu": false,
+                    "settings": "Atrium\\Chat\\ChatSettings",
+                    "permissions": {
+                        "view": "atrium-chat::chat.permissions.view",
+                        "update": "atrium-chat::chat.permissions.update"
+                    },
+                    "migrations": "database/migrations"
+                },
+                "laravel": {
+                    "providers": [
+                        "Atrium\\Chat\\ChatServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "0.5.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Atrium\\Chat\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Atrium\\Chat\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "A chat button on every page of an Atrium site: conversations in the site's own database, operators answer in the panel, works on shared hosting with nothing but PHP",
+            "homepage": "https://github.com/AlveBy/atrium",
+            "keywords": [
+                "admin",
+                "chat",
+                "cms",
+                "laravel",
+                "live-chat",
+                "support"
+            ],
+            "support": {
+                "issues": "https://github.com/AlveBy/atrium/issues",
+                "source": "https://github.com/AlveBy/atrium"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "alveby/atrium-custom-fields",
             "version": "0.5.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/custom-fields",
-                "reference": "4834757f20bc780a6fcb3356e742f8410eda1a62"
+                "reference": "ae47d9460aa684552920be30911a74037d848967"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -768,7 +839,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/docs",
-                "reference": "9dde00d04fc14fd47d49f2387a53f2171aeb1e85"
+                "reference": "40dd49226c8391499736169c7b6ab709af99bfd0"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -832,7 +903,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/errors",
-                "reference": "8044b061fe1d090aaf191a62951407de540f90f6"
+                "reference": "41d5a4397b1563259e531b2be90fae997d75b9b1"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -909,7 +980,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/faq",
-                "reference": "df7ca5c4433360a19bd0e060cd5ada8523225448"
+                "reference": "fad58fee84d0773e336da1a18ae2c50f54c4c1d8"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -991,7 +1062,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/forms",
-                "reference": "a40ed09448439c5f93cc908a750ff2b54ce9a51d"
+                "reference": "63d74f24b95db5016f312b3ea9a99dde7e40d6b3"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1062,7 +1133,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/gallery",
-                "reference": "123cb4ca941689bb02ad939dda1da3f67a90af69"
+                "reference": "072eb8d4bfeee6adf88f210a2d4639227d3f51ec"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1144,7 +1215,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/integrations",
-                "reference": "f2ed8107956428279b5bda17f9bc1b0492e18dbc"
+                "reference": "fedfda178f19c86de63a51d7cbc04ea60dc3888f"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1216,7 +1287,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/language",
-                "reference": "01627c9934d8dd6ee9292e1e07f8b06a29fa53ae"
+                "reference": "3cf3241eae625a9f48e1a90fd6ed1da6ab71d307"
             },
             "require": {
                 "brick/math": "^1.0",
@@ -1281,7 +1352,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/menus",
-                "reference": "a49274fc0c3ea9a35987d7bfb9431710a6d7b33f"
+                "reference": "2cb294c48a0928ecf6186f1025d71d7957c08a06"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1361,7 +1432,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/monitoring",
-                "reference": "a3e4556ce1ed5af7635c16815a382d2a2f179637"
+                "reference": "b4aff73dab417941f9a16287548e07486d8237c6"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1444,7 +1515,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/news",
-                "reference": "15604741fea8c7862e2954a3d7ba942f947f09c0"
+                "reference": "de45fdaad4aefbc8fae22e5cfcef91542ee03006"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1521,7 +1592,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/notifications",
-                "reference": "a1ce5590a86dec7626e1ce9f527d606419404607"
+                "reference": "a51b0c9175cc10793e4964ac7191eda8145d4c41"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1595,7 +1666,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/pages",
-                "reference": "fd32c75c22ceefbddeca9d482720c46271f3f5fc"
+                "reference": "f4647c25e71cb8e53e890949e0d5776b73a48faa"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1680,7 +1751,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/reviews",
-                "reference": "8d9890626d6a819c0904af588f26c66a33a1d23f"
+                "reference": "342175bcb67162abdcf903ce910308890f58c94d"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1753,7 +1824,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/search",
-                "reference": "52cf0e9e3f9b8012888f1b6f29e1e4a3c9eed3b2"
+                "reference": "c242b1b50c2f6e37e5349cc5782ad4ffefb27322"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1821,7 +1892,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/seo",
-                "reference": "df400eac717b68d4b4cc09e7fc694591faa12672"
+                "reference": "b7380e70a0f37207cec70c12f7f771b0764ee9ca"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1917,7 +1988,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/social-login",
-                "reference": "f4eb47a8968751dc87928760a1c0208030bcc623"
+                "reference": "ebf5cf73b58d7cac83fefaf16822fa4ee659956c"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1995,7 +2066,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/solutions",
-                "reference": "5b3ac7969c4b21062ff71eb3e7aa4906d839ff0b"
+                "reference": "acc9ad94c833b2bab8f20607cd056f374f5447fa"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -2076,7 +2147,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/stores",
-                "reference": "311066557dd517b90d1d122270ececde180f630e"
+                "reference": "d848aec5e7fc106e934f4608dd4ba6caaf957d05"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -2151,7 +2222,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/team",
-                "reference": "11fa9878d1b76e21f2b17dd4ad35c259bb502401"
+                "reference": "69b185b494801811364593b4bcdfdc40b52a3843"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -2233,7 +2304,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/theme",
-                "reference": "81973f9b43a7f1b85babdc41ce57608c9ff03278"
+                "reference": "5178fc913ddf5dc2e8451eaa641ccc70bbdef99b"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -2297,7 +2368,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/tracker",
-                "reference": "1bf795e077bb4e66644e2ae1ca2e130b6a46747f"
+                "reference": "8b79d5e319d9cb54c2f9c971b5645779150e28d5"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -10657,7 +10728,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/bitrix",
-                "reference": "7c032062da522a44e70ef2475f7e5f8bd8ee68c1"
+                "reference": "c9311fd7c4b79ef52d694fca2f2715962afd7c87"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -10721,7 +10792,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/wordpress",
-                "reference": "a4be7d05e25557946474f61e92c7b87ef6703e98"
+                "reference": "53d6d30da09bd3243eb071816926458d6c6f3ff2"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -15816,6 +15887,7 @@
         "alveby/atrium-blocks": 20,
         "alveby/atrium-brands": 20,
         "alveby/atrium-catalog": 20,
+        "alveby/atrium-chat": 20,
         "alveby/atrium-custom-fields": 20,
         "alveby/atrium-docs": 20,
         "alveby/atrium-errors": 20,
