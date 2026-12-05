@@ -34,7 +34,7 @@ final class Chat
     /** An operator is online for this long after the Chat screen last asked for news. */
     public const ONLINE_SECONDS = 120;
 
-    public function __construct(private readonly Cache $cache) {}
+    public function __construct(private readonly Cache $cache, private readonly Realtime $realtime) {}
 
     /**
      * The first message makes the conversation and the visitor's token.
@@ -196,6 +196,7 @@ final class Chat
 
         $conversation->forceFill(['last_message_id' => $message->id, 'last_message_at' => $message->created_at])->save();
         $this->remember($conversation);
+        $this->realtime->announce($conversation->site_id, $conversation->uuid, $message->id);
 
         return $message;
     }

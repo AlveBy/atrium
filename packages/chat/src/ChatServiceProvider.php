@@ -38,6 +38,7 @@ final class ChatServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/atrium-chat.php', 'atrium-chat');
         $this->app->singleton(Chat::class);
+        $this->app->singleton(Realtime::class);
     }
 
     public function boot(): void
@@ -54,6 +55,9 @@ final class ChatServiceProvider extends ServiceProvider
         }
 
         $this->app->make(HttpKernel::class)->appendMiddlewareToGroup('web', InjectWidget::class);
+        // Once the response has gone: new lines are committed by then, and
+        // no one waits for the WebSocket server.
+        $this->app->terminating(fn () => $this->app->make(Realtime::class)->flush());
 
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         Route::prefix((string) config('atrium.prefix', 'admin'))
