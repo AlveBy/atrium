@@ -142,6 +142,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 - [Menu: nagłówek i stopka, drzewo linków, pozycje rozwijające moduł](../menus.md)
 - [Formularze: kreator w kolumnach, wysyłanie bez przeładowania strony, w oknie, własny znacznik i fetch](../forms.md)
 - [Czat strony: przycisk na każdej stronie, operatorzy odpowiadają w panelu, bez zewnętrznych usług, działa na zwykłym hostingu](../chat.md)
+- [Captcha: wbudowane sprawdzenie bez kluczy, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, wybierane dla każdej witryny](../captcha.md)
 - [Kreator witryny: strony z bloków, format danych i własny typ bloku](../site-builder.md)
 - [Galeria: albumy zdjęć i filmów, przeglądarka w witrynie, blok kreatora stron](../gallery.md)
 - [Motywy i szablony witryn: instalacja jednym kliknięciem z podglądem i cofaniem, własne motywy i szablony](../themes.md)
@@ -199,6 +200,7 @@ Baza danych Bitrixa jest tylko odczytywana. Karty, kolejność pól i kolumny li
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Zadania i projekty dla osób pracujących w panelu |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Kreator formularzy i zgłoszenia |
 | [`alveby/atrium-chat`](../../packages/chat/README.md) | Czat strony: widżet na każdej stronie i ekran operatorów, na każdym hostingu |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Captcha dla publicznych formularzy, wybierana dla każdej witryny |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloki wielokrotnego użytku: telefon lub baner napisany raz i pokazywany gdziekolwiek |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Opinie i oceny z moderacją |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Logowanie dwuskładnikowe i bez hasła |

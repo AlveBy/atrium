@@ -17,6 +17,7 @@ return [
         'builder' => 'Felder',
         'id' => 'ID',
         'active' => 'Aktiv',
+        'captcha' => 'Captcha',
         'name' => 'Name',
         'code' => 'Code',
         'recipients' => 'Einsendungen senden an',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Ein Feld nimmt 1 bis 12 Spalten ein; Felder, die nebeneinander passen, teilen sich eine Zeile. Auf dem Telefon nimmt jedes Feld die ganze Zeile ein.',
+        'captcha' => 'Vor dem Speichern einer Einsendung das Captcha der Website verlangen. Welches das ist, wird für die ganze Website im Bereich „Captcha“ festgelegt.',
         'code' => 'Lateinische Buchstaben, Ziffern, „-“ und „_“. Auf einer Seite: <x-atrium-forms::form code="contact" />',
         'recipients' => 'E-Mail-Adressen, eine pro Zeile oder durch Kommas getrennt. Leer: Einsendungen werden nur hier gespeichert.',
         'target' => 'Jede Einsendung wird diesem Modul auch als neuer Datensatz hinzugefügt. Die Einsendung selbst bleibt in jedem Fall erhalten.',

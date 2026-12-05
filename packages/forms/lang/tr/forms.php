@@ -17,6 +17,7 @@ return [
         'builder' => 'Alanlar',
         'id' => 'ID',
         'active' => 'Etkin',
+        'captcha' => 'Captcha',
         'name' => 'Ad',
         'code' => 'Kod',
         'recipients' => 'Gönderimlerin gideceği adresler',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Bir alan 1 ile 12 sütun arasında yer kaplar; yan yana sığan alanlar aynı satırı paylaşır. Telefonda her alan tüm satırı kaplar.',
+        'captcha' => 'Bir gönderim kaydedilmeden önce sitenin captcha doğrulamasını iste. Hangisi olduğu tüm site için "Captcha" ekranında seçilir.',
         'code' => 'Latin harfleri, rakamlar, "-" ve "_". Bir sayfada: <x-atrium-forms::form code="contact" />',
         'recipients' => 'E-posta adresleri, her satıra bir tane veya virgülle ayrılmış. Boş: gönderimler yalnızca burada saklanır.',
         'target' => 'Her gönderim bu modüle yeni bir kayıt olarak da eklenir. Gönderimin kendisi her durumda saklanır.',

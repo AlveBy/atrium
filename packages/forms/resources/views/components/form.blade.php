@@ -149,7 +149,7 @@
         </div>
     @endforeach
 
-    @if (config('atrium-forms.captcha', true))
+    @if ($form->usesCaptcha())
         <x-atrium::captcha data-error-for="captcha" />
         @if ($errors->has('captcha'))
             <p class="atrium-form__error" id="form-{{ $form->code }}-captcha-error" role="alert" data-atrium-error>{{ $errors->first('captcha') }}</p>

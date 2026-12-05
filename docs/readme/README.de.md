@@ -142,6 +142,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 - [Menüs: Kopf- und Fußzeile, ein Linkbaum, Einträge, die ein Modul aufklappen](../menus.md)
 - [Formulare: ein Baukasten in Spalten, Senden ohne Neuladen, im Fenster, eigenes Markup und fetch](../forms.md)
 - [Website-Chat: eine Schaltfläche auf jeder Seite, Mitarbeiter antworten im Panel, ohne externen Dienst, läuft auf Shared Hosting](../chat.md)
+- [Captcha: eine eingebaute Prüfung ohne Schlüssel, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, je Website gewählt](../captcha.md)
 - [Website-Baukasten: Seiten aus Blöcken, das Datenformat, ein eigener Blocktyp](../site-builder.md)
 - [Galerie: Foto- und Videoalben, ein Betrachter auf der Website, ein Block im Seitenbaukasten](../gallery.md)
 - [Themes und Website-Vorlagen: Installation mit einem Klick, mit Vorschau und Rückgängig, eigene Themes und Vorlagen](../themes.md)
@@ -199,6 +200,7 @@ Die Bitrix-Datenbank wird nur gelesen. Tabs, Feldreihenfolge und Listenspalten k
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Aufgaben und Projekte für alle, die im Admin arbeiten |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Formularbaukasten und Einsendungen |
 | [`alveby/atrium-chat`](../../packages/chat/README.md) | Website-Chat: ein Widget auf jeder Seite und der Bildschirm der Mitarbeiter, auf jedem Hosting |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Ein Captcha für die öffentlichen Formulare, je Website gewählt |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Wiederverwendbare Blöcke: eine Telefonnummer oder ein Banner, einmal geschrieben und überall gezeigt |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Bewertungen und Rezensionen mit Moderation |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Zwei-Faktor- und passwortlose Anmeldung |

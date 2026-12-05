@@ -18,6 +18,7 @@ parameters:
         - packages/bitrix/src
         - packages/blocks/src
         - packages/brands/src
+        - packages/captcha/src
         - packages/catalog/src
         - packages/chat/src
         - packages/custom-fields/src
@@ -56,6 +57,7 @@ parameters:
         - packages/backup/config
         - packages/chat/config
         - packages/bitrix/config
+        - packages/captcha/config
         - packages/custom-fields/config
         - packages/docs/config
         - packages/errors/config
