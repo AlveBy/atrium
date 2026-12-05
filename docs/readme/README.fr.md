@@ -141,6 +141,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 - [SEO : titres, hreflang, sitemaps, schema.org, redirections, le contrôle SEO](../seo.md)
 - [Menus : en-tête et pied de page, arbre de liens, éléments qui déplient un module](../menus.md)
 - [Formulaires : un constructeur en colonnes, envoi sans recharger la page, dans une fenêtre, votre propre balisage et fetch](../forms.md)
+- [Chat du site : un bouton sur chaque page, les opérateurs répondent dans le panneau, sans service externe, fonctionne sur un hébergement mutualisé](../chat.md)
 - [Constructeur de site : des pages faites de blocs, le format des données, votre propre type de bloc](../site-builder.md)
 - [Galerie : albums photo et vidéo, une visionneuse sur le site, un bloc du constructeur de pages](../gallery.md)
 - [Thèmes et modèles de site : installation en un clic avec aperçu et annulation, vos propres thèmes et modèles](../themes.md)
@@ -195,6 +196,7 @@ La base de données Bitrix est uniquement lue. Les onglets, l'ordre des champs e
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Albums photo et vidéo |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Tâches et projets pour ceux qui travaillent dans l’admin |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Générateur de formulaires et soumissions |
+| [`alveby/atrium-chat`](../../packages/chat/README.md) | Chat du site : un widget sur chaque page et l’écran des opérateurs, sur tout hébergement |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Blocs réutilisables : un numéro de téléphone ou un bandeau écrit une fois, affiché partout |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Avis et notes avec modération |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Connexion à deux facteurs et sans mot de passe |

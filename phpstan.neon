@@ -19,6 +19,7 @@ parameters:
         - packages/blocks/src
         - packages/brands/src
         - packages/catalog/src
+        - packages/chat/src
         - packages/custom-fields/src
         # The trait is for apps' models; this one uses it, so it is analysed.
         - packages/custom-fields/tests/Fixtures
@@ -52,6 +53,7 @@ parameters:
         - packages/admin/config
         - packages/ai/config
         - packages/backup/config
+        - packages/chat/config
         - packages/bitrix/config
         - packages/custom-fields/config
         - packages/docs/config
@@ -73,6 +75,7 @@ parameters:
         - packages/blocks/database/migrations
         - packages/brands/database/migrations
         - packages/catalog/database/migrations
+        - packages/chat/database/migrations
         - packages/custom-fields/database/migrations
         - packages/errors/database/migrations
         - packages/faq/database/migrations
