@@ -112,6 +112,11 @@ return [
 
     // The operator's screen in the panel.
     'panel' => [
+        // An operator's answer written in a messenger.
+        'via' => [
+            'telegram' => 'Telegram orqali',
+            'slack' => 'Slack orqali',
+        ],
         'title' => 'Chat',
         'subtitle' => 'Ushbu sayt tashrif buyuruvchilari bilan suhbatlar. Bu ekran ochiq turganda, sayt siz onlayn ekaningizni ko‘rsatadi.',
         'filter' => 'Ko‘rsatish',
@@ -150,5 +155,10 @@ return [
         'alerts_on' => 'Ovoz va bildirishnomalar yoqilgan',
         'alert_title' => 'Chatdagi yangi suhbat',
         'alert_body' => 'Tashrif buyuruvchi javob kutmoqda.',
+    ],
+
+    'replies' => [
+        'forbidden' => 'Siz bu saytning chatiga javob bera olmaysiz, shuning uchun tashrif buyuruvchi bu javobni olmadi.',
+        'closed' => 'Bu suhbat yopilgan, shuning uchun tashrif buyuruvchi bu javobni olmadi.',
     ],
 ];

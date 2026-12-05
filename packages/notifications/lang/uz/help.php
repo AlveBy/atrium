@@ -40,5 +40,16 @@ return [
             'empty' => 'Qaysi hodisalar qaysi kanallarga borishini tanlaganingizda qoidalar shu yerda paydo bo‘ladi.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Telegram va Slack hisoblaringiz, sayt chatiga messenjerdan javob bera olishingiz uchun bog‘lanadi.',
+            'about' => 'Chat xabari Telegram yoki Slack orqali kelganda, agar u yerdagi hisobingiz shu yerda bog‘langan bo‘lsa, messenjerdagi javobingiz tashrif buyuruvchiga sizning nomingizdan boradi. Chat baribir sizda shu saytning chatlariga javob berish huquqi bor-yo‘qligini tekshiradi. Bog‘lanishni uzsangiz, bu darhol to‘xtaydi.',
+            'steps' => [
+                '«Kod olish» tugmasini bosing.',
+                'Kodli qatorni bir necha daqiqa ichida Telegramdagi saytning botiga yoki Slackdagi ilovasiga yuboring.',
+                'Botning chatdan kelgan keyingi xabariga messenjerda javob bering: tashrif buyuruvchi javobingizni ko‘radi.',
+            ],
+            'empty' => 'Botga kod yuborganingizdan keyin hisoblaringiz shu yerda paydo bo‘ladi.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

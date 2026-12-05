@@ -11,7 +11,9 @@ namespace Atrium\Notifications\Drivers;
 
 use Atrium\Notifications\Message;
 use Atrium\Notifications\Models\Channel;
+use Atrium\Notifications\Threads;
 use Illuminate\Http\Client\Factory;
+use Illuminate\Http\Client\Response;
 use RuntimeException;
 
 /**
@@ -19,7 +21,7 @@ use RuntimeException;
  * channel is the one the webhook was made for), or a bot token (xoxb-...)
  * with the channels to write to.
  */
-final class Slack implements Driver
+final class Slack implements Driver, Replies
 {
     public function __construct(private readonly Factory $http) {}
 
@@ -52,17 +54,56 @@ final class Slack implements Driver
         }
 
         foreach ($channels as $to) {
-            $answer = $this->http->timeout(config()->integer('atrium-notifications.timeout'))->withToken((string) $channel->token)
-                ->post('https://slack.com/api/chat.postMessage', ['channel' => $to, 'text' => $this->text($message)])
-                ->throw();
+            $answer = $this->post($channel, ['channel' => $to, 'text' => $this->text($message)]);
 
-            // Slack answers 200 to a refused message too, with ok: false.
-            if ($answer->json('ok') !== true) {
-                throw new RuntimeException('Slack refused the message to '.$to.': '.$answer->json('error', 'unknown error'));
+            if ($message->reference !== null) {
+                Threads::remember($channel, $answer->json('channel').':'.$answer->json('ts'), $message->reference);
             }
         }
 
         return 'Sent to '.implode(', ', $channels);
+    }
+
+    /**
+     * Slack sends nothing anywhere by itself: the owner puts the site's
+     * address in the app's Event Subscriptions, and the signing secret in
+     * the channel, which this checks.
+     */
+    public function connect(Channel $channel): string
+    {
+        if ($channel->recipients() === []) {
+            throw new RuntimeException(__('atrium-notifications::notifications.replies.slack_webhook'));
+        }
+
+        if (blank($channel->reply_secret)) {
+            throw new RuntimeException(__('atrium-notifications::notifications.replies.slack_secret'));
+        }
+
+        return __('atrium-notifications::notifications.replies.slack_connect', ['url' => route('atrium-notifications.slack', ['channel' => $channel->id])]);
+    }
+
+    public function answer(Channel $channel, string $thread, string $text): void
+    {
+        [$to, $ts] = explode(':', $thread);
+
+        $this->post($channel, ['channel' => $to, 'thread_ts' => $ts, 'text' => $this->escape($text)]);
+    }
+
+    /**
+     * @param  array<string,string>  $data
+     */
+    private function post(Channel $channel, array $data): Response
+    {
+        $answer = $this->http->timeout(config()->integer('atrium-notifications.timeout'))->withToken((string) $channel->token)
+            ->post('https://slack.com/api/chat.postMessage', $data)
+            ->throw();
+
+        // Slack answers 200 to a refused message too, with ok: false.
+        if ($answer->json('ok') !== true) {
+            throw new RuntimeException('Slack refused the message to '.$data['channel'].': '.$answer->json('error', 'unknown error'));
+        }
+
+        return $answer;
     }
 
     /**

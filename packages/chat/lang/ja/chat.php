@@ -112,6 +112,11 @@ return [
 
     // The operator's screen in the panel.
     'panel' => [
+        // An operator's answer written in a messenger.
+        'via' => [
+            'telegram' => 'Telegram から',
+            'slack' => 'Slack から',
+        ],
         'title' => 'チャット',
         'subtitle' => 'このサイトの訪問者との会話です。この画面を開いている間、サイトには誰かがオンラインであることが表示されます。',
         'filter' => '表示',
@@ -150,5 +155,10 @@ return [
         'alerts_on' => '音と通知はオンです',
         'alert_title' => '新しいチャットの会話',
         'alert_body' => '訪問者が返信を待っています。',
+    ],
+
+    'replies' => [
+        'forbidden' => 'このサイトのチャットには返信できないため、訪問者にこの返信は届きませんでした。',
+        'closed' => 'この会話は終了しているため、訪問者にこの返信は届きませんでした。',
     ],
 ];

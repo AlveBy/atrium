@@ -11,6 +11,7 @@ namespace Atrium\Notifications\Tests;
 
 use Atrium\Admin\Columns\Column;
 use Atrium\Admin\Fields\Field;
+use Atrium\Notifications\Actions\ConnectReplies;
 use Atrium\Notifications\Actions\SendTest;
 use Atrium\Notifications\Models\Channel;
 use Atrium\Notifications\Models\Rule;
@@ -64,6 +65,7 @@ final class DefinitionsTest extends TestCase
             'name' => ['required' => true, 'maxLength' => 255, 'inputType' => 'text'],
             'driver' => ['required' => true],
             'token' => ['required' => false, 'maxLength' => 2000, 'inputType' => 'password'],
+            'reply_secret' => ['required' => false, 'maxLength' => 200, 'inputType' => 'password'],
             'recipient' => ['required' => false, 'maxLength' => 1000, 'rows' => 3],
             'sender' => ['required' => false, 'maxLength' => 100, 'inputType' => 'text'],
             'template' => ['required' => false, 'maxLength' => 200, 'inputType' => 'text'],
@@ -97,15 +99,17 @@ final class DefinitionsTest extends TestCase
         ], $this->columns(Rule::getAdministrationListColumns()));
     }
 
-    public function test_channels_and_rules_are_service_records_and_a_channel_can_be_tested(): void
+    public function test_channels_and_rules_are_service_records_and_a_channel_can_be_tested_and_connected(): void
     {
         $this->assertFalse(Channel::isContentModule());
         $this->assertFalse(Rule::isContentModule());
 
         $actions = Channel::getAdministrationActions();
-        $this->assertCount(1, $actions);
+        $this->assertCount(2, $actions);
         $this->assertInstanceOf(SendTest::class, $actions[0]);
         $this->assertSame('send-test', $actions[0]->getName());
+        $this->assertInstanceOf(ConnectReplies::class, $actions[1]);
+        $this->assertSame('connect-replies', $actions[1]->getName());
     }
 
     public function test_the_panel_may_call_these_methods(): void

@@ -40,5 +40,16 @@ return [
             'empty' => 'Reguły pojawią się tutaj, gdy wybierzesz, które zdarzenia trafiają do których kanałów.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Twoje konta Telegram i Slack, powiązane, aby można było odpowiadać na czat witryny z komunikatora.',
+            'about' => 'Gdy wiadomość z czatu trafia do Telegrama lub Slacka, odpowiedź na nią w komunikatorze trafia do odwiedzającego w Twoim imieniu, jeśli Twoje konto jest tu powiązane. Czat nadal sprawdza, czy możesz odpowiadać na czaty tej witryny. Odłączenie konta zatrzymuje to od razu.',
+            'steps' => [
+                'Kliknij „Pobierz kod”.',
+                'W ciągu kilku minut wyślij wiersz z kodem do bota witryny w Telegramie albo do jej aplikacji w Slacku.',
+                'Odpowiedz w komunikatorze na następną wiadomość bota z czatu: odwiedzający zobaczy Twoją odpowiedź.',
+            ],
+            'empty' => 'Twoje konta pojawią się tutaj, gdy wyślesz kod do bota.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

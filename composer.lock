@@ -756,7 +756,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/chat",
-                "reference": "f42fcca80041ba04cca711ce13053432d42feb6f"
+                "reference": "d2436d842c406a16289d0e836a91b149e9c24571"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -766,6 +766,9 @@
             "require-dev": {
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
+            },
+            "suggest": {
+                "alveby/atrium-notifications": "Alerts about conversations in Telegram, Slack or WhatsApp, and answers from Telegram and Slack"
             },
             "type": "atrium-module",
             "extra": {
@@ -1659,7 +1662,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/notifications",
-                "reference": "925eaf8eeb64ad2307ebc67ec971597ba8078c92"
+                "reference": "b083471bf3f3353b80034fd4a63614747d47058d"
             },
             "require": {
                 "alveby/atrium": "^0.5",
@@ -1682,6 +1685,9 @@
                     ],
                     "menu": {
                         "icon": "bell"
+                    },
+                    "permissions": {
+                        "reply": "atrium-notifications::notifications.permissions.reply"
                     },
                     "migrations": "database/migrations"
                 },

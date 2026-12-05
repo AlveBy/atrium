@@ -20,6 +20,7 @@ return [
     ],
     'actions' => [
         'test' => 'Send a test message',
+        'connect' => 'Connect replies',
     ],
 
     'fields' => [
@@ -32,6 +33,7 @@ return [
         'events' => 'Events',
         'channels' => 'Channels',
         'template_text' => 'Message text',
+        'reply_secret' => 'Signing secret (Slack replies)',
     ],
     'hints' => [
         'token' => 'Telegram: the bot token from @BotFather. Slack: the incoming webhook address, or a bot token (xoxb-…) when channels are listed below. WhatsApp: the access token of the Cloud API. Stored encrypted and never shown again; leave empty to keep the saved one.',
@@ -39,6 +41,7 @@ return [
         'sender' => 'WhatsApp only: the id of the business phone number in Meta.',
         'template' => 'WhatsApp only: an approved template with one parameter, {{1}}, and its language: atrium_alert:en_US.',
         'template_text' => 'Empty: every value of the event, one per line. Otherwise your text, where {fields.email} or {page_url} is replaced by the value of the event.',
+        'reply_secret' => 'Slack only, for replies: the Signing Secret from Basic Information of your Slack app. Telegram needs nothing here: Connect replies sets it up. Stored encrypted; leave empty to keep the saved one.',
     ],
 
     'errors' => [
@@ -66,5 +69,36 @@ return [
         'line' => 'The channel is set up: :site will write here.',
         'sent' => 'The test message is sent.',
         'failed' => 'The test message was not sent: :error',
+    ],
+
+    'replies' => [
+        'none' => 'This messenger does not send replies back.',
+        'failed' => 'Replies are not connected: :error',
+        'telegram_connected' => 'Replies are connected: answer the bot\'s messages in Telegram and they come back here.',
+        'slack_webhook' => 'Replies need a bot token and channels, not an incoming webhook.',
+        'slack_secret' => 'Enter the Signing Secret of your Slack app first and save the channel.',
+        'slack_connect' => 'In your Slack app, open Event Subscriptions, switch it on, enter :url as the Request URL and subscribe the bot to message.channels, message.groups and message.im.',
+        'linked' => 'Linked to :name in the panel. Your replies to the bot\'s messages now count as theirs.',
+        'bad_code' => 'This code is wrong or too old. Take a new one in the panel, under Notifications → My messengers.',
+        'link_first' => 'Link your account first: take a code in the panel, under Notifications → My messengers, and send /link CODE here.',
+    ],
+
+    'permissions' => [
+        'reply' => 'Answer from a messenger',
+    ],
+
+    'messengers' => [
+        'title' => 'My messengers',
+        'hint' => 'Link your Telegram or Slack account, and what you answer the bot there counts as yours: a reply to a chat message reaches the visitor.',
+        'linked_title' => 'Linked accounts',
+        'none' => 'No messenger is linked yet.',
+        'who' => 'User :id',
+        'unlink' => 'Unlink',
+        'link_title' => 'Link an account',
+        'step_code' => 'Click Get a code. It works once, for a few minutes.',
+        'step_telegram' => 'Telegram: send the line with the code to the site\'s bot, in a private chat or in the group where it writes.',
+        'step_slack' => 'Slack: send the same line to the site\'s app in a direct message.',
+        'code_label' => 'Send this line to the bot within :minutes minutes:',
+        'get_code' => 'Get a code',
     ],
 ];

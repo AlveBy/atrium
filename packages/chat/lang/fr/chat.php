@@ -112,6 +112,11 @@ return [
 
     // The operator's screen in the panel.
     'panel' => [
+        // An operator's answer written in a messenger.
+        'via' => [
+            'telegram' => 'depuis Telegram',
+            'slack' => 'depuis Slack',
+        ],
         'title' => 'Chat',
         'subtitle' => 'Conversations avec les visiteurs de ce site. Tant que cet écran est ouvert, le site indique que quelqu’un est en ligne.',
         'filter' => 'Afficher',
@@ -150,5 +155,10 @@ return [
         'alerts_on' => 'Le son et les notifications sont activés',
         'alert_title' => 'Nouvelle conversation de chat',
         'alert_body' => 'Un visiteur attend une réponse.',
+    ],
+
+    'replies' => [
+        'forbidden' => 'Vous ne pouvez pas répondre au chat de ce site : le visiteur n’a donc pas reçu cette réponse.',
+        'closed' => 'Cette conversation est terminée : le visiteur n’a donc pas reçu cette réponse.',
     ],
 ];

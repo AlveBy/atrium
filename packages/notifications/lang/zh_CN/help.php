@@ -40,5 +40,16 @@ return [
             'empty' => '选择哪些事件发往哪些渠道后，规则会显示在这里。',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => '关联您的 Telegram 和 Slack 账号，即可在即时通讯工具中回复站点聊天。',
+            'about' => '聊天消息送达 Telegram 或 Slack 时，如果您在那里的账号已在此处关联，您在即时通讯工具中的回复会以您的名义发送给访客。聊天仍会检查您是否有权回复此站点的聊天。取消关联后会立即停止。',
+            'steps' => [
+                '点击“获取代码”。',
+                '几分钟内，把包含代码的那一行发送给站点在 Telegram 的机器人，或其在 Slack 的应用。',
+                '在即时通讯工具中回复机器人的下一条聊天消息：访客会看到您的回复。',
+            ],
+            'empty' => '向机器人发送代码后，您的账号会显示在这里。',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

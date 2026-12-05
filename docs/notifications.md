@@ -2,7 +2,7 @@
 
 [English](notifications.md) · [Русский](notifications.ru.md)
 
-> **Status: channels, rules, the three drivers and sending are built; replies from a messenger are a plan.** This page is `alveby/atrium-notifications` and how it works with the [site chat](chat.md) and the AI agents for visitors. Each part is marked **built** or **plan**; a plan says what will be built, not what works.
+> **Status: channels, rules, the three drivers, sending and replies from Telegram and Slack are built.** This page is `alveby/atrium-notifications` and how it works with the [site chat](chat.md) and the AI agents for visitors. Each part is marked **built** or **plan**; a plan says what will be built, not what works.
 
 Atrium already knows when something happens on a site: a form is sent, a record is created, an uptime check fails, an integration gives up. Each of these is an event in the [event catalogue](modules.md#the-event-catalogue). This package sends the events the owner picks to **Telegram**, **Slack** and **WhatsApp**, on the site's own server, with no outside service between the site and the messenger.
 
@@ -101,7 +101,7 @@ The list of events offered is the catalogue, so a module that declares its event
 - the **title**: the event's label in the site's main language («Form sent on the site»);
 - the **lines**: the template, or by default the event's data as «name: value» lines, nested data flattened (`fields.phone`), long values cut at 500 characters, at most 30 lines;
 - the **link**: the record's form in the panel, when the subject is a record of a module whose screens are registered;
-- the **reference** (plan, with the chat): an opaque string the sender may set (`chat:conversation:42`) so that a reply can be matched back.
+- the **reference**: an opaque string a module gives its events with the `atrium.notifications.reference` filter (the chat gives `chat:{uuid}` to its conversations' events), so that a reply can be matched back.
 
 In a template, `{path}` takes a value of the event's data by its dotted path (`{fields.name}`), and `{event}` the event's key; a line left empty after filling is dropped. The limits are `atrium-notifications.value_length` and `atrium-notifications.lines` in the config.
 
@@ -121,13 +121,13 @@ Messages never carry a model, a password or a token: only the event's payload, w
 
 ## Replies from a messenger
 
-**Plan**, with the chat. Only for drivers that take replies: Telegram and Slack (bot token mode). This is what lets operators answer the site chat from their phone.
+**Built.** Only for drivers that take replies (`Replies`): Telegram and Slack (bot token mode). This is what lets operators answer the site chat from their phone.
 
-- **Telegram.** The channel's **Connect replies** button calls `setWebhook` with the site's address `POST /atrium/notifications/telegram/{channel}` and a random `secret_token`; Telegram sends it back in `X-Telegram-Bot-Api-Secret-Token`, and a request without it is refused. A reply is a message that answers (`reply_to_message`) a message the bot sent.
-- **Slack.** The Events API sends to `POST /atrium/notifications/slack/{channel}`; every request is checked against the signing secret and a timestamp no older than five minutes. A reply is a message in the thread (`thread_ts`) of a message the bot posted.
+- **Telegram.** The channel's **Connect replies** button calls `setWebhook` with the site's address `POST /atrium/notifications/telegram/{channel}` and a random 64-character `secret_token`, kept encrypted in the channel; Telegram sends it back in `X-Telegram-Bot-Api-Secret-Token`, and a request without it is refused. A reply is a message that answers (`reply_to_message`) a message the bot sent. The site must be reachable over HTTPS: Telegram refuses any other webhook, and the button shows its answer.
+- **Slack.** The owner enters the app's **Signing Secret** in the channel; **Connect replies** then gives the address to enter as the Request URL of the app's Event Subscriptions (`POST /atrium/notifications/slack/{channel}`, events `message.channels`, `message.groups`, `message.im`). Every request is checked against the signing secret and a timestamp no more than five minutes off; Slack's retries, the bot's own messages and edits are taken and ignored. A reply is a message in the thread (`thread_ts`) of a message the bot posted.
 - What the bot sends with a reference is remembered (`notification_threads`: channel, the messenger's message id, the reference) for 30 days. A reply to anything else is ignored.
-- **Who may reply.** Only people linked to an administrator of the panel. In **Profile → Messengers** an administrator gets a one-time code and sends `/link CODE` to the bot (Telegram) or links their Slack user. A reply from someone not linked is answered by the bot with «link your account in the panel first» and goes nowhere. The panel's permissions then apply to the linked administrator, so the chat takes a reply only from someone who may answer chats.
-- A reply that passes all this fires `atrium.notifications.replied` with a `Reply`: the reference, the text, the administrator, the driver. Notifications itself does nothing else with it.
+- **Who may reply.** Only people linked to an active administrator of the panel. On **Notifications → My messengers** an administrator gets a one-time code (eight characters, ten minutes, once) and sends `/link CODE` to the bot in Telegram or to the app in Slack; the bot says to whom the account is now linked. The same page lists the administrator's own linked accounts and unlinks them. A reply from someone not linked is answered by the bot with «link your account first» and goes nowhere. The request makes the channel's site the current one, so the linked administrator's roles of that site apply, and the chat takes a reply only from someone who may answer chats.
+- A reply that passes all this fires `atrium.notifications.replied` with a `Reply`: the channel, the thread, the reference, the text, the administrator. Notifications itself does nothing else with it; `Reply::answer()` lets the module that takes it answer in the thread (the chat says so when a conversation is closed or the administrator may not answer it).
 
 Both webhooks are plain HTTPS requests to the site, so they work on shared hosting too.
 
@@ -135,13 +135,11 @@ Both webhooks are plain HTTPS requests to the site, so they work on shared hosti
 
 | Table | Columns |
 |---|---|
-| `notification_channels` | `id`, `site_id`, `name`, `driver`, `token` (encrypted), `recipient`, `sender`, `template`, `active`, timestamps |
+| `notification_channels` | `id`, `site_id`, `name`, `driver`, `token` (encrypted), `reply_secret` (encrypted: Slack's signing secret or Telegram's webhook secret), `recipient`, `sender`, `template`, `active`, timestamps |
 | `notification_rules` | `id`, `site_id`, `name`, `events` (JSON list of keys), `template` (text, nullable), `active`, `created_by` (the author, null when the administrator is deleted), timestamps |
 | `notification_rule_channel` | `notification_rule_id`, `notification_channel_id` |
-| `notification_threads` (plan) | `id`, `notification_channel_id`, `external_id`, `reference`, `created_at`; pruned after 30 days |
-| `notification_identities` (plan) | `id`, `admin_user_id`, `driver`, `external_id` (the Telegram or Slack user), `created_at`; unique per driver and external id |
-
-The signing secret of Slack and the webhook secret of Telegram come with replies, encrypted like the token.
+| `notification_threads` | `id`, `notification_channel_id`, `external_id`, `reference`, `created_at`; pruned after 30 days |
+| `notification_identities` | `id`, `admin_user_id`, `driver`, `external_id` (the Telegram or Slack user), `created_at`; unique per driver and external id |
 
 Channels and rules are ordinary modules of the panel (`Administrable`), so they get the list, the form, permissions, history, the API and MCP, per site, without screens of their own.
 
@@ -157,7 +155,7 @@ Channels and rules are ordinary modules of the panel (`Administrable`), so they 
 
 - `notifications.view`, `create`, `update`, `delete` on channels and rules, as for any module; superadmins have them.
 - A rule sends an event only if the person who saved it may view the event's module (the subject's module): an editor of news cannot route the CRM's deals to their own chat. Checked when it sends, against the rule's author (who created it; editing it later does not change the author), so a rule stops the day its author loses the right or is switched off or deleted. An event of no module goes only by rules of a superadmin.
-- `notifications.reply` (plan): may link a messenger account. The chat adds its own check (may answer chats) on top.
+- `notifications.reply`: may link a messenger account (**My messengers**). The chat adds its own check (may answer chats) on top.
 
 ## Events it brings to the catalogue
 
@@ -184,5 +182,5 @@ Channels and rules are ordinary modules of the panel (`Administrable`), so they 
 |---|---|---|
 | 1 | This design, with [chat.md](chat.md) | Everyone builds against one plan |
 | 2 | **Built.** `alveby/atrium-notifications`: channels, rules, Telegram, Slack and WhatsApp drivers, sending through integrations, the test button, the monitoring and integrations events in the catalogue | Form submissions and incidents reach the team's messenger |
-| 3 | `alveby/atrium-chat` with replies from Telegram and Slack ([chat.md](chat.md#stages-and-pull-requests)) | Visitors talk to the team from the site |
+| 3 | **Built.** `alveby/atrium-chat`, then replies from Telegram and Slack ([chat.md](chat.md#stages-and-pull-requests)) | Visitors talk to the team from the site |
 | 4 | The AI agent for visitors in `alveby/atrium-ai` | The site answers at night and hands over to a person in the morning |

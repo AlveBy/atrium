@@ -40,5 +40,16 @@ return [
             'empty' => 'Les règles apparaissent ici lorsque vous choisissez quels événements vont vers quels canaux.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Vos comptes Telegram et Slack, liés pour que vous puissiez répondre au chat du site depuis la messagerie.',
+            'about' => 'Quand un message du chat arrive dans Telegram ou Slack, votre réponse dans la messagerie part au visiteur en votre nom, si votre compte est lié ici. Le chat vérifie toujours que vous pouvez répondre aux chats de ce site. Délier le compte l’arrête aussitôt.',
+            'steps' => [
+                'Cliquez sur « Obtenir un code ».',
+                'Envoyez la ligne avec le code au bot du site dans Telegram, ou à son application dans Slack, en quelques minutes.',
+                'Répondez dans la messagerie au prochain message du bot venant du chat : le visiteur voit votre réponse.',
+            ],
+            'empty' => 'Vos comptes apparaissent ici dès que vous envoyez un code au bot.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

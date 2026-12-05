@@ -46,6 +46,9 @@
                 "Atrium\\Notifications\\Models\\Rule"
             ],
             "menu": {"icon": "bell"},
+            "permissions": {
+                "reply": "atrium-notifications::notifications.permissions.reply"
+            },
             "migrations": "database/migrations"
         },
         "laravel": {

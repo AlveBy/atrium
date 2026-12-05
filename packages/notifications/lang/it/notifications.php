@@ -20,6 +20,7 @@ return [
     ],
     'actions' => [
         'test' => 'Invia un messaggio di prova',
+        'connect' => 'Collega le risposte',
     ],
 
     'fields' => [
@@ -32,6 +33,7 @@ return [
         'events' => 'Eventi',
         'channels' => 'Canali',
         'template_text' => 'Testo del messaggio',
+        'reply_secret' => 'Signing secret (risposte da Slack)',
     ],
     'hints' => [
         'token' => 'Telegram: il token del bot da @BotFather. Slack: l’indirizzo del webhook in entrata, oppure un token del bot (xoxb-…) se sotto sono indicati dei canali. WhatsApp: il token di accesso della Cloud API. Viene salvato cifrato e non viene più mostrato; lascia vuoto per mantenere quello salvato.',
@@ -39,6 +41,7 @@ return [
         'sender' => 'Solo WhatsApp: l’id del numero di telefono aziendale in Meta.',
         'template' => 'Solo WhatsApp: un modello approvato con un parametro, {{1}}, e la sua lingua: atrium_alert:it.',
         'template_text' => 'Vuoto: tutti i valori dell’evento, uno per riga. Altrimenti il tuo testo, dove {fields.email} o {page_url} viene sostituito dal valore dell’evento.',
+        'reply_secret' => 'Solo Slack, per le risposte: il Signing Secret da Basic Information della tua app Slack. Telegram qui non richiede nulla: ci pensa «Collega le risposte». Viene salvato cifrato; lascialo vuoto per mantenere quello salvato.',
     ],
 
     'errors' => [
@@ -66,5 +69,36 @@ return [
         'line' => 'Il canale è configurato: qui scriverà :site.',
         'sent' => 'Il messaggio di prova è stato inviato.',
         'failed' => 'Il messaggio di prova non è stato inviato: :error',
+    ],
+
+    'replies' => [
+        'none' => 'Questo messenger non rimanda indietro le risposte.',
+        'failed' => 'Le risposte non sono collegate: :error',
+        'telegram_connected' => 'Le risposte sono collegate: rispondi ai messaggi del bot su Telegram e torneranno qui.',
+        'slack_webhook' => 'Per le risposte servono un token del bot e dei canali, non un webhook in entrata.',
+        'slack_secret' => 'Inserisci prima il Signing Secret della tua app Slack e salva il canale.',
+        'slack_connect' => 'Nella tua app Slack apri Event Subscriptions, attivale, inserisci :url come Request URL e iscrivi il bot a message.channels, message.groups e message.im.',
+        'linked' => 'Collegato a :name nel pannello. Le tue risposte ai messaggi del bot ora valgono come sue.',
+        'bad_code' => 'Questo codice è sbagliato o scaduto. Ottienine uno nuovo nel pannello, in Notifiche → I miei messenger.',
+        'link_first' => 'Collega prima il tuo account: ottieni un codice nel pannello, in Notifiche → I miei messenger, e invia qui /link CODE.',
+    ],
+
+    'permissions' => [
+        'reply' => 'Rispondere da un messenger',
+    ],
+
+    'messengers' => [
+        'title' => 'I miei messenger',
+        'hint' => 'Collega il tuo account Telegram o Slack, e ciò che rispondi lì al bot vale come tuo: la risposta a un messaggio della chat arriva al visitatore.',
+        'linked_title' => 'Account collegati',
+        'none' => 'Nessun messenger è ancora collegato.',
+        'who' => 'Utente :id',
+        'unlink' => 'Scollega',
+        'link_title' => 'Collega un account',
+        'step_code' => 'Fai clic su «Ottieni un codice». Vale una sola volta e per pochi minuti.',
+        'step_telegram' => 'Telegram: invia la riga con il codice al bot del sito, in una chat privata o nel gruppo in cui scrive.',
+        'step_slack' => 'Slack: invia la stessa riga all’app del sito in un messaggio diretto.',
+        'code_label' => 'Invia questa riga al bot entro :minutes minuti:',
+        'get_code' => 'Ottieni un codice',
     ],
 ];

@@ -12,6 +12,7 @@ namespace Atrium\Notifications\Routing;
 use Atrium\Admin\Contracts\Administrable;
 use Atrium\Admin\Extensions\Events;
 use Atrium\Admin\Extensions\Occurrence;
+use Atrium\Admin\Facades\Hook;
 use Atrium\Notifications\Message;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -23,6 +24,9 @@ use Illuminate\Support\Str;
  */
 final class Messages
 {
+    /** The filter a module answers with the reference of its occurrence. */
+    public const REFERENCE = 'atrium.notifications.reference';
+
     public function __construct(private readonly Events $events) {}
 
     public function for(Occurrence $occurrence, ?string $template = null): Message
@@ -34,7 +38,19 @@ final class Messages
             $event?->labelText() ?? $occurrence->event,
             $template === '' ? $this->lines($occurrence->data) : $this->fill($template, $occurrence),
             $this->link($occurrence),
+            $this->reference($occurrence),
         );
+    }
+
+    /**
+     * What a reply to the message would be about: a module that takes
+     * replies says it for its own events ("chat:{uuid}"), null otherwise.
+     */
+    private function reference(Occurrence $occurrence): ?string
+    {
+        $reference = Hook::apply(self::REFERENCE, null, $occurrence);
+
+        return is_string($reference) && $reference !== '' ? $reference : null;
     }
 
     /**

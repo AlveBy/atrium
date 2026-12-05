@@ -112,6 +112,11 @@ return [
 
     // The operator's screen in the panel.
     'panel' => [
+        // An operator's answer written in a messenger.
+        'via' => [
+            'telegram' => '来自 Telegram',
+            'slack' => '来自 Slack',
+        ],
         'title' => '聊天',
         'subtitle' => '与本站访客的会话。只要此界面保持打开，网站就会显示有人在线。',
         'filter' => '显示',
@@ -150,5 +155,10 @@ return [
         'alerts_on' => '声音和通知已开启',
         'alert_title' => '新的聊天会话',
         'alert_body' => '有访客在等待回复。',
+    ],
+
+    'replies' => [
+        'forbidden' => '您无权回复此站点的聊天，因此访客没有收到这条回复。',
+        'closed' => '此会话已关闭，因此访客没有收到这条回复。',
     ],
 ];

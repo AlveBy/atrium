@@ -11,12 +11,15 @@ namespace Atrium\Notifications;
 
 use Atrium\Admin\Extensions\Occurrence;
 use Atrium\Admin\Hooks\Hooks;
+use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Modules\Modules;
 use Atrium\Notifications\Drivers\Drivers;
 use Atrium\Notifications\Drivers\Slack;
 use Atrium\Notifications\Drivers\Telegram;
 use Atrium\Notifications\Drivers\WhatsApp;
+use Atrium\Notifications\Http\MessengersController;
 use Atrium\Notifications\Routing\Router;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -56,5 +59,37 @@ final class NotificationsServiceProvider extends ServiceProvider
             // form it is about.
             rescue(static fn () => app(Router::class)->route($occurrence));
         });
+
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+        Route::prefix((string) config('atrium.prefix', 'admin'))
+            ->middleware([...config('atrium.middleware', ['web']), 'atrium.inertia', 'admin.auth', 'admin.can'])
+            ->group(__DIR__.'/../routes/admin.php');
+
+        $hooks->filter('atrium.admin.menu', static function (array $items, ?AdminUser $user = null): array {
+            return $user === null || $user->hasAdminPermission(MessengersController::PERMISSION) ? self::menu($items) : $items;
+        });
+    }
+
+    /**
+     * "My messengers" at the end of the module's group.
+     *
+     * @param  array<int,array<string,mixed>>  $items
+     * @return array<int,array<string,mixed>>
+     */
+    private static function menu(array $items): array
+    {
+        $entry = ['label' => 'atrium-notifications::notifications.messengers.title', 'route' => 'admin.notifications.messengers', 'icon' => 'chat'];
+
+        foreach ($items as $at => $item) {
+            if (($item['key'] ?? null) === 'notifications') {
+                $items[$at]['children'][] = $entry;
+
+                return $items;
+            }
+        }
+
+        $items[] = $entry;
+
+        return $items;
     }
 }
