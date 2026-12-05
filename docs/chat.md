@@ -2,11 +2,13 @@
 
 [English](chat.md) · [Русский](chat.ru.md)
 
-> **Status: stage 3a built, the rest designed.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`; how the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
+> **Status: stages 3a and 3b built, the rest designed.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`; how the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
 >
 > **Built (stage 3a):** the widget on every page, polling, the operator's **Chat** screen with **Take**, **Close** and **Block**, a sound and a browser notification, the events `chat.conversation.started`, `chat.message.received` and `chat.conversation.closed`, **Modules → Chat** per site (on, the button's text and corner, greeting, offline text, when to ask for a contact, a privacy text, how long to keep conversations), the nightly clean-up `atrium:chat:prune`, the rate limits, the honeypot and the captcha, **Forget me**.
 >
-> **Not yet:** Reverb and Pusher (3b), replies from Telegram and Slack (3c), the AI agents and `chat.handoff.requested` (4), working hours, the number of waiting conversations in the menu, conversations as a panel module for search, the API and MCP, the theme's accent in the widget (it has its own colours, checked at 4.5:1). An operator counts as online while the **Chat** screen is open, not any page of the panel.
+> **Built (stage 3b):** Reverb, Pusher or a compatible server as the transport per site, with **Check the connection** on the settings screen.
+>
+> **Not yet:** replies from Telegram and Slack (3c), the AI agents and `chat.handoff.requested` (4), working hours, the number of waiting conversations in the menu, conversations as a panel module for search, the API and MCP, the theme's accent in the widget (it has its own colours, checked at 4.5:1). An operator counts as online while the **Chat** screen is open, not any page of the panel.
 
 A chat button on the site, like the ones of hosted chat services, but part of Atrium: the conversations are in the site's own database, operators answer in the panel or from Telegram and Slack, and an AI agent may answer first from the site's own data. No outside service is required: the simplest setup works on shared hosting with nothing but PHP.
 
@@ -53,14 +55,14 @@ A message is always saved by an ordinary HTTPS request and always read from the 
 | Transport | Needs | How the news arrives |
 |---|---|---|
 | **Polling** (default) | Nothing: PHP on shared hosting | The widget asks `GET /atrium/chat/{conversation}/messages?after={id}`. Every 3 seconds while the panel is open and the conversation lively, slowing to 15 and 60 seconds when nothing happens, paused while the tab is hidden. An answer with nothing new is `204` from the cache, without touching the database. |
-| **Reverb** (WebSockets on your VPS) | `laravel/reverb` running as a daemon (`php artisan reverb:start`, behind nginx), `pusher/pusher-php-server` | Laravel broadcasts `MessagePosted` to a private channel of the conversation; the widget listens with a small Pusher-protocol client loaded only for this transport |
-| **Pusher** or a compatible server (Soketi, Ably's Pusher adapter) | An account or a server, `pusher/pusher-php-server` | The same as Reverb, to the service's host |
+| **Reverb** (WebSockets on your VPS) | `laravel/reverb` running as a daemon (`php artisan reverb:start`, behind nginx) | The site sends an event `message` to the private channels of the conversation and of the site; the widget and the panel listen with a small Pusher-protocol client of their own and poll at once when it comes |
+| **Pusher** or a compatible server (Soketi, Ably's Pusher adapter) | An account or a server | The same as Reverb, to the service's host |
 
-- The transport is chosen **per site** in **Modules → Chat**: one site on shared hosting polls, another on a VPS uses Reverb. Its keys (app id, key, secret, host, port, cluster) are kept encrypted in the settings, with `REVERB_*` and `PUSHER_*` of `.env` as the defaults; the chat builds its own broadcasting connection from them, so it does not change the site's `config/broadcasting.php`.
-- The broadcast carries only the conversation and the message id; the client fetches the message over HTTPS. A message never travels through a third party's server in clear when Pusher is used, and a broken socket loses nothing.
+- The transport is chosen **per site** in **Modules → Chat**: one site on shared hosting polls, another on a VPS uses Reverb. Its keys (app id, key, secret, host, port, cluster) are in the settings, the secret encrypted (the key goes to the browser anyway), with `REVERB_*` and `PUSHER_*` of `.env` for what is left empty. The chat sends its events itself, signed with the secret over Pusher's HTTP API, so it needs no library and does not change the site's `config/broadcasting.php`. **Check the connection** sends one event and says whether the server took the keys.
+- Events are sent once the response has gone, one per conversation and request. A server out of reach costs at most 2 seconds after the response and a line in the log with its answer, never the keys.
+- The event carries only the conversation and the message id; the client fetches the message over HTTPS. A message never travels through a third party's server in clear when Pusher is used, and a broken socket loses nothing.
 - Private channels are authorised by the chat's own endpoint: the visitor by their conversation token, the operator by the panel's session and `chat.view`.
-- The panel uses the same transport for its list and its conversations.
-- `pusher/pusher-php-server` is suggested by the package, not required: polling needs nothing. The settings screen refuses Reverb or Pusher while the library is missing and says which command installs it.
+- The panel uses the same transport for its list and its conversations. While the socket is up, the widget still checks once a minute and the panel every 30 seconds (that keeps the operator online); a dropped socket is opened again after 2, 4, 8… up to 60 seconds, and polling goes back to its usual pace meanwhile.
 
 ## Data model
 
@@ -180,6 +182,6 @@ The responder returns either a text, saved as an `agent` message, or a hand-over
 | 1 | The design: this page and [notifications.md](notifications.md) | Everyone builds against one plan |
 | 2 | [Notifications](notifications.md) | The team hears about forms and incidents in the messenger |
 | 3a | **Built.** `alveby/atrium-chat`: the widget, polling, the operator's screen, events, settings, retention | Visitors talk to the team from the site, on any hosting |
-| 3b | Reverb and Pusher | Answers arrive at once on a VPS |
+| 3b | **Built.** Reverb and Pusher | Answers arrive at once on a VPS |
 | 3c | Replies from Telegram and Slack | The team answers from the messenger |
 | 4 | The AI agents for visitors in `alveby/atrium-ai` | The site answers at night from its own data and hands over to a person |
