@@ -35,7 +35,7 @@ final class PageTemplateTest extends AdminTestCase
 
             $browser->select('#template', 'full-width')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertSame('full-width', $contacts->fresh()->template);
 

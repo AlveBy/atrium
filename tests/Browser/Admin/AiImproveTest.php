@@ -97,7 +97,7 @@ final class AiImproveTest extends AdminTestCase
                     ->waitUntilMissing('@ai-result')
                     ->assertSeeIn(self::EDITOR, 'Spring has the best view of the lake. Second the line stays.')
                     ->press('Save')
-                    ->waitForLocation('/admin/news');
+                    ->waitFor('[data-flash="success"]');
             });
         });
 

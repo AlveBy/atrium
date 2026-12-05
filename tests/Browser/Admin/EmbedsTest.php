@@ -71,7 +71,7 @@ final class EmbedsTest extends AdminTestCase
 
             $browser->screenshot('embeds/inserted')
                 ->press('Save')
-                ->waitForLocation('/admin/news');
+                ->waitFor('[data-flash="success"]');
         });
 
         $this->assertSame(
@@ -85,7 +85,7 @@ final class EmbedsTest extends AdminTestCase
             $browser->visit("/admin/news/{$news->id}/edit")
                 ->waitForTextIn(self::EDITOR.' .atrium-embed', 'Contact us')
                 ->press('Save')
-                ->waitForLocation('/admin/news');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertStringContainsString('data-id="'.$form->id.'"', $news->fresh()->detail_text);
         });
@@ -133,7 +133,7 @@ final class EmbedsTest extends AdminTestCase
                 ->click('[data-embed-item="'.$block->id.'"]')
                 ->waitForTextIn(self::EDITOR.' .atrium-embed', 'Phone number')
                 ->press('Save')
-                ->waitForLocation('/admin/news');
+                ->waitFor('[data-flash="success"]');
 
             // The visitor sees the block's text, not a placeholder or a chip.
             $browser->visit('/news/spring')

@@ -50,7 +50,7 @@ final class WithoutBrandsAndStoresTest extends TestCase
         $this->actingAs($this->admin(), 'admin');
         $this->get('/admin/catalog_products')->assertOk();
         $this->get("/admin/catalog_products/{$product->id}/edit")->assertOk();
-        $this->put("/admin/catalog_products/{$product->id}", ['name' => 'Aero 14', 'price' => 1099])->assertRedirect('/admin/catalog_products');
+        $this->put("/admin/catalog_products/{$product->id}", ['name' => 'Aero 14', 'price' => 1099])->assertRedirect("/admin/catalog_products/{$product->id}/edit");
         $this->assertSame('1099.00', $product->fresh()?->price);
     }
 

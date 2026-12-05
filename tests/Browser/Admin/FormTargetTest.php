@@ -105,6 +105,8 @@ final class FormTargetTest extends AdminTestCase
             $browser->select('[data-target-field="text"] select', 'text')
                 ->screenshot('form-target-mapped')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/forms')
                 ->waitForText('Product review');
 
@@ -142,7 +144,7 @@ final class FormTargetTest extends AdminTestCase
                 ->select('[data-target-module]', '')
                 ->waitUntilMissing('[data-target-field]')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/forms');
+                ->waitFor('[data-flash="success"]');
         });
 
         $this->assertNull(Form::query()->sole()->target);

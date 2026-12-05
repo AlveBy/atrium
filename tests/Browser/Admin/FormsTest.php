@@ -122,6 +122,8 @@ final class FormsTest extends AdminTestCase
             $browser->screenshot('forms-builder-phone');
 
             $browser->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/forms')
                 ->waitForText('Call me back');
         });

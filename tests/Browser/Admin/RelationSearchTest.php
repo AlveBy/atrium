@@ -60,7 +60,7 @@ final class RelationSearchTest extends AdminTestCase
                 ->keys('[data-relation-search="related"] [data-relation-input]', '{escape}')
                 ->assertAttribute('[data-relation-search="related"] [data-relation-input]', 'aria-expanded', 'false')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/catalog_products');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertSame([$wanted->id], $product->fresh()?->related()->pluck('catalog_products.id')->all());
 

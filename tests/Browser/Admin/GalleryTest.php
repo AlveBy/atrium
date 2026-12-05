@@ -111,6 +111,8 @@ final class GalleryTest extends AdminTestCase
                 ->assertSeeIn('@album-count', 'Added: 3 of 1000')
                 ->screenshot('gallery/editor')
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/gallery_albums')
                 ->waitForText('Summer trip');
 
