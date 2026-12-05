@@ -247,8 +247,13 @@ final class SnippetsTest extends TestCase
                     form.reset();
                 }
 
-                // Every answer uses the captcha up and brings a new one.
-                form.querySelector('.atrium-captcha').innerHTML = data.captcha;
+                // Every answer uses the captcha up and brings a new one; a widget of a
+                // captcha service puts itself right when told to (the event is cancelled).
+                const captcha = form.querySelector('.atrium-captcha');
+
+                if (captcha.dispatchEvent(new CustomEvent('atrium-captcha:reset', { cancelable: true }))) {
+                    captcha.innerHTML = data.captcha;
+                }
             });
             JS, $snippets->fetch());
         $this->assertSame(2, substr_count($snippets->json(), '"captcha": "…"'));

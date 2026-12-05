@@ -47,8 +47,10 @@ final class ModelsTest extends TestCase
     {
         $fields = $this->byName(Form::getAdministrationFields());
 
-        $this->assertSame(['active', 'name', 'code', 'recipients', 'button_label', 'success_message', 'builder', 'target', 'snippets'], array_keys($fields));
+        $this->assertSame(['active', 'name', 'code', 'recipients', 'button_label', 'success_message', 'captcha', 'builder', 'target', 'snippets'], array_keys($fields));
         $this->assertTrue($fields['active']->getDefault());
+        $this->assertTrue($fields['captcha']->getDefault());
+        $this->assertSame(__('atrium-forms::forms.hints.captcha'), $fields['captcha']->toArray()['hint']);
         $this->assertContains('alpha_dash:ascii', $fields['code']->getValidationRules());
         $this->assertSame(
             ['id', 'name', 'code', 'active', 'submissions_count', 'updated_at'],

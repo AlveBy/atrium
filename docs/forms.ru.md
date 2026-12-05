@@ -202,8 +202,14 @@ form.addEventListener('submit', async (event) => {
 Если включена капча, каждый ответ её расходует и приносит новую; тогда фрагмент на странице формы добавляет
 
 ```js
-form.querySelector('.atrium-captcha').innerHTML = data.captcha;
+const captcha = form.querySelector('.atrium-captcha');
+
+if (captcha.dispatchEvent(new CustomEvent('atrium-captcha:reset', { cancelable: true }))) {
+    captcha.innerHTML = data.captcha;
+}
 ```
+
+Виджет сервиса капчи ([Капча](captcha.ru.md)) по этому событию сбрасывается сам и отменяет его; остальные заменяются новой.
 
 ## Ответы сервера
 
@@ -257,7 +263,7 @@ document.addEventListener('atrium-form:failed', (event) => {
 - Поле-ловушка, которого люди не видят. Заявку с заполненной ловушкой отвечают «отправлено» и выбрасывают.
 - Время вывода формы, зашифрованное ключом приложения. Быстрее `min_seconds` (3) или без него — отказ.
 - Не больше `per_minute` (5) заявок одной формы с одного IP-адреса в минуту; дальше `429`.
-- Капча сайта (`ATRIUM_CAPTCHA`: встроенная `image`, `recaptcha`) на каждой форме, если в `config/atrium-forms.php` не стоит `captcha => false`.
+- Капча сайта на каждой форме с флажком **Капча** (он включён по умолчанию), если в `config/atrium-forms.php` не стоит `captcha => false`. С модулем [«Капча»](captcha.ru.md) каждый сайт выбирает её на экране **Капча**; без него — `ATRIUM_CAPTCHA` (встроенная `image`, `recaptcha`).
 
 `php artisan vendor:publish --tag=atrium-forms-config` копирует настройки; `ATRIUM_FORMS_MIN_SECONDS` и `ATRIUM_FORMS_PER_MINUTE` работают и без этого. Чтобы поменять вёрстку компонента — `php artisan vendor:publish --tag=atrium-forms-views`.
 

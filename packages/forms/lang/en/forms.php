@@ -16,6 +16,7 @@ return [
         'builder' => 'Fields',
         'id' => 'ID',
         'active' => 'Active',
+        'captcha' => 'Captcha',
         'name' => 'Name',
         'code' => 'Code',
         'recipients' => 'Send submissions to',
@@ -35,6 +36,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Each field takes 1 to 12 columns; fields that fit side by side share a row. On a phone every field takes the whole row.',
+        'captcha' => 'Ask the site\'s captcha before a submission is stored. Which captcha that is, is set for the whole site on the Captcha screen.',
         'code' => 'Latin letters, digits, "-" and "_". On a page: <x-atrium-forms::form code="contact" />',
         'recipients' => 'E-mail addresses, one per line or separated by commas. Empty: submissions are only kept here.',
         'target' => 'Each submission is also added to this module as a new record. The submission itself is kept either way.',

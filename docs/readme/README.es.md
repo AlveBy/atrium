@@ -142,6 +142,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 - [Menús: cabecera y pie, un árbol de enlaces, elementos que despliegan un módulo](../menus.md)
 - [Formularios: un constructor en columnas, envío sin recargar la página, en una ventana, tu propio marcado y fetch](../forms.md)
 - [Chat del sitio: un botón en cada página, los operadores responden en el panel, sin servicios externos, funciona en hosting compartido](../chat.md)
+- [Captcha: una comprobación integrada sin claves, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, elegida por sitio](../captcha.md)
 - [Constructor del sitio: páginas hechas de bloques, el formato de los datos, un tipo de bloque propio](../site-builder.md)
 - [Galería: álbumes de fotos y vídeos, un visor en el sitio, un bloque del constructor de páginas](../gallery.md)
 - [Temas y plantillas de sitio: instalación en un clic con vista previa y deshacer, sus propios temas y plantillas](../themes.md)
@@ -199,6 +200,7 @@ La base de datos de Bitrix solo se lee. Las pestañas, el orden de los campos y 
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Tareas y proyectos para quienes trabajan en el panel |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Constructor de formularios y envíos |
 | [`alveby/atrium-chat`](../../packages/chat/README.md) | Chat del sitio: un widget en cada página y la pantalla de los operadores, en cualquier hosting |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Un captcha para los formularios públicos, elegido por sitio |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Bloques reutilizables: un teléfono o un banner escrito una vez y mostrado en cualquier lugar |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Reseñas y valoraciones con moderación |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Acceso en dos pasos y sin contraseña |

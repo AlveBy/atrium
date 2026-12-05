@@ -142,6 +142,7 @@ Bitrix 数据库只读不写。标签页、字段顺序和列表列会保持编�
 - [菜单：页眉与页脚、链接树、展开模块的菜单项](../menus.md)
 - [表单：分栏构建器、无需刷新页面提交、在弹窗中打开、自定义标记与 fetch](../forms.md)
 - [网站聊天：每个页面都有按钮，客服在后台回复，无需外部服务，共享主机也能运行](../chat.md)
+- [验证码：无需密钥的内置检查、Turnstile、reCAPTCHA、hCaptcha、SmartCaptcha，每个站点各自选择](../captcha.md)
 - [网站构建器：由区块组成的页面、数据格式和自定义区块类型](../site-builder.md)
 - [图库：图片和视频相册、网站上的查看器、页面构建器区块](../gallery.md)
 - [主题和站点模板：一键安装，可预览和撤销，并支持自定义主题和模板](../themes.md)
@@ -199,6 +200,7 @@ Bitrix 数据库只读不写。标签页、字段顺序和列表列会保持编�
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | 为在管理后台工作的人准备的任务和项目 |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | 表单构建器和提交记录 |
 | [`alveby/atrium-chat`](../../packages/chat/README.md) | 网站聊天：每个页面上的小部件和客服界面，适用于任何主机 |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | 公开表单的验证码，每个站点各自选择 |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | 可复用区块：电话或横幅只写一次，随处显示 |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | 带审核的评价和评分 |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | 双重验证和免密码登录 |

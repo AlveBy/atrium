@@ -144,9 +144,15 @@
         return node;
     }
 
-    // A captcha is used up by every answer: the server sends a new one.
+    // A captcha is used up by every answer: the server sends a new one. A
+    // widget of a captcha service (alveby/atrium-captcha) resets itself on
+    // the event and cancels it.
     function captcha(form, html) {
         const box = form.querySelector('.atrium-captcha');
+
+        if (box && !box.dispatchEvent(new CustomEvent('atrium-captcha:reset', { cancelable: true }))) {
+            return;
+        }
 
         if (window.grecaptcha) {
             window.grecaptcha.reset();

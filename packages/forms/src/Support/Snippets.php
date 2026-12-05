@@ -96,7 +96,7 @@ final class Snippets
     public function fetch(): string
     {
         $captcha = $this->captcha()
-            ? "\n\n    // Every answer uses the captcha up and brings a new one.\n    form.querySelector('.atrium-captcha').innerHTML = data.captcha;"
+            ? "\n\n    // Every answer uses the captcha up and brings a new one; a widget of a\n    // captcha service puts itself right when told to (the event is cancelled).\n    const captcha = form.querySelector('.atrium-captcha');\n\n    if (captcha.dispatchEvent(new CustomEvent('atrium-captcha:reset', { cancelable: true }))) {\n        captcha.innerHTML = data.captcha;\n    }"
             : '';
 
         return <<<JS
@@ -225,7 +225,7 @@ final class Snippets
 
     private function captcha(): bool
     {
-        return config('atrium-forms.captcha', true) && app(CaptchaManager::class)->enabled();
+        return $this->form->usesCaptcha() && app(CaptchaManager::class)->enabled();
     }
 
     /**

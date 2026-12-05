@@ -138,6 +138,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 - [Menus: header and footer, a tree of links, items that unfold a module](docs/menus.md)
 - [Forms: a builder in columns, without reloading the page, in a window, your own markup and fetch](docs/forms.md)
 - [Site chat: a button on every page, operators answer in the panel, no outside service, works on shared hosting](docs/chat.md)
+- [Captcha: a built-in check without keys, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, chosen per site](docs/captcha.md)
 - [Site builder: pages made of blocks, the data format, your own block type](docs/site-builder.md)
 - [Gallery: photo and video albums, a viewer on the site, a block of the page builder](docs/gallery.md)
 - [Themes and site templates: install in one click with a preview and an undo, offer your own](docs/themes.md)
@@ -195,6 +196,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 | [`alveby/atrium-tracker`](packages/tracker/README.md) | Tasks and projects for the people who work in the admin |
 | [`alveby/atrium-forms`](packages/forms/README.md) | Form builder and submissions |
 | [`alveby/atrium-chat`](packages/chat/README.md) | Site chat: a widget on every page and the operators' screen, on any hosting |
+| [`alveby/atrium-captcha`](packages/captcha/README.md) | A captcha for the public forms, chosen per site |
 | [`alveby/atrium-blocks`](packages/blocks/README.md) | Reusable blocks: a phone number or a banner written once, shown anywhere |
 | [`alveby/atrium-reviews`](packages/reviews/README.md) | Reviews and ratings with moderation |
 | [`alveby/atrium-2fa`](packages/two-factor/README.md) | Two-factor and passwordless sign-in |
