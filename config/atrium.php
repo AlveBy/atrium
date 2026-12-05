@@ -55,6 +55,7 @@ return [
         'alveby/atrium-stores',
         'alveby/atrium-faq',
         'alveby/atrium-forms',
+        'alveby/atrium-chat',
         'alveby/atrium-integrations',
         'alveby/atrium-notifications',
         'alveby/atrium-bitrix24',

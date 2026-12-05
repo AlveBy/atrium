@@ -2,7 +2,11 @@
 
 [English](chat.md) · [Русский](chat.ru.md)
 
-> **Status: design.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`. Each part is marked **built** with its pull request when it lands; until then the page says what will be built, not what works. How the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
+> **Status: stage 3a built, the rest designed.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`; how the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
+>
+> **Built (stage 3a):** the widget on every page, polling, the operator's **Chat** screen with **Take**, **Close** and **Block**, a sound and a browser notification, the events `chat.conversation.started`, `chat.message.received` and `chat.conversation.closed`, **Modules → Chat** per site (on, the button's text and corner, greeting, offline text, when to ask for a contact, a privacy text, how long to keep conversations), the nightly clean-up `atrium:chat:prune`, the rate limits, the honeypot and the captcha, **Forget me**.
+>
+> **Not yet:** Reverb and Pusher (3b), replies from Telegram and Slack (3c), the AI agents and `chat.handoff.requested` (4), working hours, the number of waiting conversations in the menu, conversations as a panel module for search, the API and MCP, the theme's accent in the widget (it has its own colours, checked at 4.5:1). An operator counts as online while the **Chat** screen is open, not any page of the panel.
 
 A chat button on the site, like the ones of hosted chat services, but part of Atrium: the conversations are in the site's own database, operators answer in the panel or from Telegram and Slack, and an AI agent may answer first from the site's own data. No outside service is required: the simplest setup works on shared hosting with nothing but PHP.
 
@@ -175,5 +179,7 @@ The responder returns either a text, saved as an `agent` message, or a hand-over
 |---|---|---|
 | 1 | The design: this page and [notifications.md](notifications.md) | Everyone builds against one plan |
 | 2 | [Notifications](notifications.md) | The team hears about forms and incidents in the messenger |
-| 3 | `alveby/atrium-chat`: the widget, polling, the operator's screen, events, Reverb and Pusher, replies from Telegram and Slack | Visitors talk to the team from the site, on any hosting |
+| 3a | **Built.** `alveby/atrium-chat`: the widget, polling, the operator's screen, events, settings, retention | Visitors talk to the team from the site, on any hosting |
+| 3b | Reverb and Pusher | Answers arrive at once on a VPS |
+| 3c | Replies from Telegram and Slack | The team answers from the messenger |
 | 4 | The AI agents for visitors in `alveby/atrium-ai` | The site answers at night from its own data and hands over to a person |

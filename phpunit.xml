@@ -19,6 +19,7 @@
             <directory>packages/blocks/tests</directory>
             <directory>packages/brands/tests</directory>
             <directory>packages/catalog/tests</directory>
+            <directory>packages/chat/tests</directory>
             <directory>packages/custom-fields/tests</directory>
             <directory>packages/docs/tests</directory>
             <directory>packages/errors/tests</directory>
@@ -57,6 +58,7 @@
             <directory>packages/blocks/src</directory>
             <directory>packages/brands/src</directory>
             <directory>packages/catalog/src</directory>
+            <directory>packages/chat/src</directory>
             <directory>packages/custom-fields/src</directory>
             <directory>packages/docs/src</directory>
             <directory>packages/errors/src</directory>
