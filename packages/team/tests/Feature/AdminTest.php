@@ -45,7 +45,7 @@ final class AdminTest extends TestCase
                 'sort' => 10,
             ])
             ->assertSessionDoesntHaveErrors()
-            ->assertRedirect(route('admin.team_members.index'));
+            ->assertRedirect(route('admin.team_members.edit', Member::query()->sole()));
 
         $person = Member::query()->sole();
         $this->assertSame('Managing partner', $person->getTranslation('position', 'en'));

@@ -54,7 +54,7 @@ final class TaskAdminTest extends TestCase
 
         $this->get('/admin/tracker_tasks/create')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Admin/Resource/Create'));
         $this->post('/admin/tracker_tasks', $this->form($project->id, ['labels' => ['web', 'urgent'], 'due_date' => '2026-12-01', 'estimate_hours' => '2.5']))
-            ->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.tracker_tasks.index'));
+            ->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.tracker_tasks.edit', Task::query()->sole()));
 
         $task = Task::query()->sole();
         $this->assertSame('ATR-1', $task->code);

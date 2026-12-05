@@ -56,7 +56,7 @@ final class AdminTest extends TestCase
                 ],
             ])
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.forms.index'));
+            ->assertRedirect(route('admin.forms.edit', Form::query()->sole()));
 
         $form = Form::query()->sole();
         $this->assertSame(['sales@example.com', 'boss@example.com'], $form->recipientList());

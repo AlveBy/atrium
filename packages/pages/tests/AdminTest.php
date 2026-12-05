@@ -68,7 +68,7 @@ final class AdminTest extends TestCase
                 'seo_title' => 'About the company',
             ])
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.pages.index'));
+            ->assertRedirect(route('admin.pages.edit', Page::query()->sole()));
 
         $page = Page::query()->sole();
         $this->assertSame('About us', $page->name);
