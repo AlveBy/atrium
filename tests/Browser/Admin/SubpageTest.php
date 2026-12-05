@@ -34,7 +34,7 @@ final class SubpageTest extends AdminTestCase
                 ->waitFor('#name')
                 ->type('#name', 'Team')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
 
             $team = Page::query()->where('code', 'team')->sole();
             $this->assertSame($about->id, $team->parent_id);
@@ -46,7 +46,7 @@ final class SubpageTest extends AdminTestCase
                 ->waitFor('#name')
                 ->type('#name', 'History')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/pages');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertSame($about->id, Page::query()->where('code', 'history')->sole()->parent_id);
         });

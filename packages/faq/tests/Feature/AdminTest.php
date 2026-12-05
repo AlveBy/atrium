@@ -74,7 +74,7 @@ final class AdminTest extends TestCase
                 'sort' => 10,
             ])
             ->assertSessionDoesntHaveErrors()
-            ->assertRedirect(route('admin.faq_categories.index'));
+            ->assertRedirect(route('admin.faq_categories.edit', Category::query()->sole()));
 
         $category = Category::query()->sole();
         $this->assertEquals(['en' => 'Delivery', 'de' => 'Lieferung'], $category->getTranslations('name'));
@@ -103,7 +103,7 @@ final class AdminTest extends TestCase
             'answer' => ['en' => '<p>Two to three days.</p>'],
             'active' => true,
             'sort' => 10,
-        ])->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.faq_questions.index'));
+        ])->assertSessionDoesntHaveErrors()->assertRedirect(route('admin.faq_questions.edit', Question::query()->sole()));
 
         $question = Question::query()->sole();
         $this->assertSame($category->id, $question->category_id);

@@ -65,6 +65,10 @@ final class MenusTest extends AdminTestCase
             $browser->waitFor('li[data-tree-depth="2"]')
                 ->assertSeeIn('li[data-tree-depth="2"] [data-tree-title]', 'First post')
                 ->press('[data-action="save"]')
+                // Created: the record opens on its own form, all of it saved.
+                ->waitFor('[data-record-card]')
+                ->waitFor('[data-save-state="clean"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/menus')
                 ->waitForText('Header');
 

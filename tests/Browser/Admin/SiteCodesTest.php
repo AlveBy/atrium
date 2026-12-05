@@ -40,7 +40,7 @@ final class SiteCodesTest extends AdminTestCase
                 ->waitFor('#robots_txt')
                 ->type('#robots_txt', "User-agent: *\nDisallow: /search")
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/sites');
+                ->waitFor('[data-flash="success"]');
 
             $site->refresh();
             $this->assertSame('G-DUSK12345', $site->google_tag_id);

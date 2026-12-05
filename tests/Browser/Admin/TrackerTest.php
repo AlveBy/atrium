@@ -31,6 +31,8 @@ final class TrackerTest extends AdminTestCase
                 ->type('#title', 'Show the delivery cost')
                 ->select('#project_id', (string) $project->id)
                 ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]')
+                ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/tracker_tasks')
                 ->waitForText('SHOP-1')
                 ->assertSee('Show the delivery cost')
@@ -49,7 +51,7 @@ final class TrackerTest extends AdminTestCase
                 ->waitFor('#new_comment')
                 ->type('#new_comment', 'Taking this one.')
                 ->press('[data-action="save"]')
-                ->waitForLocation('/admin/tracker_tasks');
+                ->waitFor('[data-flash="success"]');
 
             $this->assertSame(['Taking this one.'], $task->comments()->pluck('body')->all());
         });
