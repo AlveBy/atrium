@@ -14,6 +14,7 @@ use Atrium\Admin\Support\Sites;
 use Atrium\Chat\Chat;
 use Atrium\Chat\Models\Conversation;
 use Atrium\Chat\Models\Message;
+use Atrium\Chat\Realtime;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -42,13 +43,14 @@ final class ChatController
 
     public function __construct(private readonly Chat $chat, private readonly Sites $sites) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request, Realtime $realtime): Response
     {
         $user = $this->authorize($request, self::VIEW);
 
         return Inertia::render('Admin/Chat/Index', [
             't' => trans('atrium-chat::chat.panel'),
             'canAnswer' => $user->hasAdminPermission(self::UPDATE),
+            'socket' => $realtime->server()['socket'] ?? null,
             'feed' => $this->feedFor($request, $user),
         ]);
     }
@@ -56,6 +58,21 @@ final class ChatController
     public function feed(Request $request): JsonResponse
     {
         return new JsonResponse($this->feedFor($request, $this->authorize($request, self::VIEW)));
+    }
+
+    /**
+     * Lets an operator's socket listen to the conversations of the site
+     * chosen in the panel.
+     */
+    public function socket(Request $request, Realtime $realtime): JsonResponse
+    {
+        $this->authorize($request, self::VIEW);
+        $data = $request->validate(['socket_id' => ['required', 'string', 'regex:'.Realtime::SOCKET]]);
+        $site = $this->sites->current()->id;
+        $auth = $realtime->auth($site, Realtime::siteChannel($site), $data['socket_id']);
+        abort_if($auth === null, 404);
+
+        return new JsonResponse($auth);
     }
 
     public function reply(Request $request, string $uuid): JsonResponse

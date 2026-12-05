@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('chat', [ChatController::class, 'index'])->name('admin.chat.index');
 Route::get('chat/feed', [ChatController::class, 'feed'])->name('admin.chat.feed');
+Route::post('chat/socket', [ChatController::class, 'socket'])->name('admin.chat.socket');
 Route::post('chat/{uuid}/messages', [ChatController::class, 'reply'])->whereUuid('uuid')->name('admin.chat.reply');
 Route::post('chat/{uuid}/take', [ChatController::class, 'take'])->whereUuid('uuid')->name('admin.chat.take');
 Route::post('chat/{uuid}/close', [ChatController::class, 'close'])->whereUuid('uuid')->name('admin.chat.close');
