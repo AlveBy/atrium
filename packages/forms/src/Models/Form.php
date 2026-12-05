@@ -59,14 +59,26 @@ class Form extends Model implements Administrable
     /** @var array<int,string> */
     protected array $translatable = ['button_label', 'success_message'];
 
-    protected $fillable = ['site_id', 'name', 'code', 'active', 'recipients', 'button_label', 'success_message', 'target'];
+    protected $fillable = ['site_id', 'name', 'code', 'active', 'captcha', 'recipients', 'button_label', 'success_message', 'target'];
 
     /** @var list<string> */
     protected $appends = ['builder'];
 
+    /** @var array<string,mixed> */
+    protected $attributes = ['captcha' => true];
+
     protected function casts(): array
     {
-        return ['active' => 'boolean', 'target' => 'array'];
+        return ['active' => 'boolean', 'captcha' => 'boolean', 'target' => 'array'];
+    }
+
+    /**
+     * Whether the site's captcha guards this form: it is on for the form and
+     * for the forms as a whole (atrium-forms.captcha).
+     */
+    public function usesCaptcha(): bool
+    {
+        return $this->captcha && config('atrium-forms.captcha');
     }
 
     /**
@@ -143,6 +155,10 @@ class Form extends Model implements Administrable
             TextareaField::make('success_message')
                 ->label(__('atrium-forms::forms.fields.success_message'))
                 ->placeholder(__('atrium-forms::forms.public.sent')),
+            CheckboxField::make('captcha')
+                ->label(__('atrium-forms::forms.fields.captcha'))
+                ->hint(__('atrium-forms::forms.hints.captcha'))
+                ->default(true),
             FormBuilderField::make('builder')
                 ->label(__('atrium-forms::forms.fields.builder'))
                 ->hint(__('atrium-forms::forms.hints.builder'))

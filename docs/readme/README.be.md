@@ -141,6 +141,7 @@ php artisan atrium:bitrix:parity
 - [SEO: загалоўкі, hreflang, карты сайта, schema.org, рэдырэкты, SEO-праверка](../seo.md)
 - [Меню: шапка і падвал, дрэва спасылак, пункты, якія разгортваюць модуль](../menus.md)
 - [Формы: канструктар у калонках, адпраўка без перазагрузкі, у акне, свая разметка і fetch](../forms.md)
+- [Капча: убудаваная праверка без ключоў, Turnstile, reCAPTCHA, hCaptcha, SmartCaptcha, на выбар для кожнага сайта](../captcha.md)
 - [Канструктар сайта: старонкі з блокаў, фармат даных і свой тып блока](../site-builder.md)
 - [Галерэя: альбомы фота і відэа, праглядальнік на сайце, блок канструктара](../gallery.md)
 - [Тэмы і шаблоны сайтаў: усталяванне ў адзін клік з папярэднім праглядам і адменай, свае тэмы і шаблоны](../themes.md)
@@ -197,6 +198,7 @@ php artisan atrium:bitrix:parity
 | [`alveby/atrium-gallery`](../../packages/gallery/README.md) | Фота- і відэаальбомы |
 | [`alveby/atrium-tracker`](../../packages/tracker/README.md) | Задачы і праекты для тых, хто працуе ў адмінцы |
 | [`alveby/atrium-forms`](../../packages/forms/README.md) | Канструктар формаў і заяўкі |
+| [`alveby/atrium-captcha`](../../packages/captcha/README.md) | Капча для публічных формаў, свая ў кожнага сайта |
 | [`alveby/atrium-blocks`](../../packages/blocks/README.md) | Блокі: тэлефон ці плашка, напісаныя адзін раз і паказаныя дзе заўгодна |
 | [`alveby/atrium-reviews`](../../packages/reviews/README.md) | Водгукі і ацэнкі з мадэрацыяй |
 | [`alveby/atrium-2fa`](../../packages/two-factor/README.md) | Двухфактарны і беспарольны ўваход |

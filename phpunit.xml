@@ -18,6 +18,7 @@
             <directory>packages/bitrix/tests</directory>
             <directory>packages/blocks/tests</directory>
             <directory>packages/brands/tests</directory>
+            <directory>packages/captcha/tests</directory>
             <directory>packages/catalog/tests</directory>
             <directory>packages/custom-fields/tests</directory>
             <directory>packages/docs/tests</directory>
@@ -56,6 +57,7 @@
             <directory>packages/bitrix/src</directory>
             <directory>packages/blocks/src</directory>
             <directory>packages/brands/src</directory>
+            <directory>packages/captcha/src</directory>
             <directory>packages/catalog/src</directory>
             <directory>packages/custom-fields/src</directory>
             <directory>packages/docs/src</directory>

@@ -17,6 +17,7 @@ return [
         'builder' => 'Champs',
         'id' => 'ID',
         'active' => 'Actif',
+        'captcha' => 'Captcha',
         'name' => 'Nom',
         'code' => 'Code',
         'recipients' => 'Envoyer les envois à',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Un champ occupe de 1 à 12 colonnes ; les champs qui tiennent côte à côte partagent une ligne. Sur un téléphone, chaque champ prend toute la ligne.',
+        'captcha' => 'Demander le captcha du site avant d’enregistrer un envoi. Lequel, cela se choisit pour tout le site sur l’écran « Captcha ».',
         'code' => 'Lettres latines, chiffres, « - » et « _ ». Sur une page : <x-atrium-forms::form code="contact" />',
         'recipients' => 'Adresses e-mail, une par ligne ou séparées par des virgules. Vide : les envois sont seulement conservés ici.',
         'target' => 'Chaque envoi est aussi ajouté à ce module comme nouvel enregistrement. L’envoi lui-même est conservé dans tous les cas.',

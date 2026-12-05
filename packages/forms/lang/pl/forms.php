@@ -17,6 +17,7 @@ return [
         'builder' => 'Pola',
         'id' => 'ID',
         'active' => 'Aktywny',
+        'captcha' => 'Captcha',
         'name' => 'Nazwa',
         'code' => 'Kod',
         'recipients' => 'Wysyłaj zgłoszenia na',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Pole zajmuje od 1 do 12 kolumn; pola, które mieszczą się obok siebie, dzielą wiersz. Na telefonie każde pole zajmuje cały wiersz.',
+        'captcha' => 'Pytać o captchę witryny przed zapisaniem zgłoszenia. Jaka to captcha, ustawia się dla całej witryny na ekranie „Captcha”.',
         'code' => 'Litery łacińskie, cyfry, „-” i „_”. Na stronie: <x-atrium-forms::form code="contact" />',
         'recipients' => 'Adresy e-mail, po jednym w wierszu lub oddzielone przecinkami. Puste: zgłoszenia są tylko przechowywane tutaj.',
         'target' => 'Każde zgłoszenie jest też dodawane do tego modułu jako nowy rekord. Samo zgłoszenie jest zachowywane w każdym przypadku.',

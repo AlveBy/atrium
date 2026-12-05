@@ -17,6 +17,7 @@ return [
         'builder' => 'Campi',
         'id' => 'ID',
         'active' => 'Attivo',
+        'captcha' => 'Captcha',
         'name' => 'Nome',
         'code' => 'Codice',
         'recipients' => 'Invia gli invii a',
@@ -36,6 +37,7 @@ return [
     ],
     'hints' => [
         'builder' => 'Un campo occupa da 1 a 12 colonne; i campi che stanno affiancati condividono una riga. Su un telefono ogni campo occupa tutta la riga.',
+        'captcha' => 'Chiedere il captcha del sito prima di salvare un invio. Quale sia si sceglie per tutto il sito nella schermata «Captcha».',
         'code' => 'Lettere latine, cifre, «-» e «_». In una pagina: <x-atrium-forms::form code="contact" />',
         'recipients' => 'Indirizzi e-mail, uno per riga o separati da virgole. Vuoto: gli invii sono solo conservati qui.',
         'target' => 'Ogni invio viene aggiunto a questo modulo anche come nuovo record. L’invio stesso viene conservato in ogni caso.',

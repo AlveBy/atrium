@@ -37,8 +37,10 @@ return [
     'min_seconds' => (int) env('ATRIUM_FORMS_MIN_SECONDS', 3),
 
     /*
-    | The site's captcha too (ATRIUM_CAPTCHA in config/atrium.php: image,
-    | recaptcha or none), on every form. False: never on the forms.
+    | The site's captcha too, on every form that asks it (the "Captcha" box of
+    | the form, on by default): the one chosen on the "Captcha" screen with
+    | alveby/atrium-captcha, else ATRIUM_CAPTCHA in config/atrium.php (image,
+    | recaptcha or none). False: never on the forms.
     */
     'captcha' => true,
 
