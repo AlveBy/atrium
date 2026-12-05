@@ -40,5 +40,16 @@ return [
             'empty' => 'Rules appear here when you choose which events go to which channels.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Your Telegram and Slack accounts, linked so that you can answer the site chat from the messenger.',
+            'about' => 'When a chat message reaches Telegram or Slack, a reply to it in the messenger goes to the visitor, in your name, if your account there is linked here. The chat still checks that you may answer chats on this site. Unlinking stops it at once.',
+            'steps' => [
+                'Click Get a code.',
+                'Send the line with the code to the site\'s bot in Telegram, or to its app in Slack, within a few minutes.',
+                'Answer the bot\'s next chat message in the messenger: the visitor sees your reply.',
+            ],
+            'empty' => 'Your accounts appear here once you send a code to the bot.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

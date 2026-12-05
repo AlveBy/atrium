@@ -84,7 +84,7 @@ final class ChatController
         $message = $this->chat->fromOperator($conversation, $user, $data['body']);
         $conversation->forceFill(['operator_read_id' => $message->id])->save();
 
-        return new JsonResponse(['message' => $message->load('admin')->toChat()], 201);
+        return new JsonResponse(['message' => self::line($message->load('admin'))], 201);
     }
 
     public function take(Request $request, string $uuid): HttpResponse
@@ -193,7 +193,18 @@ final class ChatController
         // A page cut short never takes the mark back.
         $conversation->forceFill(['operator_read_id' => max($conversation->operator_read_id, $messages->last()?->id)])->save();
 
-        return $messages->map(static fn (Message $message): array => $message->toChat())->values()->all();
+        return $messages->map(static fn (Message $message): array => self::line($message))->values()->all();
+    }
+
+    /**
+     * A line as the operator sees it: with where an operator wrote it from
+     * (telegram, slack), which the visitor is not told.
+     *
+     * @return array<string,mixed>
+     */
+    private static function line(Message $message): array
+    {
+        return [...$message->toChat(), 'source' => $message->source];
     }
 
     private function open(string $uuid): Conversation

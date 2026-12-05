@@ -18,6 +18,7 @@ use Atrium\Admin\Fields\TextareaField;
 use Atrium\Admin\Fields\TextField;
 use Atrium\Admin\Traits\BelongsToSite;
 use Atrium\Admin\Traits\InteractsWithAdmin;
+use Atrium\Notifications\Actions\ConnectReplies;
 use Atrium\Notifications\Actions\SendTest;
 use Atrium\Notifications\Drivers\Drivers;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +34,7 @@ use Illuminate\Validation\ValidationException;
  * @property string $name
  * @property string $driver
  * @property string|null $token
+ * @property string|null $reply_secret
  * @property string|null $recipient
  * @property string|null $sender
  * @property string|null $template
@@ -45,9 +47,9 @@ class Channel extends Model implements Administrable
 
     protected $table = 'notification_channels';
 
-    protected $fillable = ['name', 'driver', 'token', 'recipient', 'sender', 'template', 'active'];
+    protected $fillable = ['name', 'driver', 'token', 'reply_secret', 'recipient', 'sender', 'template', 'active'];
 
-    protected $hidden = ['token'];
+    protected $hidden = ['token', 'reply_secret'];
 
     protected $appends = ['driver_label'];
 
@@ -57,6 +59,7 @@ class Channel extends Model implements Administrable
     {
         return [
             'token' => 'encrypted',
+            'reply_secret' => 'encrypted',
             'active' => 'boolean',
         ];
     }
@@ -91,8 +94,10 @@ class Channel extends Model implements Administrable
      */
     public function transformAdminData(array $data): array
     {
-        if ($this->exists && blank($data['token'] ?? null)) {
-            unset($data['token']);
+        foreach (['token', 'reply_secret'] as $secret) {
+            if ($this->exists && blank($data[$secret] ?? null)) {
+                unset($data[$secret]);
+            }
         }
 
         $driver = app(Drivers::class)->find($data['driver'] ?? $this->driver);
@@ -137,6 +142,7 @@ class Channel extends Model implements Administrable
     {
         return [
             SendTest::make('send-test')->label(__('atrium-notifications::notifications.actions.test')),
+            ConnectReplies::make('connect-replies')->label(__('atrium-notifications::notifications.actions.connect')),
         ];
     }
 
@@ -150,6 +156,8 @@ class Channel extends Model implements Administrable
             SelectField::make('driver')->label(__('atrium-notifications::notifications.fields.driver'))->required()->options($drivers),
             TextField::make('token')->label(__('atrium-notifications::notifications.fields.token'))->password()->maxLength(2000)
                 ->hint(__('atrium-notifications::notifications.hints.token')),
+            TextField::make('reply_secret')->label(__('atrium-notifications::notifications.fields.reply_secret'))->password()->maxLength(200)
+                ->hint(__('atrium-notifications::notifications.hints.reply_secret')),
             TextareaField::make('recipient')->label(__('atrium-notifications::notifications.fields.recipient'))->rows(3)->maxLength(1000)
                 ->hint(__('atrium-notifications::notifications.hints.recipient')),
             TextField::make('sender')->label(__('atrium-notifications::notifications.fields.sender'))->maxLength(100)

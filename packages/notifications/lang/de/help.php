@@ -40,5 +40,16 @@ return [
             'empty' => 'Regeln erscheinen hier, sobald Sie festlegen, welche Ereignisse an welche Kanäle gehen.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Ihre Telegram- und Slack-Konten, verknüpft, damit Sie den Website-Chat aus dem Messenger beantworten können.',
+            'about' => 'Erreicht eine Chat-Nachricht Telegram oder Slack und ist Ihr dortiges Konto hier verknüpft, geht Ihre Antwort im Messenger in Ihrem Namen an den Besucher. Der Chat prüft weiterhin, ob Sie die Chats dieser Website beantworten dürfen. Mit dem Trennen endet das sofort.',
+            'steps' => [
+                'Klicken Sie auf „Code anfordern“.',
+                'Senden Sie die Zeile mit dem Code innerhalb weniger Minuten an den Bot der Website in Telegram oder an ihre App in Slack.',
+                'Antworten Sie im Messenger auf die nächste Chat-Nachricht des Bots: Der Besucher sieht Ihre Antwort.',
+            ],
+            'empty' => 'Ihre Konten erscheinen hier, sobald Sie einen Code an den Bot senden.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

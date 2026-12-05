@@ -40,5 +40,16 @@ return [
             'empty' => 'Hangi olayların hangi kanallara gideceğini seçtiğinizde kurallar burada görünür.',
             'related' => ['notification_channels', 'integration_logs'],
         ],
+        'notifications' => [
+            'summary' => 'Telegram ve Slack hesaplarınız, site sohbetini mesajlaşma uygulamasından yanıtlayabilmeniz için bağlanır.',
+            'about' => 'Bir sohbet mesajı Telegram’a veya Slack’e ulaştığında, oradaki hesabınız burada bağlıysa, mesajlaşma uygulamasındaki yanıtınız ziyaretçiye sizin adınıza gider. Sohbet yine de bu sitenin sohbetlerini yanıtlama yetkiniz olup olmadığını denetler. Bağlantıyı kaldırmak bunu hemen durdurur.',
+            'steps' => [
+                '“Kod al” düğmesine tıklayın.',
+                'Kodlu satırı birkaç dakika içinde sitenin Telegram’daki botuna ya da Slack’teki uygulamasına gönderin.',
+                'Botun sohbetten gelen bir sonraki mesajını mesajlaşma uygulamasında yanıtlayın: ziyaretçi yanıtınızı görür.',
+            ],
+            'empty' => 'Bota bir kod gönderdiğinizde hesaplarınız burada görünür.',
+            'related' => ['notification_channels', 'notification_rules'],
+        ],
     ],
 ];

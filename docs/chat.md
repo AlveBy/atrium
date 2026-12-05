@@ -2,13 +2,15 @@
 
 [English](chat.md) · [Русский](chat.ru.md)
 
-> **Status: stages 3a and 3b built, the rest designed.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`; how the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
+> **Status: stages 3a, 3b and 3c built, the rest designed.** This page is the plan of `alveby/atrium-chat` and of the AI agents for visitors in `alveby/atrium-ai`; how the chat reaches Telegram and Slack is in [notifications.md](notifications.md).
 >
 > **Built (stage 3a):** the widget on every page, polling, the operator's **Chat** screen with **Take**, **Close** and **Block**, a sound and a browser notification, the events `chat.conversation.started`, `chat.message.received` and `chat.conversation.closed`, **Modules → Chat** per site (on, the button's text and corner, greeting, offline text, when to ask for a contact, a privacy text, how long to keep conversations), the nightly clean-up `atrium:chat:prune`, the rate limits, the honeypot and the captcha, **Forget me**.
 >
 > **Built (stage 3b):** Reverb, Pusher or a compatible server as the transport per site, with **Check the connection** on the settings screen.
 >
-> **Not yet:** replies from Telegram and Slack (3c), the AI agents and `chat.handoff.requested` (4), working hours, the number of waiting conversations in the menu, conversations as a panel module for search, the API and MCP, the theme's accent in the widget (it has its own colours, checked at 4.5:1). An operator counts as online while the **Chat** screen is open, not any page of the panel.
+> **Built (stage 3c):** with [notifications](notifications.md#replies-from-a-messenger), operators answer a conversation from Telegram or Slack by replying to the bot's message about it; the panel marks such answers «from Telegram» or «from Slack».
+>
+> **Not yet:** the AI agents and `chat.handoff.requested` (4), working hours, the number of waiting conversations in the menu, conversations as a panel module for search, the API and MCP, the theme's accent in the widget (it has its own colours, checked at 4.5:1). An operator counts as online while the **Chat** screen is open, not any page of the panel.
 
 A chat button on the site, like the ones of hosted chat services, but part of Atrium: the conversations are in the site's own database, operators answer in the panel or from Telegram and Slack, and an AI agent may answer first from the site's own data. No outside service is required: the simplest setup works on shared hosting with nothing but PHP.
 
@@ -110,7 +112,9 @@ When notifications are installed, a reply in the Telegram or Slack thread of a c
 
 1. checks the administrator may answer chats on the conversation's site (`chat.update`);
 2. adds the reply as an operator message with the source `telegram` or `slack`, takes the conversation if nobody has it, and tells the visitor's widget;
-3. ignores a reply to a closed conversation, and the bot says so in the thread.
+3. ignores a reply to a closed conversation or from someone who may not answer chats, and the bot says why in the thread.
+
+Only the operator sees where an answer was written: the visitor's widget shows it like any other answer of the team.
 
 Without notifications the chat works the same, in the panel only.
 
@@ -183,5 +187,5 @@ The responder returns either a text, saved as an `agent` message, or a hand-over
 | 2 | [Notifications](notifications.md) | The team hears about forms and incidents in the messenger |
 | 3a | **Built.** `alveby/atrium-chat`: the widget, polling, the operator's screen, events, settings, retention | Visitors talk to the team from the site, on any hosting |
 | 3b | **Built.** Reverb and Pusher | Answers arrive at once on a VPS |
-| 3c | Replies from Telegram and Slack | The team answers from the messenger |
+| 3c | **Built.** Replies from Telegram and Slack | The team answers from the messenger |
 | 4 | The AI agents for visitors in `alveby/atrium-ai` | The site answers at night from its own data and hands over to a person |

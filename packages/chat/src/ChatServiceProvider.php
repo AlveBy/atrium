@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Atrium\Chat;
 
 use Atrium\Admin\Extensions\Event;
+use Atrium\Admin\Extensions\Occurrence;
 use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Modules\Modules;
@@ -19,6 +20,7 @@ use Atrium\Chat\Console\PruneCommand;
 use Atrium\Chat\Http\InjectWidget;
 use Atrium\Chat\Models\Conversation;
 use Atrium\Chat\Models\Message;
+use Atrium\Notifications\Reply;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Support\Facades\Route;
@@ -69,7 +71,25 @@ final class ChatServiceProvider extends ServiceProvider
         });
 
         $this->registerEvents();
+        $this->registerReplies();
         $this->registerConsole();
+    }
+
+    /**
+     * With the notifications module, a reply in Telegram or Slack to the
+     * bot's message about a conversation comes back into it.
+     */
+    private function registerReplies(): void
+    {
+        Hook::filter('atrium.notifications.reference', static function (mixed $reference, Occurrence $occurrence): mixed {
+            return $occurrence->subject instanceof Conversation ? MessengerReply::reference($occurrence->subject) : $reference;
+        });
+
+        Hook::on('atrium.notifications.replied', function (object $reply): void {
+            if ($reply instanceof Reply) {
+                $this->app->make(MessengerReply::class)->take($reply);
+            }
+        });
     }
 
     /**

@@ -27,7 +27,7 @@ final class SendNotification extends IntegrationJob
     private ?Channel $channel = null;
 
     /**
-     * @param  array{title:string,lines:list<string>,link:string|null}  $message
+     * @param  array{title:string,lines:list<string>,link:string|null,reference?:string|null}  $message
      * @param  bool  $evenIfOff  the "Send a test message" button: a switched off channel is tried too
      */
     public function __construct(

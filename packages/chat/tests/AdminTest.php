@@ -171,6 +171,7 @@ final class AdminTest extends TestCase
         $this->assertSame(7, $feed['conversation']['seen']);
         $this->assertSame(['Hello, do you ship to Lyon?', 'And to Paris?'], array_column($feed['messages'], 'body'));
         $this->assertSame(['visitor', 'visitor'], array_column($feed['messages'], 'author'));
+        $this->assertSame(['widget', 'widget'], array_column($feed['messages'], 'source'));
         $this->assertSame($second->id, $conversation->fresh()?->operator_read_id);
         $this->assertFalse($this->actingAs($this->admin(), 'admin')->getJson('/admin/chat/feed')->json('conversations.0.unread'));
 
@@ -217,6 +218,7 @@ final class AdminTest extends TestCase
         $this->assertSame('operator', $response->json('message.author'));
         $this->assertSame('Anna', $response->json('message.name'));
         $this->assertSame('Yes, we do.', $response->json('message.body'));
+        $this->assertSame('panel', $response->json('message.source'));
         $this->assertSame(Message::query()->latest('id')->firstOrFail()->created_at->toIso8601String(), $response->json('message.at'));
         $conversation->refresh();
         $this->assertSame($operator->id, $conversation->assigned_to);

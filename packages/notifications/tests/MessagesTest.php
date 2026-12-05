@@ -84,9 +84,14 @@ final class MessagesTest extends TestCase
 
     public function test_a_message_survives_the_queue(): void
     {
-        $message = new Message('T', ['a', 'b'], 'https://x.test');
+        $message = new Message('T', ['a', 'b'], 'https://x.test', 'chat:abc');
 
         $this->assertEquals($message, Message::fromArray($message->toArray()));
-        $this->assertSame(['title' => 'T', 'lines' => ['a', 'b'], 'link' => 'https://x.test'], $message->toArray());
+        $this->assertSame(['title' => 'T', 'lines' => ['a', 'b'], 'link' => 'https://x.test', 'reference' => 'chat:abc'], $message->toArray());
+    }
+
+    public function test_a_message_queued_before_replies_takes_none(): void
+    {
+        $this->assertNull(Message::fromArray(['title' => 'T', 'lines' => [], 'link' => null])->reference);
     }
 }

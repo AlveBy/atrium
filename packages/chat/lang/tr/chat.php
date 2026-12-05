@@ -112,6 +112,11 @@ return [
 
     // The operator's screen in the panel.
     'panel' => [
+        // An operator's answer written in a messenger.
+        'via' => [
+            'telegram' => 'Telegram\'dan',
+            'slack' => 'Slack\'ten',
+        ],
         'title' => 'Sohbet',
         'subtitle' => 'Bu sitenin ziyaretçileriyle görüşmeler. Bu ekran açık olduğu sürece site, birinin çevrimiçi olduğunu gösterir.',
         'filter' => 'Göster',
@@ -150,5 +155,10 @@ return [
         'alerts_on' => 'Ses ve bildirimler açık',
         'alert_title' => 'Yeni sohbet görüşmesi',
         'alert_body' => 'Bir ziyaretçi yanıt bekliyor.',
+    ],
+
+    'replies' => [
+        'forbidden' => 'Bu sitenin sohbetini yanıtlama yetkiniz yok, bu yüzden ziyaretçi bu yanıtı almadı.',
+        'closed' => 'Bu görüşme kapalı, bu yüzden ziyaretçi bu yanıtı almadı.',
     ],
 ];

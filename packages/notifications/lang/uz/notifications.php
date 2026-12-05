@@ -20,6 +20,7 @@ return [
     ],
     'actions' => [
         'test' => 'Sinov xabarini yuborish',
+        'connect' => 'Javoblarni ulash',
     ],
 
     'fields' => [
@@ -32,6 +33,7 @@ return [
         'events' => 'Hodisalar',
         'channels' => 'Kanallar',
         'template_text' => 'Xabar matni',
+        'reply_secret' => 'Signing secret (Slack javoblari)',
     ],
     'hints' => [
         'token' => 'Telegram: @BotFather bergan bot tokeni. Slack: kiruvchi vebxuk manzili yoki quyida kanallar ko‘rsatilgan bo‘lsa, bot tokeni (xoxb-…). WhatsApp: Cloud API kirish tokeni. Shifrlangan holda saqlanadi va boshqa ko‘rsatilmaydi; saqlanganini o‘zgartirmaslik uchun bo‘sh qoldiring.',
@@ -39,6 +41,7 @@ return [
         'sender' => 'Faqat WhatsApp: Meta’dagi biznes raqamining id si.',
         'template' => 'Faqat WhatsApp: bitta {{1}} parametrli tasdiqlangan shablon va uning tili: atrium_alert:uz.',
         'template_text' => 'Bo‘sh: hodisaning barcha qiymatlari, har qatorga bittadan. Aks holda sizning matningiz; unda {fields.email} yoki {page_url} hodisa qiymatiga almashtiriladi.',
+        'reply_secret' => 'Faqat Slack uchun, javoblar uchun: Slack ilovangizning Basic Information bo‘limidagi Signing Secret. Telegram uchun bu yerga hech narsa kerak emas: hammasini «Javoblarni ulash» sozlaydi. Shifrlangan holda saqlanadi; saqlanganini o‘zgartirmaslik uchun bo‘sh qoldiring.',
     ],
 
     'errors' => [
@@ -66,5 +69,36 @@ return [
         'line' => 'Kanal sozlandi: bu yerga :site yozadi.',
         'sent' => 'Sinov xabari yuborildi.',
         'failed' => 'Sinov xabari yuborilmadi: :error',
+    ],
+
+    'replies' => [
+        'none' => 'Bu messenjer javoblarni orqaga yubormaydi.',
+        'failed' => 'Javoblar ulanmadi: :error',
+        'telegram_connected' => 'Javoblar ulandi: Telegramdagi botning xabarlariga javob bering, javoblar shu yerga keladi.',
+        'slack_webhook' => 'Javoblar uchun kiruvchi vebxuk emas, bot tokeni va kanallar kerak.',
+        'slack_secret' => 'Avval Slack ilovangizning Signing Secret qiymatini kiriting va kanalni saqlang.',
+        'slack_connect' => 'Slack ilovangizda Event Subscriptions bo‘limini ochib, uni yoqing, Request URL sifatida :url kiriting va botni message.channels, message.groups hamda message.im hodisalariga obuna qiling.',
+        'linked' => 'Panelda :name foydalanuvchisiga bog‘landi. Botning xabarlariga bergan javoblaringiz endi uning javobi hisoblanadi.',
+        'bad_code' => 'Kod noto‘g‘ri yoki eskirgan. Panelda Bildirishnomalar → Mening messenjerlarim bo‘limidan yangisini oling.',
+        'link_first' => 'Avval hisobingizni bog‘lang: panelda Bildirishnomalar → Mening messenjerlarim bo‘limidan kod olib, bu yerga /link CODE yuboring.',
+    ],
+
+    'permissions' => [
+        'reply' => 'Messenjerdan javob berish',
+    ],
+
+    'messengers' => [
+        'title' => 'Mening messenjerlarim',
+        'hint' => 'Telegram yoki Slack hisobingizni bog‘lang, shunda u yerda botga bergan javobingiz o‘zingizniki hisoblanadi: chatdagi xabarga javob tashrif buyuruvchiga yetib boradi.',
+        'linked_title' => 'Bog‘langan hisoblar',
+        'none' => 'Hozircha birorta messenjer bog‘lanmagan.',
+        'who' => 'Foydalanuvchi :id',
+        'unlink' => 'Bog‘lanishni uzish',
+        'link_title' => 'Hisobni bog‘lash',
+        'step_code' => '«Kod olish» tugmasini bosing. U bir marta va bir necha daqiqa amal qiladi.',
+        'step_telegram' => 'Telegram: kodli qatorni saytning botiga shaxsiy chatda yoki bot yozadigan guruhda yuboring.',
+        'step_slack' => 'Slack: shu qatorni saytning ilovasiga to‘g‘ridan-to‘g‘ri xabar bilan yuboring.',
+        'code_label' => 'Bu qatorni botga :minutes daqiqa ichida yuboring:',
+        'get_code' => 'Kod olish',
     ],
 ];
