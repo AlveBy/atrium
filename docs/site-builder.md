@@ -36,6 +36,14 @@ The canvas is the same page as the preview, larger, with the structure and the l
 
 A page with no sections says so above the canvas. **Add section** puts a section at the end of the page and selects it; **Ready section** opens [the library](#ready-sections).
 
+### Text on the canvas
+
+A text is written where it stands. Click a text that is selected, or press **Edit text** above the canvas, and it becomes writable: its frame turns double, its name reads **✎ Editing: Text**, and a bar of formats appears above the canvas: **Bold**, **Italic**, **Heading**, **Subheading**, **Paragraph**, **List** and **Numbered list**. A format that holds at the caret has a tick and a thick border, so it is not told by colour alone.
+
+What is typed is in the page at once, in the language shown, and it is the same text as in the settings of the block. It is kept like any other change: with **Save draft** or **Publish**. **Esc** or **Done** ends the writing, and the page is drawn again as the site draws it. Pasting takes the words only, with no styles of the page they came from.
+
+A text that holds an inserted form or block is not written on the canvas, since the canvas shows what those draw, not what the text holds: it says so above the canvas, and the text is edited in the settings.
+
 ### Desktop, tablet and phone
 
 **Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:
