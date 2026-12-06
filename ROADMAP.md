@@ -117,7 +117,7 @@ A landing page without knowing a programming language. The builder is the site p
 - **Atrium's own language, first steps**: formulas as in Excel, with Russian and English names, for conditions ("show this block if…"), calculators on a landing page and computed fields. One small language whose compiler is the security boundary, so it runs on any hosting ([Extensions: one language](docs/extensions.md#level-2-one-language-formulas-rules-and-plugins)). **Built**: [conditions of blocks](docs/site-builder.md#conditions), the [calculator block](docs/site-builder.md#calculator) and [formula fields](docs/custom-fields.md#formula-fields) of custom fields, on [the language](docs/language.md). The text plugin language comes after it.
 - **Themes and site templates** in the extension catalogue, installed in one click (S8). **Built for installed packages** ([the guide](docs/themes.md)); signed archives follow with the extension catalogue.
 
-## 0.6 — moving from other CMSs
+## 0.6 — moving from other CMSs, released
 
 One pipeline, many sources. Each importer starts as a package of its own (`alveby/atrium-bitrix`, `alveby/atrium-wordpress`); what they really share moves to `alveby/atrium-import` once a third one shows it.
 
