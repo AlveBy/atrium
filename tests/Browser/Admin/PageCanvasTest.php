@@ -132,4 +132,94 @@ final class PageCanvasTest extends AdminTestCase
                 ->waitForTextIn('@layout-panel-title', 'Section 1');
         });
     }
+
+    public function test_a_text_is_written_on_the_canvas_where_it_stands(): void
+    {
+        $admin = $this->admin();
+        $page = $this->pageOf([
+            [[$this->textBlock('b1', 'Warm loaves'), $this->buttonBlock('b2', 'Order')]],
+            [[['id' => 'b3', 'type' => 'text', 'settings' => ['html' => ['en' => '<p>Ask us</p><div data-atrium-embed="form" data-id="1"></div>']]]]],
+        ]);
+        $stored = fn (): string => $page->fresh()->layout['sections'][0]['columns'][0]['blocks'][0]['settings']['html']['en'];
+        $text = '[data-block-id="b1"] .content';
+
+        $this->browse(function (Browser $browser) use ($admin, $page, $stored, $text): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->script('localStorage.removeItem("atrium.builder.view");');
+            $browser->refresh()->waitFor('[dusk="builder-workspace"][data-view="canvas"]');
+            $this->drawn($browser);
+
+            // Nothing is written until a text is selected.
+            $browser->assertMissing('@builder-text-bar')
+                ->assertSeeIn('@builder-preview', 'Click a selected text to write in it.');
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@text-edit')
+                ->assertSeeIn('@text-edit', 'Edit text')
+                ->assertMissing('@builder-text-toolbar');
+
+            // "Edit text" makes it writable where it stands, the caret at its end.
+            $browser->click('@text-edit')->waitFor('@builder-text-toolbar');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame
+                ->waitFor('[data-block-id="b1"][data-builder-editing="Editing: Text"]')
+                ->assertAttribute($text, 'contenteditable', 'true')
+                ->assertAttribute($text, 'role', 'textbox'));
+            $browser->assertSeeIn('@builder-preview', 'Writing in the text')
+                ->assertAttribute('@text-bold', 'aria-pressed', 'false')
+                ->screenshot('site-builder/canvas-text');
+
+            // What is typed is in the page at once, and the editor says it is unsaved.
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->keys($text, ' and warm rolls'));
+            $this->editorIs($browser, 'unsaved');
+            $browser->waitForTextIn('@layout-setting-html .ProseMirror', 'Warm loaves and warm rolls');
+
+            // A format is a button with a word, and says it is on with a tick.
+            $browser->click('@text-heading')
+                ->waitUntil('document.querySelector(\'[dusk="text-heading"]\').getAttribute("aria-pressed") === "true"')
+                ->assertSeeIn('@text-heading', '✓')
+                ->assertAttribute('@text-paragraph', 'aria-pressed', 'false');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"] .content h2')
+                ->assertSeeIn('[data-block-id="b1"] .content h2', 'Warm loaves and warm rolls'));
+
+            // Escape ends it: the page is drawn as the site draws it, and the keyboard is back on the button.
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->keys($text, '{escape}')
+                ->waitUntilMissing('[data-builder-editing]'));
+            $browser->waitUntil('document.activeElement.getAttribute("dusk") === "text-edit"')
+                ->assertMissing('@builder-text-toolbar');
+            $this->drawn($browser);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"] h2')
+                ->assertSeeIn('[data-block-id="b1"] h2', 'Warm loaves and warm rolls')
+                ->assertAttributeMissing($text, 'contenteditable'));
+            $this->assertSame('<p>Warm loaves</p>', $stored(), 'Nothing was published');
+
+            // A click on the selected text writes in it; a click on another part ends that and selects it.
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@builder-text-toolbar');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"][data-builder-editing]'));
+            $this->clickInPreview($browser, '[data-block-id="b2"]');
+            $browser->waitUntilMissing('@builder-text-toolbar')->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Button)');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertMissing('[data-builder-editing]')
+                ->assertPresent('[data-block-id="b2"][data-builder-selected="Selected: Button"]'));
+            $browser->assertMissing('@text-edit');
+
+            // Writing nothing is no change: "Done" ends it, and the page is as it was.
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertAttributeMissing($text, 'contenteditable'));
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@text-edit')->click('@text-edit')->waitFor('@text-done')->click('@text-done')
+                ->waitUntilMissing('@builder-text-toolbar');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertMissing('[data-builder-editing]'));
+            $this->editorIs($browser, 'unsaved');
+
+            // A text that holds an inserted form is not written here.
+            $this->clickInPreview($browser, '[data-block-id="b3"]');
+            $browser->waitFor('@text-embedded')
+                ->assertSeeIn('@text-embedded', 'edit it in the settings')
+                ->assertMissing('@text-edit');
+
+            // What was typed is what is published.
+            $browser->tap($this->toTop(...))->click('@builder-publish');
+            $this->editorIs($browser, 'published');
+            $this->assertSame('<h2>Warm loaves and warm rolls</h2>', $stored());
+        });
+    }
 }
