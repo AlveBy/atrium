@@ -571,7 +571,7 @@ The pages under `Pages/Admin/Auth/` (signing in) have no frame. Any other page c
 
 ## Dashboard tiles
 
-The start page of the panel is a set of tiles. Each one is a class extending `Atrium\Admin\Dashboard\Gadget`, registered by key in `atrium.ui.gadgets`: the panel registers its own there (`site-speed`, `performance`, `recent`), and so do the errors and monitoring modules (`errors`, `monitoring`). A module adds its tile the same way, in `boot()`:
+The start page of the panel is a set of tiles. Each one is a class extending `Atrium\Admin\Dashboard\Gadget`, registered by key in `atrium.ui.gadgets`: the panel registers its own there (`first-steps`, `recent-changes`, `site-speed`, `performance`, `recent`), and so do the errors and monitoring modules (`errors`, `monitoring`). A module adds its tile the same way, in `boot()`:
 
 ```php
 Hook::register('atrium.ui.gadgets', 'time.week', WeekGadget::class);
@@ -611,6 +611,39 @@ final class WeekGadget extends HtmlGadget
 ```
 
 A tile decides itself whether it is shown (`isVisible()`: the errors tile only to those who may see errors), and one that fails while building its data is reported and left out instead of taking the page down.
+
+Above the tiles the page greets the administrator by first name ("Good morning, Ada") and shows the site and today's date.
+
+### First steps
+
+The `first-steps` tile lists what a new site still needs, each step with the section where it is done and a **Do it** button that opens it. The panel's own steps:
+
+| Key | Done when |
+|-----|-----------|
+| `site-domain` | one of the site's domains is its own: not `localhost`, not an IP address, and not a name kept for tests (`.test`, `.local`, `.localhost`, `.example`, `.invalid`) |
+| `site-statistics` | the site has a Google tag or a Yandex Metrica counter |
+| `search-engines` | the site is confirmed in Google, Yandex or Bing |
+| `second-admin` | there is more than one administrator |
+
+A done step says **Done** in words and is ticked, not only coloured. An administrator sees the steps whose screens their roles open; once all of them are done the tile is gone, and **Hide tips** puts it away sooner, in this browser and for this site. A module adds its own step: a class extending `Atrium\Admin\Dashboard\FirstStep`, registered in `atrium.ui.first-steps`:
+
+```php
+Hook::register('atrium.ui.first-steps', 'shop.payment', PaymentStep::class);
+
+final class PaymentStep extends FirstStep
+{
+    public function label(): string { return __('shop::steps.payment'); }   // "Connect a payment method"
+    public function where(): string { return __('shop::menu.settings'); }   // the menu section
+    public function url(): ?string { return $this->routeIfAllowed('admin.modules.settings', 'shop'); }
+    public function isDone(): bool { return PaymentMethod::query()->exists(); }
+}
+```
+
+`routeIfAllowed()` gives null when the route is missing or the administrator's roles do not open it, and a step without an address is left out of their list. A step that throws is reported and left out; the others stay.
+
+### Recently edited
+
+The `recent-changes` tile shows the records last changed in any module, from the [activity log](history.md#the-activity-log): each record once, with its module, what happened (in words and with an icon), who did it ("you" for the administrator's own changes) and how long ago. A record that is still there links to its form; **Activity log** opens the whole log. It shows the modules the administrator may open, six records by default (`count`, 1 to 20), and is not shown when the log is switched off.
 
 ## Tests
 
