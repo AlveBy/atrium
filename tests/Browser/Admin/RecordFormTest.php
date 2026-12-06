@@ -61,10 +61,12 @@ final class RecordFormTest extends AdminTestCase
             $this->assertSame('Hello, Atrium', $article->fresh()->name);
 
             // The message floats above the bar, wide or on a phone: its
-            // buttons stay where a click can reach them.
+            // buttons stay where a click can reach them. Waited for, not
+            // checked at once: after a resize the desktop menu takes a moment
+            // to slide away and lies on the bar until it has.
             foreach ([[1280, 900], [375, 812]] as [$width, $height]) {
-                $browser->resize($width, $height);
-                $this->assertTrue($this->clearOfTheBar($browser), "At {$width} px the message covers the save bar.");
+                $browser->resize($width, $height)
+                    ->waitUsing(5, 100, fn (): bool => $this->clearOfTheBar($browser), "At {$width} px the message covers the save bar.");
             }
 
             $browser->resize(1920, 1080);
