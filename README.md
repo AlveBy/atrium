@@ -209,7 +209,7 @@ The Bitrix database is only read. The tabs, field order and list columns come ou
 The packages are on Packagist:
 
 ```bash
-composer require alveby/atrium:^0.5
+composer require alveby/atrium:^0.6
 php artisan atrium:install
 ```
 

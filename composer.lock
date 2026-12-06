@@ -4,15 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "16b07a165c50baf8048d67b8d85ce120",
+    "content-hash": "d505acf9453dedff659a75aa020d1b0e",
     "packages": [
         {
             "name": "alveby/atrium",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/admin",
-                "reference": "85a86af3b651139e36cb6e545824b12ed67a7aab"
+                "reference": "ec8afdb78511aeb321d1f9c1aecdd3e81fa7642b"
             },
             "require": {
                 "illuminate/database": "^13.0",
@@ -38,7 +38,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -76,16 +76,16 @@
         },
         {
             "name": "alveby/atrium-1c",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/onec",
-                "reference": "b7b023c0efa8edd56b3b72eb4ac2c9a10dc85cf1"
+                "reference": "da98ee42f3457accef48a5468ed6d8417793a7bc"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-catalog": "^0.5",
-                "alveby/atrium-integrations": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-catalog": "^0.6",
+                "alveby/atrium-integrations": "^0.6",
                 "ext-dom": "*",
                 "ext-xmlreader": "*",
                 "ext-zip": "*",
@@ -116,7 +116,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -154,14 +154,14 @@
         },
         {
             "name": "alveby/atrium-2fa",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/two-factor",
-                "reference": "b67eb99f2dbfec0c1218dba08555a16c1b7e96c5"
+                "reference": "2c4c9173b300b97bebca34838226ee40877a0017"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "bacon/bacon-qr-code": "^3.0",
                 "ext-openssl": "*",
                 "illuminate/support": "^13.0",
@@ -186,7 +186,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -227,14 +227,14 @@
         },
         {
             "name": "alveby/atrium-ai",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/ai",
-                "reference": "6a962c59a3582351d804cc446ee0802fb49509dc"
+                "reference": "e270b04c3137f9b3537266a89ff2df20b0b837ee"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "laravel/ai": "^1.4",
                 "php": "^8.3"
@@ -256,7 +256,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -296,14 +296,14 @@
         },
         {
             "name": "alveby/atrium-backup",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/backup",
-                "reference": "70d3d8845d46b4c0cac570ed86441794f7b9343d"
+                "reference": "f09037727f33380597133ef8c524632964f15a04"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "ext-zip": "*",
                 "illuminate/support": "^13.0",
                 "php": "^8.3",
@@ -331,7 +331,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -370,16 +370,16 @@
         },
         {
             "name": "alveby/atrium-bitrix24",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/bitrix24",
-                "reference": "6f9d7bea842cf53126c1b88cfb51d019c9b08fed"
+                "reference": "e295f49384f12f19ec71a0c967806950b38774e9"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-forms": "^0.5",
-                "alveby/atrium-integrations": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-forms": "^0.6",
+                "alveby/atrium-integrations": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -407,7 +407,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -445,19 +445,19 @@
         },
         {
             "name": "alveby/atrium-blocks",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/blocks",
-                "reference": "dfb963f6cae4113b75e776f136a012f6e983695e"
+                "reference": "d0fe1de8a455b8fd3221854a4a48cab07534d8d2"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-forms": "^0.5",
+                "alveby/atrium-forms": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -482,7 +482,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -523,19 +523,19 @@
         },
         {
             "name": "alveby/atrium-brands",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/brands",
-                "reference": "b32cac3225d2601dd172080024c83d196edb839d"
+                "reference": "51005e6d303f10de6100552b479b53581cd2d330"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -557,7 +557,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -592,14 +592,14 @@
         },
         {
             "name": "alveby/atrium-captcha",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/captcha",
-                "reference": "a0a9db858bc5218b24296cc6669841625ecebb00"
+                "reference": "d44f09c772d37dba5b6eca5b1a7226b96e40a9f5"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -620,7 +620,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -659,22 +659,22 @@
         },
         {
             "name": "alveby/atrium-catalog",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/catalog",
-                "reference": "00f2c386139de268842e04baf5f661b696052b32"
+                "reference": "5605fe813d2e0b728ca327c4ec0b8ce48e4a3a14"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-brands": "^0.5",
-                "alveby/atrium-news": "^0.5",
-                "alveby/atrium-stores": "^0.5",
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-brands": "^0.6",
+                "alveby/atrium-news": "^0.6",
+                "alveby/atrium-stores": "^0.6",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -715,7 +715,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -752,14 +752,14 @@
         },
         {
             "name": "alveby/atrium-chat",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/chat",
-                "reference": "f42fcca80041ba04cca711ce13053432d42feb6f"
+                "reference": "ddc44f43cc8399a06f19f3f9b652fb51d63c07dc"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -786,7 +786,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -823,21 +823,21 @@
         },
         {
             "name": "alveby/atrium-custom-fields",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/custom-fields",
-                "reference": "bd6b98f4f95156a3fac1750fe7a1f2624470a03a"
+                "reference": "81bcbdeab740cc9547ba4ff8b59173d8eecc5be7"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-language": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-language": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-brands": "^0.5",
-                "alveby/atrium-catalog": "^0.5",
+                "alveby/atrium-brands": "^0.6",
+                "alveby/atrium-catalog": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -864,7 +864,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -902,14 +902,14 @@
         },
         {
             "name": "alveby/atrium-docs",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/docs",
-                "reference": "76a8e58f3886a96b86e9551f54e63df0c351f57f"
+                "reference": "3b5b47224f267e10e9a01c2e28608a94ca618e31"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "league/commonmark": "^2.7",
                 "phiki/phiki": "^2.0",
@@ -930,7 +930,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -966,14 +966,14 @@
         },
         {
             "name": "alveby/atrium-errors",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/errors",
-                "reference": "b297cc2450e2f8437b44f50bfb6ec80f87d279cb"
+                "reference": "1b8ab10fcba4b17be192d1954b629c1ea7143bfe"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1004,7 +1004,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1043,19 +1043,19 @@
         },
         {
             "name": "alveby/atrium-faq",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/faq",
-                "reference": "5a6772c8246d250ba66613ab5d44503def9190ff"
+                "reference": "6a6baef121a109b8e2b423f314f0f554b5b2e080"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1087,7 +1087,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1125,14 +1125,14 @@
         },
         {
             "name": "alveby/atrium-forms",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/forms",
-                "reference": "719e4ddd4cb59ef7bfde53c304f5001d637696d1"
+                "reference": "1e4c1a5e11eed813f752c6c2401fb74ac5216402"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1159,7 +1159,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1196,19 +1196,19 @@
         },
         {
             "name": "alveby/atrium-gallery",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/gallery",
-                "reference": "348ed27e4ed30aea0044d66a9ff75bec9c8d3f27"
+                "reference": "fd1d524c53241f538996cc7bd2b82c3a935a37f8"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1239,7 +1239,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1278,14 +1278,14 @@
         },
         {
             "name": "alveby/atrium-integrations",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/integrations",
-                "reference": "553d0dd68d8c13999f3b9c6c1e2db8478ca5ee48"
+                "reference": "0745a7f974a386db972d4f6be0070d352e2a225c"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1313,7 +1313,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1350,11 +1350,11 @@
         },
         {
             "name": "alveby/atrium-language",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/language",
-                "reference": "d0c8ae25d22e2d239b753fb9e149295b8ab4e80e"
+                "reference": "21bf02d9b0501eb8b1da0399103472db97611c06"
             },
             "require": {
                 "brick/math": "^1.0",
@@ -1363,7 +1363,7 @@
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1378,7 +1378,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1415,19 +1415,19 @@
         },
         {
             "name": "alveby/atrium-menus",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/menus",
-                "reference": "574979a3e2d62ebe205228a2b435b55820dc22b9"
+                "reference": "e1163815c907b0667c1e137df02dcef9b192b816"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1454,7 +1454,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1495,14 +1495,14 @@
         },
         {
             "name": "alveby/atrium-monitoring",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/monitoring",
-                "reference": "d1904e2315f38444883cf2dc68d6f4c8d921e3e9"
+                "reference": "7fb42d4e239cc21dda67999f4ad17b4c934d3d55"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1539,7 +1539,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1578,19 +1578,19 @@
         },
         {
             "name": "alveby/atrium-news",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/news",
-                "reference": "4008e7cde9963c5b11a1f4a72938c5fa56c9bb8e"
+                "reference": "c29cbb87a597b5bce65d5eedc58b0f3eeb9e5ded"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1618,7 +1618,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1655,15 +1655,15 @@
         },
         {
             "name": "alveby/atrium-notifications",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/notifications",
-                "reference": "925eaf8eeb64ad2307ebc67ec971597ba8078c92"
+                "reference": "1017dc7301d33fa12b212dd65e185ab2de53ca38"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-integrations": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-integrations": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1691,7 +1691,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1729,15 +1729,15 @@
         },
         {
             "name": "alveby/atrium-pages",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/pages",
-                "reference": "1329b850acaf7e8936ff2db159d98a26f9833afe"
+                "reference": "014349139b2350a5b371cc139c11326480959ebf"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-theme": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1776,7 +1776,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1814,14 +1814,14 @@
         },
         {
             "name": "alveby/atrium-reviews",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/reviews",
-                "reference": "c6d780c13152810d2b8394bc4588c720b437e17c"
+                "reference": "7d9fb708f51fd9244b4c23ed918363409850c57e"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -1849,7 +1849,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1887,19 +1887,19 @@
         },
         {
             "name": "alveby/atrium-search",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/search",
-                "reference": "44da7db0b6097bf848174d4e2f059b9f1d56e883"
+                "reference": "490188f082eabf12de50643b21a8e9136c1552d7"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -1917,7 +1917,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -1955,14 +1955,14 @@
         },
         {
             "name": "alveby/atrium-seo",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/seo",
-                "reference": "041f36ddc578376a0f32257a7016bfdbb5a22358"
+                "reference": "f53a31b49d926eed5e27638ba91cf9debd6ec5a2"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "ext-dom": "*",
                 "ext-intl": "*",
                 "ext-xmlwriter": "*",
@@ -1970,13 +1970,13 @@
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-brands": "^0.5",
-                "alveby/atrium-catalog": "^0.5",
-                "alveby/atrium-faq": "^0.5",
-                "alveby/atrium-news": "^0.5",
-                "alveby/atrium-reviews": "^0.5",
-                "alveby/atrium-stores": "^0.5",
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-brands": "^0.6",
+                "alveby/atrium-catalog": "^0.6",
+                "alveby/atrium-faq": "^0.6",
+                "alveby/atrium-news": "^0.6",
+                "alveby/atrium-reviews": "^0.6",
+                "alveby/atrium-stores": "^0.6",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -2008,7 +2008,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2051,14 +2051,14 @@
         },
         {
             "name": "alveby/atrium-social-login",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/social-login",
-                "reference": "5176eb691f9f71fb7a4a29338a217ce0aa4a3481"
+                "reference": "83e165036997e5731c559ead8ad9951423b8ef2e"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "laravel/socialite": "^5.24",
                 "php": "^8.3",
@@ -2089,7 +2089,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2129,30 +2129,30 @@
         },
         {
             "name": "alveby/atrium-solutions",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/solutions",
-                "reference": "dffbe29fc57398bf274ea3f790d14ede4708156c"
+                "reference": "8536d3b8d6e5341f53874f92fae1e55b8bcec045"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-theme": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-brands": "^0.5",
-                "alveby/atrium-catalog": "^0.5",
-                "alveby/atrium-faq": "^0.5",
-                "alveby/atrium-forms": "^0.5",
-                "alveby/atrium-gallery": "^0.5",
-                "alveby/atrium-menus": "^0.5",
-                "alveby/atrium-news": "^0.5",
-                "alveby/atrium-pages": "^0.5",
-                "alveby/atrium-reviews": "^0.5",
-                "alveby/atrium-stores": "^0.5",
-                "alveby/atrium-team": "^0.5",
+                "alveby/atrium-brands": "^0.6",
+                "alveby/atrium-catalog": "^0.6",
+                "alveby/atrium-faq": "^0.6",
+                "alveby/atrium-forms": "^0.6",
+                "alveby/atrium-gallery": "^0.6",
+                "alveby/atrium-menus": "^0.6",
+                "alveby/atrium-news": "^0.6",
+                "alveby/atrium-pages": "^0.6",
+                "alveby/atrium-reviews": "^0.6",
+                "alveby/atrium-stores": "^0.6",
+                "alveby/atrium-team": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -2172,7 +2172,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2210,19 +2210,19 @@
         },
         {
             "name": "alveby/atrium-stores",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/stores",
-                "reference": "05a1957a11eef844ced818855542a3fa7165453c"
+                "reference": "5ca8c709c03905e1ca6e3d51108b51cdaf3078d6"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -2249,7 +2249,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2285,19 +2285,19 @@
         },
         {
             "name": "alveby/atrium-team",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/team",
-                "reference": "2e13efac825213ca90fcb40897a7374266a1cab8"
+                "reference": "d6f3b3a042c29e56b27b3c60222ae53680abc659"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -2329,7 +2329,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2367,15 +2367,15 @@
         },
         {
             "name": "alveby/atrium-theme",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/theme",
-                "reference": "9abe76d8ff5f36969da0a51e9ef304269cbe3bd4"
+                "reference": "9f0e56dc008f5232bec565324128dd0876e068e8"
             },
             "require": {
-                "alveby/atrium": "^0.5",
-                "alveby/atrium-language": "^0.5",
+                "alveby/atrium": "^0.6",
+                "alveby/atrium-language": "^0.6",
                 "brick/math": "^1.0",
                 "ext-intl": "*",
                 "illuminate/support": "^13.0",
@@ -2393,7 +2393,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -2431,14 +2431,14 @@
         },
         {
             "name": "alveby/atrium-tracker",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/tracker",
-                "reference": "26d1dcd71fc757dcc401b27c2dcd0c02b003e477"
+                "reference": "6f4af6c4f8457ab0da2ec01228b725926e44e576"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
@@ -2473,7 +2473,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -10791,14 +10791,14 @@
     "packages-dev": [
         {
             "name": "alveby/atrium-bitrix",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/bitrix",
-                "reference": "b19199fbdfb5115545d452de2eeab8759b7e0eea"
+                "reference": "2b4f6e850beb6ea5d4e7b597c9153345ec141564"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/console": "^13.0",
                 "illuminate/database": "^13.0",
                 "illuminate/support": "^13.0",
@@ -10817,7 +10817,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -10855,24 +10855,24 @@
         },
         {
             "name": "alveby/atrium-wordpress",
-            "version": "0.5.x-dev",
+            "version": "0.6.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/wordpress",
-                "reference": "56913bf2ab442208d7dd8284c9d821d1c16cf02f"
+                "reference": "a693d041d65b52eb884253e0bd5f1bb0afea2479"
             },
             "require": {
-                "alveby/atrium": "^0.5",
+                "alveby/atrium": "^0.6",
                 "illuminate/console": "^13.0",
                 "illuminate/database": "^13.0",
                 "illuminate/support": "^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
-                "alveby/atrium-menus": "^0.5",
-                "alveby/atrium-news": "^0.5",
-                "alveby/atrium-pages": "^0.5",
-                "alveby/atrium-theme": "^0.5",
+                "alveby/atrium-menus": "^0.6",
+                "alveby/atrium-news": "^0.6",
+                "alveby/atrium-pages": "^0.6",
+                "alveby/atrium-theme": "^0.6",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
@@ -10889,7 +10889,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "0.5.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
