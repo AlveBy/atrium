@@ -649,7 +649,7 @@ php artisan atrium:make-package acme/atrium-reviews
     "type": "atrium-module",
     "require": {
         "php": "^8.3",
-        "alveby/atrium": "^0.5"
+        "alveby/atrium": "^0.6"
     },
     "suggest": {
         "alveby/atrium-catalog": "Reviews of products"

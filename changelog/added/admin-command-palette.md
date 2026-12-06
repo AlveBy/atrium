@@ -1,1 +1,0 @@
-- ⌘K (Ctrl+K), or the **Go to…** button at the top of the menu, opens one field to get anywhere in the panel: it lists the sections of the menu as you type and, with the search module, the records of every module. The arrows choose, Enter opens, Esc closes; it works on any keyboard layout. [Go to anything](docs/modules.md#go-to-anything-k).
