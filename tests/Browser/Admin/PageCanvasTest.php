@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Browser\Admin;
 
+use Atrium\Admin\Models\MediaItem;
 use Atrium\Pages\Models\Page;
 use Facebook\WebDriver\WebDriverBy;
 use Laravel\Dusk\Browser;
@@ -220,6 +221,91 @@ final class PageCanvasTest extends AdminTestCase
             $browser->tap($this->toTop(...))->click('@builder-publish');
             $this->editorIs($browser, 'published');
             $this->assertSame('<h2>Warm loaves and warm rolls</h2>', $stored());
+        });
+    }
+
+    public function test_a_picture_is_changed_on_the_canvas_where_it_stands(): void
+    {
+        $admin = $this->admin();
+
+        foreach (['first', 'second'] as $name) {
+            MediaItem::query()->create([
+                'name' => "{$name}.png",
+                'url' => "/storage/uploads/{$name}.png",
+                'disk' => 'public',
+                'path' => "uploads/{$name}.png",
+                'extension' => 'png',
+                'mime_type' => 'image/png',
+                'size' => 1024,
+                'is_image' => true,
+            ]);
+        }
+
+        $page = $this->pageOf([
+            [[
+                ['id' => 'b1', 'type' => 'picture', 'settings' => ['image' => '/storage/uploads/first.png', 'alt' => ['en' => 'A loaf']]],
+                $this->textBlock('b2', 'Warm loaves'),
+                ['id' => 'b3', 'type' => 'picture', 'settings' => []],
+            ]],
+        ]);
+        $settings = fn (): array => $page->fresh()->layout['sections'][0]['columns'][0]['blocks'][0]['settings'];
+
+        $this->browse(function (Browser $browser) use ($admin, $page, $settings): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->script('localStorage.removeItem("atrium.builder.view");');
+            $browser->refresh()->waitFor('[dusk="builder-workspace"][data-view="canvas"]');
+            $this->drawn($browser);
+
+            // A text has no bar of a picture; a picture has, with what it says.
+            $this->clickInPreview($browser, '[data-block-id="b2"]');
+            $browser->waitFor('@text-edit')->assertMissing('@builder-image-bar');
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@builder-image-bar')
+                ->assertSeeIn('@image-change', 'Change image')
+                ->assertInputValue('@image-alt', 'A loaf')
+                ->assertInputValue('@image-caption', '')
+                ->assertMissing('@image-empty')
+                ->assertMissing('@text-edit')
+                ->assertSeeIn('@builder-preview', 'Click the selected picture to choose another one.')
+                ->screenshot('site-builder/canvas-picture');
+
+            // What is written in the bar is in the page and the settings at once.
+            $browser->type('@image-alt', 'A warm loaf')->type('@image-caption', 'Baked at dawn');
+            $this->editorIs($browser, 'unsaved');
+            $this->drawn($browser);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"] figcaption')
+                ->assertSeeIn('[data-block-id="b1"] figcaption', 'Baked at dawn')
+                ->assertAttribute('[data-block-id="b1"] img', 'alt', 'A warm loaf'));
+            $browser->assertValue('@layout-setting-caption input', 'Baked at dawn');
+
+            // "Change image" opens the library; nothing is taken until a file is.
+            $browser->click('@image-change')->waitForText('Media library')->assertButtonDisabled('Insert');
+            $browser->click('[title="second.png"]')->click('[data-action="library-insert"]')
+                ->waitUntilMissing('[data-action="library-insert"]');
+            $browser->waitUntil('document.activeElement.getAttribute("dusk") === "image-change"');
+            $this->drawn($browser);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"] img[src$="/second.png"]')
+                ->assertAttribute('[data-block-id="b1"] img', 'alt', 'A warm loaf'));
+
+            // A click on the selected picture opens it too, and Escape leaves it as it was.
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitForText('Media library')->keys('', '{escape}')->waitUntilMissing('[data-action="library-insert"]');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent('[data-block-id="b1"] img[src$="/second.png"]'));
+
+            // A picture with no image is not on the page; its bar says so and offers to choose one.
+            $browser->click('@builder-view-outline')->waitFor('@builder-outline')
+                ->click('@layout-block-toggle-0-0-2')
+                ->click('@builder-view-canvas')->waitFor('@image-empty');
+            $browser->assertSeeIn('@image-change', 'Choose image')
+                ->assertSeeIn('@image-empty', 'not shown on the page');
+
+            // What was chosen and written is what is published.
+            $browser->tap($this->toTop(...))->click('@builder-publish');
+            $this->editorIs($browser, 'published');
+            $this->assertSame('/storage/uploads/second.png', $settings()['image']);
+            $this->assertSame(['en' => 'A warm loaf'], $settings()['alt']);
+            $this->assertSame(['en' => 'Baked at dawn'], $settings()['caption']);
         });
     }
 }

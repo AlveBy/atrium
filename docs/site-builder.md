@@ -44,6 +44,14 @@ What is typed is in the page at once, in the language shown, and it is the same 
 
 A text that holds an inserted form or block is not written on the canvas, since the canvas shows what those draw, not what the text holds: it says so above the canvas, and the text is edited in the settings.
 
+### Pictures on the canvas
+
+A picture is changed where it stands. Select a picture and a bar appears above the canvas: **Change image**, **Image description** and **Caption**. Click the selected picture, or press **Change image**, and the library of files opens; pick a file (or upload a new one there) and press **Insert**, and it takes the place of the picture. **Esc** or **Cancel** leaves the picture as it was.
+
+The description is what screen readers read and what is shown when the image does not load; the caption stands under the picture. Both are written in the language shown, and they are the same texts as in the settings of the block; an empty one is taken from the default language, as the site does. All of it is kept like any other change: with **Save draft** or **Publish**.
+
+A picture with no image yet is not on the page, so the canvas cannot show it: select it in the structure, and the bar says so and offers **Choose image**.
+
 ### Desktop, tablet and phone
 
 **Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:
