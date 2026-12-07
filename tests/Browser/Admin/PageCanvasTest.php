@@ -283,7 +283,7 @@ final class PageCanvasTest extends AdminTestCase
 
             // "Change image" opens the library; nothing is taken until a file is.
             $browser->click('@image-change')->waitForText('Media library')->assertButtonDisabled('Insert');
-            $browser->click('[title="second.png"]')->click('[data-action="library-insert"]')
+            $browser->waitFor('[title="second.png"]')->click('[title="second.png"]')->click('[data-action="library-insert"]')
                 ->waitUntilMissing('[data-action="library-insert"]');
             $browser->waitUntil('document.activeElement.getAttribute("dusk") === "image-change"');
             $this->drawn($browser);
