@@ -44,6 +44,7 @@
             "title": "atrium-chat::chat.title",
             "menu": false,
             "settings": "Atrium\\Chat\\ChatSettings",
+            "demo": "Atrium\\Chat\\Database\\ChatDemoSeeder",
             "permissions": {
                 "view": "atrium-chat::chat.permissions.view",
                 "update": "atrium-chat::chat.permissions.update"

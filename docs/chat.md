@@ -171,6 +171,8 @@ The responder returns either a text, saved as an `agent` message, or a hand-over
 - **Keep conversations for, days** (180);
 - **Ask for name and contact** before the first message: never, when offline, always.
 
+The chat is off on a new site. `php artisan atrium:install --demo` turns it on for the site it fills, unless the chat of that site was saved already.
+
 ## Accessibility and colour
 
 - The button and the panel are reachable and usable with the keyboard; the panel is a dialog with a focus trap and **Esc** to close.
