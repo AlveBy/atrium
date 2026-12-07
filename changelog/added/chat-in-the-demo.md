@@ -1,0 +1,1 @@
+- The demo shows the site chat: `php artisan atrium:install --demo` (and `atrium:demo:reset`) turns the chat on for the site it fills, unless the chat of that site was saved already. A new site still starts with the chat off. [Site chat](docs/chat.md#settings)
