@@ -2,7 +2,7 @@
 
 **English** · [Русский](ROADMAP.ru.md)
 
-Atrium is an admin panel for Laravel that installs with one command, runs any number of sites and speaks 15 languages from day one. This page is where the project goes after the first release. There are no dates, only an order, and sites come first: what every site needs → a page builder → data and logic without code, with Atrium's own language → importers from other CMSs → shop → 1C and Bitrix24. The Tracker, CRM and ERP come after the site releases. Each version builds on the one before it: the builder, importers, the shop and integrations are modules themselves.
+Atrium is an admin panel for Laravel that installs with one command, runs any number of sites and speaks 15 languages from day one. This page is where the project goes after the first release. There are no dates, only an order, and sites come first: what every site needs → a page builder → data and logic without code, with Atrium's own language → the canvas, a site chat and notifications → the visual editor as in Tilda → importers from other CMSs → shop → 1C and Bitrix24. The Tracker, CRM and ERP come after the site releases. Each version builds on the one before it: the builder, importers, the shop and integrations are modules themselves.
 
 ## Focus now
 
@@ -91,7 +91,7 @@ A ready-made site is a set of modules, theme settings and demo content installed
 | Site | What is in it |
 |---|---|
 | Real estate | Properties (sale, rent, new builds) with a filter by type, rooms, area, price and district, every property on a map, agents, viewing requests; export feeds for property portals |
-| Catalogue site | Products or services with sections and a filter, no cart: "request a price" and "order" buttons go to Forms. The shop's catalogue (0.7) without the rest of the shop |
+| Catalogue site | Products or services with sections and a filter, no cart: "request a price" and "order" buttons go to Forms. The shop's catalogue (0.9) without the rest of the shop |
 | Classifieds | The Classifieds module with a theme for it: rubrics, search, the author's account |
 | Company site | ~~Pages, news, services, team, contacts with a map, forms~~ done: the `company` solution of `alveby/atrium-solutions` ([docs](packages/solutions/README.md)), an engineering and construction company with a home page from the site builder, a cost calculator, projects in the gallery and offices on the map |
 
@@ -117,7 +117,27 @@ A landing page without knowing a programming language. The builder is the site p
 - **Atrium's own language, first steps**: formulas as in Excel, with Russian and English names, for conditions ("show this block if…"), calculators on a landing page and computed fields. One small language whose compiler is the security boundary, so it runs on any hosting ([Extensions: one language](docs/extensions.md#level-2-one-language-formulas-rules-and-plugins)). **Built**: [conditions of blocks](docs/site-builder.md#conditions), the [calculator block](docs/site-builder.md#calculator) and [formula fields](docs/custom-fields.md#formula-fields) of custom fields, on [the language](docs/language.md). The text plugin language comes after it.
 - **Themes and site templates** in the extension catalogue, installed in one click (S8). **Built for installed packages** ([the guide](docs/themes.md)); signed archives follow with the extension catalogue.
 
-## 0.6 — moving from other CMSs, released
+## 0.6 — the canvas, a site chat and notifications, released
+
+The builder of 0.4 and 0.5 moves towards an editor in which the page is changed as it looks, and the site learns to talk to its visitors.
+
+- **The canvas**: the page editor opens on the page as the site draws it, a click selects a section or a block, and a text is written where it stands, with a bar of formats ([the guide](docs/site-builder.md#canvas)).
+- **66 ready sections** in 12 categories: covers, services, prices, team, reviews, questions, contacts, footers. A section is copied into the page as ordinary blocks, in the colours and fonts of the site and in 15 languages ([the guide](docs/site-builder.md#ready-sections)).
+- **A site chat** (`alveby/atrium-chat`): operators answer in the panel or from Telegram and Slack; it polls on shared hosting and uses WebSockets on your own server or with Pusher ([docs](docs/chat.md)).
+- **Notifications** to Telegram, Slack and WhatsApp (`alveby/atrium-notifications`): rules send events of the catalogue to channels with your own text ([docs](docs/notifications.md)).
+- **A captcha** for every form (`alveby/atrium-captcha`): a built-in check with no keys, or Turnstile, reCAPTCHA, hCaptcha or SmartCaptcha per site ([docs](docs/captcha.md)).
+- **A new look for the panel**: the light Day theme, lists and forms that read faster, ⌘K to get anywhere, built-in help in every section and a dashboard with first steps.
+
+## 0.7 — the visual editor as in Tilda (in progress)
+
+A landing page put together on the page itself. The structure view stays for those who prefer it.
+
+- **Pictures on the canvas**: a picture is replaced where it stands.
+- **Sections and blocks on the canvas**: added from the library, moved and deleted on the page, with their settings beside it.
+- **AI agents in the site chat**: an assistant answers first from the site's own data and passes the conversation to a person when asked ([the plan](docs/chat.md#ai-agents-for-visitors)).
+- **The panel on a phone**: the menu, the lists and the forms laid out for a narrow screen.
+
+## 0.8 — moving from other CMSs
 
 One pipeline, many sources. Each importer starts as a package of its own (`alveby/atrium-bitrix`, `alveby/atrium-wordpress`); what they really share moves to `alveby/atrium-import` once a third one shows it.
 
@@ -141,7 +161,7 @@ One pipeline, many sources. Each importer starts as a package of its own (`alveb
 
 After WordPress the order follows requests in Issues.
 
-## 0.7 — online shop
+## 0.9 — online shop
 
 `alveby/atrium-shop` and its submodules. Each installs on its own: if you only need a catalogue with enquiries, install only the catalogue. Everything below except the core is a submodule of the shop, so a third party can add a payment method or a discount rule the same way.
 
@@ -185,7 +205,7 @@ After WordPress the order follows requests in Issues.
 
 **Moving a shop** from Bitrix (its e-commerce module), WooCommerce and OpenCart: products, variants, prices, stock, customers, orders.
 
-## 0.8 — 1C and Bitrix24
+## 0.10 — 1C and Bitrix24
 
 **1C**
 - ~~Exchange over the standard CommerceML 2 protocol, the same one Bitrix uses. Stock 1C configurations connect to Atrium without changes on the 1C side: only the site address in the exchange settings changes.~~ done (`alveby/atrium-1c`, [docs](docs/1c.md)): login and password in the module's settings, files in chunks and in zip, the old `/bitrix/admin/1c_exchange.php` address too.
