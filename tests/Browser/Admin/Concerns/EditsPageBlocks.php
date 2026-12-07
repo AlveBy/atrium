@@ -119,6 +119,8 @@ trait EditsPageBlocks
     private function pointInPreview(Browser $browser, string $selector, ?int $fromTop = null): void
     {
         $this->toTop($browser);
+        // The pictures of the page are loaded late, and one that arrives moves what is under it from where it was aimed at.
+        $browser->waitUntil('[...document.querySelector(\'[dusk="builder-frame"]\').contentDocument.images].every((image) => image.complete)');
 
         [$right, $down] = $browser->script(
             'const frame = document.querySelector(\'[dusk="builder-frame"]\');'
