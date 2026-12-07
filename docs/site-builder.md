@@ -52,6 +52,14 @@ The description is what screen readers read and what is shown when the image doe
 
 A picture with no image yet is not on the page, so the canvas cannot show it: select it in the structure, and the bar says so and offers **Choose image**.
 
+### Blocks on the canvas
+
+**Add a block** above the page opens the library of block types. Drag a type onto the page: a bar and the words **Drop here** show where it will land, and the column it goes to is framed in a thick line. Let go and the block is there, selected. Pressing a type instead, with no dragging, puts it after the block that is selected (at the end of the first column when nothing is). **Esc** while dragging lets go and adds nothing.
+
+A selected block carries a handle, **✥ Drag to move**: drag it to another place of the column, or to another column or section. The block being moved fades and keeps a dashed line until it is let go. Near the top or bottom edge of the page the page scrolls by itself. **Move up** and **Move down** above the canvas do the same one step at a time, for the keyboard; the one that has nowhere to go is off. A column that already holds as many blocks as it may says **No room for one more block here.** and takes none.
+
+Nothing here is told by colour alone: the places a block can land and the block being moved have words or a dashed line besides colour, and what was done is read out to screen readers (**Added: …**, **Moved, now at: …**).
+
 ### Desktop, tablet and phone
 
 **Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:

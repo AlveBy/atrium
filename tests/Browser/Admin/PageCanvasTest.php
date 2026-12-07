@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace Tests\Browser\Admin;
 
+use Atrium\Admin\History\Revisions;
 use Atrium\Admin\Models\MediaItem;
 use Atrium\Pages\Models\Page;
 use Facebook\WebDriver\WebDriverBy;
+use Facebook\WebDriver\WebDriverKeys;
 use Laravel\Dusk\Browser;
 use Tests\Browser\Admin\Concerns\EditsPageBlocks;
 
@@ -307,5 +309,160 @@ final class PageCanvasTest extends AdminTestCase
             $this->assertSame(['en' => 'A warm loaf'], $settings()['alt']);
             $this->assertSame(['en' => 'Baked at dawn'], $settings()['caption']);
         });
+    }
+
+    public function test_blocks_are_added_and_moved_on_the_canvas_by_dragging_and_by_buttons(): void
+    {
+        $admin = $this->admin();
+        $page = $this->pageOf([
+            [[$this->textBlock('b1', 'Warm loaves'), $this->buttonBlock('b2', 'Order')]],
+            [[$this->textBlock('b3', 'Ask us')]],
+        ]);
+        $column = fn (int $section): array => $page->fresh()->layout['sections'][$section]['columns'][0]['blocks'];
+        $kept = fn (int $section): array => app(Revisions::class)->draft($page->fresh(), 'layout')->values['layout']['sections'][$section]['columns'][0]['blocks'];
+        $press = fn (Browser $browser) => $browser->driver->action()->clickAndHold()->moveByOffset(6, 6)->moveByOffset(6, 6)->perform();
+        $frame = fn (Browser $browser, callable $check) => $browser->withinFrame('@builder-frame', $check);
+
+        $this->browse(function (Browser $browser) use ($admin, $page, $column, $press, $frame): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->script('localStorage.removeItem("atrium.builder.view");');
+            $browser->refresh()->waitFor('[dusk="builder-workspace"][data-view="canvas"]');
+            $this->drawn($browser);
+
+            // The library is one button away, and tells how it is used.
+            $browser->assertAttribute('@canvas-library-toggle', 'aria-expanded', 'false')
+                ->assertMissing('@canvas-library')
+                ->click('@canvas-library-toggle')
+                ->waitFor('@canvas-library')
+                ->assertAttribute('@canvas-library-toggle', 'aria-expanded', 'true')
+                ->assertSeeIn('@canvas-library', 'Drag a block onto the page')
+                ->assertPresent('@canvas-add-picture')
+                ->assertPresent('@canvas-add-button')
+                ->assertPresent('@canvas-add-gallery');
+
+            // Pressed, a type goes after what is selected.
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Text)');
+            $browser->click('@canvas-add-picture')
+                ->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Picture)');
+            $this->editorIs($browser, 'unsaved');
+            $this->said($browser, 'Added: Section 1, column 1, block 2 (Picture)');
+            $this->drawn($browser);
+            $this->assertSame(['text', 'button'], array_column($column(0), 'type'), 'Nothing was published');
+
+            // Dragged onto the page, it shows where it will land, and lands there when let go.
+            $this->toTop($browser);
+            $browser->driver->action()->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="canvas-add-button"]')))->perform();
+            $press($browser);
+            $this->pointInPreview($browser, '[data-block-id="b3"]', 2);
+            $browser->driver->action()->moveByOffset(1, 1)->perform();
+            $frame($browser, fn (Browser $inside) => $inside->waitFor('[data-builder-drop="Drop here"]')
+                ->assertPresent('[data-column-id="c2"][data-builder-target]')
+                ->waitUntil('document.documentElement.hasAttribute("data-builder-dragging")'));
+            $browser->assertSeeIn('@builder-preview', 'Dragging: Button. Esc cancels.')
+                ->screenshot('site-builder/canvas-drag');
+            $browser->driver->action()->release()->perform();
+            $browser->waitForTextIn('@layout-panel-title', 'Section 2, column 1, block 1 (Button)');
+            $frame($browser, fn (Browser $inside) => $inside->assertMissing('[data-builder-drop]')->waitUntil('!document.documentElement.hasAttribute("data-builder-dragging")'));
+            $this->said($browser, 'Added: Section 2, column 1, block 1 (Button)');
+            $this->drawn($browser);
+
+            // Escape lets go of the drag: nothing is added, and the press that follows adds nothing either.
+            $this->toTop($browser);
+            $browser->driver->action()->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="canvas-add-gallery"]')))->perform();
+            $press($browser);
+            $this->pointInPreview($browser, '[data-block-id="b3"]', 2);
+            $browser->driver->action()->moveByOffset(1, 1)->perform();
+            $frame($browser, fn (Browser $inside) => $inside->waitFor('[data-builder-drop]'));
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $frame($browser, fn (Browser $inside) => $inside->waitUntilMissing('[data-builder-drop]')->waitUntil('!document.documentElement.hasAttribute("data-builder-dragging")'));
+            $browser->driver->action()->release()->perform();
+            $browser->assertMissing('[data-builder-drop]')->assertDontSeeIn('@builder-preview', 'Dragging');
+            $browser->waitForTextIn('@layout-panel-title', 'Section 2, column 1, block 1 (Button)');
+
+            // A block is dragged by its handle, which is there for the selected one only.
+            $this->clickInPreview($browser, '[data-block-id="b2"]');
+            $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 3 (Button)');
+            $frame($browser, fn (Browser $inside) => $inside->assertPresent('[data-block-id="b2"] [data-builder-handle]')
+                ->assertSeeIn('[data-block-id="b2"] [data-builder-handle]', 'Drag to move')
+                ->assertMissing('[data-block-id="b1"] [data-builder-handle]'));
+            $this->pointInPreview($browser, '[data-block-id="b2"] [data-builder-handle]');
+            $press($browser);
+            $this->pointInPreview($browser, '[data-block-id="b1"]', 2);
+            $browser->driver->action()->moveByOffset(1, 1)->perform();
+            $frame($browser, fn (Browser $inside) => $inside->waitFor('[data-builder-drop="Drop here"]')
+                ->assertPresent('[data-block-id="b2"][data-builder-lifted]'));
+            $browser->driver->action()->release()->perform();
+            $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Button)');
+            $this->said($browser, 'Moved, now at: Section 1, column 1, block 1 (Button)');
+            $this->drawn($browser);
+
+            // The buttons do the same for the keyboard: the first cannot go up, and the focus stays on the pair.
+            $browser->assertAttribute('@block-up', 'disabled', 'true')
+                ->assertMissing('@block-down[disabled]')
+                ->click('@block-down')
+                ->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Button)');
+            $this->said($browser, 'Moved, now at: Section 1, column 1, block 2 (Button)');
+            $browser->waitUntil('document.activeElement.getAttribute("dusk") === "block-down"')
+                ->assertMissing('@block-up[disabled]');
+            $browser->click('@block-down')->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 3 (Button)');
+            $browser->assertAttribute('@block-down', 'disabled', 'true');
+            $browser->waitUntil('document.activeElement.getAttribute("dusk") === "block-up"');
+            $this->assertSame(['text', 'button'], array_column($column(0), 'type'), 'Nothing was published');
+
+            // What was added and moved is what is kept: the picture is not finished, so it waits in a draft.
+            $browser->click('@block-up')->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Button)');
+            $browser->tap($this->toTop(...))->click('@builder-save-draft');
+            $this->editorIs($browser, 'draft');
+        });
+
+        $this->assertSame(['text', 'button'], array_column($column(0), 'type'), 'The page is as it was');
+        $this->assertSame(['b1', 'b2'], array_slice(array_column($kept(0), 'id'), 0, 2));
+        $this->assertSame(['text', 'button', 'picture'], array_column($kept(0), 'type'));
+        $this->assertSame(['button', 'text'], array_column($kept(1), 'type'));
+        $this->assertSame('b3', $kept(1)[1]['id']);
+    }
+
+    public function test_a_column_that_is_full_takes_no_block_from_the_library(): void
+    {
+        $admin = $this->admin();
+        $blocks = array_map(fn (int $number): array => $this->textBlock("t{$number}", "Loaf {$number}"), range(1, 100));
+        $page = $this->pageOf([[$blocks], [[$this->textBlock('b1', 'Ask us')]]]);
+        $count = fn (): int => count($page->fresh()->layout['sections'][0]['columns'][0]['blocks']);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->script('localStorage.removeItem("atrium.builder.view");');
+            $browser->refresh()->waitFor('[dusk="builder-workspace"][data-view="canvas"]');
+            $this->drawn($browser);
+
+            // With a block of the full column selected, the library says so, and a press adds nothing.
+            $this->clickInPreview($browser, '[data-block-id="t1"]');
+            $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Text)')
+                ->click('@canvas-library-toggle')
+                ->waitFor('@canvas-library-full')
+                ->assertSeeIn('@canvas-library-full', 'No room for one more block here.')
+                ->assertAttribute('@canvas-add-button', 'aria-disabled', 'true')
+                ->click('@canvas-add-button');
+            $this->editorIs($browser, 'published');
+
+            // Dragged over it, the type is told there is no room, and letting go adds nothing.
+            $this->toTop($browser);
+            $browser->driver->action()->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="canvas-add-button"]')))
+                ->clickAndHold()->moveByOffset(6, 6)->moveByOffset(6, 6)->perform();
+            $this->pointInPreview($browser, '[data-block-id="t1"]', 2);
+            $browser->driver->action()->moveByOffset(1, 1)->perform();
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame
+                ->waitFor('[data-builder-drop="No room for one more block here."]')
+                ->assertPresent('[data-builder-drop][data-builder-full]'));
+            $browser->driver->action()->release()->perform();
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissing('[data-builder-drop]'));
+            $this->editorIs($browser, 'published');
+            $browser->assertMissing('@builder-problem');
+        });
+
+        $this->assertSame(100, $count());
     }
 }
