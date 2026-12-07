@@ -33,7 +33,7 @@ final class DemoTest extends TestCase
         $second = Site::query()->create(['name' => 'Second', 'code' => 'second', 'domains' => ['second.example.com'], 'active' => true]);
         $this->assertFalse(Setting::get('chat.enabled', null, $default));
 
-        $this->assertTrue($this->seeder()->run());
+        $this->assertTrue($this->demo()->run());
 
         $this->assertTrue(Setting::get('chat.enabled', null, $default));
         $this->assertFalse(Setting::get('chat.enabled', null, $second));
@@ -45,7 +45,7 @@ final class DemoTest extends TestCase
     {
         Setting::save('chat', ['enabled' => false]);
 
-        $this->assertFalse($this->seeder()->run());
+        $this->assertFalse($this->demo()->run());
 
         $this->assertFalse(Setting::get('chat.enabled'));
     }
@@ -54,7 +54,7 @@ final class DemoTest extends TestCase
     {
         Setting::save('chat', ['enabled' => true, 'greeting' => 'Hello!']);
 
-        $this->assertFalse($this->seeder()->run());
+        $this->assertFalse($this->demo()->run());
 
         $this->assertSame(['enabled' => true, 'greeting' => 'Hello!'], app(Settings::class)->stored('chat', app(Sites::class)->current()->id));
     }
@@ -64,13 +64,13 @@ final class DemoTest extends TestCase
         $second = Site::query()->create(['name' => 'Second', 'code' => 'second', 'domains' => ['second.example.com'], 'active' => true]);
         Setting::save('chat', ['enabled' => false], $second);
 
-        $this->assertTrue($this->seeder()->run());
+        $this->assertTrue($this->demo()->run());
 
         $this->assertTrue(Setting::get('chat.enabled'));
         $this->assertFalse(Setting::get('chat.enabled', null, $second));
     }
 
-    private function seeder(): ChatDemoSeeder
+    private function demo(): ChatDemoSeeder
     {
         return app(ChatDemoSeeder::class);
     }
