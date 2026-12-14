@@ -2,7 +2,7 @@
 
 **English** · [Русский](ROADMAP.ru.md)
 
-Atrium is an admin panel for Laravel that installs with one command, runs any number of sites and speaks 15 languages from day one. This page is where the project goes after the first release. There are no dates, only an order, and sites come first: what every site needs → a page builder → data and logic without code, with Atrium's own language → the canvas, a site chat and notifications → the visual editor as in Tilda → importers from other CMSs → shop → 1C and Bitrix24. The Tracker, CRM and ERP come after the site releases. Each version builds on the one before it: the builder, importers, the shop and integrations are modules themselves.
+Atrium is an admin panel for Laravel that installs with one command, runs any number of sites and speaks 15 languages from day one. This page is where the project goes after the first release. There are no dates, only an order, and sites come first: what every site needs → a page builder → data and logic without code, with Atrium's own language → the canvas, a site chat and notifications → the visual editor as in Tilda → importers from other CMSs, AI agents in the chat and the panel on a phone → shop → 1C and Bitrix24. The Tracker, CRM and ERP come after the site releases. Each version builds on the one before it: the builder, importers, the shop and integrations are modules themselves.
 
 ## Focus now
 
@@ -134,10 +134,8 @@ A landing page put together on the page itself. The structure view stays for tho
 
 - **Pictures on the canvas**: a picture is replaced where it stands.
 - **Sections and blocks on the canvas**: added from the library, moved and deleted on the page, with their settings beside it.
-- **AI agents in the site chat**: an assistant answers first from the site's own data and passes the conversation to a person when asked ([the plan](docs/chat.md#ai-agents-for-visitors)).
-- **The panel on a phone**: the menu, the lists and the forms laid out for a narrow screen.
 
-## 0.8 — moving from other CMSs
+## 0.8 — moving from other CMSs, AI agents and the panel on a phone
 
 One pipeline, many sources. Each importer starts as a package of its own (`alveby/atrium-bitrix`, `alveby/atrium-wordpress`); what they really share moves to `alveby/atrium-import` once a third one shows it.
 
@@ -160,6 +158,10 @@ One pipeline, many sources. Each importer starts as a package of its own (`alveb
 | Tilda | from the export: pages and images |
 
 After WordPress the order follows requests in Issues.
+
+**Also in 0.8**
+- **AI agents in the site chat**: an assistant answers first from the site's own data and passes the conversation to a person when asked ([the plan](docs/chat.md#ai-agents-for-visitors)).
+- **The panel on a phone**: the menu, the lists and the forms laid out for a narrow screen.
 
 ## 0.9 — online shop
 
