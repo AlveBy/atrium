@@ -60,6 +60,16 @@ A selected block carries a handle, **✥ Drag to move**: drag it to another plac
 
 Nothing here is told by colour alone: the places a block can land and the block being moved have words or a dashed line besides colour, and what was done is read out to screen readers (**Added: …**, **Moved, now at: …**).
 
+### Settings beside the canvas
+
+The panel to the right of the page holds the settings of what is selected, and stays in sight as you scroll; long settings scroll inside it. Above its title, for a column or a block, the path says what is around it: press **Section 1** or **Column 2** to select that instead.
+
+The settings of the layout are switches, each choice in sight: **Width** and **Background** of a section, **Visibility** and the spacing of the chosen screen. The chosen one is framed and ticked. **Not set: …** is a choice of its own: the screen then follows the wider one ([Desktop, tablet and phone](#desktop-tablet-and-phone)).
+
+**Columns** of a selected section makes it one column, two or three equal ones, a wide and a narrow one or the other way round. Columns that stay keep their blocks and settings; the blocks of a column that goes move to the last one that stays. An arrangement that would put more blocks into a column than it may hold is off.
+
+At the bottom of the panel a section has **Move up**, **Move down**, **Copy** and **Delete**, a block **Copy** and **Delete** (its moves are above the page). A copy stands right after the original, with everything in it.
+
 ### Desktop, tablet and phone
 
 **Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:
