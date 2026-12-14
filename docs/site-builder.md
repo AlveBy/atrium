@@ -38,9 +38,9 @@ A page with no sections says so above the canvas. **Add section** puts a section
 
 ### Text on the canvas
 
-A text is written where it stands. Click a text that is selected, or press **Edit text** above the canvas, and it becomes writable: its frame turns double, its name reads **✎ Editing: Text**, and a bar of formats appears above the canvas: **Bold**, **Italic**, **Heading**, **Subheading**, **Paragraph**, **List** and **Numbered list**. A format that holds at the caret has a tick and a thick border, so it is not told by colour alone.
+A text is written where it stands. Click a text that is selected, or press **Edit text** above the canvas, and it becomes writable: its frame turns double, its name reads **✎ Editing: Text**, and a bar of formats appears above the canvas: **Bold**, **Italic**, **Heading**, **Subheading**, **Paragraph**, **List**, **Numbered list** and **Link**. **Link** asks where the selected words lead (an empty answer takes their link away). A format that holds at the caret has a tick and a thick border, so it is not told by colour alone.
 
-What is typed is in the page at once, in the language shown, and it is the same text as in the settings of the block. It is kept like any other change: with **Save draft** or **Publish**. **Esc** or **Done** ends the writing, and the page is drawn again as the site draws it. Pasting takes the words only, with no styles of the page they came from.
+What is typed is in the page at once, in the language shown, and it is the same text as in the settings of the block. It is kept like any other change: the [draft](#draft-publishing-and-earlier-versions) saves itself. **Esc** or **Done** ends the writing, and the page is drawn again as the site draws it. Pasting takes the words only, with no styles of the page they came from.
 
 A text that holds an inserted form or block is not written on the canvas, since the canvas shows what those draw, not what the text holds: it says so above the canvas, and the text is edited in the settings.
 
@@ -48,7 +48,7 @@ A text that holds an inserted form or block is not written on the canvas, since 
 
 A picture is changed where it stands. Select a picture and a bar appears above the canvas: **Change image**, **Image description** and **Caption**. Click the selected picture, or press **Change image**, and the library of files opens; pick a file (or upload a new one there) and press **Insert**, and it takes the place of the picture. **Esc** or **Cancel** leaves the picture as it was.
 
-The description is what screen readers read and what is shown when the image does not load; the caption stands under the picture. Both are written in the language shown, and they are the same texts as in the settings of the block; an empty one is taken from the default language, as the site does. All of it is kept like any other change: with **Save draft** or **Publish**.
+The description is what screen readers read and what is shown when the image does not load; the caption stands under the picture. Both are written in the language shown, and they are the same texts as in the settings of the block; an empty one is taken from the default language, as the site does. All of it is kept like any other change: the [draft](#draft-publishing-and-earlier-versions) saves itself.
 
 A picture with no image yet is not on the page, so the canvas cannot show it: select it in the structure, and the bar says so and offers **Choose image**.
 
@@ -69,6 +69,26 @@ The settings of the layout are switches, each choice in sight: **Width** and **B
 **Columns** of a selected section makes it one column, two or three equal ones, a wide and a narrow one or the other way round. Columns that stay keep their blocks and settings; the blocks of a column that goes move to the last one that stays. An arrangement that would put more blocks into a column than it may hold is off.
 
 At the bottom of the panel a section has **Move up**, **Move down**, **Copy** and **Delete**, a block **Copy** and **Delete** (its moves are above the page). A copy stands right after the original, with everything in it.
+
+### Undo and keys
+
+**Undo** and **Redo** above the page take changes back and do them again, up to a hundred steps, for as long as the editor is open; words typed in one go are one step. Discarding the draft and opening an earlier version are changes like any other, so they can be undone too.
+
+The keys work in the editor and in the page of the canvas; **Keys** lists them. On a Mac, **⌘** is used in place of **Ctrl**.
+
+| Key | What it does |
+|---|---|
+| **Ctrl+Z**, **Ctrl+Shift+Z** | Undo, redo |
+| **Ctrl+D** | A copy of the selected block or section, right after it |
+| **Delete**, **Backspace** | Deletes what is selected |
+| **↑**, **↓** | Selects the previous or next block or section |
+| **←**, **→** | Selects the column to the left or right |
+| **Alt+↑**, **Alt+↓** | Moves what is selected up or down |
+| **Enter** | Writes in the selected text; in a section or a column, selects its first block |
+| **Esc** | Ends the writing; then selects the section; then nothing |
+| **Ctrl+B**, **Ctrl+I**, **Ctrl+K** | Bold, italic and a link, while writing |
+
+Where words are written, in a field or in the text on the page, the keys are the words': **Delete** and the arrows edit the text, and **Ctrl+Z** takes back what was typed there.
 
 ### Desktop, tablet and phone
 
@@ -91,14 +111,15 @@ At the bottom of the panel a section has **Move up**, **Move down**, **Copy** an
 
 ### Draft, publishing and earlier versions
 
+What is in the editor saves itself as a draft a moment after each change, without changing the site. The blocks of a draft may be unfinished. The editor opens with the draft next time, for anyone who may change the page. The site changes only with **Publish**.
+
 | Button | What it does |
 |---|---|
-| **Save draft** | Keeps what is in the editor without changing the site. The blocks may be unfinished. The editor opens with the draft next time, for anyone who may change the page |
 | **Publish** | Saves the blocks to the page: checked like the form, written to the [activity log](history.md), kept as a version. The draft is done with. The first problem is shown with its place and the node is selected |
 | **Discard changes** | Removes the draft and the unsaved changes: back to the published page |
 | **Versions** | The earlier versions of the page in which the blocks changed. **Open in the editor** puts one into the editor; the site changes when you publish it. The newest one is marked **published now** while the page still holds it. Needs [versions](history.md#versions) to be kept |
 
-The sign and words next to the title say where you are: unsaved changes, a draft that is not published, or published. Leaving with unsaved changes asks first.
+The sign and words next to the title say where you are: the draft being saved, a draft that is saved and not published, or published. When the draft cannot be saved (no connection, say) they say so, with a **Try again** button; what you changed stays in the window. Leaving before it is saved asks first.
 
 A page has one draft of its blocks, shared by those who edit it. When someone else saved or discarded it after you opened the page, or the published page changed since your editing started (a restored version, the [API](configuration.md)), the editor asks before it replaces anything: load the newer page, or continue anyway.
 
@@ -202,7 +223,7 @@ A ready section is a part of a page that is already filled in: a cover, prices, 
 - **Search** finds a section by the words of its name, its line and its category; capitals and accents do not matter;
 - **Put it** says where it goes: at the top of the page, after a section or at the end. It starts after the section of what is selected, at the end when nothing is.
 
-Press a card (or reach it with **Tab** and press **Enter**). The section is **copied** into the page as ordinary sections and blocks, selected, and screen readers are told what was added. From here it is an ordinary change of the page: edit it, move it, delete it, save a draft or publish. The library closes with **Esc** and changes nothing.
+Press a card (or reach it with **Tab** and press **Enter**). The section is **copied** into the page as ordinary sections and blocks, selected, and screen readers are told what was added. From here it is an ordinary change of the page: edit it, move it, delete it, undo it or publish. The library closes with **Esc** and changes nothing.
 
 | Category | Sections |
 |---|---|

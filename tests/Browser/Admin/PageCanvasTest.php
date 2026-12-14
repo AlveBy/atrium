@@ -84,7 +84,7 @@ final class PageCanvasTest extends AdminTestCase
             // A section added from the canvas comes last and is selected.
             $browser->click('@canvas-add-section')
                 ->waitForTextIn('@layout-panel-title', 'Section 3');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->drawn($browser);
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-section-id][data-builder-selected="Selected: Section 3"]'));
 
@@ -102,8 +102,6 @@ final class PageCanvasTest extends AdminTestCase
                 ->assertPresent('@layout-select-section-2')
                 ->assertMissing('@canvas-add-section')
                 ->assertAttribute('@layout-select-section-2', 'aria-current', 'true');
-            $this->toTop($browser);
-            $browser->click('@builder-save-draft');
             $this->editorIs($browser, 'draft');
 
             $browser->refresh()
@@ -171,9 +169,9 @@ final class PageCanvasTest extends AdminTestCase
                 ->assertAttribute('@text-bold', 'aria-pressed', 'false')
                 ->screenshot('site-builder/canvas-text');
 
-            // What is typed is in the page at once, and the editor says it is unsaved.
+            // What is typed is in the page at once, and the draft saves itself.
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->keys($text, ' and warm rolls'));
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $browser->waitForTextIn('@layout-setting-html .ProseMirror', 'Warm loaves and warm rolls');
 
             // A format is a button with a word, and says it is on with a tick.
@@ -211,7 +209,7 @@ final class PageCanvasTest extends AdminTestCase
             $browser->waitFor('@text-edit')->click('@text-edit')->waitFor('@text-done')->click('@text-done')
                 ->waitUntilMissing('@builder-text-toolbar');
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertMissing('[data-builder-editing]'));
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
 
             // A text that holds an inserted form is not written here.
             $this->clickInPreview($browser, '[data-block-id="b3"]');
@@ -274,7 +272,7 @@ final class PageCanvasTest extends AdminTestCase
 
             // What is written in the bar is in the page and the settings at once.
             $browser->type('@image-alt', 'A warm loaf')->type('@image-caption', 'Baked at dawn');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->drawn($browser);
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b1"] figcaption')
                 ->assertSeeIn('[data-block-id="b1"] figcaption', 'Baked at dawn')
@@ -346,7 +344,7 @@ final class PageCanvasTest extends AdminTestCase
             $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 1 (Text)');
             $browser->click('@canvas-add-picture')
                 ->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Picture)');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->said($browser, 'Added: Section 1, column 1, block 2 (Picture)');
             $this->drawn($browser);
             $this->assertSame(['text', 'button'], array_column($column(0), 'type'), 'Nothing was published');
@@ -413,7 +411,6 @@ final class PageCanvasTest extends AdminTestCase
 
             // What was added and moved is what is kept: the picture is not finished, so it waits in a draft.
             $browser->click('@block-up')->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 2 (Button)');
-            $browser->tap($this->toTop(...))->click('@builder-save-draft');
             $this->editorIs($browser, 'draft');
         });
 
@@ -503,8 +500,6 @@ final class PageCanvasTest extends AdminTestCase
                 ->assertMissing('@layout-actions');
 
             // What the panel did is what is saved.
-            $this->toTop($browser);
-            $browser->click('@builder-save-draft');
             $this->editorIs($browser, 'draft');
             $saved = app(Revisions::class)->draft($page->fresh(), 'layout')->values['layout'];
             $this->assertSame(['s2', 's1'], array_column($saved['sections'], 'id'));
@@ -513,6 +508,7 @@ final class PageCanvasTest extends AdminTestCase
             $this->assertArrayNotHasKey('screens', $saved['sections'][1]);
 
             // The structure keeps its lists.
+            $this->toTop($browser);
             $browser->click('@builder-view-outline')
                 ->waitFor('@builder-outline')
                 ->click('@layout-select-section-0')

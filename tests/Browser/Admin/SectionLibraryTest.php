@@ -94,9 +94,9 @@ final class SectionLibraryTest extends AdminTestCase
             $this->assertCount(2, $sections);
             $this->assertSame('s1', $sections[0]);
             $browser->waitUntil("document.activeElement.getAttribute('data-control') === 'select:{$sections[1]}'");
-            // An ordinary change: not kept until it is saved or published.
-            $this->editorIs($browser, 'unsaved');
-            $this->assertNull(app(Revisions::class)->draft($page->fresh(), 'layout'));
+            // An ordinary change: the draft saves itself, the page is not touched until published.
+            $this->editorIs($browser, 'draft');
+            $this->assertCount(1, $page->fresh()->layout['sections']);
 
             // The first section of the page is selected: offered after it, moved to the top.
             $browser->click('[data-control="select:s1"]');
