@@ -83,7 +83,7 @@ final class LandingTemplatesTest extends AdminTestCase
                 ->assertValue('@layout-setting-label input', 'Get in touch')
                 ->clear('@layout-setting-label input')
                 ->type('@layout-setting-label input', 'Order now');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->drawn($browser)->tap($this->toTop(...))->click('@builder-publish');
             $this->editorIs($browser, 'published');
 

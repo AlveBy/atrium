@@ -53,7 +53,7 @@ final class PageEditorTest extends AdminTestCase
             $this->assertSame(['b1'], $this->order($browser, 0, 0));
             $this->assertSame(['b2'], $this->order($browser, 0, 1));
             $browser->assertMissing('@layout-drop-0-1');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
 
             // To another section, then above the block that is there.
             $this->drag($browser, $block('b1'), $block('b3'), 8);
@@ -243,10 +243,14 @@ final class PageEditorTest extends AdminTestCase
             $browser->click('@layout-add-section')
                 ->waitFor('@builder-preview-error', 10)
                 ->assertSeeIn('@builder-preview-error', '⚠')
-                ->tap($this->toTop(...))->click('@builder-save-draft')
+                // The draft cannot save itself either, and says so.
                 ->waitFor('@builder-problem')
                 ->assertSeeIn('@builder-problem', '⚠');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'failed')
+                ->assertSeeIn('@builder-status', '⚠ Not saved')
+                ->tap($this->toTop(...))->click('@builder-retry')
+                ->waitFor('@builder-problem');
+            $this->editorIs($browser, 'failed');
         });
     }
 
@@ -261,7 +265,7 @@ final class PageEditorTest extends AdminTestCase
             $write = function (string $words) use ($browser, $text): void {
                 $browser->click('@layout-block-toggle-0-0-0')->waitFor($text)->click($text);
                 $browser->script('document.querySelector(\'[dusk="layout-setting-html"] .ProseMirror\').editor.commands.setContent('.json_encode("<p>{$words}</p>").', { emitUpdate: true });');
-                $this->editorIs($browser, 'unsaved');
+                $this->editorIs($browser, 'draft');
             };
 
             $browser->loginAs($admin, 'admin');
@@ -269,18 +273,16 @@ final class PageEditorTest extends AdminTestCase
             $this->editorIs($browser, 'published')
                 ->assertSeeIn('@builder-status', '✓ Published')
                 ->assertDisabled('@builder-publish')
-                ->assertDisabled('@builder-save-draft')
+                ->assertDisabled('@builder-undo')
+                ->assertDisabled('@builder-redo')
                 ->assertMissing('@builder-discard')
                 ->assertMissing('@builder-versions');
 
-            // A draft is kept, the site stays.
+            // The draft saves itself, the site stays.
             $write('Draft text');
-            $browser->assertSeeIn('@builder-status', '● Unsaved changes')->tap($this->toTop(...))->click('@builder-save-draft');
-            $this->editorIs($browser, 'draft')
-                ->assertSeeIn('@builder-status', '◐ Draft saved on')
+            $browser->assertSeeIn('@builder-status', '◐ Draft saved on')
                 ->assertSeeIn('@builder-status', 'by Ada Admin, not published')
-                ->assertSeeIn('@builder-notice', 'The draft is saved.')
-                ->assertDisabled('@builder-save-draft')
+                ->assertEnabled('@builder-undo')
                 ->assertEnabled('@builder-publish');
             $this->assertSame('<p>Published text</p>', $stored());
             $browser->visit('/camp')->assertSee('Published text')->assertDontSee('Draft text');
@@ -331,7 +333,7 @@ final class PageEditorTest extends AdminTestCase
                 ->assertSeeIn('@builder-notice', 'The version is open in the editor.')
                 ->click('@layout-block-toggle-0-0-0')
                 ->waitForTextIn($text, 'Second text');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->assertSame('<p>Third text</p>', $stored());
             $browser->tap($this->toTop(...))->click('@builder-publish');
             $this->editorIs($browser, 'published');
@@ -384,7 +386,7 @@ final class PageEditorTest extends AdminTestCase
                 ->waitFor('@layout-hidden-block-0-0-1')
                 ->assertSeeIn('@layout-hidden-block-0-0-1', 'Hidden on this screen')
                 ->assertMissing('@layout-hidden-block-0-0-0');
-            $this->editorIs($browser, 'unsaved');
+            $this->editorIs($browser, 'draft');
             $this->drawn($browser);
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissingText('Large screens only')->assertSee('Text first'))
                 ->screenshot('site-builder/phone');
@@ -453,11 +455,9 @@ final class PageEditorTest extends AdminTestCase
                 ->assertSeeIn('@layout-panel-problem', 'Link')
                 ->assertValue('@layout-setting-label input', 'Book a place')
                 ->screenshot('site-builder/refused');
-            $this->editorIs($browser, 'unsaved');
+            // The unfinished block waits in the draft; what publishing said stays on the screen.
+            $this->editorIs($browser, 'draft')->assertSeeIn('@builder-problem', 'Section 1, column 1, block 2 (Button)');
             $this->assertCount(1, $page->fresh()->layout['sections'][0]['columns'][0]['blocks']);
-
-            $browser->tap($this->toTop(...))->click('@builder-save-draft');
-            $this->editorIs($browser, 'draft')->assertMissing('@builder-problem')->assertMissing('@layout-block-failed-0-0-1');
 
             $browser->click('@layout-setting-link [data-link-kind="url"]')
                 ->waitFor('@layout-setting-link [data-link-url]')
@@ -485,7 +485,7 @@ final class PageEditorTest extends AdminTestCase
 
             // Someone saves a draft while this one is open: saving over it asks.
             $keep('Bob was here');
-            $browser->click('@layout-add-section')->tap($this->toTop(...))->click('@builder-save-draft')
+            $browser->click('@layout-add-section')
                 ->waitFor('@builder-conflict')
                 ->assertSeeIn('@builder-conflict', 'Someone saved or discarded the draft')
                 ->click('@builder-conflict-force')
