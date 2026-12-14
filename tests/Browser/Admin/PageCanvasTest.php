@@ -424,6 +424,129 @@ final class PageCanvasTest extends AdminTestCase
         $this->assertSame('b3', $kept(1)[1]['id']);
     }
 
+    public function test_the_panel_beside_the_canvas_arranges_copies_and_deletes(): void
+    {
+        $admin = $this->admin();
+        $page = $this->pageOf([
+            [[$this->textBlock('b1', 'Warm loaves')], [$this->textBlock('b2', 'Cold milk')]],
+            [[$this->buttonBlock('b3', 'Order')]],
+        ]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $tree = 'document.querySelector(\'[dusk="builder-frame"]\').contentDocument';
+            $columns = fn (): array => $browser->script('return [...'.$tree.'.querySelector("[data-section-id]").querySelectorAll("[data-column-id]")].map((column) => [...column.querySelectorAll("[data-block-id]")].map((block) => block.dataset.blockId));')[0];
+
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->waitFor('@builder-view-canvas')
+                ->click('@builder-view-canvas');
+            $this->drawn($browser);
+
+            // A block: the path says what is around it, and selects that.
+            $this->clickInPreview($browser, '[data-block-id="b2"]');
+            $browser->waitForTextIn('@layout-path', 'Column 2')
+                ->assertSeeIn('@layout-path', 'Section 1')
+                ->assertMissing('@layout-columns')
+                ->assertMissing('@panel-up')
+                ->click('[dusk="layout-path"] button:first-of-type')
+                ->waitFor('@layout-columns')
+                ->assertMissing('@layout-path')
+                ->assertSeeIn('@layout-panel-title', 'Section 1');
+
+            // The row as it is: ticked, not only coloured.
+            $browser->assertPresent('input[name="layout-s1-columns"][value="two"]:checked')
+                ->assertSeeIn('[dusk="layout-columns"] [data-choice="two"]', '✓')
+                ->assertDontSeeIn('[dusk="layout-columns"] [data-choice="one"]', '✓')
+                ->screenshot('site-builder/canvas-panel-section');
+
+            // One column: the blocks of the column taken away are kept.
+            $browser->click('[dusk="layout-columns"] [data-choice="one"]');
+            $this->said($browser, 'Columns changed: Section 1');
+            $this->drawn($browser);
+            $this->assertSame([['b1', 'b2']], $columns());
+
+            $browser->click('[dusk="layout-columns"] [data-choice="wide"]');
+            $this->drawn($browser);
+            $this->assertSame([['b1', 'b2'], []], $columns());
+
+            // A setting of the section is a switch too.
+            $browser->click('[dusk="layout-setting-tone"] [data-choice="tinted"]')
+                ->assertPresent('input[name="layout-s1-tone"][value="tinted"]:checked')
+                ->click('[dusk="layout-screen-visibility"] [data-choice="hidden"]')
+                ->assertPresent('input[name="layout-s1-desktop-visibility"][value="hidden"]:checked')
+                ->click('[dusk="layout-screen-visibility"] [data-choice=""]')
+                ->assertPresent('input[name="layout-s1-desktop-visibility"][value=""]:checked');
+
+            // Sections step up and down; the end has nowhere further to go.
+            $browser->assertDisabled('@panel-up')
+                ->assertEnabled('@panel-down')
+                ->click('@panel-down');
+            $this->said($browser, 'Moved, now at: Section 2');
+            $browser->assertDisabled('@panel-down')
+                ->assertEnabled('@panel-up');
+
+            // A copy stands after the original, under an id of its own, and is selected.
+            $browser->click('@panel-copy');
+            $this->said($browser, 'Copied: Section 3');
+            $this->drawn($browser);
+            $browser->assertSeeIn('@layout-panel-title', 'Section 3')
+                ->screenshot('site-builder/canvas-panel-copy');
+            $ids = $browser->script('return [...'.$tree.'.querySelectorAll("[data-block-id]")].map((block) => block.dataset.blockId);')[0];
+            $this->assertCount(5, $ids);
+            $this->assertCount(5, array_unique($ids));
+
+            // Deleting it leaves nothing selected.
+            $browser->click('@panel-delete');
+            $this->said($browser, 'Removed: Section 3');
+            $this->drawn($browser);
+            $browser->assertSeeIn('@layout-panel', 'Select a section')
+                ->assertMissing('@layout-actions');
+
+            // What the panel did is what is saved.
+            $this->toTop($browser);
+            $browser->click('@builder-save-draft');
+            $this->editorIs($browser, 'draft');
+            $saved = app(Revisions::class)->draft($page->fresh(), 'layout')->values['layout'];
+            $this->assertSame(['s2', 's1'], array_column($saved['sections'], 'id'));
+            $this->assertSame([8, 4], array_column(array_column($saved['sections'][1]['columns'], 'settings'), 'span'));
+            $this->assertSame('tinted', $saved['sections'][1]['settings']['tone']);
+            $this->assertArrayNotHasKey('screens', $saved['sections'][1]);
+
+            // The structure keeps its lists.
+            $browser->click('@builder-view-outline')
+                ->waitFor('@builder-outline')
+                ->click('@layout-select-section-0')
+                ->assertPresent('[dusk="layout-setting-tone"] select')
+                ->assertMissing('@layout-columns')
+                ->assertMissing('@layout-actions');
+        });
+    }
+
+    public function test_a_full_column_takes_no_copy_and_no_merge(): void
+    {
+        $admin = $this->admin();
+        $blocks = fn (string $from, int $count): array => array_map(fn (int $number): array => $this->textBlock($from.$number, 'Loaf'), range(1, $count));
+        $page = $this->pageOf([[$blocks('a', 100), $blocks('b', 1)]]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->waitFor('@builder-view-canvas')
+                ->click('@builder-view-canvas');
+            $this->drawn($browser);
+
+            $this->clickInPreview($browser, '[data-block-id="a1"]');
+            $browser->waitFor('@panel-copy')
+                ->assertDisabled('@panel-copy')
+                ->assertEnabled('@panel-delete')
+                ->click('[dusk="layout-path"] button:first-of-type')
+                ->waitFor('@layout-columns')
+                ->assertDisabled('[dusk="layout-columns"] [data-choice="one"] input')
+                ->assertEnabled('[dusk="layout-columns"] [data-choice="narrow"] input')
+                ->assertEnabled('@panel-copy');
+        });
+    }
+
     public function test_a_column_that_is_full_takes_no_block_from_the_library(): void
     {
         $admin = $this->admin();
