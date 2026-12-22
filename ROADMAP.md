@@ -134,6 +134,7 @@ A landing page put together on the page itself. The structure view stays for tho
 
 - **Pictures on the canvas**: a picture is replaced where it stands.
 - **Sections and blocks on the canvas**: added from the library, moved and deleted on the page, with their settings beside it.
+- **Forms on the canvas**: a form is edited as visitors see it, in **Forms** and on the page it stands on. Labels, hints and the button are written in place, fields are added, dragged and made wider or narrower on the form itself, with the settings of the chosen field beside it. A form used on several pages says so before it is changed. The list of fields stays for those who prefer it.
 
 ## 0.8 — moving from other CMSs, AI agents and the panel on a phone
 
