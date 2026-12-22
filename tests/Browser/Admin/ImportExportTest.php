@@ -35,9 +35,10 @@ final class ImportExportTest extends AdminTestCase
         parent::tearDown();
     }
 
+    /** A file of its own in the system's temporary folder: a run alongside this one writes the same names there. */
     private function file(string $name, string $content): string
     {
-        return $this->files[] = tap(sys_get_temp_dir().'/atrium-dusk-'.$name, static fn (string $path) => file_put_contents($path, $content));
+        return $this->files[] = tap(sys_get_temp_dir().'/atrium-dusk-'.bin2hex(random_bytes(4)).'-'.$name, static fn (string $path) => file_put_contents($path, $content));
     }
 
     public function test_check_and_import_a_price_list_into_the_catalog(): void
