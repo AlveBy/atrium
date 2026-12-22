@@ -54,7 +54,7 @@
     </div>
 
     {{-- Kept on the page even when empty: a screen reader hears what the script puts in. --}}
-    <p class="atrium-form__sent" role="status" tabindex="-1" data-atrium-sent>{{ $sent ? $message : '' }}</p>
+    <p class="atrium-form__sent" role="status" tabindex="-1" data-atrium-sent{!! $editing ? ' data-edit-form="success_message"' : '' !!}>{{ $sent || $editing ? $message : '' }}</p>
     <p class="atrium-form__error" role="alert" tabindex="-1" data-atrium-alert>{{ $errors->first('form') }}</p>
 
     @foreach ($form->fields as $field)
@@ -88,16 +88,16 @@
             @if ($field->type === 'checkbox')
                 <label class="atrium-form__choice">
                     <input type="checkbox" id="{{ $id }}" name="{{ $name }}" value="1" @checked($value) @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
-                    {{ $field->label }}
+                    @if ($editing)<span data-edit="label">{{ $field->label }}</span>@else{{ $field->label }}@endif
                 </label>
             @elseif ($field->type === 'radio')
                 <fieldset @if ($described !== '') aria-describedby="{{ $described }}" @endif>
-                    <legend>{{ $field->label }}</legend>
+                    <legend{!! $editing ? ' data-edit="label"' : '' !!}>{{ $field->label }}</legend>
                     @if ($above === null)
                         @foreach ($offer->choices as $choice)
                             <label class="atrium-form__choice">
                                 <input type="radio" name="{{ $name }}" value="{{ $choice->value }}" @checked($value === $choice->value) @required($field->required && $loop->first)>
-                                {{ $choice->label }}
+                                @if ($editing && $field->source === null)<span data-edit="option" data-index="{{ $loop->index }}">{{ $choice->label }}</span>@else{{ $choice->label }}@endif
                             </label>
                         @endforeach
                     @else
@@ -116,7 +116,7 @@
                     @endif
                 </fieldset>
             @else
-                <label for="{{ $id }}">{{ $field->label }}</label>
+                <label for="{{ $id }}"{!! $editing ? ' data-edit="label"' : '' !!}>{{ $field->label }}</label>
                 @if ($field->type === 'textarea')
                     <textarea id="{{ $id }}" name="{{ $name }}" rows="5" placeholder="{{ $field->placeholder }}" @foreach (array_filter($bounds, 'is_int') as $attribute => $bound) {{ $attribute }}="{{ $bound }}" @endforeach @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>{{ $value }}</textarea>
                 @elseif ($field->type === 'select')
@@ -140,8 +140,8 @@
                     <input type="{{ $field->type }}" id="{{ $id }}" name="{{ $name }}" value="{{ $value }}" placeholder="{{ $field->placeholder }}" @foreach (array_filter($bounds, 'is_int') as $attribute => $bound) {{ $attribute }}="{{ $bound }}" @endforeach @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
                 @endif
             @endif
-            @if ($hint !== '')
-                <p class="atrium-form__hint" id="{{ $id }}-hint">{{ $hint }}</p>
+            @if ($hint !== '' || $editing)
+                <p class="atrium-form__hint" id="{{ $id }}-hint"{!! $editing ? ' data-edit="hint"' : '' !!}>{{ $hint }}</p>
             @endif
             @if ($invalid)
                 <p class="atrium-form__error" id="{{ $id }}-error" data-atrium-error>{{ $errors->first($key) }}</p>
@@ -160,7 +160,7 @@
         @endif
     @endif
 
-    <button type="submit">{{ $button }}</button>
+    <button type="submit">@if ($editing)<span data-edit-form="button_label">{{ $button }}</span>@else{{ $button }}@endif</button>
 </form>
 @if ($modal)
     </dialog>

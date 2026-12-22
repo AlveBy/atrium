@@ -242,6 +242,18 @@ A request with `Accept: application/json` gets JSON:
 - With a captcha on, `200` and `422` also carry `"captcha"`: the HTML of a new one, to put in place of the used one.
 - A filled-in trap field gets the same `200` as a real submission, and nothing is stored.
 
+## The form editor
+
+A form opens in its own editor: on the form's page, **Open the form editor** (the bar above the fields). The editor shows the form as visitors see it, in the site's theme, as wide as it is on the site (a phone's width on a phone) and without the site's header and footer, and the words are written where they stand.
+
+- Click a field, the button or the message after sending to select it; its name is written inside its frame, not only marked by a colour. The panel on the right holds the settings of what is selected and nothing else: for a field, every setting the fields list has (code, type, required, width, placeholder, options, the least and the most, and the rest) with the buttons to move it up or down and to delete it; for the button, its text; for the message, its text. With nothing selected the panel says what to press. **Add a field** in the panel is a menu of the field types: the new field is selected at once.
+- Click a selected label, hint, button or the message after sending to write in it. What is typed is in the form at once; **Enter** or **Esc** ends the writing. A radio list's choices are written the same way. A hint that is empty shows "Add a hint" while its field is selected; the text in an empty field (the placeholder) and the choices of a list are set in the panel.
+- The texts are per content language: the switcher above the form chooses which language is written.
+- Everything is kept as a draft by itself, with **Undo** and **Redo**, **Discard changes** and the versions, as in the page editor; **Publish** saves it with the form's own checks. Nothing changes on the site before that.
+- **Form** and **Fields** switch between the form and the plain list of fields, the second view of the same draft: the list has every row, the add buttons and the texts of the button and the message.
+- When the form stands on pages (a **Form** block, or an embed in a text), the editor says so above the form, with links, before the first change: it is changed on all of them at once.
+- Keyboard: **↑** and **↓** pick the next field, then the button, then the message, **Enter** writes in the label (or the text of the button or the message), **Esc** leaves it, **Ctrl/Cmd+Z** and **Ctrl/Cmd+Shift+Z** undo and redo. **Keys** in the header lists them.
+
 ## Changing the fields of a form that is in use
 
 The fields of a form, with the button text and the message after sending, can be kept as a **draft** before they are published, the way a page's blocks are ([draft, publishing and versions](site-builder.md#draft-publishing-and-earlier-versions)). The draft does not change the form on the site; **Publish** saves it like the form's own page does (the same checks, the [activity log](history.md), a version). The steps are the routes `admin.forms.builder.draft`, `.discard`, `.publish`, `.version`, `.preview` and `.usage`, at `/admin/forms/{id}/builder/builder/…`, and they need the right to change forms. A draft may hold unfinished fields (no name yet, say); publishing does not accept them.
