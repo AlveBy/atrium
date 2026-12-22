@@ -77,6 +77,11 @@ return [
         'yes' => '是',
         'no' => '否',
         'choose_first' => '— 请先选择：:field —',
+        'captcha_here' => '验证码显示在此处。',
+    ],
+    'places' => [
+        'block' => ':field 中的表单区块',
+        'text' => '表单已插入 :field 的文本中',
     ],
     'validation' => [
         'recipients' => '“:email”不是电子邮件地址。',

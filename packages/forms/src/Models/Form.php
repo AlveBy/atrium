@@ -13,6 +13,7 @@ use Atrium\Admin\Columns\BooleanColumn;
 use Atrium\Admin\Columns\DateColumn;
 use Atrium\Admin\Columns\TextColumn;
 use Atrium\Admin\Contracts\Administrable;
+use Atrium\Admin\Contracts\Previewable;
 use Atrium\Admin\Fields\CheckboxField;
 use Atrium\Admin\Fields\DisplayField;
 use Atrium\Admin\Fields\FormBuilderField;
@@ -26,13 +27,17 @@ use Atrium\Forms\Choices\Choices;
 use Atrium\Forms\Fields\FormTargetField;
 use Atrium\Forms\Rules\ChoicesRule;
 use Atrium\Forms\Rules\EmailList;
+use Atrium\Forms\Support\Places;
 use Atrium\Forms\Support\Snippets;
 use Atrium\Forms\Targets\Modules;
 use Atrium\Forms\Targets\Target;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 
 /**
  * A form of one site. Its fields (FormField) are built on its own page, as
@@ -50,7 +55,7 @@ use Illuminate\Support\Facades\DB;
  * @property-read array<int,array<string,mixed>> $builder
  * @property-read Collection<int,FormField> $fields
  */
-class Form extends Model implements Administrable
+class Form extends Model implements Administrable, Previewable
 {
     use BelongsToSite, InteractsWithAdmin, Translatable;
 
@@ -66,6 +71,13 @@ class Form extends Model implements Administrable
 
     /** @var array<string,mixed> */
     protected $attributes = ['captcha' => true];
+
+    /**
+     * The fields the editor has changed and not saved, for its preview.
+     *
+     * @var array<int,array<string,mixed>>|null
+     */
+    private ?array $unsavedFields = null;
 
     protected function casts(): array
     {
@@ -165,6 +177,9 @@ class Form extends Model implements Administrable
                 ->types(self::typeLabels())
                 ->choiceTypes(FormField::CHOICE_TYPES)
                 ->dynamicOptions(self::choiceSettings(...))
+                ->alongside(['button_label', 'success_message'])
+                ->checkedWith(['target'])
+                ->usedIn(static fn (Model $form): array => $form instanceof self ? Places::of($form) : [])
                 ->rules([new ChoicesRule]),
             FormTargetField::make('target')
                 ->label(__('atrium-forms::forms.fields.target'))
@@ -196,7 +211,7 @@ class Form extends Model implements Administrable
      */
     protected function getBuilderAttribute(): array
     {
-        return $this->fields->map(fn (FormField $field): array => [
+        return $this->unsavedFields ?? $this->fields->map(fn (FormField $field): array => [
             'id' => $field->id,
             'name' => $field->name,
             'type' => $field->type,
@@ -212,6 +227,45 @@ class Form extends Model implements Administrable
             'source' => $field->source,
             'source_filter' => $field->source_filter,
         ])->all();
+    }
+
+    /**
+     * Sets the fields as the editor has them, in memory only: what the record
+     * says of its fields and what its preview draws.
+     *
+     * @param  array<int,array<string,mixed>>  $fields
+     */
+    protected function setBuilderAttribute(array $fields): void
+    {
+        $this->unsavedFields = array_values($fields);
+    }
+
+    /**
+     * The form as visitors see it, on the site's layout, from the fields and
+     * texts it holds now, unsaved changes included. Nothing is sent from it.
+     */
+    public function adminPreview(string $language): Renderable
+    {
+        $fields = [];
+
+        foreach ($this->builder as $index => $item) {
+            $field = (new FormField)->forceFill(Arr::only($item, ['name', 'type', 'required', 'width', 'min', 'max', 'depends_on', 'source', 'source_filter']));
+
+            foreach (['label', 'hint', 'placeholder', 'options'] as $text) {
+                $field->setTranslations($text, is_array($item[$text] ?? null) ? $item[$text] : []);
+            }
+
+            // What the preview marks a field with: its number, or the key of one not saved yet.
+            $field->setAttribute('mark', (string) ($item['id'] ?? $item['key'] ?? 'n'.$index));
+            $fields[] = $field;
+        }
+
+        $this->setRelation('fields', new Collection($fields));
+
+        return View::make('atrium-forms::preview', [
+            'form' => $this,
+            'layout' => View::exists('atrium-theme::layout') ? 'atrium-theme::layout' : 'atrium-forms::layout',
+        ]);
     }
 
     /**

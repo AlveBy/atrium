@@ -77,6 +77,11 @@ return [
         'yes' => 'Sim',
         'no' => 'Não',
         'choose_first' => '— Primeiro escolha: :field —',
+        'captcha_here' => 'O captcha aparece aqui.',
+    ],
+    'places' => [
+        'block' => 'Um bloco de formulário em :field',
+        'text' => 'O formulário está inserido em :field',
     ],
     'validation' => [
         'recipients' => '":email" não é um endereço de e-mail.',

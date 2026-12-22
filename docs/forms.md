@@ -242,6 +242,17 @@ A request with `Accept: application/json` gets JSON:
 - With a captcha on, `200` and `422` also carry `"captcha"`: the HTML of a new one, to put in place of the used one.
 - A filled-in trap field gets the same `200` as a real submission, and nothing is stored.
 
+## Changing the fields of a form that is in use
+
+The fields of a form, with the button text and the message after sending, can be kept as a **draft** before they are published, the way a page's blocks are ([draft, publishing and versions](site-builder.md#draft-publishing-and-earlier-versions)). The draft does not change the form on the site; **Publish** saves it like the form's own page does (the same checks, the [activity log](history.md), a version). The steps are the routes `admin.forms.builder.draft`, `.discard`, `.publish`, `.version`, `.preview` and `.usage`, at `/admin/forms/{id}/builder/builder/…`, and they need the right to change forms. A draft may hold unfinished fields (no name yet, say); publishing does not accept them.
+
+- `POST …/preview` with the fields and the language draws the form as visitors would see it with the site's theme, without saving anything and without running a script. The captcha is replaced by a note saying where it is.
+- `GET …/usage` says where the form stands: the pages whose layout has a **Form** block with it, and the texts it is inserted into as an [embed](embeds.md). Only the modules the administrator may view are looked through. A form on several pages is changed on all of them at once.
+
+### Answers already received
+
+An answer is kept with the names and labels the form had when it was sent. Renaming a field, changing its label or taking it away does not change the answers received: they read as they did, and the form's count stays. Answers sent later are kept with the field as it is. A field that a [module's field](forms.md#writing-into-a-module) takes its value from cannot be taken away or renamed until the module's field is set up again: publishing says so.
+
 ## Events
 
 The module's script tells the page how it went, on the form, bubbling:
