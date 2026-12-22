@@ -198,6 +198,8 @@ final class PageHistoryTest extends AdminTestCase
             // Sent from a timer: the driver cannot finish a key press while a question stands open.
             $browser->script('const content = document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-block-id="b4"] .content\'); setTimeout(() => content.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyK", key: "k", ctrlKey: true, bubbles: true, cancelable: true })));');
             $browser->waitForDialog()->typeInDialog('javascript:alert(1)')->acceptDialog();
+            // A browser may tell the writing it lost the focus only after the question is closed: that is no leaving.
+            $browser->script('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-block-id="b4"] .content\').dispatchEvent(new FocusEvent("blur"));');
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertMissing('[data-block-id="b4"] .content a'));
             $browser->click('@text-link');
             $browser->waitForDialog()->typeInDialog('/contacts')->acceptDialog();
