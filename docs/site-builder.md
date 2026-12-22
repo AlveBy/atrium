@@ -90,6 +90,19 @@ The keys work in the editor and in the page of the canvas; **Keys** lists them. 
 
 Where words are written, in a field or in the text on the page, the keys are the words': **Delete** and the arrows edit the text, and **Ctrl+Z** takes back what was typed there.
 
+### The editor on a phone
+
+On a screen narrower than 1024 pixels (a phone, a small tablet) the canvas has a bar at the bottom with four tabs. Each opens a panel over the lower part of the window; the page above it stays in reach, and only one panel is open at a time.
+
+| Tab | The panel |
+|---|---|
+| **Add** | **Add section**, **Ready section** and the blocks: pressing a block puts it after what is selected, and the panel closes |
+| **Structure** | The structure of the page, as in the structure view |
+| **Settings** | The settings of what is selected on the page: columns, spacing, the buttons to move, copy and delete |
+| **Screen** | **Desktop**, **Tablet** or **Phone**: the width the page is drawn at and the settings are written for |
+
+A tab in use has a tick and a thick border. **Close** or **Esc** puts the panel away, and the keyboard goes back to its tab. A window up to 767 pixels wide starts on the phone width, so the page is drawn as a phone shows it, and what is set in the settings is then set for the phone. Buttons are 44 pixels high at least, and on a screen up to 640 pixels wide the header keeps to what is needed: **Undo**, **Redo** and **Publish**. Blocks are dragged by their handle as with a mouse, and each move also has a button.
+
 ### Desktop, tablet and phone
 
 **Desktop**, **Tablet** and **Phone** stand above the preview (on the form of a new page, above the settings). The preview takes the width of the one chosen, and the settings of the selected section, column or block that depend on the width are written for it:
