@@ -18,6 +18,11 @@ use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormSubmission;
 use Atrium\Forms\Tests\Fixtures\Notice;
 use Atrium\Forms\Tests\ModulesTestCase;
+use DOMDocument;
+use DOMNode;
+use DOMXPath;
+use Illuminate\Support\Facades\Blade;
+use Inertia\Testing\AssertableInertia;
 
 /**
  * The editor of a form's fields: what it keeps as a draft, previews and
@@ -259,7 +264,7 @@ final class FormDraftTest extends ModulesTestCase
         $this->actingAs($this->admin(), 'admin');
         $form = $this->saved();
         $value = self::value([
-            self::item('city', 'select', ['key' => 'n1', 'width' => 6, 'required' => true, 'label' => ['en' => 'City', 'de' => 'Stadt'], 'options' => ['en' => "Oslo\nRiga"], 'hint' => ['en' => 'Where you live']]),
+            self::item('city', 'select', ['key' => 'n1', '_key' => 'f9', 'width' => 6, 'required' => true, 'label' => ['en' => 'City', 'de' => 'Stadt'], 'options' => ['en' => "Oslo\nRiga"], 'hint' => ['en' => 'Where you live']]),
             self::item('email', 'email', ['id' => $form->fields[1]->id, 'key' => 'stale', 'width' => 6]),
         ], 'Send now', 'We will answer');
 
@@ -300,6 +305,45 @@ final class FormDraftTest extends ModulesTestCase
         $this->postJson($this->step($form, '/preview'), ['tree' => $value, 'language' => 'xx'])->assertStatus(422);
     }
 
+    public function test_the_preview_marks_the_words_a_visitor_reads_so_they_can_be_written_in_place(): void
+    {
+        $this->actingAs($this->admin(), 'admin');
+        $form = $this->saved();
+        $value = self::value([
+            self::item('name', 'text', ['_key' => 'f1', 'hint' => ['en' => 'As on the card']]),
+            self::item('agree', 'checkbox', ['_key' => 'f2']),
+            self::item('topic', 'radio', ['_key' => 'f3', 'options' => ['en' => "Sales\nSupport"]]),
+            self::item('kind', 'radio', ['_key' => 'f4', 'source' => '@target']),
+        ], 'Send now', 'We will answer');
+
+        $html = $this->postJson($this->step($form, '/preview'), ['tree' => $value, 'language' => 'en'])->assertOk()->getContent();
+        $page = new DOMXPath(tap(new DOMDocument, static fn (DOMDocument $document) => @$document->loadHTML($html, LIBXML_NOERROR)));
+        $words = static fn (string $query): array => array_map(static fn (DOMNode $node): string => trim($node->textContent), iterator_to_array($page->query($query)));
+
+        // A field with no id yet is marked by the mark the list gave it.
+        $this->assertStringContainsString('data-field-id="f1"', $html);
+        $this->assertSame(['Name', 'Agree', 'Topic', 'Kind'], $words('//*[@data-edit="label"]'));
+        $this->assertSame(['As on the card', '', '', ''], $words('//*[@data-edit="hint"]'));
+        $this->assertSame(['Sales', 'Support'], $words('//*[@data-edit="option"]'));
+        $this->assertSame(['0', '1'], array_map(static fn (DOMNode $node): string => $node->getAttribute('data-index'), iterator_to_array($page->query('//*[@data-edit="option"]'))));
+        $this->assertSame(['Send now'], $words('//button//*[@data-edit-form="button_label"]'));
+        // The message after sending is on the form while it is written, and the visitor does not see it before.
+        $this->assertSame(['We will answer'], $words('//*[@data-edit-form="success_message"]'));
+    }
+
+    public function test_the_form_the_visitor_sees_has_none_of_those_marks(): void
+    {
+        $form = $this->saved();
+
+        $html = Blade::render("<x-atrium-forms::form code=\"{$form->code}\" />");
+
+        $page = new DOMXPath(tap(new DOMDocument, static fn (DOMDocument $document) => @$document->loadHTML($html, LIBXML_NOERROR)));
+
+        $this->assertSame(0, $page->query('//*[@data-edit or @data-edit-form]')->length);
+        $this->assertSame(0, $page->query('//p[contains(@class, "atrium-form__hint")]')->length);
+        $this->assertSame('', trim((string) $page->query('//*[@data-atrium-sent]')->item(0)?->textContent));
+    }
+
     public function test_the_preview_of_a_form_without_a_captcha_has_no_note(): void
     {
         $this->actingAs($this->admin(), 'admin');
@@ -318,8 +362,11 @@ final class FormDraftTest extends ModulesTestCase
 
         $this->getJson("/admin/forms/{$form->id}/builder/name/versions/1")->assertNotFound();
         $this->getJson("/admin/forms/{$form->id}/builder/name/usage")->assertNotFound();
-        // The form's fields have no screen of their own yet.
-        $this->get($this->step($form))->assertNotFound();
+        $this->get("/admin/forms/{$form->id}/builder/name")->assertNotFound();
+        // The fields of the form have a screen of their own.
+        $this->get($this->step($form))->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Admin/Builder/FormEditor', false)
+            ->where('urls.usage', url($this->step($form, '/usage'))));
     }
 
     public function test_the_places_of_a_form_are_the_pages_and_texts_that_show_it(): void

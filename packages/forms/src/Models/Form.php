@@ -255,8 +255,8 @@ class Form extends Model implements Administrable, Previewable
                 $field->setTranslations($text, is_array($item[$text] ?? null) ? $item[$text] : []);
             }
 
-            // What the preview marks a field with: its number, or the key of one not saved yet.
-            $field->setAttribute('mark', (string) ($item['id'] ?? $item['key'] ?? 'n'.$index));
+            // What the preview marks a field with: its number, or the key of one not saved yet (the editor's `key`, or the `_key` of the list).
+            $field->setAttribute('mark', (string) ($item['id'] ?? $item['key'] ?? $item['_key'] ?? 'n'.$index));
             $fields[] = $field;
         }
 
