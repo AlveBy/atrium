@@ -84,7 +84,7 @@
                 $first = __('atrium-forms::forms.public.choose_first', ['field' => (string) $form->fields->firstWhere('name', $above)?->label]);
             }
         @endphp
-        <div class="atrium-form__field" style="--atrium-span: {{ $field->width }}" data-field="{{ $field->name }}" @if ($above !== null) data-atrium-depends="{{ $above }}" @if ($field->required) data-atrium-required @endif @endif>
+        <div class="atrium-form__field" style="--atrium-span: {{ $field->width }}" data-field="{{ $field->name }}" @if ($editing) data-field-id="{{ $field->mark }}" @endif @if ($above !== null) data-atrium-depends="{{ $above }}" @if ($field->required) data-atrium-required @endif @endif>
             @if ($field->type === 'checkbox')
                 <label class="atrium-form__choice">
                     <input type="checkbox" id="{{ $id }}" name="{{ $name }}" value="1" @checked($value) @required($field->required) @if ($invalid) aria-invalid="true" @endif @if ($described !== '') aria-describedby="{{ $described }}" @endif>
@@ -149,7 +149,11 @@
         </div>
     @endforeach
 
-    @if ($form->usesCaptcha())
+    @if ($editing)
+        @if ($form->usesCaptcha())
+            <p class="atrium-form__hint" data-captcha-note>{{ __('atrium-forms::forms.public.captcha_here') }}</p>
+        @endif
+    @elseif ($form->usesCaptcha())
         <x-atrium::captcha data-error-for="captcha" />
         @if ($errors->has('captcha'))
             <p class="atrium-form__error" id="form-{{ $form->code }}-captcha-error" role="alert" data-atrium-error>{{ $errors->first('captcha') }}</p>

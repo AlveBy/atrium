@@ -77,6 +77,11 @@ return [
         'yes' => 'Так',
         'no' => 'Ні',
         'choose_first' => '— Спочатку оберіть: :field —',
+        'captcha_here' => 'Тут показується капча.',
+    ],
+    'places' => [
+        'block' => 'Блок форми в полі «:field»',
+        'text' => 'Форму вставлено в текст поля «:field»',
     ],
     'validation' => [
         'recipients' => '«:email» — не адреса пошти.',

@@ -77,6 +77,11 @@ return [
         'yes' => 'はい',
         'no' => 'いいえ',
         'choose_first' => '— 先に選択してください: :field —',
+        'captcha_here' => 'ここにキャプチャが表示されます。',
+    ],
+    'places' => [
+        'block' => ':field のフォームブロック',
+        'text' => ':field の本文に挿入されたフォーム',
     ],
     'validation' => [
         'recipients' => '「:email」はメールアドレスではありません。',

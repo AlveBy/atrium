@@ -32,6 +32,9 @@ use Illuminate\View\Component;
  *   modal                     a button that opens the form in a window (sent the same way)
  *   trigger="Write to us"     the button's text; the form's name when left out
  *   title="Write to us"       the window's heading; the form's name when left out
+ *
+ * The form's editor draws a form it holds in memory (`record`), with what is
+ * not saved, and marks its fields (`editing`): it is shown, not sent.
  */
 final class Form extends Component
 {
@@ -41,6 +44,8 @@ final class Form extends Component
         public bool $modal = false,
         public ?string $trigger = null,
         public ?string $title = null,
+        public ?FormModel $record = null,
+        public bool $editing = false,
     ) {}
 
     /**
@@ -63,7 +68,7 @@ final class Form extends Component
             return '';
         }
 
-        $form = FormModel::query()->where('code', $this->code)->where('active', true)->with('fields')->first();
+        $form = $this->record ?? FormModel::query()->where('code', $this->code)->where('active', true)->with('fields')->first();
 
         if ($form === null) {
             return '';

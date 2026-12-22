@@ -16,6 +16,14 @@ return new class extends Migration
 {
     public function up(): void
     {
+        Schema::create('notices', function (Blueprint $table): void {
+            $table->id();
+            $table->string('title');
+            $table->json('layout')->nullable();
+            $table->json('body')->nullable();
+            $table->text('intro')->nullable();
+        });
+
         Schema::create('countries', function (Blueprint $table): void {
             $table->id();
             $table->string('name');

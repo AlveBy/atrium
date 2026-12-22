@@ -77,6 +77,11 @@ return [
         'yes' => 'Ha',
         'no' => 'Yo‘q',
         'choose_first' => '— Avval tanlang: :field —',
+        'captcha_here' => 'Kapcha shu yerda ko‘rsatiladi.',
+    ],
+    'places' => [
+        'block' => '«:field» maydonidagi forma bloki',
+        'text' => 'Forma «:field» maydoni matniga qo‘yilgan',
     ],
     'validation' => [
         'recipients' => '«:email» pochta manzili emas.',

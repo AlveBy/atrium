@@ -77,6 +77,11 @@ return [
         'yes' => 'Evet',
         'no' => 'Hayır',
         'choose_first' => '— Önce seçin: :field —',
+        'captcha_here' => 'Captcha burada gösterilir.',
+    ],
+    'places' => [
+        'block' => 'Şu alanda bir form bloğu: :field',
+        'text' => 'Form şu alana eklenmiş: :field',
     ],
     'validation' => [
         'recipients' => '":email" bir e-posta adresi değil.',
