@@ -6,6 +6,18 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 The changes since the last release are in [changelog/](https://github.com/AlveBy/atrium/tree/main/changelog), one file each, so pull requests do not conflict over this file; they come here when a version is released.
 
+## [0.6.1] - 2026-12-23
+
+### Added
+- The demo shows the site chat: `php artisan atrium:install --demo` (and `atrium:demo:reset`) turns the chat on for the site it fills, unless the chat of that site was saved already. A new site still starts with the chat off. [Site chat](docs/chat.md#settings)
+- **Blocks on the canvas**: blocks are added and moved on the page itself. **Add a block** opens the library of types: drag one onto the page, where a bar says **Drop here** and the column is framed, or press it to put it after the selected block. A selected block has a handle to drag it to another place, column or section, and **Move up** / **Move down** do the same a step at a time; a full column takes no more. [Site builder: blocks on the canvas](docs/site-builder.md#blocks-on-the-canvas)
+- **Settings beside the canvas**: the panel of the page editor names what is around the selected part and selects it with a press, lays the settings of the layout out as switches, arranges the columns of a section (blocks of a column taken away are kept), and copies, deletes and reorders without leaving the canvas. [Site builder: settings beside the canvas](docs/site-builder.md#settings-beside-the-canvas)
+- **Pictures on the canvas**: a picture of the page is changed where it stands. A click on a selected picture, or **Change image**, opens the library of files, and the file taken from it takes the place of the picture; its description and caption are written in a bar above the page, in the language shown. A picture that has no image yet says that it is not shown on the page, and **Choose image** takes one. [Site builder: pictures on the canvas](docs/site-builder.md#pictures-on-the-canvas)
+- **Undo, autosave and keys in the page editor**: the draft saves itself a moment after each change (the **Save draft** button is gone, and the site still changes only with **Publish**), **Undo** and **Redo** take back up to a hundred changes, keys select, copy, move and delete on the canvas, and words there can be made a link. [Site builder: undo and keys](docs/site-builder.md#undo-and-keys)
+
+### Security
+- Dependencies updated for 65 advisories: Laravel to 13.49.0 (operator injection in `whereRelation()`, `wherePivot()` and `whereNot()`; generated URLs and password reset links pointing to another host through `X-Forwarded-Prefix`; an open redirect past `enforceSameOrigin()`; memory exhaustion in validation messages), Symfony components to 7.4.27 (forwarded headers and query strings misread, crafted multipart requests, e-mail sent to another domain or with injected content, routes matching URLs they should not), Guzzle to 7.19.1 and PSR-7 to 2.13.8 (headers misread, proxy credentials and fragments disclosed, host checks bypassed), phpseclib to 3.0.60 (the ChaCha20-Poly1305 tag check skipped, SSH `ping()` reconnecting without checking the host key, packets from before the key exchange accepted as authenticated), laravel/mcp to 1.4.0 (redirects followed to other hosts), Carbon to 3.16.1 (CVE-2026-141398, CVE-2026-140253), league/commonmark to 2.11.1, lcobucci/jwt to 5.6.2 and colinodell/json5 to 3.1.1 (slow parsing on crafted input), jmespath.php to 2.11.0 (code run from a shared cache directory) and nette/php-generator to 4.2.5 (untrusted input printed as code).
+
 ## [0.6.0] - 2026-12-06
 
 ### Added
@@ -303,7 +315,8 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - API tokens and MCP keep to the sites their administrator may work with, as the panel does: records of other sites are not listed, read, changed or deleted, `?site=` naming another site answers 404, and new records go to an allowed site. Neither the API nor the panel takes `site_id` from the request any more, so a record cannot be moved to another site.
 - Uploads are judged by what the file contains, not by the name the client sends: a script, a page or any other file whose content does not match its extension is refused, and an SVG that can run code (scripts, event handlers, `javascript:` links, embedded HTML, entities) is refused too.
 
-[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/AlveBy/atrium/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/AlveBy/atrium/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlveBy/atrium/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/AlveBy/atrium/compare/v0.3.0...v0.4.0
