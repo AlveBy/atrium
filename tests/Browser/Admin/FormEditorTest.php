@@ -392,8 +392,9 @@ final class FormEditorTest extends AdminTestCase
 
             try {
                 $this->open($browser, $form);
+                // The settings are not below the form: they are a sheet, opened by a tab of the bar at the bottom or by selecting.
                 $browser->assertAttribute('@builder-frame', 'data-screen', 'phone')
-                    ->assertVisible('@form-panel')
+                    ->assertVisible('@builder-bar')->assertMissing('@form-panel')
                     ->screenshot('forms/editor-phone');
                 $this->assertFalse((bool) $browser->script('return document.documentElement.scrollWidth > innerWidth;')[0], 'The screen scrolls sideways');
 
@@ -692,6 +693,9 @@ final class FormEditorTest extends AdminTestCase
                     $this->assertGreaterThanOrEqual(32, $size);
                 });
 
+                // The settings of the field are a sheet over the lower part; it is closed to reach the "+" under it, and the bar at the bottom opens it again.
+                $browser->assertVisible('@builder-sheet-settings')->click('[data-control="close:settings"]')->waitUntilMissing('@builder-sheet-settings');
+
                 // The "+" opens the choice of types in a sheet from the bottom, with the "+" still in sight above it.
                 $this->clickInPreview($browser, '[data-builder-plus][data-at="1"]');
                 $browser->waitFor('@builder-sheet-form-add')->screenshot('forms/editor-plus-phone');
@@ -716,13 +720,16 @@ final class FormEditorTest extends AdminTestCase
                 $browser->waitFor('@builder-sheet-form-add')->click('@form-add-email')->waitUntilMissing('@builder-sheet-form-add')
                     ->waitUsing(10, 100, fn () => array_column($this->kept($form)['builder'], 'type') === ['text', 'email', 'tel', 'textarea']);
 
+                // The new field is selected, so its settings are in the sheet; it is put away to reach the form under it.
+                $browser->waitFor('@builder-sheet-settings')->click('[data-control="close:settings"]')->waitUntilMissing('@builder-sheet-settings');
+
                 // The name that follows a field dragged stays inside the frame, cut short where it does not fit.
                 $browser->script('const frame = document.querySelector(\'[dusk="builder-frame"]\'); frame.scrollIntoView({block: "center"}); frame.contentWindow.scrollTo(0, 100000);');
                 $this->pointInFrame($browser, '[data-field="note"] label');
                 $browser->driver->action()->click()->perform();
-                $browser->waitFor('@builder-settings-3');
+                // Selecting opens the settings in the sheet; it is put away so the whole form is in sight.
+                $browser->waitFor('@builder-settings-3')->click('[data-control="close:settings"]')->waitUntilMissing('@builder-sheet-settings');
                 [, $y] = $this->middleOf($browser, '[data-field="note"] [data-builder-handle]');
-                // Selecting brings the panel into sight, below the form: the form is brought back.
                 $browser->script('document.querySelector(\'[dusk="builder-frame"]\').scrollIntoView({block: "center"});');
                 $edge = $browser->script('return innerWidth - 2 - document.querySelector(\'[dusk="builder-frame"]\').getBoundingClientRect().left;')[0];
                 $this->holdAndMove($browser, '[data-field="note"] [data-builder-handle]', $edge, $y, true);
@@ -797,18 +804,53 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
-    public function test_the_form_block_of_a_page_opens_the_editor_of_its_form(): void
+    /** The part of the page the form editor shows over it, as the pointer reaches it: the page's own frame is under it. */
+    private const LAYER = '[data-form-layer]';
+
+    private function layerDrawn(Browser $browser): Browser
+    {
+        return $browser->waitFor(self::LAYER.' [dusk="builder-preview"][data-state="ready"]', 10);
+    }
+
+    /** @return list<string> the fields of the form as a frame draws them, in their order */
+    private function fieldsIn(Browser $browser, string $frame): array
+    {
+        return $browser->script('return [...document.querySelector('.json_encode($frame).').contentDocument.querySelectorAll("[data-field]")].map((node) => node.dataset.field);')[0];
+    }
+
+    /** A click on a part of the form in the frame of the layer over the page. */
+    private function clickInLayer(Browser $browser, string $selector): void
+    {
+        $frame = self::LAYER.' [dusk="builder-frame"]';
+        $browser->waitUntil('[...document.querySelector('.json_encode($frame).').contentDocument.images].every((image) => image.complete)');
+        [$right, $down] = $browser->script(
+            'const frame = document.querySelector('.json_encode($frame).');'
+            .'const outer = frame.getBoundingClientRect(), scale = outer.width / frame.offsetWidth;'
+            .'const node = frame.contentDocument.querySelector('.json_encode($selector).').getBoundingClientRect();'
+            .'return [Math.round((node.x + node.width / 2) * scale - outer.width / 2),'
+            .'Math.round(outer.top + (node.y + node.height / 2) * scale - (Math.max(outer.top, 0) + Math.min(outer.bottom, innerHeight)) / 2)];'
+        )[0];
+        $browser->driver->action()->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector($frame)), $right, $down)->click()->perform();
+    }
+
+    /** The page with a form block and a text, open in its canvas with the form block selected, and moved once so the page has a draft. */
+    private function pageWithForm(Browser $browser, Form $form): Page
+    {
+        $page = $this->pageOf([[[['id' => 'b1', 'type' => 'form', 'settings' => ['form' => $form->id]], $this->textBlock('b2', 'Call us')]]]);
+        $browser->visit("/admin/pages/{$page->id}/builder/layout")->waitFor('@builder-view-canvas')->click('@builder-view-canvas');
+        $this->drawn($browser);
+
+        return $page;
+    }
+
+    public function test_the_form_block_of_a_page_opens_the_editor_of_its_form_over_the_page_and_the_page_stays_as_it_was(): void
     {
         $admin = $this->admin();
         $form = $this->form();
-        $page = $this->pageOf([[[['id' => 'b1', 'type' => 'form', 'settings' => ['form' => $form->id]], $this->textBlock('b2', 'Call us')]]]);
 
-        $this->browse(function (Browser $browser) use ($admin, $form, $page): void {
-            $browser->loginAs($admin, 'admin')
-                ->visit("/admin/pages/{$page->id}/builder/layout")
-                ->waitFor('@builder-view-canvas')
-                ->click('@builder-view-canvas');
-            $this->drawn($browser);
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $page = $this->pageWithForm($browser, $form);
 
             // A block that is not a form has no such button.
             $this->clickInPreview($browser, '[data-block-id="b2"]');
@@ -818,12 +860,273 @@ final class FormEditorTest extends AdminTestCase
             $this->clickInPreview($browser, '[data-block-id="b1"]');
             $browser->waitFor('@block-opens')
                 ->assertSeeIn('@block-opens', 'Edit the form: Call me back')
-                ->assertMissing('@block-opens-notice');
-            $browser->click('@block-opens')
-                ->waitForLocation("/admin/forms/{$form->id}/builder/builder")
-                ->waitFor('@builder-frame');
+                ->assertMissing('@block-opens-notice')->assertMissing('@block-opens-pending');
+
+            // The page is changed (the form block goes down one place), so it has a draft and a history of its own.
+            $browser->click('@block-down')->waitUsing(10, 100, fn () => ! $browser->element('@builder-undo')->getAttribute('disabled'));
+            $this->editorIs($browser, 'draft');
             $this->drawn($browser);
-            $browser->assertSeeIn('@builder-status', 'Published')->waitFor('@form-places')->assertSeeIn('@form-places', 'Camp');
+            $scrolled = $browser->script('return scrollY;')[0];
+
+            // The editor opens over the page: the page's address stays, and it has a heading, a way back and the focus.
+            $browser->click('@block-opens')->waitFor('@form-layer');
+            $this->layerDrawn($browser);
+            $browser->assertSeeIn('@form-layer-title', 'Form editor: Call me back')
+                ->assertSeeIn('@form-layer-close', 'Back to the page')
+                ->assertPathIs("/admin/pages/{$page->id}/builder/layout")
+                ->waitFor('@form-places')->assertSeeIn('@form-places', 'Camp');
+            $browser->assertAttribute('@form-layer', 'role', 'dialog')->assertAttribute('@form-layer', 'aria-modal', 'true');
+            $this->assertTrue($browser->script('return document.activeElement.closest("[data-form-layer]") !== null;')[0], 'The focus is not inside the layer');
+            $this->assertTrue($browser->script('return document.getElementById("app").inert;')[0], 'The page under the layer can be reached');
+
+            // Tab does not leave the layer, forwards or backwards.
+            foreach ([[WebDriverKeys::TAB], [WebDriverKeys::SHIFT, WebDriverKeys::TAB]] as $keys) {
+                for ($press = 0; $press < 25; $press++) {
+                    $browser->driver->getKeyboard()->sendKeys($keys);
+                    $this->assertTrue($browser->script('return document.activeElement.closest("[data-form-layer]") !== null;')[0], 'The focus left the layer');
+                }
+            }
+
+            // A field is moved in the layer: the form has a draft that the page does not show yet.
+            $this->clickInLayer($browser, '[data-field="name"]');
+            $browser->waitFor(self::LAYER.' [dusk="builder-settings-0"]');
+            $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_DOWN]);
+            $this->editorIs($browser, 'draft');
+            $browser->waitUsing(10, 100, fn () => $this->kept($form)['builder'] !== [] && $this->kept($form)['builder'][0]['name'] === 'topic');
+
+            // Esc closes it, the page is where it was: the form block is still selected, the draft and the undo are kept, the focus is on the button.
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $browser->waitUntilMissing('@form-layer');
+            $this->assertFalse($browser->script('return document.getElementById("app").inert;')[0], 'The page stays out of reach');
+            $this->assertSame('block-opens', $browser->script('return document.activeElement.getAttribute("dusk");')[0], 'The focus did not come back to the button');
+            $browser->assertSeeIn('@block-opens', 'Edit the form: Call me back')->assertEnabled('@builder-undo');
+            $this->assertSame($scrolled, $browser->script('return scrollY;')[0]);
+            $browser->assertSeeIn('@builder-status', 'Draft saved');
+
+            // The page says the form has changes the site does not have, and still draws the form as it is published.
+            $browser->assertSeeIn('@block-opens-pending', 'The form has changes that are not published');
+            $this->assertSame(['name', 'topic'], $this->fieldsIn($browser, '[dusk="builder-frame"]'));
+
+            // One press publishes them; the canvas shows the changed form, and the notice is gone.
+            $browser->click('@block-opens-publish')->waitUntilMissing('@block-opens-pending');
+            $browser->assertSeeIn('@builder-notice', "The form's changes are published");
+            $browser->waitUsing(10, 100, fn () => $this->fieldsIn($browser, '[dusk="builder-frame"]') === ['topic', 'name']);
+            $this->assertSame(['topic', 'name'], $form->fresh()->fields()->orderBy('sort')->pluck('name')->all());
+
+            // The page's own history is still its own: its undo moves the form block back up.
+            $browser->click('@builder-undo');
+            $this->drawn($browser);
+        });
+    }
+
+    public function test_the_layer_closes_with_its_button_and_asks_nothing_when_nothing_is_changed(): void
+    {
+        $admin = $this->admin();
+        $form = $this->form();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->pageWithForm($browser, $form);
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@block-opens')->click('@block-opens')->waitFor('@form-layer');
+            $this->layerDrawn($browser);
+
+            // Esc leaves it only when nothing is being written: in a field of the panel it is the field's.
+            $this->clickInLayer($browser, '[data-field="name"]');
+            $browser->waitFor(self::LAYER.' [dusk="builder-settings-0"]');
+            $browser->click(self::LAYER.' [dusk="builder-settings-0"] input[type="text"]');
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $browser->pause(300)->assertPresent('@form-layer');
+
+            $browser->click('@form-layer-close')->waitUntilMissing('@form-layer');
+            $this->assertSame('block-opens', $browser->script('return document.activeElement.getAttribute("dusk");')[0]);
+            $browser->assertMissing('@block-opens-pending');
+            $this->assertSame(['builder' => []], $this->kept($form));
+        });
+    }
+
+    public function test_a_form_with_changes_not_published_says_so_on_the_page_from_the_start(): void
+    {
+        $admin = $this->admin();
+        $form = $this->form();
+        app(Revisions::class)->keepDraft($form, 'builder', ['builder' => [['type' => 'text', 'name' => 'name', 'width' => 12, 'label' => ['en' => 'Your name']]]], 'base', 'Ada');
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->pageWithForm($browser, $form);
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@block-opens-pending')->assertSeeIn('@block-opens-pending', 'The form has changes that are not published')
+                ->assertSeeIn('@block-opens-publish', "Publish the form's changes");
+        });
+    }
+
+    /** A form too long for the frame of a phone, so a field far down has to be scrolled to. */
+    private function longForm(): Form
+    {
+        $form = Form::query()->create(['name' => 'Call me back', 'code' => 'callback', 'button_label' => ['en' => 'Send'], 'success_message' => ['en' => 'Thank you']]);
+
+        foreach (range(0, 9) as $sort) {
+            FormField::query()->create(['form_id' => $form->id, 'name' => "field{$sort}", 'type' => 'text', 'sort' => $sort, 'width' => 12, 'label' => ['en' => 'Question '.($sort + 1)]]);
+        }
+
+        return $form;
+    }
+
+    /** Runs the steps on the screen of a phone: 390 wide, touched, not hovered. */
+    private function onAPhone(Browser $browser, callable $steps): void
+    {
+        $tools = new ChromeDevToolsDriver($browser->driver);
+        $tools->execute('Emulation.setDeviceMetricsOverride', ['width' => 390, 'height' => 844, 'deviceScaleFactor' => 2, 'mobile' => true]);
+        $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => true, 'maxTouchPoints' => 5]);
+
+        try {
+            $steps();
+        } finally {
+            $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => false]);
+            $tools->execute('Emulation.clearDeviceMetricsOverride');
+        }
+    }
+
+    /** Selects a part of the form as a press on it does, whatever lies over the frame. */
+    private function select(Browser $browser, string $selector): void
+    {
+        $browser->script('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector('.json_encode($selector).').click();');
+    }
+
+    public function test_on_a_phone_the_settings_of_the_selected_field_are_a_sheet_over_the_form_whatever_its_length(): void
+    {
+        $admin = $this->admin();
+        $form = $this->longForm();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->onAPhone($browser, function () use ($browser, $form): void {
+                $this->open($browser, $form);
+
+                // The bar of the page editor: tabs at the bottom, each named, none open.
+                $browser->assertVisible('@builder-bar')->assertSeeIn('@bar-add', 'Add')->assertSeeIn('@bar-settings', 'Settings')
+                    ->assertAttribute('@bar-settings', 'aria-expanded', 'false')->assertMissing('@builder-sheet-settings');
+
+                // A tap on a field far down the form opens its settings over the lower part, and the field stays in sight above them.
+                $browser->script('const frame = document.querySelector(\'[dusk="builder-frame"]\'); frame.contentWindow.scrollTo(0, 100000);');
+                $this->select($browser, '[data-field="field8"] label');
+                $browser->waitFor('@builder-sheet-settings')->waitFor('@builder-settings-8')
+                    ->assertAttribute('@bar-settings', 'aria-expanded', 'true')->assertSeeIn('@bar-settings', '✓');
+                [$sheetTop, $sheetBottom, $barTop, $fieldTop, $fieldBottom, $frameTop, $frameBottom] = $browser->script(
+                    'const frame = document.querySelector(\'[dusk="builder-frame"]\'), outer = frame.getBoundingClientRect();'
+                    .'const sheet = document.querySelector(\'[dusk="builder-sheet-settings"]\').getBoundingClientRect();'
+                    .'const bar = document.querySelector(\'[dusk="builder-bar"]\').getBoundingClientRect();'
+                    .'const field = frame.contentDocument.querySelector(\'[data-field="field8"]\').getBoundingClientRect();'
+                    .'return [sheet.top, sheet.bottom, bar.top, outer.top + field.top, outer.top + field.bottom, outer.top, outer.bottom];'
+                )[0];
+                $this->assertEqualsWithDelta($barTop, $sheetBottom, 1, 'The sheet is not on the bar');
+                $this->assertLessThanOrEqual($sheetTop, $frameBottom, 'The sheet covers the form');
+                $this->assertGreaterThanOrEqual($frameTop - 1, $fieldTop, 'The selected field is above the frame');
+                $this->assertLessThanOrEqual($frameBottom + 1, $fieldBottom, 'The selected field is cut off by the sheet');
+                $this->assertLessThan($sheetTop, $fieldBottom, 'The selected field is under the sheet');
+                $this->assertFalse((bool) $browser->script('return document.documentElement.scrollWidth > innerWidth;')[0], 'The screen scrolls sideways');
+                $browser->screenshot('forms/editor-phone-sheet');
+
+                // The sheet is closed by its button, Esc does it too, and the tab of the bar has the focus again.
+                $browser->click('[data-control="close:settings"]')->waitUntilMissing('@builder-sheet-settings')->assertAttribute('@bar-settings', 'aria-expanded', 'false');
+                $this->assertSame('panel:settings', $browser->script('return document.activeElement.dataset.control;')[0]);
+                $browser->click('@bar-settings')->waitFor('@builder-sheet-settings')->assertVisible('@builder-settings-8');
+                $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+                $browser->waitUntilMissing('@builder-sheet-settings');
+
+                // The tab for adding opens the types in their own sheet, after the selected field, and the settings give way to it.
+                $browser->click('@bar-settings')->waitFor('@builder-sheet-settings')->click('@bar-add')->waitFor('@builder-sheet-form-add')->assertMissing('@builder-sheet-settings');
+                $browser->assertSeeIn('@builder-sheet-form-add', 'Question 10');
+            });
+        });
+    }
+
+    public function test_the_handle_of_the_selected_field_is_inside_its_frame_and_covers_no_word_at_any_width(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $covered = fn (Browser $browser): array => $browser->script(
+            'const doc = document.querySelector(\'[dusk="builder-frame"]\').contentDocument;'
+            .'const selected = doc.querySelector("[data-builder-selected]"), handle = selected.querySelector("[data-builder-handle]");'
+            .'const h = handle.getBoundingClientRect(), s = selected.getBoundingClientRect(), hits = [];'
+            .'for (const node of doc.querySelectorAll("[data-field] label, [data-field] legend, [data-field] [data-edit], [data-field] p, [data-field] span, form.atrium-form > button")) {'
+            .'  if (handle.contains(node) || (!node.textContent.trim() && !node.matches("[data-edit]"))) continue;'
+            .'  const r = node.getBoundingClientRect();'
+            .'  if (r.width && r.height && r.left < h.right && r.right > h.left && r.top < h.bottom && r.bottom > h.top) hits.push(node.textContent.trim().slice(0, 30) || node.dataset.edit);'
+            .'}'
+            .'return { inside: h.left >= s.left && h.right <= s.right && h.top >= s.top && h.bottom <= s.bottom, words: handle.textContent.trim(), hits };'
+        )[0];
+
+        $this->browse(function (Browser $browser) use ($admin, $form, $covered): void {
+            $browser->loginAs($admin, 'admin');
+            $size = $browser->driver->manage()->window()->getSize();
+            $check = function (string $where) use ($browser, $covered): void {
+                foreach (['name', 'phone', 'note'] as $field) {
+                    $this->select($browser, "[data-field=\"{$field}\"] label");
+                    $browser->waitFor('[data-control="close:settings"], [dusk="form-panel"]');
+                    $found = $covered($browser);
+                    $this->assertTrue($found['inside'], "The handle of {$field} is outside its frame, {$where}");
+                    $this->assertSame('Drag to move', trim(preg_replace('/^\W+/u', '', $found['words'])), "{$where}");
+                    $this->assertSame([], $found['hits'], "The handle of {$field} covers words, {$where}");
+                }
+            };
+
+            // The window of a laptop, a narrow window, the phone screen on the laptop, and a phone.
+            $this->open($browser, $form);
+            $check('on the desktop');
+            $browser->screenshot('forms/editor-handle');
+
+            try {
+                $browser->resize(700, 900);
+                $this->drawn($browser);
+                $check('in a narrow window');
+            } finally {
+                $browser->resize($size->getWidth(), $size->getHeight());
+            }
+
+            $browser->click('@form-screen-phone');
+            $browser->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').offsetWidth;')[0] < 400);
+            $this->drawn($browser);
+            $check('on the phone screen');
+
+            $this->onAPhone($browser, function () use ($browser, $form, $check): void {
+                $this->open($browser, $form);
+                $check('on a phone');
+            });
+        });
+    }
+
+    public function test_on_the_phone_screen_the_keys_do_not_change_the_desktop_width_and_say_why(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $widths = fn (): array => array_column($this->kept($form)['builder'], 'width');
+
+            $browser->click('@form-screen-phone')->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').offsetWidth;')[0] < 400);
+            $this->drawn($browser);
+            $this->select($browser, '[data-field="name"] label');
+            $browser->waitFor('@builder-settings-0')->assertDontSeeIn('@builder-preview', 'On the phone screen the width');
+            $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+
+            // Nothing is changed, nothing is kept, and the line above the form says why.
+            $browser->waitForTextIn('@builder-preview', "On the phone screen the width is the desktop's and is not changed here");
+            $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_LEFT]);
+            $browser->pause(1500);
+            $this->assertSame(['builder' => []], $this->kept($form));
+            $browser->assertSeeIn('@builder-preview', "On the phone screen the width is the desktop's");
+
+            // On the desktop screen the same key makes the field wider.
+            $browser->script('window.scrollTo(0, 0);');
+            $browser->click('@form-screen-desktop')->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').offsetWidth;')[0] > 600);
+            $this->drawn($browser);
+            $browser->assertVisible('@builder-settings-0')->assertDontSeeIn('@builder-preview', 'On the phone screen the width');
+            $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+            $browser->waitUsing(10, 100, fn () => ($widths()[0] ?? null) === 7);
         });
     }
 

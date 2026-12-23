@@ -13,6 +13,7 @@ use Atrium\Admin\Auth\Permissions;
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Fields\CheckboxField;
 use Atrium\Admin\Fields\SelectField;
+use Atrium\Admin\Models\Revision;
 use Atrium\Forms\FormsServiceProvider;
 use Atrium\Forms\Models\Form;
 
@@ -42,7 +43,8 @@ final class FormBlock extends BlockType
 
     /**
      * Each form opens in its own editor, for those who may change forms; a
-     * form that is switched off says the page does not show it.
+     * form that is switched off says the page does not show it, and one
+     * with changes kept as a draft says they are not published.
      */
     public function opens(): array
     {
@@ -51,12 +53,18 @@ final class FormBlock extends BlockType
         }
 
         $forms = [];
+        $drafts = Revision::query()
+            ->where('module', Form::getAdminRoutePrefix())
+            ->where('draft', 'builder')
+            ->pluck('record_id')
+            ->all();
 
         foreach (Form::query()->orderBy('name')->get(['id', 'name', 'active']) as $form) {
             $forms[$form->getKey()] = [
                 'url' => route(Form::getAdminRouteName().'.builder', ['id' => $form->getKey(), 'field' => 'builder']),
                 'label' => __('atrium-forms::forms.builder.edit', ['name' => $form->name]),
                 'notice' => $form->active ? null : __('atrium-forms::forms.builder.off'),
+                'pending' => in_array($form->getKey(), $drafts, true),
             ];
         }
 
