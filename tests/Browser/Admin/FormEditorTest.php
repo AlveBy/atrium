@@ -14,6 +14,7 @@ use Atrium\Forms\Models\Form;
 use Atrium\Forms\Models\FormField;
 use Atrium\Pages\Models\Page;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
+use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverKeys;
 use Laravel\Dusk\Browser;
 use Tests\Browser\Admin\Concerns\EditsPageBlocks;
@@ -43,6 +44,65 @@ final class FormEditorTest extends AdminTestCase
         }
 
         return $form;
+    }
+
+    /** A form of two fields side by side and one under them. */
+    private function laidOut(): Form
+    {
+        $form = Form::query()->create(['name' => 'Call me back', 'code' => 'callback', 'button_label' => ['en' => 'Send'], 'success_message' => ['en' => 'Thank you']]);
+
+        foreach ([['name', 'text', 'Your name', 6], ['phone', 'tel', 'Phone', 6], ['note', 'textarea', 'Anything to add?', 12]] as $sort => [$name, $type, $label, $width]) {
+            FormField::query()->create(['form_id' => $form->id, 'name' => $name, 'type' => $type, 'sort' => $sort, 'width' => $width, 'label' => ['en' => $label]]);
+        }
+
+        return $form;
+    }
+
+    /** @return list<string> the codes of the fields in the frame, in the order they are drawn */
+    private function drawnOrder(Browser $browser): array
+    {
+        $order = [];
+
+        $browser->withinFrame('@builder-frame', function (Browser $frame) use (&$order): void {
+            $order = $frame->script('return [...document.querySelectorAll(\'[data-field]\')].map((node) => node.dataset.field);')[0];
+        });
+
+        return $order;
+    }
+
+    /** @return array{float,float} the middle of a part of the form in the frame, in the page's own pixels */
+    private function middleOf(Browser $browser, string $selector, float $across = 0.5): array
+    {
+        $at = [];
+
+        $browser->withinFrame('@builder-frame', function (Browser $frame) use (&$at, $selector, $across): void {
+            $at = $frame->script('const box = document.querySelector('.json_encode($selector).').getBoundingClientRect(); return [box.x + box.width * '.$across.', box.y + box.height / 2];')[0];
+        });
+
+        return $at;
+    }
+
+    /** Puts the pointer on a part of the form where the window is scrolled to, from the middle of what is in sight of the frame. */
+    private function pointInFrame(Browser $browser, string $selector): void
+    {
+        [$right, $down] = $browser->script(
+            'const frame = document.querySelector(\'[dusk="builder-frame"]\'), outer = frame.getBoundingClientRect();'
+            .'const node = frame.contentDocument.querySelector('.json_encode($selector).').getBoundingClientRect();'
+            .'return [Math.round(node.x + node.width / 2 - outer.width / 2),'
+            .'Math.round(outer.top + node.y + node.height / 2 - (Math.max(outer.top, 0) + Math.min(outer.bottom, innerHeight)) / 2)];'
+        )[0];
+
+        $browser->driver->action()->moveToElement($browser->driver->findElement(WebDriverBy::cssSelector('[dusk="builder-frame"]')), $right, $down)->perform();
+    }
+
+    /** Presses on a part of the form and moves the pointer, still pressed, to a place of the form given in the frame's pixels. */
+    private function holdAndMove(Browser $browser, string $from, float $x, float $y, bool $inPlace = false): void
+    {
+        [$fromX, $fromY] = $this->middleOf($browser, $from);
+
+        $inPlace ? $this->pointInFrame($browser, $from) : $this->pointInPreview($browser, $from);
+        $browser->driver->action()->clickAndHold()->moveByOffset(6, 6)->perform();
+        $browser->driver->action()->moveByOffset((int) round($x - $fromX - 6), (int) round($y - $fromY - 6))->perform();
     }
 
     private function open(Browser $browser, Form $form, string $view = 'canvas'): void
@@ -347,6 +407,273 @@ final class FormEditorTest extends AdminTestCase
                     $frame->script('document.querySelector(\'[data-field="name"] label\').dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));');
                     $frame->pause(200)->assertMissing('[data-builder-hover]');
                 });
+            } finally {
+                $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => false]);
+                $tools->execute('Emulation.clearDeviceMetricsOverride');
+            }
+        });
+    }
+
+    public function test_a_plus_between_fields_says_where_the_next_field_goes(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+
+            // A "+" before every field and one at the end.
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent('[data-builder-plus][data-at="0"]')->assertPresent('[data-builder-plus][data-at="3"]')->assertMissing('[data-builder-plus][data-at="4"]'));
+
+            // Pressed before the second field: the menu of types opens at the "+", with the focus in it.
+            $this->clickInPreview($browser, '[data-builder-plus][data-at="1"]');
+            $browser->waitFor('@form-add-menu')
+                ->assertSeeIn('@form-add-menu', 'The new field goes before Field 2: Phone')
+                ->assertMissing('@form-insert')
+                ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent('[data-builder-plus][data-at="1"][data-builder-plus-on="Adding here"][aria-expanded="true"]'));
+            $this->assertSame('menuitem', $browser->script('return document.activeElement.getAttribute("role");')[0], 'The focus is not in the menu');
+
+            // It stands under the button, ending at its right edge.
+            [$menu, $plus] = $browser->script(
+                'const frame = document.querySelector(\'[dusk="builder-frame"]\').getBoundingClientRect();'
+                .'const spot = document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-builder-plus][data-at="1"]\').getBoundingClientRect();'
+                .'const menu = document.querySelector(\'[dusk="form-add-menu"]\').getBoundingClientRect();'
+                .'return [[menu.top, menu.right], [frame.top + spot.bottom, frame.left + spot.right]];'
+            )[0];
+            $this->assertEqualsWithDelta($plus[0] + 4, $menu[0], 2);
+            $this->assertEqualsWithDelta($plus[1], $menu[1], 2);
+
+            // The arrows walk the items, and a type picked puts the field there.
+            $browser->keys('@form-add-email', [WebDriverKeys::ARROW_UP])->pause(100);
+            $this->assertSame('menuitem', $browser->script('return document.activeElement.getAttribute("role");')[0]);
+            $browser->click('@form-add-email')
+                ->waitUsing(10, 100, fn () => count($this->kept($form)['builder']) === 4);
+            $this->assertSame(['text', 'email', 'tel', 'textarea'], array_column($this->kept($form)['builder'], 'type'));
+            $browser->waitUntilMissing('@form-add-menu');
+
+            // The key does the same: after the selected field, and at the end when none is selected.
+            $press = fn (string ...$keys) => $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->driver->getKeyboard()->sendKeys($keys));
+            $focused = fn (): ?string => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').contentDocument.activeElement.dataset.at ?? null;')[0];
+            $this->clickInPreview($browser, '[data-field="name"]');
+            $browser->waitFor('@builder-settings-0');
+            $press(WebDriverKeys::ESCAPE);
+            $browser->waitFor('@form-nothing');
+            $press('+');
+            $browser->waitFor('@form-add-menu')->assertSeeIn('@form-add-menu', 'at the end of the form');
+
+            // Esc closes it, and the "+" has the focus again.
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $browser->waitUntilMissing('@form-add-menu');
+            $browser->waitUsing(5, 100, fn () => $focused() === '4');
+
+            $this->clickInPreview($browser, '[data-field="phone"]');
+            $browser->waitFor('@builder-settings-2');
+            $press('+');
+            $browser->waitFor('@form-add-menu')->assertSeeIn('@form-add-menu', 'before Field 4: Anything to add?');
+
+            // A click outside, in the editor, closes it and the focus goes back to the "+".
+            $browser->click('@form-nothing');
+            $browser->waitUntilMissing('@form-add-menu');
+
+            // A click outside in the form closes it too, and picks what it is on.
+            $browser->waitUsing(5, 100, fn () => $focused() === '3');
+            $press(WebDriverKeys::ENTER);
+            $browser->waitFor('@form-add-menu');
+            $this->clickInPreview($browser, '[data-field="name"]');
+            $browser->waitUntilMissing('@form-add-menu')->waitFor('@builder-settings-0');
+
+            // The same "+" pressed twice is put back.
+            $this->clickInPreview($browser, '[data-builder-plus][data-at="0"]');
+            $browser->waitFor('@form-add-menu');
+            $this->clickInPreview($browser, '[data-builder-plus][data-at="0"]');
+            $browser->waitUntilMissing('@form-add-menu');
+        });
+    }
+
+    public function test_a_field_is_dragged_by_its_handle_to_another_place_of_the_form(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $this->clickInPreview($browser, '[data-field="note"]');
+            $browser->waitFor('@builder-settings-2')
+                ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertSeeIn('[data-field="note"] [data-builder-handle]', 'Drag to move'));
+
+            // Esc in the middle of a drag leaves the form as it was.
+            [$x, $y] = $this->middleOf($browser, '[data-field="name"]', 0.2);
+            $this->holdAndMove($browser, '[data-field="note"] [data-builder-handle]', $x, $y);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-builder-drop="Drop here"]')->waitFor('[data-builder-lifted]'));
+            $browser->assertSeeIn('@builder-preview', 'Dragging: Field 3: Anything to add?');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE));
+            $browser->driver->action()->release()->perform();
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissing('[data-builder-drop]'));
+            $this->assertSame(['name', 'phone', 'note'], $this->drawnOrder($browser));
+            // The pointer let go over a field picks it, as a click does: the one to drag is picked again.
+            $this->clickInPreview($browser, '[data-field="note"]');
+            $browser->waitFor('@builder-settings-2');
+
+            // Let go over the left half of the first field (narrow, so the bar stands beside it): the field goes before it.
+            $this->holdAndMove($browser, '[data-field="note"] [data-builder-handle]', $x, $y);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-builder-drop="Drop here"]'))
+                ->screenshot('forms/editor-drag');
+            $browser->driver->action()->release()->perform();
+            $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['name'] ?? null) === 'note');
+            $this->assertSame(['note', 'name', 'phone'], $this->drawnOrder($browser));
+            $browser->waitFor('@builder-settings-0');
+
+            // Let go where it already is: nothing changes, and no step is added to the history.
+            [$x, $y] = $this->middleOf($browser, '[data-field="note"]');
+            $this->holdAndMove($browser, '[data-field="note"] [data-builder-handle]', $x, $y - 4);
+            $browser->driver->action()->release()->perform();
+            $this->assertSame(['note', 'name', 'phone'], $this->drawnOrder($browser));
+
+            // One step of the history takes it back.
+            $browser->click('@builder-undo')->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['name'] ?? null) === 'name');
+        });
+    }
+
+    public function test_the_width_follows_the_edge_dragged_to_a_column_and_the_keys_do_it_too(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $width = fn (int $at): int => (int) ($this->kept($form)['builder'][$at]['width'] ?? 0);
+
+            $this->clickInPreview($browser, '[data-field="name"]');
+            $browser->waitFor('@builder-settings-0')
+                ->assertAttribute('@builder-width-6', 'aria-pressed', 'true')
+                ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertAttribute('[data-field="name"] [data-builder-edge]', 'data-label', '6 of 12 columns'));
+
+            // To the edge of the form: the whole row.
+            [$right] = $this->middleOf($browser, '[data-field="note"]', 1.0);
+            [, $y] = $this->middleOf($browser, '[data-field="name"]');
+            $this->holdAndMove($browser, '[data-field="name"] [data-builder-edge]', $right, $y);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-builder-drop="12 of 12 columns"]'))
+                ->assertSeeIn('@builder-preview', 'Width (Field 1: Your name): 12 of 12 columns. Esc cancels.')
+                ->assertDontSeeIn('@builder-preview', 'Dragging:')
+                ->screenshot('forms/editor-width');
+            // One count only in the frame: the grip's own is hidden, and the field under the pointer is not framed.
+            $browser->withinFrame('@builder-frame', function (Browser $frame): void {
+                $this->assertSame('none', $frame->script('return getComputedStyle(document.querySelector("[data-builder-edge]"), "::after").display;')[0]);
+                $frame->assertMissing('[data-builder-hover]');
+            });
+            $browser->driver->action()->release()->perform();
+            $browser->waitUsing(10, 100, fn () => $width(0) === 12);
+            $browser->waitFor('[dusk="builder-width-12"][aria-pressed="true"]')->assertSeeIn('@builder-width-12', 'Whole row')->assertPresent('[dusk="builder-width-12"] svg');
+
+            // A quarter of the row.
+            [$left] = $this->middleOf($browser, '[data-field="note"]', 0.0);
+            $this->holdAndMove($browser, '[data-field="name"] [data-builder-edge]', $left + 150, $y);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-builder-drop$="of 12 columns"]'));
+            $browser->driver->action()->release()->perform();
+            $browser->waitUsing(10, 100, fn () => $width(0) < 6 && $width(0) > 1);
+            // The form is drawn again with the new width, and the frame is not the one pressed before.
+            $this->drawn($browser);
+
+            // The keys: one column wider, then narrower; never past the row, never under a column.
+            // A new width draws the form again, in a new document: the next key waits for it.
+            $press = fn (array ...$chords) => $this->drawn($browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->driver->getKeyboard()->sendKeys($chords)));
+            $now = $width(0);
+            $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+            $browser->waitUsing(10, 100, fn () => $width(0) === $now + 1);
+            $browser->waitUsing(5, 100, fn () => str_contains((string) $browser->text('@builder-announcement'), 'Width: '.($now + 1).' of 12 columns'));
+            for ($i = 0; $i < 14; $i++) {
+                $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_LEFT]);
+            }
+            $browser->waitUsing(10, 100, fn () => $width(0) === 1);
+            for ($i = 0; $i < 14; $i++) {
+                $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+            }
+            $browser->waitUsing(10, 100, fn () => $width(0) === 12);
+
+            // The field itself moves with Alt and the up and down arrows, and stays at the ends.
+            $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_UP]);
+            $browser->pause(500);
+            $this->assertSame(['name', 'phone', 'note'], $this->drawnOrder($browser));
+            $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_DOWN]);
+            $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][1]['name'] ?? null) === 'name');
+            $browser->waitUsing(5, 100, fn () => str_contains((string) $browser->text('@builder-announcement'), 'Moved, now at: Field 2: Your name'));
+            $press([WebDriverKeys::ALT, WebDriverKeys::ARROW_UP]);
+            $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['name'] ?? null) === 'name');
+        });
+    }
+
+    public function test_on_a_phone_the_fields_can_be_moved_and_added_but_have_no_width_to_drag(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $tools = new ChromeDevToolsDriver($browser->driver);
+            $browser->loginAs($admin, 'admin');
+            $tools->execute('Emulation.setDeviceMetricsOverride', ['width' => 390, 'height' => 844, 'deviceScaleFactor' => 2, 'mobile' => true]);
+            $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => true, 'maxTouchPoints' => 5]);
+
+            try {
+                $this->open($browser, $form);
+                $this->clickInPreview($browser, '[data-field="phone"]');
+                $browser->waitFor('@builder-settings-1')
+                    ->withinFrame('@builder-frame', fn (Browser $frame) => $frame
+                        ->assertPresent('[data-field="phone"] [data-builder-handle]')
+                        ->assertPresent('[data-builder-plus][data-at="1"]')
+                        ->assertMissing('[data-builder-edge]'));
+                $this->assertFalse((bool) $browser->script('return document.documentElement.scrollWidth > innerWidth;')[0], 'The screen scrolls sideways');
+
+                // The touch targets are big enough to be pressed.
+                $browser->withinFrame('@builder-frame', function (Browser $frame): void {
+                    $size = $frame->script('const box = document.querySelector(\'[data-builder-plus]\').getBoundingClientRect(); return Math.min(box.width, box.height);')[0];
+                    $this->assertGreaterThanOrEqual(32, $size);
+                });
+
+                // The "+" opens the choice of types in a sheet from the bottom, with the "+" still in sight above it.
+                $this->clickInPreview($browser, '[data-builder-plus][data-at="1"]');
+                $browser->waitFor('@builder-sheet-form-add')->screenshot('forms/editor-plus-phone');
+                $this->assertSame('menuitem', $browser->script('return document.activeElement.getAttribute("role");')[0], 'The focus is not in the sheet');
+                [$sheetTop, $sheetBottom, $plusBottom, $plusTop] = $browser->script(
+                    'const sheet = document.querySelector(\'[dusk="builder-sheet-form-add"]\').getBoundingClientRect();'
+                    .'const frame = document.querySelector(\'[dusk="builder-frame"]\').getBoundingClientRect();'
+                    .'const spot = document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-builder-plus][data-at="1"]\').getBoundingClientRect();'
+                    .'return [sheet.top, sheet.bottom, frame.top + spot.bottom, frame.top + spot.top];'
+                )[0];
+                $this->assertEqualsWithDelta(844, $sheetBottom, 1);
+                $this->assertLessThanOrEqual($sheetTop, $plusBottom, 'The sheet covers the "+"');
+                $this->assertGreaterThanOrEqual(0, $plusTop);
+
+                // Esc closes it and the "+" has the focus.
+                $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+                $browser->waitUntilMissing('@builder-sheet-form-add');
+                $browser->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').contentDocument.activeElement.dataset.at ?? null;')[0] === '1');
+
+                // A type picked in the sheet puts the field at the "+".
+                $this->clickInPreview($browser, '[data-builder-plus][data-at="1"]');
+                $browser->waitFor('@builder-sheet-form-add')->click('@form-add-email')->waitUntilMissing('@builder-sheet-form-add')
+                    ->waitUsing(10, 100, fn () => array_column($this->kept($form)['builder'], 'type') === ['text', 'email', 'tel', 'textarea']);
+
+                // The name that follows a field dragged stays inside the frame, cut short where it does not fit.
+                $browser->script('const frame = document.querySelector(\'[dusk="builder-frame"]\'); frame.scrollIntoView({block: "center"}); frame.contentWindow.scrollTo(0, 100000);');
+                $this->pointInFrame($browser, '[data-field="note"] label');
+                $browser->driver->action()->click()->perform();
+                $browser->waitFor('@builder-settings-3');
+                [, $y] = $this->middleOf($browser, '[data-field="note"] [data-builder-handle]');
+                // Selecting brings the panel into sight, below the form: the form is brought back.
+                $browser->script('document.querySelector(\'[dusk="builder-frame"]\').scrollIntoView({block: "center"});');
+                $edge = $browser->script('return innerWidth - 2 - document.querySelector(\'[dusk="builder-frame"]\').getBoundingClientRect().left;')[0];
+                $this->holdAndMove($browser, '[data-field="note"] [data-builder-handle]', $edge, $y, true);
+                $browser->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'body > div.pointer-events-none.fixed\') !== null;')[0]);
+                [$ghostRight, $frameRight, $cut] = $browser->script(
+                    'const ghost = document.querySelector(\'body > div.pointer-events-none.fixed\'), frame = document.querySelector(\'[dusk="builder-frame"]\');'
+                    .'return [ghost.getBoundingClientRect().right, frame.getBoundingClientRect().right, getComputedStyle(ghost).textOverflow];'
+                )[0];
+                $this->assertLessThanOrEqual($frameRight, $ghostRight);
+                $this->assertSame('ellipsis', $cut);
+                $browser->driver->action()->release()->perform();
             } finally {
                 $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => false]);
                 $tools->execute('Emulation.clearDeviceMetricsOverride');
