@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Atrium\Forms\Tests\Feature;
 
 use Atrium\Admin\Builder\BlockTypes;
+use Atrium\Admin\History\Revisions;
 use Atrium\Forms\Tests\ModulesTestCase;
 
 /**
@@ -20,7 +21,7 @@ use Atrium\Forms\Tests\ModulesTestCase;
 final class FormBlockOpensTest extends ModulesTestCase
 {
     /**
-     * @return array<string,array<string,array{url:string,label:string,notice:?string}>>
+     * @return array<string,array<string,array{url:string,label:string,notice:?string,pending:bool}>>
      */
     private function opens(): array
     {
@@ -41,7 +42,7 @@ final class FormBlockOpensTest extends ModulesTestCase
         $this->assertSame(['form'], array_keys($opens));
         $this->assertSame([$alpha->id, $zeta->id], array_keys($opens['form']));
         $this->assertSame(
-            ['url' => url("/admin/forms/{$alpha->id}/builder/builder"), 'label' => 'Edit the form: Alpha', 'notice' => null],
+            ['url' => url("/admin/forms/{$alpha->id}/builder/builder"), 'label' => 'Edit the form: Alpha', 'notice' => null, 'pending' => false],
             $opens['form'][(string) $alpha->id],
         );
     }
@@ -56,6 +57,22 @@ final class FormBlockOpensTest extends ModulesTestCase
 
         $this->assertNull($opens['form'][(string) $on->id]['notice']);
         $this->assertSame('The form is switched off, so the page does not show it. Switch it on in the form itself.', $opens['form'][(string) $off->id]['notice']);
+    }
+
+    public function test_a_form_with_changes_kept_as_a_draft_says_they_are_not_published(): void
+    {
+        $kept = $this->contactForm(['name' => 'Kept', 'code' => 'kept']);
+        $clean = $this->contactForm(['name' => 'Clean', 'code' => 'clean']);
+        $this->actingAs($this->admin(), 'admin');
+        $revisions = $this->app->make(Revisions::class);
+        $revisions->keepDraft($kept, 'builder', ['builder' => []], 'base', 'Ada');
+        // A draft of another field of the form is not a draft of the fields.
+        $revisions->keepDraft($clean, 'layout', ['version' => 1], 'base', 'Ada');
+
+        $opens = $this->opens();
+
+        $this->assertTrue($opens['form'][(string) $kept->id]['pending']);
+        $this->assertFalse($opens['form'][(string) $clean->id]['pending']);
     }
 
     public function test_only_those_who_may_change_forms_are_taken_to_the_editor(): void
