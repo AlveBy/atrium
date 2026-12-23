@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Tugma orqali oynada ochish',
+        'edit' => 'Shaklni tahrirlash: :name',
+        'off' => 'Shakl o‘chirilgan, shu sababli sahifa uni ko‘rsatmaydi. Uni shaklning o‘zida yoqing.',
     ],
     'target' => [
         'none' => 'Yo‘q: arizalar faqat saqlanadi',

@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Bir düğmeyle pencerede aç',
+        'edit' => 'Formu düzenle: :name',
+        'off' => 'Form kapalı olduğu için sayfa onu göstermiyor. Formun kendisinden açın.',
     ],
     'target' => [
         'none' => 'Hayır: gönderimler yalnızca saklanır',

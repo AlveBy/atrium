@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Apri in una finestra da un pulsante',
+        'edit' => 'Modifica il modulo: :name',
+        'off' => 'Il modulo è disattivato, quindi la pagina non lo mostra. Attivalo nel modulo stesso.',
     ],
     'target' => [
         'none' => 'No: gli invii sono solo conservati',

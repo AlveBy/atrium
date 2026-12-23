@@ -52,6 +52,10 @@ The description is what screen readers read and what is shown when the image doe
 
 A picture with no image yet is not on the page, so the canvas cannot show it: select it in the structure, and the bar says so and offers **Choose image**.
 
+### A form on the canvas
+
+Select a **Form** block and a button **Edit the form: <name>** stands above the canvas, beside the arrows. It opens that form in its own [form editor](forms.md#the-form-editor), and the page's draft keeps what was changed before it (leaving with a change not yet kept asks first). It is there for those who may change forms (`forms.update`). A form that is switched off is not on the page, so its block is picked in the structure; the bar says so: **The form is switched off, so the page does not show it. Switch it on in the form itself.**
+
 ### Blocks on the canvas
 
 **Add a block** above the page opens the library of block types. Drag a type onto the page: a bar and the words **Drop here** show where it will land, and the column it goes to is framed in a thick line. Let go and the block is there, selected. Pressing a type instead, with no dragging, puts it after the block that is selected (at the end of the first column when nothing is). **Esc** while dragging lets go and adds nothing.

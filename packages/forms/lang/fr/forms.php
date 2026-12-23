@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Ouvrir dans une fenêtre depuis un bouton',
+        'edit' => 'Modifier le formulaire : :name',
+        'off' => 'Le formulaire est désactivé, la page ne l\'affiche donc pas. Activez-le dans le formulaire lui-même.',
     ],
     'target' => [
         'none' => 'Non : les envois sont seulement conservés',

@@ -111,6 +111,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Open in a window behind a button',
+        'edit' => 'Edit the form: :name',
+        'off' => 'The form is switched off, so the page does not show it. Switch it on in the form itself.',
     ],
     'target' => [
         'none' => 'No: submissions are only kept',

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Atrium\Forms\Builder;
 
+use Atrium\Admin\Auth\Permissions;
 use Atrium\Admin\Builder\BlockType;
 use Atrium\Admin\Fields\CheckboxField;
 use Atrium\Admin\Fields\SelectField;
@@ -37,6 +38,29 @@ final class FormBlock extends BlockType
                 ->rules('integer'),
             CheckboxField::make('modal')->label(__('atrium-forms::forms.builder.modal'))->default(false),
         ];
+    }
+
+    /**
+     * Each form opens in its own editor, for those who may change forms; a
+     * form that is switched off says the page does not show it.
+     */
+    public function opens(): array
+    {
+        if (app(Permissions::class)->currentMay(Form::getAdminRoutePrefix(), Permissions::UPDATE) !== true) {
+            return [];
+        }
+
+        $forms = [];
+
+        foreach (Form::query()->orderBy('name')->get(['id', 'name', 'active']) as $form) {
+            $forms[$form->getKey()] = [
+                'url' => route(Form::getAdminRouteName().'.builder', ['id' => $form->getKey(), 'field' => 'builder']),
+                'label' => __('atrium-forms::forms.builder.edit', ['name' => $form->name]),
+                'notice' => $form->active ? null : __('atrium-forms::forms.builder.off'),
+            ];
+        }
+
+        return ['form' => $forms];
     }
 
     public function view(): string
