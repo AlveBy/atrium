@@ -115,6 +115,57 @@ final class PageCanvasTest extends AdminTestCase
         $this->assertCount(2, $page->fresh()->layout['sections'], 'Nothing was published');
     }
 
+    public function test_the_name_of_a_framed_part_hides_no_text_of_the_page(): void
+    {
+        $admin = $this->admin();
+        // Lines of text packed close, so that a name drawn above a block would lie on the line above it.
+        $page = $this->pageOf([
+            [[$this->textBlock('b1', 'Line above the button'), $this->buttonBlock('b2', 'Order'), $this->textBlock('b3', 'Line under the button')]],
+            [[$this->textBlock('b4', 'First line of the second section')]],
+        ]);
+
+        $covered = fn (Browser $browser): array => $browser->script(
+            'const doc = document.querySelector(\'[dusk="builder-frame"]\').contentDocument, win = doc.defaultView, px = (v) => parseFloat(v) || 0, texts = [];'
+            .'const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), range = doc.createRange();'
+            .'while (walker.nextNode()) { const node = walker.currentNode;'
+            .'  if (!node.nodeValue.trim() || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(node.parentElement.tagName)) continue;'
+            .'  range.selectNodeContents(node);'
+            .'  for (const r of range.getClientRects()) if (r.width && r.height) texts.push([r, node.nodeValue.trim().slice(0, 24)]); }'
+            .'return [...doc.querySelectorAll("[data-builder-selected], [data-builder-hover], [data-builder-parent]")].map((node) => {'
+            .'  const cs = win.getComputedStyle(node, "::before"), r = node.getBoundingClientRect();'
+            .'  const w = px(cs.width) + px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);'
+            .'  const h = px(cs.height) + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);'
+            .'  const left = r.left + px(cs.left), top = r.top + px(cs.top);'
+            .'  const hits = texts.filter(([t]) => t.left < left + w && t.right > left && t.top < top + h && t.bottom > top).map(([, words]) => words);'
+            .'  return { name: node.getAttribute("data-builder-selected") || node.getAttribute("data-builder-hover") || node.getAttribute("data-builder-parent"), hits, seen: top + win.scrollY >= 0 && left >= 0 && left + w <= doc.documentElement.clientWidth, h }; });'
+        )[0];
+
+        $this->browse(function (Browser $browser) use ($admin, $page, $covered): void {
+            $browser->loginAs($admin, 'admin')->visit("/admin/pages/{$page->id}/builder/layout")->waitFor('@builder-view-canvas')->click('@builder-view-canvas');
+            $this->drawn($browser);
+
+            foreach (['b1', 'b2', 'b3', 'b4', 's1', 's2'] as $id) {
+                $selector = str_starts_with($id, 's') ? "[data-section-id=\"{$id}\"]" : "[data-block-id=\"{$id}\"]";
+                $this->clickInPreview($browser, $selector, str_starts_with($id, 's') ? 6 : null);
+                $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor("{$selector}[data-builder-selected]"));
+
+                foreach ($covered($browser) as $badge) {
+                    $this->assertGreaterThan(10, $badge['h'], "The name of {$id} is not drawn");
+                    $this->assertSame([], $badge['hits'], "{$badge['name']} (selected {$id}) hides text");
+                    $this->assertTrue($badge['seen'], "{$badge['name']} (selected {$id}) is out of the page");
+                }
+
+                // The same for the frame the pointer is over.
+                $this->pointInPreview($browser, '[data-block-id="b3"]');
+                $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-block-id="b3"][data-builder-hover], [data-block-id="b3"][data-builder-selected]'));
+
+                foreach ($covered($browser) as $badge) {
+                    $this->assertSame([], $badge['hits'], "{$badge['name']} (hovered, selected {$id}) hides text");
+                }
+            }
+        });
+    }
+
     public function test_an_empty_page_says_so_on_the_canvas(): void
     {
         $admin = $this->admin();
