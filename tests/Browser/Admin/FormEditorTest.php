@@ -163,7 +163,7 @@ final class FormEditorTest extends AdminTestCase
             $this->open($browser, $form);
 
             // A click picks the field, and says so in words.
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame
                 ->waitFor('[data-field="name"][data-builder-selected="Selected: Field 1: Your name"]'))
                 // Its card opens beside the form, with the placeholder among its settings.
@@ -197,7 +197,7 @@ final class FormEditorTest extends AdminTestCase
             $this->drawn($browser);
             $browser->assertValue('@form-button', 'Send now');
 
-            $this->clickInPreview($browser, '[data-field="topic"]');
+            $this->clickInPreview($browser, '[data-field="topic"] label');
             $this->clickInPreview($browser, '[data-field="topic"] [data-edit="option"][data-index="1"]');
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame
                 ->waitFor('[data-edit="option"][contenteditable="true"]')
@@ -248,7 +248,7 @@ final class FormEditorTest extends AdminTestCase
             });
 
             // A field: its settings with the buttons to move and delete it, and neither the other fields nor the texts of the form.
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->waitFor('@builder-settings-0')
                 ->assertMissing('@form-nothing')
                 ->assertMissing('@builder-toggle-1')
@@ -456,7 +456,7 @@ final class FormEditorTest extends AdminTestCase
             // The key does the same: after the selected field, and at the end when none is selected.
             $press = fn (string ...$keys) => $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->driver->getKeyboard()->sendKeys($keys));
             $focused = fn (): ?string => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').contentDocument.activeElement.dataset.at ?? null;')[0];
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->waitFor('@builder-settings-0');
             $press(WebDriverKeys::ESCAPE);
             $browser->waitFor('@form-nothing');
@@ -468,7 +468,7 @@ final class FormEditorTest extends AdminTestCase
             $browser->waitUntilMissing('@form-add-menu');
             $browser->waitUsing(5, 100, fn () => $focused() === '4');
 
-            $this->clickInPreview($browser, '[data-field="phone"]');
+            $this->clickInPreview($browser, '[data-field="phone"] label');
             $browser->waitFor('@builder-settings-2');
             $press('+');
             $browser->waitFor('@form-add-menu')->assertSeeIn('@form-add-menu', 'before Field 4: Anything to add?');
@@ -481,7 +481,7 @@ final class FormEditorTest extends AdminTestCase
             $browser->waitUsing(5, 100, fn () => $focused() === '3');
             $press(WebDriverKeys::ENTER);
             $browser->waitFor('@form-add-menu');
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->waitUntilMissing('@form-add-menu')->waitFor('@builder-settings-0');
 
             // The same "+" pressed twice is put back.
@@ -500,9 +500,9 @@ final class FormEditorTest extends AdminTestCase
         $this->browse(function (Browser $browser) use ($admin, $form): void {
             $browser->loginAs($admin, 'admin');
             $this->open($browser, $form);
-            $this->clickInPreview($browser, '[data-field="note"]');
+            $this->clickInPreview($browser, '[data-field="note"] label');
             $browser->waitFor('@builder-settings-2')
-                ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertSeeIn('[data-field="note"] [data-builder-handle]', 'Drag to move'));
+                ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertSeeIn('[data-field="note"] [data-builder-handle]', 'Selected: '));
 
             // Esc in the middle of a drag leaves the form as it was.
             [$x, $y] = $this->middleOf($browser, '[data-field="name"]', 0.2);
@@ -514,7 +514,7 @@ final class FormEditorTest extends AdminTestCase
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissing('[data-builder-drop]'));
             $this->assertSame(['name', 'phone', 'note'], $this->drawnOrder($browser));
             // The pointer let go over a field picks it, as a click does: the one to drag is picked again.
-            $this->clickInPreview($browser, '[data-field="note"]');
+            $this->clickInPreview($browser, '[data-field="note"] label');
             $browser->waitFor('@builder-settings-2');
 
             // Let go over the left half of the first field (narrow, so the bar stands beside it): the field goes before it.
@@ -547,7 +547,7 @@ final class FormEditorTest extends AdminTestCase
             $this->open($browser, $form);
             $width = fn (int $at): int => (int) ($this->kept($form)['builder'][$at]['width'] ?? 0);
 
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->waitFor('@builder-settings-0')
                 ->assertAttribute('@builder-width-6', 'aria-pressed', 'true')
                 ->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertAttribute('[data-field="name"] [data-builder-edge]', 'data-label', '6 of 12 columns'));
@@ -676,7 +676,7 @@ final class FormEditorTest extends AdminTestCase
 
             try {
                 $this->open($browser, $form);
-                $this->clickInPreview($browser, '[data-field="phone"]');
+                $this->clickInPreview($browser, '[data-field="phone"] label');
                 $browser->waitFor('@builder-settings-1')
                     ->withinFrame('@builder-frame', fn (Browser $frame) => $frame
                         ->assertPresent('[data-field="phone"] [data-builder-handle]')
@@ -769,7 +769,7 @@ final class FormEditorTest extends AdminTestCase
                 ->assertDontSeeIn('@form-screen-phone', '✓');
             $this->assertGreaterThan(600, $frameWidth());
             $this->assertTrue($sideBySide(), 'The fields are not side by side on the desktop');
-            $this->clickInPreview($browser, '[data-field="name"]');
+            $this->clickInPreview($browser, '[data-field="name"] label');
             $browser->waitFor('@builder-settings-0')->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent('[data-field="name"] [data-builder-edge]'));
             $browser->assertDontSeeIn('@builder-preview', 'On a phone every field takes the whole row');
 
@@ -888,7 +888,7 @@ final class FormEditorTest extends AdminTestCase
             }
 
             // A field is moved in the layer: the form has a draft that the page does not show yet.
-            $this->clickInLayer($browser, '[data-field="name"]');
+            $this->clickInLayer($browser, '[data-field="name"] label');
             $browser->waitFor(self::LAYER.' [dusk="builder-settings-0"]');
             $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_DOWN]);
             $this->editorIs($browser, 'draft');
@@ -932,7 +932,7 @@ final class FormEditorTest extends AdminTestCase
             $this->layerDrawn($browser);
 
             // Esc leaves it only when nothing is being written: in a field of the panel it is the field's.
-            $this->clickInLayer($browser, '[data-field="name"]');
+            $this->clickInLayer($browser, '[data-field="name"] label');
             $browser->waitFor(self::LAYER.' [dusk="builder-settings-0"]');
             $browser->click(self::LAYER.' [dusk="builder-settings-0"] input[type="text"]');
             $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
@@ -1041,7 +1041,7 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
-    public function test_the_handle_of_the_selected_field_is_inside_its_frame_and_covers_no_word_at_any_width(): void
+    public function test_the_name_of_the_selected_field_is_its_handle_inside_its_frame_and_covers_no_word_at_any_width(): void
     {
         $admin = $this->admin();
         $form = $this->laidOut();
@@ -1055,7 +1055,7 @@ final class FormEditorTest extends AdminTestCase
             .'  const r = node.getBoundingClientRect();'
             .'  if (r.width && r.height && r.left < h.right && r.right > h.left && r.top < h.bottom && r.bottom > h.top) hits.push(node.textContent.trim().slice(0, 30) || node.dataset.edit);'
             .'}'
-            .'return { inside: h.left >= s.left && h.right <= s.right && h.top >= s.top && h.bottom <= s.bottom, words: handle.textContent.trim(), hits };'
+            .'return { inside: h.left >= s.left && h.right <= s.right && h.top >= s.top && h.bottom <= s.bottom, words: handle.textContent.trim(), title: handle.title, name: handle.getAttribute("aria-label"), height: h.height, badges: doc.querySelectorAll("[data-builder-handle]").length, hits };'
         )[0];
 
         $this->browse(function (Browser $browser) use ($admin, $form, $covered): void {
@@ -1067,7 +1067,12 @@ final class FormEditorTest extends AdminTestCase
                     $browser->waitFor('[data-control="close:settings"], [dusk="form-panel"]');
                     $found = $covered($browser);
                     $this->assertTrue($found['inside'], "The handle of {$field} is outside its frame, {$where}");
-                    $this->assertSame('Drag to move', trim(preg_replace('/^\W+/u', '', $found['words'])), "{$where}");
+                    // One chip: the name of the selected field, which is also the way to move it.
+                    $this->assertSame(1, $found['badges'], "{$where}");
+                    $this->assertStringContainsString('Selected: ', $found['words'], "{$where}");
+                    $this->assertSame('Drag to move', $found['title'], "{$where}");
+                    $this->assertStringStartsWith('Drag to move: Selected: ', $found['name'], "{$where}");
+                    $this->assertGreaterThanOrEqual($where === 'on a phone' ? 44 : 20, $found['height'], "The handle of {$field} is too small to touch, {$where}");
                     $this->assertSame([], $found['hits'], "The handle of {$field} covers words, {$where}");
                 }
             };
@@ -1094,6 +1099,52 @@ final class FormEditorTest extends AdminTestCase
                 $this->open($browser, $form);
                 $check('on a phone');
             });
+        });
+    }
+
+    public function test_selecting_a_field_moves_no_field_on_any_screen(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $places = fn (Browser $browser): array => $browser->script(
+            'const doc = document.querySelector(\'[dusk="builder-frame"]\').contentDocument, y = doc.defaultView.scrollY, x = doc.defaultView.scrollX;'
+            .'return [...doc.querySelectorAll("[data-field-id], form.atrium-form > button[type=submit], h1, h2")].map((n) => { const r = n.getBoundingClientRect();'
+            .' return [n.dataset.fieldId || n.tagName, Math.round(r.left + x), Math.round(r.top + y), Math.round(r.width), Math.round(r.height)].join(":"); });'
+        )[0];
+
+        $this->browse(function (Browser $browser) use ($admin, $form, $places): void {
+            $browser->loginAs($admin, 'admin');
+            $size = $browser->driver->manage()->window()->getSize();
+            $check = function (string $where) use ($browser, $places): void {
+                $browser->script('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.defaultView.getSelection().removeAllRanges();');
+                $this->select($browser, '[data-field="name"] label');
+                $browser->waitFor('[data-control="close:settings"], [dusk="form-panel"]')->pause(600);
+                $before = $places($browser);
+                $this->assertNotEmpty($before);
+
+                foreach (['phone', 'name', 'note'] as $field) {
+                    $this->select($browser, "[data-field=\"{$field}\"] label");
+                    $browser->pause(300);
+                    $this->assertSame($before, $places($browser), "Selecting {$field} moved something, {$where}");
+                }
+            };
+
+            $this->open($browser, $form);
+            $check('on the desktop');
+
+            try {
+                $browser->resize(700, 900);
+                $this->drawn($browser);
+                $check('in a narrow window');
+            } finally {
+                $browser->resize($size->getWidth(), $size->getHeight());
+            }
+
+            $browser->click('@form-screen-phone');
+            $browser->waitUsing(5, 100, fn () => $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').offsetWidth;')[0] < 400);
+            $this->drawn($browser);
+            $check('on the phone screen');
         });
     }
 
