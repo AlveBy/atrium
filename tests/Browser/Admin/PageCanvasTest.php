@@ -128,14 +128,14 @@ final class PageCanvasTest extends AdminTestCase
             'const doc = document.querySelector(\'[dusk="builder-frame"]\').contentDocument, win = doc.defaultView, px = (v) => parseFloat(v) || 0, texts = [];'
             .'const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), range = doc.createRange();'
             .'while (walker.nextNode()) { const node = walker.currentNode;'
-            .'  if (!node.nodeValue.trim() || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(node.parentElement.tagName)) continue;'
+            .'  if (!node.nodeValue.trim() || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(node.parentElement.tagName) || node.parentElement.closest("[data-builder-handle]")) continue;'
             .'  range.selectNodeContents(node);'
             .'  for (const r of range.getClientRects()) if (r.width && r.height) texts.push([r, node.nodeValue.trim().slice(0, 24)]); }'
             .'return [...doc.querySelectorAll("[data-builder-selected], [data-builder-hover], [data-builder-parent]")].map((node) => {'
-            .'  const cs = win.getComputedStyle(node, "::before"), r = node.getBoundingClientRect();'
-            .'  const w = px(cs.width) + px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);'
-            .'  const h = px(cs.height) + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);'
-            .'  const left = r.left + px(cs.left), top = r.top + px(cs.top);'
+            .'  const cs = win.getComputedStyle(node, "::before"), r = node.getBoundingClientRect(), chip = node.querySelector(":scope > [data-builder-handle]");'
+            .'  const w = chip ? chip.getBoundingClientRect().width : px(cs.width) + px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);'
+            .'  const h = chip ? chip.getBoundingClientRect().height : px(cs.height) + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);'
+            .'  const left = chip ? chip.getBoundingClientRect().left : r.left + px(cs.left), top = chip ? chip.getBoundingClientRect().top : r.top + px(cs.top);'
             .'  const hits = texts.filter(([t]) => t.left < left + w && t.right > left && t.top < top + h && t.bottom > top).map(([, words]) => words);'
             .'  return { name: node.getAttribute("data-builder-selected") || node.getAttribute("data-builder-hover") || node.getAttribute("data-builder-parent"), hits, seen: top + win.scrollY >= 0 && left >= 0 && left + w <= doc.documentElement.clientWidth, h }; });'
         )[0];
@@ -434,7 +434,9 @@ final class PageCanvasTest extends AdminTestCase
             $this->clickInPreview($browser, '[data-block-id="b2"]');
             $browser->waitForTextIn('@layout-panel-title', 'Section 1, column 1, block 3 (Button)');
             $frame($browser, fn (Browser $inside) => $inside->assertPresent('[data-block-id="b2"] [data-builder-handle]')
-                ->assertSeeIn('[data-block-id="b2"] [data-builder-handle]', 'Drag to move')
+                ->assertSeeIn('[data-block-id="b2"] [data-builder-handle]', 'Selected: Button')
+                ->assertAttribute('[data-block-id="b2"] [data-builder-handle]', 'title', 'Drag to move')
+                ->assertAttribute('[data-block-id="b2"] [data-builder-handle]', 'aria-label', 'Drag to move: Selected: Button')
                 ->assertMissing('[data-block-id="b1"] [data-builder-handle]'));
             $this->pointInPreview($browser, '[data-block-id="b2"] [data-builder-handle]');
             $press($browser);
