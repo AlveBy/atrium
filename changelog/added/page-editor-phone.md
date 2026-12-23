@@ -1,1 +1,0 @@
-- **The page editor on a phone**: on a screen narrower than 1024 pixels the canvas has a bar at the bottom whose tabs **Add**, **Structure**, **Settings** and **Screen** open a panel over the page, buttons are finger-sized, and a phone starts on the phone width. [Site builder: the editor on a phone](docs/site-builder.md#the-editor-on-a-phone)
