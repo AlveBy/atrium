@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Abrir en una ventana con un botón',
+        'edit' => 'Editar el formulario: :name',
+        'off' => 'El formulario está desactivado, por eso la página no lo muestra. Actívelo en el propio formulario.',
     ],
     'target' => [
         'none' => 'No: los envíos solo se guardan',

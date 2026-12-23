@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Über eine Schaltfläche in einem Fenster öffnen',
+        'edit' => 'Formular bearbeiten: :name',
+        'off' => 'Das Formular ist ausgeschaltet, deshalb zeigt die Seite es nicht. Schalten Sie es im Formular selbst ein.',
     ],
     'target' => [
         'none' => 'Nein: Einsendungen werden nur gespeichert',

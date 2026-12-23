@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Otwieraj w oknie po kliknięciu przycisku',
+        'edit' => 'Edytuj formularz: :name',
+        'off' => 'Formularz jest wyłączony, więc strona go nie pokazuje. Włącz go w samym formularzu.',
     ],
     'target' => [
         'none' => 'Nie: zgłoszenia są tylko przechowywane',

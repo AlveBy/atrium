@@ -109,7 +109,7 @@ final class FormEditorTest extends AdminTestCase
     {
         $browser->visit("/admin/forms/{$form->id}/builder/builder")
             ->waitFor("@builder-view-{$view}")
-            ->script('localStorage.setItem("atrium.builder.form.view", '.json_encode($view).');');
+            ->script('localStorage.setItem("atrium.builder.form.view", '.json_encode($view).'); localStorage.removeItem("atrium.builder.form.device");');
         $browser->refresh()->waitFor("@builder-view-{$view}");
 
         if ($view === 'canvas') {
@@ -683,6 +683,9 @@ final class FormEditorTest extends AdminTestCase
                         ->assertMissing('[data-builder-edge]'));
                 $this->assertFalse((bool) $browser->script('return document.documentElement.scrollWidth > innerWidth;')[0], 'The screen scrolls sideways');
 
+                // Why there is no width to drag is said, and there is no screen to switch to: the form is a phone's width already.
+                $browser->assertSeeIn('@builder-preview', 'On a phone every field takes the whole row')->assertMissing('@form-screens');
+
                 // The touch targets are big enough to be pressed.
                 $browser->withinFrame('@builder-frame', function (Browser $frame): void {
                     $size = $frame->script('const box = document.querySelector(\'[data-builder-plus]\').getBoundingClientRect(); return Math.min(box.width, box.height);')[0];
@@ -735,6 +738,110 @@ final class FormEditorTest extends AdminTestCase
                 $tools->execute('Emulation.setTouchEmulationEnabled', ['enabled' => false]);
                 $tools->execute('Emulation.clearDeviceMetricsOverride');
             }
+        });
+    }
+
+    public function test_the_form_is_shown_at_a_phones_width_on_a_desktop_where_the_fields_take_the_whole_row(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $frameWidth = fn (): float => (float) $browser->script('return document.querySelector(\'[dusk="builder-frame"]\').getBoundingClientRect().width;')[0];
+            $sideBySide = fn (): bool => (bool) $browser->script(
+                'const page = document.querySelector(\'[dusk="builder-frame"]\').contentDocument;'
+                .'return page.querySelector(\'[data-field="name"]\').getBoundingClientRect().top === page.querySelector(\'[data-field="phone"]\').getBoundingClientRect().top;'
+            )[0];
+
+            // The desktop is chosen, with a tick and a name; the fields stand side by side and have a width to drag.
+            $browser->assertAttribute('@form-screen-desktop', 'aria-pressed', 'true')
+                ->assertAttribute('@form-screen-phone', 'aria-pressed', 'false')
+                ->assertSeeIn('@form-screen-desktop', 'Desktop')->assertSeeIn('@form-screen-desktop', '✓')
+                ->assertDontSeeIn('@form-screen-phone', '✓');
+            $this->assertGreaterThan(600, $frameWidth());
+            $this->assertTrue($sideBySide(), 'The fields are not side by side on the desktop');
+            $this->clickInPreview($browser, '[data-field="name"]');
+            $browser->waitFor('@builder-settings-0')->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent('[data-field="name"] [data-builder-edge]'));
+            $browser->assertDontSeeIn('@builder-preview', 'On a phone every field takes the whole row');
+
+            // The phone: 375 pixels wide, one field to a row, no width to drag, and the words say why.
+            $browser->click('@form-screen-phone')
+                ->waitUsing(5, 100, fn () => abs($frameWidth() - 375) < 1)
+                ->assertAttribute('@form-screen-phone', 'aria-pressed', 'true')
+                ->assertSeeIn('@form-screen-phone', 'Phone')->assertSeeIn('@form-screen-phone', '✓')
+                ->assertAttribute('@form-screen-desktop', 'aria-pressed', 'false')
+                ->assertAttribute('@builder-frame', 'data-screen', 'phone')
+                ->assertSeeIn('@builder-preview', 'On a phone every field takes the whole row');
+            $this->drawn($browser);
+            $this->assertFalse($sideBySide(), 'The fields are side by side on the phone screen');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertMissing('[data-builder-edge]')->assertPresent('[data-field="name"] [data-builder-handle]')->assertPresent('[data-builder-plus][data-at="1"]'));
+
+            // What is moved and added is the same form: the "+" opens its menu here too.
+            $this->clickInPreview($browser, '[data-builder-plus][data-at="1"]');
+            $browser->waitFor('@form-add-menu');
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $browser->waitUntilMissing('@form-add-menu');
+
+            // The screen chosen is the one the editor opens on next time.
+            $browser->refresh()->waitFor('@form-screen-phone');
+            $this->drawn($browser);
+            $browser->assertAttribute('@form-screen-phone', 'aria-pressed', 'true');
+            $this->assertEqualsWithDelta(375, $frameWidth(), 1);
+
+            // And back: the fields side by side, and their widths to drag again.
+            $browser->click('@form-screen-desktop')->waitUsing(5, 100, fn () => $frameWidth() > 600);
+            $this->drawn($browser);
+            $this->assertTrue($sideBySide(), 'The fields are not side by side after coming back to the desktop');
+        });
+    }
+
+    public function test_the_form_block_of_a_page_opens_the_editor_of_its_form(): void
+    {
+        $admin = $this->admin();
+        $form = $this->form();
+        $page = $this->pageOf([[[['id' => 'b1', 'type' => 'form', 'settings' => ['form' => $form->id]], $this->textBlock('b2', 'Call us')]]]);
+
+        $this->browse(function (Browser $browser) use ($admin, $form, $page): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/pages/{$page->id}/builder/layout")
+                ->waitFor('@builder-view-canvas')
+                ->click('@builder-view-canvas');
+            $this->drawn($browser);
+
+            // A block that is not a form has no such button.
+            $this->clickInPreview($browser, '[data-block-id="b2"]');
+            $browser->waitFor('@builder-block-bar')->assertMissing('@block-opens');
+
+            // The form block has one, named by the form, and no notice while the page shows the form.
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@block-opens')
+                ->assertSeeIn('@block-opens', 'Edit the form: Call me back')
+                ->assertMissing('@block-opens-notice');
+            $browser->click('@block-opens')
+                ->waitForLocation("/admin/forms/{$form->id}/builder/builder")
+                ->waitFor('@builder-frame');
+            $this->drawn($browser);
+            $browser->assertSeeIn('@builder-status', 'Published')->waitFor('@form-places')->assertSeeIn('@form-places', 'Camp');
+        });
+    }
+
+    public function test_a_form_that_is_switched_off_says_the_page_does_not_show_it_where_its_editor_is_offered(): void
+    {
+        $admin = $this->admin();
+        $form = $this->form();
+        $form->update(['active' => false]);
+        $page = $this->pageOf([[[['id' => 'b1', 'type' => 'form', 'settings' => ['form' => $form->id]]]]]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin');
+            $this->openEditor($browser, $page);
+
+            // The form is not on the page, so the block is picked in the structure; its bar is the canvas's.
+            $browser->click('@layout-block-toggle-0-0-0')->click('@builder-view-canvas')->waitFor('@block-opens');
+            $browser->assertSeeIn('@block-opens', 'Edit the form: Call me back')
+                ->assertSeeIn('@block-opens-notice', 'The form is switched off, so the page does not show it.');
         });
     }
 

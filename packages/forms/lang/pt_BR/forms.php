@@ -112,6 +112,8 @@ return [
     ],
     'builder' => [
         'modal' => 'Abrir em uma janela por um botão',
+        'edit' => 'Editar o formulário: :name',
+        'off' => 'O formulário está desativado, por isso a página não o mostra. Ative-o no próprio formulário.',
     ],
     'target' => [
         'none' => 'Não: os envios são apenas guardados',
