@@ -22,6 +22,11 @@ use Laravel\Dusk\Browser;
  */
 final class CustomFieldsTest extends AdminTestCase
 {
+    // After a save the message floats just above the bar with Back to the list
+    // (see the `[data-save-bar]` rule of atrium.css) and goes by itself after a
+    // few seconds. The tests close it before they press that button: on a slow
+    // run its first moments (it slides in) and its last (it fades out) are over
+    // the button for a few frames, and the click was refused as intercepted.
     public function test_add_a_field_to_the_products_and_fill_it(): void
     {
         $admin = $this->admin();
@@ -56,6 +61,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->select('#colour', 'blue')
                 ->press('[data-action="save"]')
                 ->waitFor('[data-flash="success"]')
+                ->click('[data-flash-close]')
+                ->waitUntilMissing('[data-flash]')
                 ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/catalog_products')
                 ->waitForText('Blue');
@@ -103,6 +110,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->type('#price', '40')
                 ->press('[data-action="save"]')
                 ->waitFor('[data-flash="success"]')
+                ->click('[data-flash-close]')
+                ->waitUntilMissing('[data-flash]')
                 ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/catalog_products')
                 ->waitForTextIn('table', '80');
@@ -133,6 +142,8 @@ final class CustomFieldsTest extends AdminTestCase
                 ->type('#code', 'delivery')
                 ->press('[data-action="save"]')
                 ->waitFor('[data-flash="success"]')
+                ->click('[data-flash-close]')
+                ->waitUntilMissing('[data-flash]')
                 ->click('[data-action="cancel"]')
                 ->waitForLocation('/admin/custom_field_tabs')
                 ->waitForText('Delivery');
