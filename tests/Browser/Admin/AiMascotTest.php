@@ -136,9 +136,13 @@ final class AiMascotTest extends AdminTestCase
                     [200, ['status' => 'done', 'value' => 'Two articles.']],
                 ]);
 
-                $browser->type('@ai-input', 'Where is it written?')
+                // Before the question it has neither the magnifier nor the glasses. Only these two:
+                // in the days around the new year a press on the mascot gives it a hat. And before,
+                // not after: the first answer of the poll may be in by the time a slow run looks.
+                $browser->assertMissing('@ai-mascot-face [data-costume="glass"]')
+                    ->assertMissing('@ai-mascot-face [data-costume="glasses"]')
+                    ->type('@ai-input', 'Where is it written?')
                     ->click('@ai-send')
-                    ->assertMissing('@ai-mascot-face [data-costume]')
                     ->waitFor('[dusk="ai-mascot-face"][data-prop="glass"]', 5)
                     ->assertPresent('@ai-mascot-face [data-costume="glass"]')
                     ->assertSeeIn('@ai-mascot-status', 'The helper is looking through the records')
