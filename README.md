@@ -38,7 +38,7 @@ You describe a module once, as a model with its fields and list columns. Atrium 
 ## Quality
 
 - More than 6,500 PHPUnit tests and more than 80 browser tests on Laravel Dusk run on every pull request.
-- On SQLite, MySQL and PostgreSQL, under PHP 8.3 and 8.4.
+- On SQLite, MySQL and PostgreSQL, under PHP 8.4.
 - Every package has 100% of its lines covered, and CI refuses a change that leaves a line without a test.
 - Changed code needs a mutation score of 100%: Infection alters each changed line, and a test has to fail for every alteration.
 - Nothing is excluded from these gates: no ignore annotations, no skipped mutators.
@@ -58,7 +58,7 @@ docker compose up
 
 The first start takes a few minutes. Then open http://localhost:8000/admin and sign in as `admin@example.com` with the password `password` (for local trials only). The site is at http://localhost:8000.
 
-Without Docker you need PHP 8.3 or newer and Composer. The database is SQLite by default, and the admin comes prebuilt, so neither MySQL nor Node is needed:
+Without Docker you need PHP 8.4 or newer and Composer. The database is SQLite by default, and the admin comes prebuilt, so neither MySQL nor Node is needed:
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -215,7 +215,7 @@ php artisan atrium:install
 
 ## Requirements
 
-- PHP 8.3 or newer
+- PHP 8.4 or newer
 - Laravel 13
 - SQLite, MySQL 8 or PostgreSQL
 

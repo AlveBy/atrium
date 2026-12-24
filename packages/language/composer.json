@@ -16,7 +16,7 @@
         "excel"
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-mbstring": "*",
         "brick/math": "^1.0",
         "illuminate/support": "^13.0"

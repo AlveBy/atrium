@@ -42,7 +42,7 @@ Descrivi un modulo una sola volta, come un modello con i suoi campi e le colonne
 ## Qualità
 
 - Più di 6.500 test PHPUnit e più di 80 test nel browser con Laravel Dusk girano a ogni pull request.
-- Su SQLite, MySQL e PostgreSQL, con PHP 8.3 e 8.4.
+- Su SQLite, MySQL e PostgreSQL, con PHP 8.4.
 - Ogni pacchetto ha il 100% delle righe coperte, e la CI rifiuta una modifica che lascia una riga senza test.
 - Il codice modificato deve avere un mutation score del 100%: Infection altera ogni riga cambiata e per ogni alterazione deve fallire un test.
 - Niente è escluso da questi controlli: nessuna annotazione per ignorare, nessun mutatore disattivato.
@@ -62,7 +62,7 @@ docker compose up
 
 Il primo avvio richiede qualche minuto. Poi apri http://localhost:8000/admin e accedi come `admin@example.com` con la password `password` (solo per prove in locale). Il sito è su http://localhost:8000.
 
-Senza Docker servono PHP 8.3 o superiore e Composer. Il database predefinito è SQLite e il pannello è già compilato, quindi non servono né MySQL né Node:
+Senza Docker servono PHP 8.4 o superiore e Composer. Il database predefinito è SQLite e il pannello è già compilato, quindi non servono né MySQL né Node:
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -219,7 +219,7 @@ php artisan atrium:install
 
 ## Requisiti
 
-- PHP 8.3 o superiore
+- PHP 8.4 o superiore
 - Laravel 13
 - SQLite, MySQL 8 o PostgreSQL
 

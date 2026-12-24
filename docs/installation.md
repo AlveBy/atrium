@@ -4,7 +4,7 @@
 
 Atrium is a Laravel 13 application with the admin panel in a package. You need:
 
-- PHP 8.3 or newer with the extensions Laravel needs (`pdo` with the driver of your database, `mbstring`, `openssl`, `fileinfo`, `xml`, `ctype`, `tokenizer`), and GD with WebP support if you want lighter copies of uploaded images;
+- PHP 8.4 or newer with the extensions Laravel needs (`pdo` with the driver of your database, `mbstring`, `openssl`, `fileinfo`, `xml`, `ctype`, `tokenizer`), and GD with WebP support if you want lighter copies of uploaded images;
 - Composer 2;
 - SQLite, MySQL 8 or PostgreSQL.
 
@@ -114,7 +114,7 @@ server {
 
 Ordinary shared hosting is enough: no Docker, no Node, no root access.
 
-1. **PHP version.** Pick PHP 8.3 or newer for the site in the panel. The console may have its own PHP: in ISPmanager it is usually `/opt/php83/bin/php` (or `php8.3`), in cPanel `/opt/cpanel/ea-php83/root/usr/bin/php`. Use that path in place of `php` below; `php -v` shows which one you got.
+1. **PHP version.** Pick PHP 8.4 or newer for the site in the panel. The console may have its own PHP: in ISPmanager it is usually `/opt/php84/bin/php` (or `php8.4`), in cPanel `/opt/cpanel/ea-php84/root/usr/bin/php`. Use that path in place of `php` below; `php -v` shows which one you got.
 2. **Database.** Create a MySQL database and a user in the panel.
 3. **Files.** Open the panel's terminal (ISPmanager: "Shell client", cPanel: "Terminal") or connect over SSH, go to the site's folder and run the commands from [Your own server](#your-own-server): `git clone` (or upload and unpack an archive of the `stable` branch, https://github.com/AlveBy/atrium/archive/refs/heads/stable.zip), `composer install --no-dev --optimize-autoloader`, `.env`, `atrium:install`. If there is no `composer` command, download `composer.phar` from getcomposer.org and run it with the same PHP.
 4. **Document root.** Point the site at the `public` folder: in ISPmanager, the site's settings → "Root directory"; in cPanel, Domains → the domain → "Document Root". Hosting runs Apache (often behind nginx), so `public/.htaccess` works as is. If the panel does not let you choose the folder, see [When the document root is fixed](#when-the-document-root-is-fixed-public_html-www).

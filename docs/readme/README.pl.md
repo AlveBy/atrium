@@ -42,7 +42,7 @@ Moduł opisujesz raz: jako model z jego polami i kolumnami listy. Atrium daje mu
 ## Jakość
 
 - Ponad 6500 testów PHPUnit i ponad 80 testów przeglądarkowych w Laravel Dusk uruchamia się przy każdym pull requeście.
-- Na SQLite, MySQL i PostgreSQL, pod PHP 8.3 i 8.4.
+- Na SQLite, MySQL i PostgreSQL, pod PHP 8.4.
 - Każdy pakiet ma pokryte testami 100% linii, a CI odrzuca zmianę, po której choć jedna linia zostaje bez testu.
 - Zmieniony kod musi mieć 100% w testach mutacyjnych: Infection psuje każdą zmienioną linię i przy każdym zepsuciu musi paść jakiś test.
 - Nic nie jest wyłączone z tych kontroli: żadnych adnotacji pomijania, żadnych wyłączonych mutatorów.
@@ -62,7 +62,7 @@ docker compose up
 
 Pierwsze uruchomienie trwa kilka minut. Potem otwórz http://localhost:8000/admin i zaloguj się jako `admin@example.com` hasłem `password` (tylko do prób na własnym komputerze). Witryna jest pod adresem http://localhost:8000.
 
-Bez Dockera potrzebujesz PHP 8.3 lub nowszego oraz Composera. Domyślną bazą danych jest SQLite, a panel jest już zbudowany, więc nie potrzeba ani MySQL, ani Node:
+Bez Dockera potrzebujesz PHP 8.4 lub nowszego oraz Composera. Domyślną bazą danych jest SQLite, a panel jest już zbudowany, więc nie potrzeba ani MySQL, ani Node:
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -219,7 +219,7 @@ php artisan atrium:install
 
 ## Wymagania
 
-- PHP 8.3 lub nowszy
+- PHP 8.4 lub nowszy
 - Laravel 13
 - SQLite, MySQL 8 lub PostgreSQL
 
