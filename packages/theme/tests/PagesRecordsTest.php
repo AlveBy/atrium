@@ -53,6 +53,8 @@ final class PagesRecordsTest extends TestCase
 
     public function test_the_records_of_a_cached_module_come_from_the_cache_with_no_query_once_it_is_warm(): void
     {
+        // A cached list is kept by the minute: the next one, come between two visits, would read it anew.
+        $this->freezeTime();
         $section = ProductSection::query()->create(['name' => 'Laptops', 'code' => 'laptops']);
         Product::query()->create(['name' => 'Alpha', 'code' => 'alpha', 'section_id' => $section->id]);
         Product::query()->create(['name' => 'Beta', 'code' => 'beta', 'section_id' => $section->id]);
