@@ -52,6 +52,8 @@ final class CachedPagesTest extends TestCase
 
     public function test_a_warm_product_page_runs_no_queries(): void
     {
+        // A cached list is kept by the minute: the next one, come between two visits, would read it anew.
+        $this->freezeTime();
         $this->products(1);
         $url = '/catalog/computers/laptops/product-1';
         $this->get($url)->assertOk()->assertSee('Product 1');
@@ -63,6 +65,8 @@ final class CachedPagesTest extends TestCase
 
     public function test_a_warm_list_page_runs_no_queries(): void
     {
+        // A cached list is kept by the minute: the next one, come between two visits, would read it anew.
+        $this->freezeTime();
         $this->products(5);
         $this->get('/catalog')->assertOk();
 

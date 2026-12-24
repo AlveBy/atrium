@@ -695,6 +695,8 @@ final class DataBlocksTest extends DataTestCase
     #[DataProvider('costs')]
     public function test_a_page_of_cards_costs_the_same_for_any_number_of_records(string $source, int $expected): void
     {
+        // A cached list is kept by the minute: the next one, come between two visits, would read it anew.
+        $this->freezeTime();
         $first = $this->offer('First');
         $make = function (int $number) use ($first): void {
             $offer = $this->offer('Offer '.$number, [
