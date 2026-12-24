@@ -42,7 +42,7 @@ Bir modülü yalnızca bir kez, alanları ve liste sütunlarıyla birlikte bir m
 ## Kalite
 
 - Her pull request'te 6.500'den fazla PHPUnit testi ve Laravel Dusk ile 80'den fazla tarayıcı testi çalışır.
-- SQLite, MySQL ve PostgreSQL üzerinde, PHP 8.3 ve 8.4 altında.
+- SQLite, MySQL ve PostgreSQL üzerinde, PHP 8.4 altında.
 - Her paketin satırlarının %100'ü testlerle kaplıdır ve CI bir satırı testsiz bırakan değişikliği kabul etmez.
 - Değişen kodun mutasyon puanı %100 olmalıdır: Infection değişen her satırı bozar ve her bozmada bir test başarısız olmalıdır.
 - Bu kontrollerden hiçbir şey hariç tutulmaz: yok sayma notu da, kapatılmış mutatör de yoktur.
@@ -62,7 +62,7 @@ docker compose up
 
 İlk başlatma birkaç dakika sürer. Ardından http://localhost:8000/admin adresini açın ve `password` parolasıyla `admin@example.com` olarak giriş yapın (yalnızca yerel denemeler için). Site http://localhost:8000 adresindedir.
 
-Docker olmadan PHP 8.3 veya daha yenisi ve Composer gerekir. Veritabanı varsayılan olarak SQLite'tır ve panel önceden derlenmiş olarak gelir; bu yüzden ne MySQL ne de Node gerekir:
+Docker olmadan PHP 8.4 veya daha yenisi ve Composer gerekir. Veritabanı varsayılan olarak SQLite'tır ve panel önceden derlenmiş olarak gelir; bu yüzden ne MySQL ne de Node gerekir:
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -219,7 +219,7 @@ php artisan atrium:install
 
 ## Gereksinimler
 
-- PHP 8.3 veya daha yenisi
+- PHP 8.4 veya daha yenisi
 - Laravel 13
 - SQLite, MySQL 8 veya PostgreSQL
 

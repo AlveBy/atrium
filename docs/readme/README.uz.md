@@ -42,7 +42,7 @@ Modul bir marta tavsiflanadi: maydonlari va roʻyxat ustunlari bilan model sifat
 ## Sifat
 
 - Har bir pull requestda 6500 dan ortiq PHPUnit testi va Laravel Duskdagi 80 dan ortiq brauzer testi ishga tushadi.
-- SQLite, MySQL va PostgreSQLda, PHP 8.3 va 8.4 ostida.
+- SQLite, MySQL va PostgreSQLda, PHP 8.4 ostida.
 - Har bir paket satrlarining 100% i testlar bilan qoplangan, CI esa biror satrni testsiz qoldiradigan oʻzgarishni oʻtkazmaydi.
 - Oʻzgartirilgan kod mutatsion testdan 100% oʻtishi kerak: Infection har bir oʻzgartirilgan satrni buzadi va har bir buzilishda bitta test yiqilishi kerak.
 - Bu tekshiruvlardan hech narsa chiqarib tashlanmagan: «tekshirmaslik» belgilari ham, oʻchirilgan mutatorlar ham yoʻq.
@@ -62,7 +62,7 @@ docker compose up
 
 Birinchi ishga tushirish bir necha daqiqa davom etadi. Soʻng http://localhost:8000/admin manzilini oching va `admin@example.com` sifatida `password` paroli bilan kiring (faqat oʻz kompyuteringizda sinab koʻrish uchun). Sayt http://localhost:8000 manzilida ochiladi.
 
-Docker boʻlmasa, PHP 8.3 yoki undan yangisi va Composer kerak boʻladi. Sukut boʻyicha maʼlumotlar bazasi SQLite, administrator paneli esa oldindan yigʻilgan, shuning uchun MySQL ham, Node ham kerak emas:
+Docker boʻlmasa, PHP 8.4 yoki undan yangisi va Composer kerak boʻladi. Sukut boʻyicha maʼlumotlar bazasi SQLite, administrator paneli esa oldindan yigʻilgan, shuning uchun MySQL ham, Node ham kerak emas:
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -219,7 +219,7 @@ php artisan atrium:install
 
 ## Talablar
 
-- PHP 8.3 yoki undan yangisi
+- PHP 8.4 yoki undan yangisi
 - Laravel 13
 - SQLite, MySQL 8 yoki PostgreSQL
 

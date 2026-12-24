@@ -42,7 +42,7 @@ _このページは英語から機械翻訳されました。修正を歓迎し�
 ## 品質
 
 - プルリクエストごとに 6,500 件以上の PHPUnit テストと 80 件以上の Laravel Dusk ブラウザテストが実行されます。
-- SQLite、MySQL、PostgreSQL 上で、PHP 8.3 と 8.4 を使って。
+- SQLite、MySQL、PostgreSQL 上で、PHP 8.4 を使って。
 - すべてのパッケージで行カバレッジは 100% で、テストのない行を残す変更は CI が受け付けません。
 - 変更したコードにはミューテーションスコア 100% が必要です。Infection が変更行をひとつずつ書き換え、そのたびにどれかのテストが失敗しなければなりません。
 - これらのチェックに例外はありません。無視用のアノテーションも、無効化したミューテーターもありません。
@@ -62,7 +62,7 @@ docker compose up
 
 初回の起動には数分かかります。その後 http://localhost:8000/admin を開き、`admin@example.com`、パスワード `password` でログインしてください（ローカルでの試用専用）。サイトは http://localhost:8000 で開けます。
 
-Docker を使わない場合は、PHP 8.3 以降と Composer が必要です。データベースはデフォルトで SQLite、管理パネルはビルド済みなので、MySQL も Node も要りません。
+Docker を使わない場合は、PHP 8.4 以降と Composer が必要です。データベースはデフォルトで SQLite、管理パネルはビルド済みなので、MySQL も Node も要りません。
 
 ```bash
 git clone -b stable https://github.com/AlveBy/atrium.git
@@ -219,7 +219,7 @@ php artisan atrium:install
 
 ## 動作要件
 
-- PHP 8.3 以降
+- PHP 8.4 以降
 - Laravel 13
 - SQLite、MySQL 8、または PostgreSQL
 
