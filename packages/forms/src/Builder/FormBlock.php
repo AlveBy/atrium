@@ -62,6 +62,7 @@ final class FormBlock extends BlockType
         foreach (Form::query()->orderBy('name')->get(['id', 'name', 'active']) as $form) {
             $forms[$form->getKey()] = [
                 'url' => route(Form::getAdminRouteName().'.builder', ['id' => $form->getKey(), 'field' => 'builder']),
+                'element' => 'form.atrium-form',
                 'label' => __('atrium-forms::forms.builder.edit', ['name' => $form->name]),
                 'notice' => $form->active ? null : __('atrium-forms::forms.builder.off'),
                 'pending' => in_array($form->getKey(), $drafts, true),

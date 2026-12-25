@@ -1014,6 +1014,79 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
+    /**
+     * The form of a block as a frame draws it: how wide, whether its first two fields stand side by
+     * side, and the width set on it (empty where its own styles give it one).
+     *
+     * @return array{float,bool,string}
+     */
+    private function formIn(Browser $browser, string $frame, string $block = ''): array
+    {
+        return $browser->script(
+            'const form = document.querySelector('.json_encode($frame).').contentDocument.querySelector('.json_encode(ltrim($block.' form.atrium-form')).');'
+            .'const dialog = form.closest("dialog:not([open])"); dialog?.setAttribute("open", "");'
+            .'const top = (name) => form.querySelector(`[data-field="${name}"]`).getBoundingClientRect().top;'
+            .'const found = [form.getBoundingClientRect().width, top("name") === top("phone"), form.style.width];'
+            .'dialog?.removeAttribute("open"); return found;'
+        )[0];
+    }
+
+    public function test_over_a_page_the_form_is_as_wide_as_in_the_block_that_was_opened_and_wraps_as_there(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+        $block = fn (string $id, bool $modal = false): array => ['id' => $id, 'type' => 'form', 'settings' => ['form' => $form->id, 'modal' => $modal]];
+        // The same form three times: over the whole page, in a third of it, and in a window.
+        $page = $this->pageOf([[[$block('b1')]], [[$block('b2')], [$this->textBlock('b3', 'Call us')], [$this->textBlock('b4', 'Or write')]], [[$block('b5', true)]]]);
+
+        $this->browse(function (Browser $browser) use ($admin, $page): void {
+            $browser->loginAs($admin, 'admin')->visit("/admin/pages/{$page->id}/builder/layout")->waitFor('@builder-view-canvas')->click('@builder-view-canvas');
+            $this->drawn($browser);
+            $widths = [];
+
+            foreach (['b1', 'b2', 'b5'] as $id) {
+                $onPage = $this->formIn($browser, '[dusk="builder-frame"]', "[data-block-id=\"{$id}\"]");
+                $widths[] = $onPage[0];
+
+                // Clicked by script: the lower blocks are below the window.
+                $browser->script('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-block-id="'.$id.'"]\').click();');
+                $browser->waitUntil('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelector(\'[data-block-id="'.$id.'"]\').hasAttribute("data-builder-selected")')
+                    ->waitFor('@block-opens')->click('@block-opens')->waitFor('@form-layer');
+                $this->layerDrawn($browser);
+                $here = $this->formIn($browser, self::LAYER.' [dusk="builder-frame"]');
+
+                $this->assertEqualsWithDelta($onPage[0], $here[0], 1, "The form of {$id} is not as wide as on the page.");
+                // The visitor's screen is wide, so the fields stand side by side however narrow the column.
+                $this->assertTrue($onPage[1], "The fields of {$id} are not side by side on the page.");
+                $this->assertTrue($here[1], "The fields of {$id} are not side by side over the page.");
+
+                // The phone's width is the phone's, not the block's; the desktop brings the block's back.
+                $browser->click(self::LAYER.' [dusk="form-screen-phone"]')
+                    ->waitUsing(5, 100, fn () => $this->formIn($browser, self::LAYER.' [dusk="builder-frame"]')[2] === '');
+                $this->assertFalse($this->formIn($browser, self::LAYER.' [dusk="builder-frame"]')[1]);
+                $browser->click(self::LAYER.' [dusk="form-screen-desktop"]')
+                    ->waitUsing(5, 100, fn () => abs($this->formIn($browser, self::LAYER.' [dusk="builder-frame"]')[0] - $onPage[0]) < 1);
+
+                $browser->click('@form-layer-close')->waitUntilMissing('@form-layer');
+            }
+
+            $this->assertLessThan($widths[0] - 100, $widths[1], 'The column is not narrower than the page, so the test proves nothing.');
+        });
+    }
+
+    public function test_on_its_own_screen_the_form_keeps_its_own_width(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+
+            $this->assertSame('', $this->formIn($browser, '[dusk="builder-frame"]')[2]);
+        });
+    }
+
     /** A form too long for the frame of a phone, so a field far down has to be scrolled to. */
     private function longForm(): Form
     {
