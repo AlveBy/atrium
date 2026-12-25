@@ -1014,6 +1014,111 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
+    public function test_the_text_of_an_empty_field_is_written_on_the_field_and_kept_as_its_placeholder(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+        $form->fields()->create(['name' => 'day', 'type' => 'date', 'sort' => 3, 'width' => 12, 'label' => ['en' => 'Day']]);
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $inFrame = fn (string $script) => $browser->script('const page = document.querySelector(\'[dusk="builder-frame"]\').contentDocument; '.$script)[0];
+            $keys = fn (array|string $keys) => $browser->driver->getKeyboard()->sendKeys($keys);
+            $word = '[data-field="name"] [data-edit="placeholder"]';
+            $placeholder = fn (int $at): string => $this->kept($form)['builder'][$at]['placeholder']['en'] ?? '';
+
+            // A date field has no such text, a text field and a long one have; it is shown only when there is something to show.
+            $this->assertSame([1, 1, 0], $inFrame('return ["name", "note", "day"].map((name) => page.querySelectorAll(`[data-field="${name}"] [data-edit="placeholder"]`).length);'));
+            $this->assertSame('none', $inFrame('return getComputedStyle(page.querySelector(\''.$word.'\'), "::before").content;'));
+
+            // The field selected says how to start one.
+            $this->clickInPreview($browser, $word);
+            $browser->waitFor('@builder-settings-0')->assertInputValue('@builder-placeholder', '');
+            $this->assertSame('"✎ Add a placeholder"', $inFrame('return getComputedStyle(page.querySelector(\''.$word.'\'), "::before").content;'));
+
+            // A click on it writes; the words go to the placeholder, the panel shows them, the field keeps no value.
+            $this->clickInPreview($browser, $word);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-field="name"][data-builder-editing="Editing: Placeholder"]'));
+            $keys('Jane Doe');
+            $browser->assertInputValue('@builder-placeholder', 'Jane Doe');
+            $this->editorIs($browser, 'draft');
+            $browser->waitUsing(10, 100, fn () => $placeholder(0) === 'Jane Doe');
+            $this->assertSame('', $inFrame('return page.querySelector(\'[data-field="name"] input\').value;'));
+            $browser->screenshot('forms/placeholder-writing');
+
+            // Shift+Tab goes back to the label, Tab forward again and on to the hint: no key is lost on the way.
+            $keys([WebDriverKeys::SHIFT, WebDriverKeys::TAB]);
+            $keys(' here');
+            $keys(WebDriverKeys::TAB);
+            $keys('!');
+            $keys(WebDriverKeys::TAB);
+            $keys('As on the card');
+            $keys(WebDriverKeys::ENTER);
+            $this->editorIs($browser, 'draft');
+            $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['hint']['en'] ?? '') === 'As on the card');
+            $this->assertSame('Your name here', $this->kept($form)['builder'][0]['label']['en']);
+            $this->assertSame('Jane Doe!', $placeholder(0));
+            $this->drawn($browser);
+            $this->assertSame('Jane Doe!', $inFrame('return page.querySelector(\''.$word.'\').textContent;'));
+            $this->assertSame('', $inFrame('return page.querySelector(\'[data-field="name"] input\').placeholder;'));
+
+            // One word ended and the next clicked at once: the drawing on its way does not take what is typed.
+            $this->clickInPreview($browser, '[data-field="name"] label');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-edit="label"][contenteditable="true"]'));
+            $keys('?');
+            $this->clickInPreview($browser, $word);
+            $keys('?');
+            $browser->pause(900)->assertInputValue('@builder-placeholder', 'Jane Doe!?');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->assertPresent($word.'[contenteditable="true"]'));
+            $keys(WebDriverKeys::ENTER);
+
+            // Past the last word the writing ends.
+            $this->drawn($browser);
+            $this->clickInPreview($browser, '[data-field="name"] [data-edit="hint"]');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-edit="hint"][contenteditable="true"]'));
+            $keys(WebDriverKeys::TAB);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissing('[data-builder-editing]'));
+
+            // Undo takes the writing back.
+            $this->drawn($browser);
+            $browser->click('@builder-undo');
+            $this->drawn($browser);
+            $this->assertSame('Jane Doe!', $inFrame('return page.querySelector(\''.$word.'\').textContent;'));
+
+            // Published, the visitor's field has it as a placeholder and no value.
+            $browser->click('@builder-publish')->waitFor('@builder-notice');
+            $saved = $form->fresh()->fields->first();
+            $this->assertSame('Jane Doe!', $saved->getTranslation('placeholder', 'en'));
+        });
+    }
+
+    public function test_a_placeholder_is_written_on_a_phone_and_an_emptied_one_is_gone(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+        $form->fields()->first()->update(['placeholder' => ['en' => 'Jane']]);
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+
+            $this->onAPhone($browser, function () use ($browser, $form): void {
+                $this->open($browser, $form);
+                $word = '[data-field="name"] [data-edit="placeholder"]';
+
+                // One tap picks the field, the next writes in it.
+                $this->select($browser, $word);
+                $browser->waitFor('@builder-settings-0');
+                $this->select($browser, $word);
+                $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor($word.'[contenteditable="true"]'));
+                $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::END, WebDriverKeys::BACKSPACE, WebDriverKeys::BACKSPACE, WebDriverKeys::BACKSPACE, WebDriverKeys::BACKSPACE, WebDriverKeys::ENTER]);
+                // Nothing is left of it, in the draft too.
+                $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['placeholder'] ?? null) === ['en' => null]);
+                $browser->screenshot('forms/placeholder-phone');
+            });
+        });
+    }
+
     /**
      * The form of a block as a frame draws it: how wide, whether its first two fields stand side by
      * side, and the width set on it (empty where its own styles give it one).
