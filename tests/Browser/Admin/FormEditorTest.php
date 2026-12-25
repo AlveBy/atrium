@@ -945,6 +945,37 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
+    public function test_a_key_pressed_while_the_closing_editor_saves_the_form_is_saved_too(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->pageWithForm($browser, $form);
+            $this->clickInPreview($browser, '[data-block-id="b1"]');
+            $browser->waitFor('@block-opens')->click('@block-opens')->waitFor('@form-layer');
+            $this->layerDrawn($browser);
+            $this->clickInLayer($browser, '[data-field="name"] label');
+            $browser->waitFor(self::LAYER.' [dusk="builder-settings-0"]');
+
+            // The first save of the draft is held, so that a key comes while it is on its way.
+            $browser->script('window.saves = 0; const real = window.fetch; window.fetch = async (url, options) => {'
+                .' if (options?.method === "PUT" && String(url).includes("/draft") && ++window.saves === 1) await new Promise((done) => window.release = done);'
+                .' return real(url, options); };');
+            $wider = fn () => $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+
+            $wider();
+            $browser->driver->getKeyboard()->sendKeys(WebDriverKeys::ESCAPE);
+            $browser->waitUntil('window.saves === 1')->assertPresent('@form-layer');
+            $wider();
+            $browser->script('window.release();');
+
+            $browser->waitUntilMissing('@form-layer');
+            $this->assertSame(8, $this->kept($form)['builder'][0]['width'], 'The key pressed while the form was saved is not in its draft.');
+        });
+    }
+
     public function test_a_form_with_changes_not_published_says_so_on_the_page_from_the_start(): void
     {
         $admin = $this->admin();
