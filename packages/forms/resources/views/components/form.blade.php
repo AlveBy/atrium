@@ -4,9 +4,10 @@
 --}}
 @once
 <style>
-    .atrium-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; }
+    .atrium-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; overflow-wrap: anywhere; }
     .atrium-form > * { grid-column: 1 / -1; }
-    .atrium-form > .atrium-form__field { grid-column: span var(--atrium-span, 12) / span var(--atrium-span, 12); display: grid; gap: .35rem; align-content: start; }
+    .atrium-form > .atrium-form__field { grid-column: span var(--atrium-span, 12) / span var(--atrium-span, 12); display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; align-content: start; }
+    .atrium-form__field fieldset { min-width: 0; }
     @media (max-width: 40rem) { .atrium-form > .atrium-form__field { grid-column: 1 / -1; } }
     .atrium-form__hint { margin: 0; font-size: .875em; }
     .atrium-form__field input:not([type=checkbox]):not([type=radio]), .atrium-form__field select, .atrium-form__field textarea { font: inherit; padding: .5rem .6rem; border: 1px solid var(--control, #6b7280); border-radius: .375rem; background: var(--bg, #fff); color: var(--text, inherit); }

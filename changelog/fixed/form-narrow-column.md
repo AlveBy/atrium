@@ -1,0 +1,1 @@
+- **Forms**: in a narrow column a field stays within its own place. Before, inputs, lists with a long option, radio groups and long words reached over the field beside them or out of the form, and a list with a long option could do so on a phone too.
