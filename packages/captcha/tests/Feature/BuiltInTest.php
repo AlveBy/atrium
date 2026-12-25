@@ -91,6 +91,7 @@ final class BuiltInTest extends TestCase
 
     public function test_sooner_than_the_least_seconds_is_too_fast(): void
     {
+        $this->freezeSecond();
         config(['atrium-captcha.builtin.min_seconds' => 5]);
         $token = Crypt::encrypt(['t' => now()->getTimestamp() - 4, 'n' => 'quick']);
 
