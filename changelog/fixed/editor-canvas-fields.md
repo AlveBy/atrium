@@ -1,0 +1,1 @@
+- **Editors**: a press on a form field drawn on the canvas picks what the field stands in and leaves the keys to the editor. Before, the caret went into the drawn field, and undo and the arrow keys stopped working.
