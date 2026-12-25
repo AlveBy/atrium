@@ -605,6 +605,63 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
+    public function test_keys_pressed_while_the_form_is_drawn_again_are_not_lost(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $width = fn (): int => (int) ($this->kept($form)['builder'][0]['width'] ?? 6);
+            $tools = new ChromeDevToolsDriver($browser->driver);
+            // A key as the keyboard sends it: to whatever has the focus at that moment, with no wait for anything.
+            $press = function (string $key, int $code, int $modifiers) use ($tools): void {
+                foreach (['rawKeyDown', 'keyUp'] as $type) {
+                    $tools->execute('Input.dispatchKeyEvent', ['type' => $type, 'key' => $key, 'code' => $key === 'z' ? 'KeyZ' : $key, 'windowsVirtualKeyCode' => $code, 'modifiers' => $modifiers]);
+                }
+            };
+            $wider = fn () => $press('ArrowRight', 39, 1);
+            $inFrame = 'document.activeElement === document.querySelector(\'[dusk="builder-frame"]\')';
+
+            $this->clickInPreview($browser, '[data-field="name"]');
+            $browser->waitFor('@builder-settings-0');
+            $this->drawn($browser);
+
+            // A site's page loads pictures, and the frame hears no keys until they are in. The page of the
+            // tests has none, so one is put at its end.
+            $browser->script('const real = window.fetch; window.fetch = async (url, options) => { const answer = await real(url, options);'
+                .' if (!String(url).includes("/preview")) return answer;'
+                .' return new Response((await answer.text()).replace("</body>", `<img src="favicon.ico?${Math.random()}" alt=""></body>`), answer); };');
+            // A slow site: every answer, that picture among them, is two seconds late.
+            $tools->execute('Network.enable');
+            $tools->execute('Network.setCacheDisabled', ['cacheDisabled' => true]);
+            $tools->execute('Network.emulateNetworkConditions', ['offline' => false, 'latency' => 2000, 'downloadThroughput' => -1, 'uploadThroughput' => -1]);
+
+            try {
+                $wider();
+                // The new page is on its way into the frame and hears nothing yet.
+                $browser->waitUntil('document.querySelector(\'[dusk="builder-frame"]\').contentDocument.readyState !== "complete"', 10);
+                $wider();
+                $wider();
+                $wider();
+                $browser->waitUsing(15, 100, fn () => $width() === 10, 'A key pressed while the form was drawn again was lost.');
+
+                // The frame has the keys again once it is drawn, with the field still selected.
+                $browser->waitUntil($inFrame.' && document.querySelector(\'[dusk="builder-frame"]\').contentDocument'
+                    .'.querySelector(\'[data-field="name"] [data-builder-edge]\')?.dataset.label === "10 of 12 columns"', 20)
+                    ->assertPresent('@builder-settings-0');
+                $press('ArrowLeft', 37, 1);
+                $browser->waitUsing(15, 100, fn () => $width() === 9);
+                $press('z', 90, 2);
+                $browser->waitUsing(15, 100, fn () => $width() === 10);
+            } finally {
+                $tools->execute('Network.emulateNetworkConditions', ['offline' => false, 'latency' => 0, 'downloadThroughput' => -1, 'uploadThroughput' => -1]);
+                $tools->execute('Network.setCacheDisabled', ['cacheDisabled' => false]);
+            }
+        });
+    }
+
     public function test_on_a_phone_the_fields_can_be_moved_and_added_but_have_no_width_to_drag(): void
     {
         $admin = $this->admin();

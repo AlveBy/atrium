@@ -1,0 +1,1 @@
+- **Editors**: keys pressed while the page or the form on the canvas was being drawn again are no longer lost: several quick presses of undo, redo or an arrow key all count.
