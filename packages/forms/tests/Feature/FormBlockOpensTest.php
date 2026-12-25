@@ -21,7 +21,7 @@ use Atrium\Forms\Tests\ModulesTestCase;
 final class FormBlockOpensTest extends ModulesTestCase
 {
     /**
-     * @return array<string,array<string,array{url:string,label:string,notice:?string,pending:bool}>>
+     * @return array<string,array<string,array{url:string,element?:string,label:string,notice:?string,pending:bool}>>
      */
     private function opens(): array
     {
@@ -42,7 +42,7 @@ final class FormBlockOpensTest extends ModulesTestCase
         $this->assertSame(['form'], array_keys($opens));
         $this->assertSame([$alpha->id, $zeta->id], array_keys($opens['form']));
         $this->assertSame(
-            ['url' => url("/admin/forms/{$alpha->id}/builder/builder"), 'label' => 'Edit the form: Alpha', 'notice' => null, 'pending' => false],
+            ['url' => url("/admin/forms/{$alpha->id}/builder/builder"), 'element' => 'form.atrium-form', 'label' => 'Edit the form: Alpha', 'notice' => null, 'pending' => false],
             $opens['form'][(string) $alpha->id],
         );
     }

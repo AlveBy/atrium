@@ -1,0 +1,1 @@
+- **The form editor over a page** draws the form as wide as the block it was opened from, so it wraps as a visitor of that page sees it. Opened from **Forms**, the form keeps its own width. [Forms: the form editor](docs/forms.md#the-form-editor)
