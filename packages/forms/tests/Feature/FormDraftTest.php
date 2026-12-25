@@ -324,8 +324,8 @@ final class FormDraftTest extends ModulesTestCase
         $this->assertStringContainsString('data-field-id="f1"', $html);
         $this->assertSame(['Name', 'Agree', 'Topic', 'Kind'], $words('//*[@data-edit="label"]'));
         $this->assertSame(['As on the card', '', '', ''], $words('//*[@data-edit="hint"]'));
-        $this->assertSame(['Sales', 'Support'], $words('//*[@data-edit="option"]'));
-        $this->assertSame(['0', '1'], array_map(static fn (DOMNode $node): string => $node->getAttribute('data-index'), iterator_to_array($page->query('//*[@data-edit="option"]'))));
+        // The choices are written in the list the editor draws over them, from the lines of the form.
+        $this->assertSame([], $words('//*[@data-edit="option"]'));
         $this->assertSame(['Send now'], $words('//button//*[@data-edit-form="button_label"]'));
         // The message after sending is on the form while it is written, and the visitor does not see it before.
         $this->assertSame(['We will answer'], $words('//*[@data-edit-form="success_message"]'));

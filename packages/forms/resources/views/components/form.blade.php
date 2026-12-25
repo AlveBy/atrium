@@ -97,7 +97,7 @@
                         @foreach ($offer->choices as $choice)
                             <label class="atrium-form__choice">
                                 <input type="radio" name="{{ $name }}" value="{{ $choice->value }}" @checked($value === $choice->value) @required($field->required && $loop->first)>
-                                @if ($editing && $field->source === null)<span data-edit="option" data-index="{{ $loop->index }}">{{ $choice->label }}</span>@else{{ $choice->label }}@endif
+                                {{ $choice->label }}
                             </label>
                         @endforeach
                     @else

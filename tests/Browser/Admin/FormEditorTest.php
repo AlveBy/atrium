@@ -201,7 +201,8 @@ final class FormEditorTest extends AdminTestCase
             $this->clickInPreview($browser, '[data-field="topic"] [data-edit="option"][data-index="1"]');
             $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame
                 ->waitFor('[data-edit="option"][contenteditable="true"]')
-                ->keys('[data-edit="option"][data-index="1"]', '{end}', ' team', '{enter}')
+                // Enter in a choice starts the next one, so Escape ends the writing here.
+                ->keys('[data-edit="option"][data-index="1"]', '{end}', ' team', '{escape}')
                 ->waitUntilMissing('[data-builder-editing]'));
             $this->editorIs($browser, 'draft');
             $this->assertSame("Sales\nSupport team", $this->kept($form)['builder'][1]['options']['en']);
@@ -1115,6 +1116,185 @@ final class FormEditorTest extends AdminTestCase
                 // Nothing is left of it, in the draft too.
                 $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][0]['placeholder'] ?? null) === ['en' => null]);
                 $browser->screenshot('forms/placeholder-phone');
+            });
+        });
+    }
+
+    /** A form with a radio list, a list that depends on it, and a dropdown. */
+    private function choosing(): Form
+    {
+        $form = $this->form();
+        $form->fields()->create(['name' => 'office', 'type' => 'radio', 'sort' => 2, 'width' => 12, 'label' => ['en' => 'Office'], 'depends_on' => 'topic', 'options' => ['en' => "[Sales]\nNorth\nSouth"]]);
+        $form->fields()->create(['name' => 'city', 'type' => 'select', 'sort' => 3, 'width' => 12, 'label' => ['en' => 'City'], 'options' => ['en' => "Oslo\nBergen"]]);
+
+        return $form;
+    }
+
+    /** @return list<string> what the list of choices of a field says in the frame: its choices, or the answers they stand under */
+    private function listed(Browser $browser, string $field, string $part = '[data-edit="option"]'): array
+    {
+        return $browser->script('return [...document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelectorAll('.json_encode("[data-field=\"{$field}\"] [data-builder-choices] {$part}").')].map((node) => node.textContent);')[0];
+    }
+
+    public function test_the_choices_of_a_list_are_written_added_removed_and_moved_on_the_form(): void
+    {
+        $admin = $this->admin();
+        $form = $this->choosing();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $keys = fn (array|string $keys) => $browser->driver->getKeyboard()->sendKeys($keys);
+            $city = fn (): string => $this->kept($form)['builder'][3]['options']['en'] ?? '';
+            $keptAs = fn (string $lines) => $browser->waitUsing(10, 100, fn () => $city() === $lines, "Not kept: {$lines}. Kept: ".$city());
+            $button = fn (string $what, int $at): string => "[data-field=\"city\"] [data-builder-choice=\"{$what}\"][data-at=\"{$at}\"]";
+
+            // The list of the selected field stands on the form, each choice with its buttons.
+            $this->clickInPreview($browser, '[data-field="city"] label');
+            $browser->waitFor('@builder-settings-3');
+            $this->assertSame(['Oslo', 'Bergen'], $this->listed($browser, 'city'));
+            $this->assertSame(['↑', '↓', '✕', '↑', '↓', '✕', '+ Add a choice'], $this->listed($browser, 'city', 'button'));
+
+            // A choice is written where it stands; Enter starts the next one, and quick keys all arrive.
+            $this->clickInPreview($browser, '[data-field="city"] [data-edit="option"][data-index="1"]');
+            $writes = fn (string $text) => $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-field="city"][data-builder-editing="Editing: '.$text.'"]'));
+            $writes('Choice');
+
+            // The line over the form says what Enter does here: in a choice it is not what it is in a label.
+            $browser->assertSeeIn('@builder-preview', 'Enter adds the next choice, Esc ends the writing.')
+                ->assertDontSeeIn('@builder-preview', 'Enter or Esc ends it.');
+            $this->clickInPreview($browser, '[data-field="city"] label');
+            $writes('Label');
+            $browser->assertSeeIn('@builder-preview', 'Enter or Esc ends it.')
+                ->assertDontSeeIn('@builder-preview', 'Enter adds the next choice');
+            $this->clickInPreview($browser, '[data-field="city"] [data-edit="option"][data-index="1"]');
+            $writes('Choice');
+            $browser->assertSeeIn('@builder-preview', 'Enter adds the next choice, Esc ends the writing.');
+            $keys([WebDriverKeys::END]);
+            $keys(' Sentrum');
+            $keys(WebDriverKeys::ENTER);
+            $keys('Narvik');
+            $keys(WebDriverKeys::ENTER);
+            $keys('Bodo');
+            $browser->assertInputValue('@builder-options', "Oslo\nBergen Sentrum\nNarvik\nBodo");
+            $keptAs("Oslo\nBergen Sentrum\nNarvik\nBodo");
+            $browser->screenshot('forms/choices-writing');
+
+            // Backspace takes an empty choice away and goes on in the one before; Alt and an arrow move it.
+            $keys(WebDriverKeys::ENTER);
+            $keys(WebDriverKeys::BACKSPACE);
+            $keys([WebDriverKeys::ALT, WebDriverKeys::ARROW_UP]);
+            $keys('!');
+            $keys(WebDriverKeys::ESCAPE);
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitUntilMissing('[data-builder-editing]'));
+            $keptAs("Oslo\nBergen Sentrum\nBodo!\nNarvik");
+            $this->assertSame(['Oslo', 'Bergen Sentrum', 'Bodo!', 'Narvik'], $this->listed($browser, 'city'));
+
+            // The buttons do the same, and every one of those is a step of its own for Undo.
+            $this->clickInPreview($browser, $button('remove', 0));
+            $keptAs("Bergen Sentrum\nBodo!\nNarvik");
+            $this->clickInPreview($browser, $button('down', 0));
+            $keptAs("Bodo!\nBergen Sentrum\nNarvik");
+            $this->clickInPreview($browser, $button('up', 1));
+            $keptAs("Bergen Sentrum\nBodo!\nNarvik");
+            $browser->click('@builder-undo');
+            $keptAs("Bodo!\nBergen Sentrum\nNarvik");
+            $browser->click('@builder-undo');
+            $keptAs("Bergen Sentrum\nBodo!\nNarvik");
+            $browser->click('@builder-undo');
+            $keptAs("Oslo\nBergen Sentrum\nBodo!\nNarvik");
+            $this->drawn($browser);
+            $browser->pause(200);
+            $this->assertSame(['Oslo', 'Bergen Sentrum', 'Bodo!', 'Narvik'], $this->listed($browser, 'city'));
+
+            // What the panel changes is on the form, and a new choice left empty is not kept.
+            $browser->type('@builder-options', "Oslo\nNarvik");
+            $browser->waitUsing(10, 100, fn () => $this->listed($browser, 'city') === ['Oslo', 'Narvik']);
+            $this->drawn($browser);
+            $this->clickInPreview($browser, '[data-field="city"] [data-builder-choice="add"]');
+            $browser->withinFrame('@builder-frame', fn (Browser $frame) => $frame->waitFor('[data-index="-1"][contenteditable="true"]'));
+            $keys(WebDriverKeys::ENTER);
+            $this->assertSame(['Oslo', 'Narvik'], $this->listed($browser, 'city'));
+
+            $browser->click('@builder-publish')->waitFor('@builder-notice');
+            $this->assertSame("Oslo\nNarvik", $form->fresh()->fields->firstWhere('name', 'city')->getTranslation('options', 'en'));
+        });
+    }
+
+    public function test_the_choices_of_a_dependent_list_stand_under_the_answer_they_are_offered_for(): void
+    {
+        $admin = $this->admin();
+        $form = $this->choosing();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+            $keys = fn (array|string $keys) => $browser->driver->getKeyboard()->sendKeys($keys);
+            $office = fn (): string => $this->kept($form)['builder'][2]['options']['en'] ?? '';
+            $keptAs = fn (string $lines) => $browser->waitUsing(10, 100, fn () => $office() === $lines, "Not kept: {$lines}. Kept: ".$office());
+
+            $this->clickInPreview($browser, '[data-field="office"] legend');
+            $browser->waitFor('@builder-settings-2');
+            $this->assertSame(['When “Topic” is “Sales”', 'When “Topic” is “Support”'], $this->listed($browser, 'office', '[data-builder-when]'));
+            // The answer with no choices has a line to write one in.
+            $this->assertSame(['North', 'South', ''], $this->listed($browser, 'office'));
+
+            // The first choice of an answer takes its heading with it; one added to the answer above goes before it.
+            $this->clickInPreview($browser, '[data-field="office"] [data-edit="option"][data-index="-1"]');
+            $keys('Help desk');
+            $keptAs("[Sales]\nNorth\nSouth\n[Support]\nHelp desk");
+            $this->clickInPreview($browser, '[data-field="office"] [data-builder-choice="add"][data-group="0"]');
+            $keys('East');
+            $keys(WebDriverKeys::ESCAPE);
+            $keptAs("[Sales]\nNorth\nSouth\nEast\n[Support]\nHelp desk");
+            $this->assertSame(['North', 'South', 'East', 'Help desk'], $this->listed($browser, 'office'));
+            $browser->screenshot('forms/choices-dependent');
+
+            // A choice moves among those of its answer only, and the last one of an answer takes the heading away.
+            $this->assertSame([false, true], $browser->script('const page = document.querySelector(\'[dusk="builder-frame"]\').contentDocument; return [1, 3].map((at) => page.querySelector(`[data-field="office"] [data-builder-choice="down"][data-at="${at}"]`).disabled);')[0]);
+            $this->clickInPreview($browser, '[data-field="office"] [data-builder-choice="remove"][data-at="5"]');
+            $keptAs("[Sales]\nNorth\nSouth\nEast");
+
+            // Lines no answer offers are said to be unseen, and a list taken from elsewhere says where to change it.
+            $browser->type('@builder-options', "[Nobody]\nGhost\n[Sales]\nNorth");
+            $browser->waitUsing(10, 100, fn () => $this->listed($browser, 'office', '[data-builder-when]')[0] === '⚠ Visitors do not see these: no answer of “Topic” stands over them');
+            $this->assertSame(['Ghost', 'North', ''], $this->listed($browser, 'office'));
+
+            $this->drawn($browser);
+            // The last field is under the edge of the window here.
+            $this->select($browser, '[data-field="city"] label');
+            $browser->waitFor('@builder-settings-3')->select('@builder-source', '@target');
+            $browser->waitUsing(10, 100, fn () => $this->listed($browser, 'city', '[data-builder-note]') === ['ⓘ The choices come from the module field this list fills. Change them there.']);
+            $this->assertSame([], $this->listed($browser, 'city', ':is([data-edit], button)'));
+        });
+    }
+
+    public function test_on_a_phone_the_choices_are_written_with_buttons_large_enough_for_a_finger(): void
+    {
+        $admin = $this->admin();
+        $form = $this->choosing();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+
+            $this->onAPhone($browser, function () use ($browser, $form): void {
+                $this->open($browser, $form);
+                $keys = fn (array|string $keys) => $browser->driver->getKeyboard()->sendKeys($keys);
+
+                $this->select($browser, '[data-field="topic"] legend');
+                $browser->waitFor('@builder-settings-1');
+                $sizes = $browser->script('return [...document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelectorAll(\'[data-builder-choice]\')].map((node) => Math.min(node.getBoundingClientRect().width, node.getBoundingClientRect().height));')[0];
+                $this->assertCount(7, $sizes);
+                $this->assertGreaterThanOrEqual(44, min($sizes));
+
+                $this->select($browser, '[data-field="topic"] [data-builder-choice="add"]');
+                $keys('Billing');
+                $this->select($browser, '[data-field="topic"] [data-builder-choice="up"][data-at="2"]');
+                $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][1]['options']['en'] ?? '') === "Sales\nBilling\nSupport");
+                $this->select($browser, '[data-field="topic"] [data-builder-choice="remove"][data-at="0"]');
+                $browser->waitUsing(10, 100, fn () => ($this->kept($form)['builder'][1]['options']['en'] ?? '') === "Billing\nSupport");
+                $this->assertSame(['Billing', 'Support'], $this->listed($browser, 'topic'));
+                $browser->screenshot('forms/choices-phone');
             });
         });
     }
