@@ -663,6 +663,29 @@ final class FormEditorTest extends AdminTestCase
         });
     }
 
+    public function test_a_press_on_a_drawn_input_picks_its_field_and_the_keys_stay_the_editors(): void
+    {
+        $admin = $this->admin();
+        $form = $this->laidOut();
+
+        $this->browse(function (Browser $browser) use ($admin, $form): void {
+            $browser->loginAs($admin, 'admin');
+            $this->open($browser, $form);
+
+            // The input is for show: a press on it picks the field and puts no caret there.
+            $this->clickInPreview($browser, '[data-field="name"] input');
+            $browser->waitFor('@builder-settings-0');
+            $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+            $browser->waitUsing(10, 100, fn () => (int) ($this->kept($form)['builder'][0]['width'] ?? 6) === 7, 'The key went to the input, not to the editor.');
+
+            // Tab does not stop at the drawn inputs either.
+            $this->assertSame([], $browser->script(
+                'return [...document.querySelector(\'[dusk="builder-frame"]\').contentDocument.querySelectorAll("input, textarea, select")]'
+                .'.filter((control) => control.tabIndex !== -1).map((control) => control.name);'
+            )[0]);
+        });
+    }
+
     public function test_on_a_phone_the_fields_can_be_moved_and_added_but_have_no_width_to_drag(): void
     {
         $admin = $this->admin();
