@@ -1324,12 +1324,13 @@ final class FormEditorTest extends AdminTestCase
         // The same form three times: over the whole page, in a third of it, and in a window.
         $page = $this->pageOf([[[$block('b1')]], [[$block('b2')], [$this->textBlock('b3', 'Call us')], [$this->textBlock('b4', 'Or write')]], [[$block('b5', true)]]]);
 
-        $this->browse(function (Browser $browser) use ($admin, $page): void {
+        $this->browse(function (Browser $browser) use ($admin, $form, $page): void {
             $browser->loginAs($admin, 'admin')->visit("/admin/pages/{$page->id}/builder/layout")->waitFor('@builder-view-canvas')->click('@builder-view-canvas');
             $this->drawn($browser);
             $widths = [];
 
-            foreach (['b1', 'b2', 'b5'] as $id) {
+            // A third of the row is too narrow for two fields: they stand one under another there.
+            foreach (['b1' => true, 'b2' => false, 'b5' => true] as $id => $sideBySide) {
                 $onPage = $this->formIn($browser, '[dusk="builder-frame"]', "[data-block-id=\"{$id}\"]");
                 $widths[] = $onPage[0];
 
@@ -1341,9 +1342,8 @@ final class FormEditorTest extends AdminTestCase
                 $here = $this->formIn($browser, self::LAYER.' [dusk="builder-frame"]');
 
                 $this->assertEqualsWithDelta($onPage[0], $here[0], 1, "The form of {$id} is not as wide as on the page.");
-                // The visitor's screen is wide, so the fields stand side by side however narrow the column.
-                $this->assertTrue($onPage[1], "The fields of {$id} are not side by side on the page.");
-                $this->assertTrue($here[1], "The fields of {$id} are not side by side over the page.");
+                $this->assertSame($sideBySide, $onPage[1], "The fields of {$id} on the page.");
+                $this->assertSame($sideBySide, $here[1], "The fields of {$id} over the page.");
 
                 // The phone's width is the phone's, not the block's; the desktop brings the block's back.
                 $browser->click(self::LAYER.' [dusk="form-screen-phone"]')
@@ -1352,10 +1352,27 @@ final class FormEditorTest extends AdminTestCase
                 $browser->click(self::LAYER.' [dusk="form-screen-desktop"]')
                     ->waitUsing(5, 100, fn () => abs($this->formIn($browser, self::LAYER.' [dusk="builder-frame"]')[0] - $onPage[0]) < 1);
 
+                // Where the fields have the whole row there is no width to drag, and the line above the form says why.
+                $here = 'document.querySelector(\''.self::LAYER.' [dusk="builder-frame"]\').contentDocument';
+                $this->layerDrawn($browser);
+                $browser->script($here.'.querySelector(\'[data-field="name"] label\').click();');
+                $browser->waitUntil($here.'.querySelector(\'[data-field="name"] [data-builder-handle]\') !== null');
+                $this->assertSame($sideBySide, $browser->script('return '.$here.'.querySelector("[data-builder-edge]") !== null;')[0], "The width to drag of {$id}.");
+                $said = (string) $browser->text(self::LAYER.' [dusk="builder-preview"]');
+                $this->assertSame(! $sideBySide, str_contains($said, 'This place is narrow'), $said);
+
+                if (! $sideBySide) {
+                    $browser->driver->getKeyboard()->sendKeys([WebDriverKeys::ALT, WebDriverKeys::ARROW_RIGHT]);
+                    $browser->waitForTextIn(self::LAYER.' [dusk="builder-preview"]', 'the width is not changed here');
+                    $browser->pause(1500);
+                    $this->assertSame(['builder' => []], $this->kept($form));
+                }
+
                 $browser->click('@form-layer-close')->waitUntilMissing('@form-layer');
             }
 
             $this->assertLessThan($widths[0] - 100, $widths[1], 'The column is not narrower than the page, so the test proves nothing.');
+            $this->assertSame([6, 6, 12], $form->fields()->orderBy('sort')->pluck('width')->all(), 'The widths are kept.');
         });
     }
 

@@ -3,12 +3,20 @@
     Copyright (c) 2026 AlveBy. Licensed under the MIT License, see LICENSE.
 --}}
 @once
+{{-- The fields take the whole row where the form's own place is narrow, whatever the window is; a browser that cannot
+     measure the place goes by the window. Measured so, the form says how wide it is where its parent asks its content. --}}
 <style>
     .atrium-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; overflow-wrap: anywhere; }
     .atrium-form > * { grid-column: 1 / -1; }
     .atrium-form > .atrium-form__field { grid-column: span var(--atrium-span, 12) / span var(--atrium-span, 12); display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; align-content: start; }
     .atrium-form__field fieldset { min-width: 0; }
-    @media (max-width: 40rem) { .atrium-form > .atrium-form__field { grid-column: 1 / -1; } }
+    @supports (container-type: inline-size) and (contain-intrinsic-inline-size: 1px) {
+        .atrium-form { container: atrium-form / inline-size; contain-intrinsic-inline-size: min(40rem, calc(100vw - 2rem)); min-width: 0; }
+    }
+    @container atrium-form (max-width: 30rem) { .atrium-form > .atrium-form__field { grid-column: 1 / -1; } }
+    @supports not ((container-type: inline-size) and (contain-intrinsic-inline-size: 1px)) {
+        @media (max-width: 40rem) { .atrium-form > .atrium-form__field { grid-column: 1 / -1; } }
+    }
     .atrium-form__hint { margin: 0; font-size: .875em; }
     .atrium-form__field input:not([type=checkbox]):not([type=radio]), .atrium-form__field select, .atrium-form__field textarea { font: inherit; padding: .5rem .6rem; border: 1px solid var(--control, #6b7280); border-radius: .375rem; background: var(--bg, #fff); color: var(--text, inherit); }
     .atrium-form__choice { display: flex; gap: .5rem; align-items: center; }
