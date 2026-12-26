@@ -32,6 +32,10 @@ The `demo` administrator is not a superadmin. Its role, "Demo", is made by the r
 
 The sign-in code is off (`ATRIUM_2FA_ENABLED=false`), mail goes to the log, and nobody knows the password of the account the installer creates before the reset replaces it. Signing in with a social account can be linked and unlinked in the profile of the demo, which cannot lock anybody out: the password is always there.
 
+## The example form
+
+**Forms** has one record, "Request a call": a name, a phone, an e-mail, a topic from a dropdown, the time to call as radio buttons and a message, in English, German and Russian. It stands on the Contacts page (`/contacts`), which is made of blocks, so **Open the form editor** on the form's page leads to [the editor](forms.md#the-form-editor) at once, and the editor says where the form is shown.
+
 ## Languages
 
 The demo has three content languages, English, German and Russian, and two sites (the shop in English, the outlet in German). The news, pages, FAQ, team, menus and custom fields come in all three; the panel's own words and the demo's sample **Articles** model are in all 15 languages of the panel. The catalog (sections and products), the brands and the stores keep one plain text per record, as Bitrix does, so their names and descriptions stay in English until those modules get a column per language.

@@ -1,0 +1,1 @@
+- The demo (`atrium:install --demo`, `atrium:demo:reset`) has an example form, "Request a call", in English, German and Russian. It stands on the Contacts page, so the form editor can be opened at once ([the demo](docs/demo.md)).
