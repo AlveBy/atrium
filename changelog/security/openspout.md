@@ -1,1 +1,0 @@
-- Excel files are read with openspout 5.16.2: a crafted `.xlsx` of a few kilobytes given to the import could use up the memory of the request (GHSA-84qc-g7hh-cwgg). The fix exists for PHP 8.4 and newer only.

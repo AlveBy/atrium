@@ -1,1 +1,0 @@
-- **Forms**: in the theme's skins radio buttons and checkboxes keep their size in a narrow column. Before, they shrank beside a long option.

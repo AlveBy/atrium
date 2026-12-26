@@ -1,1 +1,0 @@
-- Atrium needs PHP 8.4 or newer. A site on PHP 8.3 stays on 0.6: Composer does not offer it this version until the PHP of the site and of its console is switched to 8.4. [Installation](docs/installation.md)

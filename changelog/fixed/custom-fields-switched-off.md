@@ -1,1 +1,0 @@
-- **Custom fields**: the lists of the panel open while the module is switched off or not installed. Before, every list answered with a server error, also on a site set up with `atrium:solution:install`, which switches the module off.

@@ -1,1 +1,0 @@
-- **Forms**: where the place of a form is 30rem (480 pixels) wide or narrower, such as a third of a page, its fields stand one under another, as on a phone, and in a skin its button does too. The width of the place counts, not the window's. In the form editor over such a block there is no width to drag; the width that was set is kept and shows where the form is wider.

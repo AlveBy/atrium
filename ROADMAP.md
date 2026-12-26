@@ -128,7 +128,7 @@ The builder of 0.4 and 0.5 moves towards an editor in which the page is changed 
 - **A captcha** for every form (`alveby/atrium-captcha`): a built-in check with no keys, or Turnstile, reCAPTCHA, hCaptcha or SmartCaptcha per site ([docs](docs/captcha.md)).
 - **A new look for the panel**: the light Day theme, lists and forms that read faster, ⌘K to get anywhere, built-in help in every section and a dashboard with first steps.
 
-## 0.7 — the visual editor as in Tilda (in progress)
+## 0.7 — the visual editor as in Tilda, released
 
 A landing page put together on the page itself. The structure view stays for those who prefer it.
 

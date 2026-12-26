@@ -6,6 +6,32 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 The changes since the last release are in [changelog/](https://github.com/AlveBy/atrium/tree/main/changelog), one file each, so pull requests do not conflict over this file; they come here when a version is released.
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- **Form editor**: a form opens as visitors see it, in the site's theme, and its labels, hints, choices, button text and the message after sending are written where they stand. Selecting a field, the button or the message after sending shows just its settings in the panel, with a menu to add a field; the work is kept as a draft with undo, and the plain list of fields stays as the second view. The editor says before the first change when the form stands on several pages. [Forms: the form editor](docs/forms.md#the-form-editor)
+- **A form's fields as a draft**: the fields of a form and its texts can be kept as a draft, previewed as visitors see the form, published like the form's own page, and the pages that show the form are listed. Answers already received read as they did when a field is renamed or taken away. [Forms: changing the fields of a form that is in use](docs/forms.md#changing-the-fields-of-a-form-that-is-in-use)
+- **The choices of a list are edited on the form** in the form editor: a selected dropdown or radio list shows them, each written where it stands, added, removed and moved with its buttons or with **Enter**, **Backspace** and **Alt** with the arrows. A list that depends on another has them under the answer they are offered for, and choices taken from a module say where to change them. [Forms: the form editor](docs/forms.md#the-form-editor)
+- **Form editor layout**: in the form editor a **+** between the fields opens the choice of the field's type right where it stands (a sheet from the bottom on a phone), a selected field is dragged to another place by its handle, and its width follows a grip on its edge, by whole columns of the form's 12. The same is done from the keyboard (**Alt+↑↓** to move, **Alt+←→** for the width, **+** to add) and on a phone, where every field takes the whole row and only the moving and adding remain. [Forms: the form editor](docs/forms.md#the-form-editor)
+- **Form editor on a phone's screen and from a page**: **Desktop** and **Phone** above the form editor show the form at a phone's width, where every field takes the whole row (**Alt+←/→** say that the width is not changed there). On a phone it has the page editor's bar at the bottom, with the settings of the selected field in a sheet over the form. The name of the selected field is also its handle (**Drag to move**), one chip on the frame's edge that covers no text and moves no field when a field is selected. The **Form** block of a page has **Edit the form**, which opens the form's editor as a layer over the page (the page keeps its selection, place, draft and undo; **Back to the page** or **Esc** closes it), with a notice and **Publish the form's changes** while the form has a draft. [Forms: the form editor](docs/forms.md#the-form-editor), [Site builder: a form on the canvas](docs/site-builder.md#a-form-on-the-canvas)
+- **The text in an empty field is written on the field** in the form editor: a selected text or long-text field takes it on a click or a tap, an empty one says **Add a placeholder**, and **Tab** and **Shift+Tab** go between the label, the placeholder and the hint while writing. What is typed is kept as the placeholder, never as a value of the field. [Forms: the form editor](docs/forms.md#the-form-editor)
+- **The form editor over a page** draws the form as wide as the block it was opened from, so it wraps as a visitor of that page sees it. Opened from **Forms**, the form keeps its own width. [Forms: the form editor](docs/forms.md#the-form-editor)
+
+### Changed
+- **Forms**: where the place of a form is 30rem (480 pixels) wide or narrower, such as a third of a page, its fields stand one under another, as on a phone, and in a skin its button does too. The width of the place counts, not the window's. In the form editor over such a block there is no width to drag; the width that was set is kept and shows where the form is wider.
+- Atrium needs PHP 8.4 or newer. A site on PHP 8.3 stays on 0.6: Composer does not offer it this version until the PHP of the site and of its console is switched to 8.4. An application made from this repository also has `config.platform.php` set to `8.3.0` in its `composer.json`: change it to `8.4.0`. [Installation](docs/installation.md)
+
+### Fixed
+- **Custom fields**: the lists of the panel open while the module is switched off or not installed. Before, every list answered with a server error, also on a site set up with `atrium:solution:install`, which switches the module off.
+- **Editors**: a press on a form field drawn on the canvas picks what the field stands in and leaves the keys to the editor. Before, the caret went into the drawn field, and undo and the arrow keys stopped working.
+- **Editors**: keys pressed while the page or the form on the canvas was being drawn again are no longer lost: several quick presses of undo, redo or an arrow key all count.
+- **Forms**: in a narrow column a field stays within its own place. Before, inputs, lists with a long option, radio groups and long words reached over the field beside them or out of the form, and a list with a long option could do so on a phone too.
+- **Forms**: in the theme's skins radio buttons and checkboxes keep their size in a narrow column. Before, they shrank beside a long option.
+- **The page editor's canvas**: the name of a framed part (**Selected: Button**, the dashed name under the pointer, the section around a selected block) no longer covers a line of text above the block; where it would, it stands on the other side of the same edge, under the block or inside it, and nothing moves for it. The name of a selected block is also its handle, so the separate **Drag to move** chip under the block is gone. [Site builder: the canvas](docs/site-builder.md#canvas)
+
+### Security
+- Excel files are read with openspout 5.16.2: a crafted `.xlsx` of a few kilobytes given to the import could use up the memory of the request (GHSA-84qc-g7hh-cwgg). The fix exists for PHP 8.4 and newer only.
+
 ## [0.6.1] - 2026-12-23
 
 ### Added
@@ -316,7 +342,8 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - API tokens and MCP keep to the sites their administrator may work with, as the panel does: records of other sites are not listed, read, changed or deleted, `?site=` naming another site answers 404, and new records go to an allowed site. Neither the API nor the panel takes `site_id` from the request any more, so a record cannot be moved to another site.
 - Uploads are judged by what the file contains, not by the name the client sends: a script, a page or any other file whose content does not match its extension is refused, and an SVG that can run code (scripts, event handlers, `javascript:` links, embedded HTML, entities) is refused too.
 
-[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/AlveBy/atrium/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/AlveBy/atrium/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/AlveBy/atrium/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlveBy/atrium/compare/v0.4.0...v0.5.0
