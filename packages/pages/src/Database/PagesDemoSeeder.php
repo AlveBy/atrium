@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Atrium\Pages\Database;
 
+use Atrium\Admin\Builder\Layout;
 use Atrium\Admin\Modules\DemoSeeder;
+use Atrium\Admin\Modules\Soft;
 use Atrium\Admin\Support\Sites;
 use Atrium\Pages\Models\Page;
 
@@ -17,10 +19,13 @@ use Atrium\Pages\Models\Page;
  * The static pages of the demo shop on the default site, in English, German
  * and Russian: "About us" with two subpages listed as cards, delivery and
  * contacts. The German and Russian texts show once those languages are on
- * (the News demo adds them).
+ * (the News demo adds them). With the Forms demo, "Contacts" is made of
+ * blocks: its text beside the form that asks for a call.
  */
 final class PagesDemoSeeder extends DemoSeeder
 {
+    private const FORM = 'Atrium\\Forms\\Models\\Form';
+
     public function run(): bool
     {
         if (Page::query()->withoutGlobalScopes()->exists()) {
@@ -53,13 +58,44 @@ final class PagesDemoSeeder extends DemoSeeder
             'ru' => ['Доставка и оплата', '<p>По городу доставляем за два-три рабочих дня, по стране — до недели. Оплатить можно картой на сайте или картой и наличными при получении.</p>'],
         ]);
 
-        $this->page($site->id, null, 'contacts', 300, 'full-width', [
+        $contacts = $this->page($site->id, null, 'contacts', 300, 'full-width', [
             'en' => ['Contacts', '<p>12 Market Street, Old Town<br>+1 555 0100<br>centre@example.com</p><p>Open daily from 10:00 to 20:00.</p>'],
             'de' => ['Kontakt', '<p>12 Market Street, Altstadt<br>+1 555 0100<br>centre@example.com</p><p>Täglich von 10:00 bis 20:00 Uhr geöffnet.</p>'],
             'ru' => ['Контакты', '<p>12 Market Street, Старый город<br>+1 555 0100<br>centre@example.com</p><p>Работаем ежедневно с 10:00 до 20:00.</p>'],
         ]);
 
+        $this->addForm($contacts);
+
         return true;
+    }
+
+    /**
+     * Draws the page from blocks, its text on the left and the demo form
+     * (code "callback") on the right; without that form it stays a text.
+     */
+    private function addForm(Page $page): void
+    {
+        $form = Soft::available(self::FORM) ? (self::FORM)::query()->where('code', 'callback')->value('id') : null;
+
+        if ($form === null) {
+            return;
+        }
+
+        $column = static fn (string $id, int $span, array $block): array => [
+            'id' => $id,
+            'settings' => ['span' => $span],
+            'screens' => ['tablet' => ['span' => 12]],
+            'blocks' => [$block],
+        ];
+
+        $page->update(['layout' => ['version' => Layout::VERSION, 'sections' => [[
+            'id' => 's1',
+            'settings' => ['width' => 'full', 'tone' => 'plain'],
+            'columns' => [
+                $column('c1', 5, ['id' => 'b1', 'type' => 'text', 'settings' => ['html' => $page->getTranslations('content')]]),
+                $column('c2', 7, ['id' => 'b2', 'type' => 'form', 'settings' => ['form' => $form, 'modal' => false]]),
+            ],
+        ]]]]);
     }
 
     /**
