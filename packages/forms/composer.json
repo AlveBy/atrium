@@ -43,7 +43,8 @@
                 "Atrium\\Forms\\Models\\Form",
                 "Atrium\\Forms\\Models\\FormSubmission"
             ],
-            "migrations": "database/migrations"
+            "migrations": "database/migrations",
+            "demo": "Atrium\\Forms\\Database\\FormsDemoSeeder"
         },
         "laravel": {
             "providers": [

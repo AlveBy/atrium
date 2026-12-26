@@ -1133,7 +1133,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/forms",
-                "reference": "0f9da98c23eefea12daeb672acccb49e1022b59d"
+                "reference": "a124a80b833b8af42bc336a89609ef415fb3631e"
             },
             "require": {
                 "alveby/atrium": "^0.7",
@@ -1155,7 +1155,8 @@
                         "Atrium\\Forms\\Models\\Form",
                         "Atrium\\Forms\\Models\\FormSubmission"
                     ],
-                    "migrations": "database/migrations"
+                    "migrations": "database/migrations",
+                    "demo": "Atrium\\Forms\\Database\\FormsDemoSeeder"
                 },
                 "laravel": {
                     "providers": [
@@ -1740,7 +1741,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/pages",
-                "reference": "a36a36675dadcd009a32e87a803859cad3319198"
+                "reference": "7d095fe5b8be7f744a579e877c99692bad8522b8"
             },
             "require": {
                 "alveby/atrium": "^0.7",
@@ -1749,12 +1750,14 @@
                 "php": "^8.4"
             },
             "require-dev": {
+                "alveby/atrium-forms": "^0.7",
                 "alveby/atrium-menus": "^0.2",
                 "alveby/atrium-seo": "^0.2",
                 "orchestra/testbench": "^11.0",
                 "phpunit/phpunit": "^12.5"
             },
             "suggest": {
+                "alveby/atrium-forms": "The demo puts its example form on the Contacts page",
                 "alveby/atrium-menus": "Puts a page into the menus of the site from the page's form",
                 "alveby/atrium-seo": "Old addresses of a page: redirects on its form, and one left behind when it moves"
             },
