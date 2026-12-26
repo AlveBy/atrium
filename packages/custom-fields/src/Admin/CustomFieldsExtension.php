@@ -28,6 +28,7 @@ use Atrium\Admin\Fields\SelectField;
 use Atrium\Admin\Fields\TextareaField;
 use Atrium\Admin\Fields\TextField;
 use Atrium\Admin\Models\AdminUser;
+use Atrium\Admin\Modules\Modules;
 use Atrium\Admin\Tabs\Tab;
 use Atrium\CustomFields\CustomFields;
 use Atrium\CustomFields\FieldType;
@@ -302,6 +303,11 @@ final class CustomFieldsExtension
 
     public function links(string $model): array
     {
+        // Switched off, the module has no screens to link to.
+        if (! app(Modules::class)->isInstalled('alveby/atrium-custom-fields')) {
+            return [];
+        }
+
         if ($this->isOwn($model) || $this->modules->modelClass((new $model)->getMorphClass()) === null) {
             return [];
         }
