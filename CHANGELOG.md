@@ -30,6 +30,7 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - **The page editor's canvas**: the name of a framed part (**Selected: Button**, the dashed name under the pointer, the section around a selected block) no longer covers a line of text above the block; where it would, it stands on the other side of the same edge, under the block or inside it, and nothing moves for it. The name of a selected block is also its handle, so the separate **Drag to move** chip under the block is gone. [Site builder: the canvas](docs/site-builder.md#canvas)
 
 ### Security
+- Carbon is updated to 3.17: a long localized date or duration, or a long interval format, could take up the time of the processor (GHSA-5cvh-686p-h46c, GHSA-3hfg-7jjg-93f8). A site of your own gets it with `composer update nesbot/carbon`.
 - Excel files are read with openspout 5.16.2: a crafted `.xlsx` of a few kilobytes given to the import could use up the memory of the request (GHSA-84qc-g7hh-cwgg). The fix exists for PHP 8.4 and newer only.
 
 ## [0.6.1] - 2026-12-23
