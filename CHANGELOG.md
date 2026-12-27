@@ -6,6 +6,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 The changes since the last release are in [changelog/](https://github.com/AlveBy/atrium/tree/main/changelog), one file each, so pull requests do not conflict over this file; they come here when a version is released.
 
+## [0.7.2] - 2026-12-28
+
+### Fixed
+- **Bitrix24**: a comment in the list of fields of a form (a line that starts with `#`) may hold any letter. A comment with a letter such as the Russian "х", "Å" or "ą" was cut in two at that letter, and its second half was refused as a wrong line.
+- **Saving a record no longer drops a field.** In a module without a page-editor field, a change of a field named `sort` was left out of the save, although the message said **Record updated**. The same happened to fields named `filter`, `values`, `keys`, `entries`, `find`, `fill`, `map`, `with` and other names a list has of its own. Where you changed such a field since 0.3.0, check its value and save it again.
+
 ## [0.7.1] - 2026-12-27
 
 ### Added
@@ -348,7 +354,8 @@ The changes since the last release are in [changelog/](https://github.com/AlveBy
 - API tokens and MCP keep to the sites their administrator may work with, as the panel does: records of other sites are not listed, read, changed or deleted, `?site=` naming another site answers 404, and new records go to an allowed site. Neither the API nor the panel takes `site_id` from the request any more, so a record cannot be moved to another site.
 - Uploads are judged by what the file contains, not by the name the client sends: a script, a page or any other file whose content does not match its extension is refused, and an SVG that can run code (scripts, event handlers, `javascript:` links, embedded HTML, entities) is refused too.
 
-[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/AlveBy/atrium/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/AlveBy/atrium/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/AlveBy/atrium/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/AlveBy/atrium/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/AlveBy/atrium/compare/v0.6.0...v0.6.1
