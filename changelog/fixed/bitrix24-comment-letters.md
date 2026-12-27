@@ -1,0 +1,1 @@
+- **Bitrix24**: a comment in the list of fields of a form (a line that starts with `#`) may hold any letter. A comment with a letter such as the Russian "х", "Å" or "ą" was cut in two at that letter, and its second half was refused as a wrong line.

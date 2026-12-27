@@ -147,6 +147,7 @@ final class Payload
 
     /**
      * The lines that say something, by their number in the text (from 1).
+     * Not \R: byte by byte it also ends a line inside a letter such as "Å".
      *
      * @return array<int,string>
      */
@@ -154,7 +155,7 @@ final class Payload
     {
         $lines = [];
 
-        foreach (preg_split('/\R/', (string) $text) ?: [] as $index => $line) {
+        foreach (preg_split('/\r\n?|\n/', (string) $text) ?: [] as $index => $line) {
             $line = trim($line);
 
             if ($line !== '' && ! str_starts_with($line, '#')) {

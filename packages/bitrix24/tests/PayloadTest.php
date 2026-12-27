@@ -34,6 +34,17 @@ final class PayloadTest extends TestCase
         $this->assertSame(['a' => 'NAME'], Payload::mapping("# a note\n\n   # indented note\nnonsense\na = NAME\nb = 9X\n= NAME\nc = "));
     }
 
+    public function test_a_letter_is_not_taken_for_the_end_of_a_line(): void
+    {
+        // The second byte of these letters is 0x85, a line end of its own when
+        // the text is read byte by byte.
+        $text = "# the visitor's phone: х, Å, ą\nphone = PHONE\r\n# филиал х\rcity = ADDRESS_CITY";
+
+        $this->assertSame(['phone' => 'PHONE', 'city' => 'ADDRESS_CITY'], Payload::mapping($text));
+        $this->assertNull(Payload::badLine($text));
+        $this->assertSame(5, Payload::badLine($text."\nwhat х is"));
+    }
+
     public function test_a_line_is_matched_whole(): void
     {
         $this->assertSame([], Payload::mapping("phone = PHONE extra\nx phone = PHONE\nphone = PHONE;"));
