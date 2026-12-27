@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Browser\Admin;
 
 use App\Models\Article;
+use Atrium\Catalog\Models\Product;
 use Atrium\Pages\Models\Page;
 use Laravel\Dusk\Browser;
 
@@ -80,6 +81,32 @@ final class RecordFormTest extends AdminTestCase
                 ->assertPathIs($edit);
 
             $this->assertSame('Renamed', $article->fresh()->name);
+        });
+    }
+
+    public function test_a_changed_sort_of_a_product_is_saved(): void
+    {
+        $admin = $this->admin();
+        // A product has no field with a page editor, and "sort" is also the
+        // name of a list method, which once kept it out of the save.
+        $product = Product::query()->create(['name' => 'Aero 14', 'code' => 'aero-14', 'active' => true, 'sort' => 500]);
+
+        $this->browse(function (Browser $browser) use ($admin, $product): void {
+            $browser->loginAs($admin, 'admin')
+                ->visit("/admin/catalog_products/{$product->id}/edit")
+                ->waitFor('#sort')
+                ->assertInputValue('#sort', '500')
+                ->clear('#sort')
+                ->type('#sort', '7')
+                ->waitFor('[data-save-state="dirty"]')
+                ->press('[data-action="save"]')
+                ->waitFor('[data-flash="success"]');
+
+            $this->assertSame(7, $product->fresh()?->sort);
+
+            $browser->refresh()
+                ->waitFor('#sort')
+                ->assertInputValue('#sort', '7');
         });
     }
 
